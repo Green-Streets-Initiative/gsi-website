@@ -425,27 +425,6 @@
       "ref": "no code",
       "ship_steps": "Search Console (sc-domain:gogreenstreets.org) -> URL inspection -> Request indexing, in order (~10/day): https://www.gogreenstreets.org/guides/how-to-pay-for-the-t, /trails, /trails/bruce-freeman-rail-trail, /trails/middlesex-fells-reservation-trails, /trails/rose-kennedy-greenway, /trails/breakheart-reservation, /trails/spy-pond-park-path, /trails/horn-pond-loop, /trails/mystic-lakes-shore-paths-upper-mystic-lake, /trails/beaver-brook-reservation; next day /trails/belle-isle-marsh-reservation-paths, /trails/quincy-shore. Record each inspection result in experiments.md hyp-24. Check a week later with pull-gsc.mjs --mode page-queries --page <path without leading slash>.",
       "base": "0 impressions each in the 28 days to 2026-11-27 (Chestnut Hill 5, not on the list); /trails class 2,168 impr / 21 clicks / 18 urls (week to 11-27)"
-    },
-    {
-      "report_date": "2026-11-29",
-      "item_n": 2,
-      "type": "page edit (tracking) + instrument",
-      "experiment_id": "hyp-27",
-      "title": "Trail GPX download to PostHog, counted as activated",
-      "ref": "not built (page code; branch worktrees live under .claude/, unwritable unattended)",
-      "ship_steps": "src/components/trails/GpxLink.tsx: import posthog from 'posthog-js'; in onClick add posthog.capture('trail_gpx_download', { trail: trailId }) beside gaEvent. scripts/seo/pull-posthog.mjs: add 'trail_gpx_download' to ACTIVATION_EVENTS. Typecheck, ship, record in experiments.md 'Shipped infrastructure'. Re-pull PostHog the next run; activated for /trails landings should be > 0 from the first full week.",
-      "base": "paid /trails 148 sessions / 0 activated; organic 84 / 1 (09-14 -> 11-29)"
-    },
-    {
-      "report_date": "2026-11-29",
-      "item_n": 3,
-      "carried_from": "2026-11-22 item 2",
-      "type": "page edit",
-      "experiment_id": "hyp-25",
-      "title": "Bike lessons search title: free, adult, Boston",
-      "ref": "not built. The shared tree's uncommitted edit to the same file only touches lessons.photo_alt (4 languages), not the meta lines",
-      "ship_steps": "In src/lib/site-strings/bike-lessons.ts (English only): 'lessons.meta_title' -> 'Free adult bike lessons in Boston and nearby towns | Green Streets Initiative'; 'lessons.meta_description' -> 'Free one-on-one bike lessons with a local instructor, from your first ride to riding busy streets in Boston and nearby towns. Learn-to-ride classes and easy group rides too.' Typecheck, ship, inspect.mjs meta /bike-lessons --expect 'Free adult bike lessons', request indexing, record the ship date in experiments.md.",
-      "base": "326 impr / 3 clicks (0.9%), avg pos 15.1, 28 days to 2026-11-27 (was 187 / 3 at 12.9 to 11-20)"
     }
   ],
   "_shipped_2026_11_08": "exp-2026-11-4 (SEO item 1 of 2026-11-08, Boston in the translated guides' titles) shipped straight to main 2026-11-08 in an interactive session; 79 of 84 titles changed. Verdict 2026-12-20 on locale-page CTR (base 16 / 2,912 = 0.55%).",
