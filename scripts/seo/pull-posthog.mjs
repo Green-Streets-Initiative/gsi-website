@@ -262,7 +262,7 @@ const OUTCOME_TRACKING_START = '2026-09-14'
 // biggest paid campaigns aim at these, and both read as zero without them.
 // The lesson request only reached Google Analytics before that day, so it
 // matches nothing earlier. The north star (app intent) is unchanged.
-const ACTIVATION_EVENTS = `'advisor_results_shown', 'snapshot_viewed', 'event_outbound_click', 'event_town_click', 'venue_trip_planned', 'guide_plan_click', 'free_lesson_code_requested'`
+const ACTIVATION_EVENTS = `'advisor_results_shown', 'snapshot_viewed', 'event_outbound_click', 'event_town_click', 'venue_trip_planned', 'guide_plan_click', 'free_lesson_code_requested', 'trail_gpx_download'`
 // email_signup fires for every list (town digest, newsletter...); only the
 // events list (topic event_alerts: the calendar, kind pages, event pages) counts.
 const ACTIVATED = `(event IN (${ACTIVATION_EVENTS}) OR (event = 'email_signup' AND toString(properties.topic) = 'event_alerts'))`

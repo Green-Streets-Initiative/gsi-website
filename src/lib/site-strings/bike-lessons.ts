@@ -11,9 +11,9 @@ import { defineStrings } from '@/lib/site-i18n'
 
 export const bikeLessonsStrings = defineStrings(
   {
-    'lessons.meta_title': 'Bike lessons for adults in Massachusetts | Green Streets Initiative',
+    'lessons.meta_title': 'Free adult bike lessons in Boston and nearby towns | Green Streets Initiative',
     'lessons.meta_description':
-      'Bike lessons for adults, from your first ride to riding on busy streets. A free one-on-one street lesson in Boston and nearby towns, learn-to-ride classes and easy group rides.',
+      'A free one-on-one lesson with a local instructor on the busy streets you ride, in Boston and nearby towns. Learn-to-ride classes and easy group rides too.',
     'lessons.street_title': 'Car doors. Big streets. Not sure of the rules.',
     'lessons.street_body': 'Take a free one-on-one lesson. A local instructor rides those streets with you, at your own pace.',
     'lessons.lede': 'A local instructor rides your own streets with you, at your pace. Green Streets Initiative pays for it.',
