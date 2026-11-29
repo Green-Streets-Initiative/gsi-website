@@ -29,6 +29,48 @@ export type BioLink = {
 export const BIO_LINKS: BioLink[] = [
   // ── This week (dated) ──
   {
+    slug: 'give',
+    label: 'Give to Green Streets on Giving Tuesday',
+    sublabel: 'Help more people start walking, biking and taking transit. Gifts of any size are tax-deductible',
+    url: 'https://www.gogreenstreets.org/donate?utm_source=social&utm_campaign=giving-tuesday-2026',
+    until: '2026-12-08T23:59:00-05:00',
+  },
+  {
+    slug: 'centralsq',
+    label: "Cambridge's Central Square bike lane plans: open house",
+    sublabel: 'Wed Dec 2, drop in 5:30 to 7:30 PM, Citywide Senior Center, 806 Mass Ave. Comment form on the project page',
+    url: 'https://www.cambridgema.gov/streetsandtransportation/projectsandprograms/centralsquaresafetyimprovementproject',
+    until: '2026-12-02T19:30:00-05:00',
+  },
+  {
+    slug: 'arbwalks',
+    label: 'Arnold Arboretum walks on Saturday',
+    sublabel: 'Sat Dec 5: family walk 8 AM, late-autumn walk 11:30 AM. Free, sign up. In front of the Hunnewell Building, 125 Arborway',
+    url: 'https://arboretum.harvard.edu/event/late-autumn-in-the-arboretum/',
+    until: '2026-12-05T11:30:00-05:00',
+  },
+  {
+    slug: 'holidaytrolley',
+    label: "Boston Cyclists Union's Holiday Bike Trolley Tour",
+    sublabel: 'Sat Dec 5, 2:30 PM. Starts in Jamaica Plain, ends at Nubian Square. Party pace, no-drop, decorations provided. RSVP on Partiful for the meeting spot',
+    url: 'https://partiful.com/e/16geS4EMtfmE0CABrKw8',
+    until: '2026-12-05T14:30:00-05:00',
+  },
+  {
+    slug: 'newbury',
+    label: 'Open Newbury Holiday Stroll',
+    sublabel: 'Sun Dec 6 from 10 AM. Newbury Street from Berkeley St to Mass Ave, open to people on foot',
+    url: 'https://www.boston.gov/departments/transportation/open-newbury-street',
+    until: '2026-12-06T17:00:00-05:00',
+  },
+  {
+    slug: 'sunsetwalk',
+    label: 'Sunday sunset walk around Fresh Pond',
+    sublabel: 'Sun Dec 6, 3:15 PM, Aberdeen Ave and Huron Ave, Cambridge. Boston Walking Meetup Group',
+    url: 'https://www.meetup.com/boston-walking/events/pgbtbvyjcqbjb/',
+    until: '2026-12-06T15:15:00-05:00',
+  },
+  {
     slug: 'meetandride',
     label: 'Meet & Ride on the Minuteman',
     sublabel: 'Wed Nov 25, 6 PM, Revolution Hall, 3 Maguire Rd, Lexington. A led ride, with walkers and runners welcome',
