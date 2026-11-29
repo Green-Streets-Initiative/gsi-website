@@ -1,0 +1,929 @@
+{
+  "pulled_at": "2026-11-29T12:04:56.788Z",
+  "project_id": 436603,
+  "host": "https://us.posthog.com",
+  "definition": "Organic = distinct $session_id on $pageview where $referring_domain matches google/bing/duckduckgo/ecosia/yahoo/brave, excluding mail-security link-scanner paths (%/1/0100% and /preferences/%). Monday-start weeks.",
+  "partial_week": {
+    "week_start": "2026-11-23",
+    "sessions": 352
+  },
+  "weeks": [
+    {
+      "week_start": "2026-11-16",
+      "sessions": 368
+    },
+    {
+      "week_start": "2026-11-09",
+      "sessions": 315
+    },
+    {
+      "week_start": "2026-11-02",
+      "sessions": 277
+    },
+    {
+      "week_start": "2026-10-26",
+      "sessions": 318
+    },
+    {
+      "week_start": "2026-10-19",
+      "sessions": 287
+    },
+    {
+      "week_start": "2026-10-12",
+      "sessions": 219
+    },
+    {
+      "week_start": "2026-10-05",
+      "sessions": 142
+    },
+    {
+      "week_start": "2026-09-28",
+      "sessions": 156
+    },
+    {
+      "week_start": "2026-09-21",
+      "sessions": 55
+    },
+    {
+      "week_start": "2026-09-14",
+      "sessions": 71
+    },
+    {
+      "week_start": "2026-09-07",
+      "sessions": 29
+    },
+    {
+      "week_start": "2026-08-31",
+      "sessions": 35
+    }
+  ],
+  "organic_sessions_last_complete_week": 368,
+  "organic_sessions_4wk_mean": 319.5,
+  "organic_sessions_12wk_mean": 189.33,
+  "top_organic_landing_pages": [
+    {
+      "path": "/guides/how-to-pay-for-the-t",
+      "sessions": 131
+    },
+    {
+      "path": "/trails",
+      "sessions": 27
+    },
+    {
+      "path": "/trails/middlesex-fells-reservation-trails",
+      "sessions": 10
+    },
+    {
+      "path": "/trails/bruce-freeman-rail-trail",
+      "sessions": 10
+    },
+    {
+      "path": "/trails/somerville-community-path",
+      "sessions": 10
+    },
+    {
+      "path": "/",
+      "sessions": 10
+    },
+    {
+      "path": "/events/group-rides",
+      "sessions": 10
+    },
+    {
+      "path": "/events/streetwise-2nd-annual-transportation-trivia-2026-11-23",
+      "sessions": 8
+    },
+    {
+      "path": "/trails/mass-central-rail-trail",
+      "sessions": 7
+    },
+    {
+      "path": "/events/walking-groups",
+      "sessions": 7
+    },
+    {
+      "path": "/parking/td-garden",
+      "sessions": 7
+    },
+    {
+      "path": "/shift/towns/somerville-ma",
+      "sessions": 6
+    },
+    {
+      "path": "/guides/biking-through-a-boston-winter",
+      "sessions": 6
+    },
+    {
+      "path": "/trails/northern-strand-trail",
+      "sessions": 6
+    },
+    {
+      "path": "/trip",
+      "sessions": 6
+    },
+    {
+      "path": "/parking/logan-airport",
+      "sessions": 5
+    },
+    {
+      "path": "/events/30th-annual-ciclismo-classico-jingle-ride-2026-12-13",
+      "sessions": 5
+    },
+    {
+      "path": "/events",
+      "sessions": 5
+    },
+    {
+      "path": "/trails/fresh-pond-reservation",
+      "sessions": 5
+    },
+    {
+      "path": "/trails/horn-pond-loop",
+      "sessions": 4
+    },
+    {
+      "path": "/events/open-newbury-holiday-stroll-2026-12-06",
+      "sessions": 4
+    },
+    {
+      "path": "/trails/cape-cod-rail-trail",
+      "sessions": 4
+    },
+    {
+      "path": "/trails/battle-road-trail",
+      "sessions": 4
+    },
+    {
+      "path": "/events/turkey-burner-2026-11-27",
+      "sessions": 4
+    },
+    {
+      "path": "/bike-lessons",
+      "sessions": 4
+    }
+  ],
+  "answer_engine_referrals_7d": [
+    {
+      "referrer": "gemini.google.com",
+      "sessions": 1
+    }
+  ],
+  "answer_engine_referral_sessions_7d": 1,
+  "channels_definition": "Per session, first match wins: paid_search (gclid/wbraid/gbraid or utm_medium cpc|ppc|paid), organic_search (search-engine referrer), answer_engine (answer-engine referrer). Web events only. activated = 'advisor_results_shown', 'snapshot_viewed', 'event_outbound_click', 'event_town_click', 'venue_trip_planned', 'guide_plan_click', 'free_lesson_code_requested', or email_signup with topic event_alerts; app_intent = 'shift_store_click', 'snapshot_app_cta_clicked', 'advisor_app_cta_clicked'. Weeks keyed by the session's first event. NOTE organic_search here EXCLUDES paid; the older `weeks` series above does not, and diverges once Ad Grants traffic grows.",
+  "channels_by_week": {
+    "2026-11-23": {
+      "organic_search": {
+        "sessions": 155,
+        "activated": 4,
+        "app_intent": 0
+      },
+      "paid_other": {
+        "sessions": 253,
+        "activated": 2,
+        "app_intent": 3
+      },
+      "paid_search": {
+        "sessions": 198,
+        "activated": 2,
+        "app_intent": 5
+      }
+    },
+    "2026-11-16": {
+      "organic_search": {
+        "sessions": 197,
+        "activated": 7,
+        "app_intent": 3
+      },
+      "paid_other": {
+        "sessions": 616,
+        "activated": 12,
+        "app_intent": 10
+      },
+      "paid_search": {
+        "sessions": 178,
+        "activated": 8,
+        "app_intent": 3
+      }
+    },
+    "2026-11-09": {
+      "organic_search": {
+        "sessions": 151,
+        "activated": 11,
+        "app_intent": 1
+      },
+      "paid_other": {
+        "sessions": 748,
+        "activated": 11,
+        "app_intent": 3
+      },
+      "paid_search": {
+        "sessions": 171,
+        "activated": 10,
+        "app_intent": 4
+      }
+    },
+    "2026-11-02": {
+      "organic_search": {
+        "sessions": 151,
+        "activated": 6,
+        "app_intent": 3
+      },
+      "paid_other": {
+        "sessions": 497,
+        "activated": 6,
+        "app_intent": 9
+      },
+      "paid_search": {
+        "sessions": 152,
+        "activated": 10,
+        "app_intent": 4
+      }
+    },
+    "2026-10-26": {
+      "organic_search": {
+        "sessions": 218,
+        "activated": 16,
+        "app_intent": 1
+      },
+      "paid_other": {
+        "sessions": 578,
+        "activated": 1,
+        "app_intent": 27
+      },
+      "paid_search": {
+        "sessions": 108,
+        "activated": 3,
+        "app_intent": 1
+      }
+    },
+    "2026-10-19": {
+      "organic_search": {
+        "sessions": 173,
+        "activated": 19,
+        "app_intent": 3
+      },
+      "paid_other": {
+        "sessions": 402,
+        "activated": 26,
+        "app_intent": 18
+      },
+      "paid_search": {
+        "sessions": 121,
+        "activated": 4,
+        "app_intent": 2
+      }
+    },
+    "2026-10-12": {
+      "organic_search": {
+        "sessions": 142,
+        "activated": 15,
+        "app_intent": 2
+      },
+      "paid_other": {
+        "sessions": 387,
+        "activated": 136,
+        "app_intent": 10
+      },
+      "paid_search": {
+        "sessions": 85,
+        "activated": 7,
+        "app_intent": 0
+      }
+    },
+    "2026-10-05": {
+      "organic_search": {
+        "sessions": 96,
+        "activated": 10,
+        "app_intent": 4
+      },
+      "paid_other": {
+        "sessions": 633,
+        "activated": 423,
+        "app_intent": 17
+      },
+      "paid_search": {
+        "sessions": 55,
+        "activated": 1,
+        "app_intent": 0
+      }
+    },
+    "2026-09-28": {
+      "organic_search": {
+        "sessions": 151,
+        "activated": 6,
+        "app_intent": 3
+      },
+      "paid_other": {
+        "sessions": 205,
+        "activated": 1,
+        "app_intent": 5
+      },
+      "paid_search": {
+        "sessions": 10,
+        "activated": 0,
+        "app_intent": 0
+      }
+    },
+    "2026-09-21": {
+      "answer_engine": {
+        "sessions": 5,
+        "activated": 0,
+        "app_intent": 0
+      },
+      "organic_search": {
+        "sessions": 54,
+        "activated": 1,
+        "app_intent": 1
+      },
+      "paid_other": {
+        "sessions": 381,
+        "activated": 13,
+        "app_intent": 26
+      },
+      "paid_search": {
+        "sessions": 11,
+        "activated": 1,
+        "app_intent": 0
+      }
+    },
+    "2026-09-14": {
+      "answer_engine": {
+        "sessions": 1,
+        "activated": 0,
+        "app_intent": 0
+      },
+      "organic_search": {
+        "sessions": 71,
+        "activated": 0,
+        "app_intent": 2
+      },
+      "paid_other": {
+        "sessions": 69,
+        "activated": 1,
+        "app_intent": 6
+      },
+      "paid_search": {
+        "sessions": 3,
+        "activated": 0,
+        "app_intent": 0
+      }
+    },
+    "2026-09-07": {
+      "organic_search": {
+        "sessions": 29,
+        "activated": 0,
+        "app_intent": 0
+      },
+      "paid_other": {
+        "sessions": 1,
+        "activated": 0,
+        "app_intent": 0
+      },
+      "paid_search": {
+        "sessions": 11,
+        "activated": 0,
+        "app_intent": 0
+      }
+    },
+    "2026-08-31": {
+      "organic_search": {
+        "sessions": 35,
+        "activated": 1,
+        "app_intent": 0
+      },
+      "paid_other": {
+        "sessions": 2,
+        "activated": 0,
+        "app_intent": 0
+      },
+      "paid_search": {
+        "sessions": 14,
+        "activated": 2,
+        "app_intent": 0
+      }
+    }
+  },
+  "channels_last_complete_week": {
+    "organic_search": {
+      "sessions": 197,
+      "activated": 7,
+      "app_intent": 3
+    },
+    "paid_other": {
+      "sessions": 616,
+      "activated": 12,
+      "app_intent": 10
+    },
+    "paid_search": {
+      "sessions": 178,
+      "activated": 8,
+      "app_intent": 3
+    }
+  },
+  "outcome_tracking_start": "2026-09-14",
+  "landing_outcomes_8wk": [
+    {
+      "channel": "organic_search",
+      "landing_class": "/events",
+      "sessions": 742,
+      "activated": 77,
+      "app_intent": 3
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/(home)",
+      "sessions": 127,
+      "activated": 6,
+      "app_intent": 9
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/guides",
+      "sessions": 103,
+      "activated": 3,
+      "app_intent": 1
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/shift/towns",
+      "sessions": 93,
+      "activated": 3,
+      "app_intent": 3
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/trails",
+      "sessions": 84,
+      "activated": 1,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/shift/roams",
+      "sessions": 55,
+      "activated": 1,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/shift/employers",
+      "sessions": 40,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/parking",
+      "sessions": 35,
+      "activated": 1,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/shift-your-semester",
+      "sessions": 22,
+      "activated": 0,
+      "app_intent": 1
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/es",
+      "sessions": 20,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/about",
+      "sessions": 18,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/zh-Hans",
+      "sessions": 17,
+      "activated": 0,
+      "app_intent": 1
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/programs",
+      "sessions": 12,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/bike-lessons",
+      "sessions": 10,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/pt-BR",
+      "sessions": 8,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/shift",
+      "sessions": 7,
+      "activated": 0,
+      "app_intent": 2
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/get-involved",
+      "sessions": 7,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/commute-advisor",
+      "sessions": 6,
+      "activated": 1,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/together",
+      "sessions": 5,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/email",
+      "sessions": 4,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/contact",
+      "sessions": 3,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "organic_search",
+      "landing_class": "/blog",
+      "sessions": 3,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/shift",
+      "sessions": 1269,
+      "activated": 4,
+      "app_intent": 63
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/bike-lessons",
+      "sessions": 757,
+      "activated": 6,
+      "app_intent": 1
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/shift-your-semester",
+      "sessions": 717,
+      "activated": 3,
+      "app_intent": 26
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/events",
+      "sessions": 667,
+      "activated": 24,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/nearby",
+      "sessions": 580,
+      "activated": 580,
+      "app_intent": 9
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/shift/employers",
+      "sessions": 184,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/logan",
+      "sessions": 50,
+      "activated": 0,
+      "app_intent": 1
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/links",
+      "sessions": 38,
+      "activated": 1,
+      "app_intent": 1
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/programs",
+      "sessions": 15,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/(home)",
+      "sessions": 10,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/together",
+      "sessions": 9,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/shift/towns",
+      "sessions": 8,
+      "activated": 0,
+      "app_intent": 1
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/challenges",
+      "sessions": 6,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_other",
+      "landing_class": "/walkma",
+      "sessions": 4,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_search",
+      "landing_class": "/guides",
+      "sessions": 758,
+      "activated": 39,
+      "app_intent": 16
+    },
+    {
+      "channel": "paid_search",
+      "landing_class": "/trails",
+      "sessions": 148,
+      "activated": 0,
+      "app_intent": 1
+    },
+    {
+      "channel": "paid_search",
+      "landing_class": "/parking",
+      "sessions": 69,
+      "activated": 3,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_search",
+      "landing_class": "/shift/towns",
+      "sessions": 45,
+      "activated": 1,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_search",
+      "landing_class": "/(home)",
+      "sessions": 33,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_search",
+      "landing_class": "/shift",
+      "sessions": 14,
+      "activated": 0,
+      "app_intent": 0
+    },
+    {
+      "channel": "paid_search",
+      "landing_class": "/programs",
+      "sessions": 3,
+      "activated": 0,
+      "app_intent": 0
+    }
+  ],
+  "paid_landings_7d": [
+    {
+      "click_id": "fbclid",
+      "utm_source": "meta",
+      "utm_medium": "paid",
+      "utm_campaign": "lessons-boston",
+      "path": "/bike-lessons",
+      "sessions": 135
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/guides/how-to-pay-for-the-t",
+      "sessions": 130
+    },
+    {
+      "click_id": "fbclid",
+      "utm_source": "meta",
+      "utm_medium": "paid_social",
+      "utm_campaign": "shift-downloads",
+      "path": "/shift",
+      "sessions": 102
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails",
+      "sessions": 25
+    },
+    {
+      "click_id": "rdt_cid",
+      "utm_source": "reddit",
+      "utm_medium": "cpc",
+      "utm_campaign": "logan",
+      "path": "/logan",
+      "sessions": 19
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/middlesex-fells-reservation-trails",
+      "sessions": 10
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/bruce-freeman-rail-trail",
+      "sessions": 10
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trip",
+      "sessions": 6
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/parking/logan-airport",
+      "sessions": 5
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/mass-central-rail-trail",
+      "sessions": 5
+    },
+    {
+      "click_id": "fbclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/links",
+      "sessions": 5
+    },
+    {
+      "click_id": "fbclid",
+      "utm_source": "social",
+      "utm_medium": "facebook",
+      "utm_campaign": "lessons-nov",
+      "path": "/bike-lessons",
+      "sessions": 4
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/cape-cod-rail-trail",
+      "sessions": 4
+    },
+    {
+      "click_id": "fbclid",
+      "utm_source": "ig",
+      "utm_medium": "social",
+      "utm_campaign": null,
+      "path": "/links",
+      "sessions": 4
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/parking/fenway-park",
+      "sessions": 4
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/somerville-community-path",
+      "sessions": 4
+    },
+    {
+      "click_id": "fbclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/programs",
+      "sessions": 4
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/clipper-city-rail-trail",
+      "sessions": 3
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/events",
+      "sessions": 3
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/assabet-river-rail-trail",
+      "sessions": 3
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/horn-pond-loop",
+      "sessions": 3
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/guides",
+      "sessions": 3
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/shining-sea-bikeway",
+      "sessions": 2
+    },
+    {
+      "click_id": "fbclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/shift",
+      "sessions": 2
+    },
+    {
+      "click_id": "gclid",
+      "utm_source": null,
+      "utm_medium": null,
+      "utm_campaign": null,
+      "path": "/trails/boston-harborwalk",
+      "sessions": 2
+    }
+  ]
+}

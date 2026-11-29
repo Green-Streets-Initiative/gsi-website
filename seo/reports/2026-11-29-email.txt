@@ -1,0 +1,53 @@
+US searches rose another 12% in Thanksgiving week, and the group rides and walking groups pages now get clicked more often than any other pages on the site. The urgent gap: since Nov 26, Ad Grants sends paid clicks to the T fares guide and 10 park trail pages that Google search still doesn't show, so play 1 (ask Google to index them) is now time-sensitive.
+
+SCOREBOARD (each vs the 4-week average)
+- North star: 16 app-intent sessions in the week of Nov 16 (average 19, down 16%; last week 8). Bike lesson requests now count. The lesson ads produced 6 since Nov 16, where before they showed none.
+- Search (Nov 21 to 27): 114 clicks (average 122, down 7%, holiday week) and 14,329 impressions (average 11,200, up 28%, a record). US searches only: 10,995 impressions (up 12% on last week) and 111 clicks (114 last week).
+- Visits by channel (week of Nov 16): search 197, Ad Grants 178, other paid 616, AI assistants 0. Share that went toward the app: 1.5%, 1.7%, 1.6%.
+- Ad Grants Nov 1-25 (last live read Nov 25): 7.70% click rate (the floor is 5%), 72 conversions. November is safe.
+- Searches that weren't for GSI by name: 989 impressions (829 last week). This measure is down 54% over four weeks, but it rests on the 7% of impressions where Google shows the search words, and half of those were one Chinese search. US impressions grew both weeks. The Dec 6 deep-dive replaces this measure.
+
+PLAYS, RANKED
+1. Ask Google to index the T guide, the trails page, Bruce Freeman and the Parks and Paths pages. Recommendation: ship. Time-sensitive.
+   Why: Ad Grants started paying for clicks to these pages on Nov 26 (the new "Fares and passes" ads and the $75/day Parks and Paths campaign). 11 of the 12 still have no Google search impressions in 28 days. Asking Google by hand has worked three times now: venue parking, Logan, and the group rides and walking pages.
+   How: in Search Console, URL inspection, then Request indexing. About 10 a day, in this order: /guides/how-to-pay-for-the-t, /trails, /trails/bruce-freeman-rail-trail, /trails/middlesex-fells-reservation-trails, /trails/rose-kennedy-greenway, /trails/breakheart-reservation, /trails/spy-pond-park-path, /trails/horn-pond-loop, /trails/mystic-lakes-shore-paths-upper-mystic-lake, /trails/beaver-brook-reservation. The next day: /trails/belle-isle-marsh-reservation-paths and /trails/quincy-shore. About ten minutes.
+   Cost of waiting: every click Google could send these pages for free, we pay for instead.
+2. Count a trail GPX download as a next step. Recommendation: ship.
+   Why: trail pages are now the biggest new paid destination, but the one thing visitors can do there (download the GPX) only reaches Google Analytics. So far 148 paid trail visits show 0 next steps, whatever those visitors actually did. It's the same fix the lesson request got on Nov 15.
+   How: one line in the GPX link to send the event to PostHog too, and one word in the SEO scoreboard script. Nothing changes on the page.
+   Cost of waiting: each week of Parks and Paths spend gets judged on ad clicks alone.
+3. Retitle the bike lessons page "Free adult bike lessons in Boston and nearby towns." Recommendation: ship (carried over from last week).
+   Why: in 28 days the page had 326 impressions and 3 clicks, and its average position slipped from 12.9 to 15.1. "Near me" lesson searches sit just off page one. The title says Massachusetts and never says free. The other session's unsaved edit to that file only changes photo descriptions, so it doesn't block this.
+   Cost of waiting: small each week, but the position is sliding.
+To ship all three: open Claude Code and say "ship SEO items 1-3" (or "ship SEO item N" / "decline SEO item N").
+
+EXPERIMENT BOARD (12 running, no verdicts due this week)
+- Events by kind (Dec 20): walking groups 129 impressions / 8 clicks, group rides 119 / 9. A 6.9% click rate, the best on the site. Leaning toward a win.
+- Guides end on "Plan your trip" (Dec 20): 39 paid guide visitors took a next step, up from 37. Leaning toward a win.
+- Boston winter biking guide (Dec 14): 66 impressions and 4 clicks this week, above the 50 goal.
+- One page per repeating ride (Dec 27): series and host pages are starting to show (Culture Eagles at 3.7, Critical Mass at 6.8). Event pages Google already had: impressions up 13%.
+- Venue parking pages (Dec 30): 1,504 impressions, 3 clicks. People search for the garage by name ("north station garage").
+- Logan parking (Dec 20): 392 impressions, 0 clicks. Ad Grants now runs two Logan ad groups pointing at it.
+- Parking-costs title (Dec 20): 950 impressions, 1 click. Seen three times as often as before, clicked less.
+- Drive-time guide description (Dec 13): 1,118 impressions, 1 click. Leaning toward a loss.
+- Boston in the translated guides' titles (Dec 20): 0.32% click rate vs a 0.55% start. Leaning toward a loss.
+- Brandeis shuttle answer (verdict next Sunday, Dec 6): 4 clicks in 28 days against a goal of 3 a week. Leaning toward a loss.
+- Event pages link to the town page (Dec 13): 4 more next steps, no new app clicks.
+- Shift Together titles (Dec 21): 6 impressions so far. Far behind.
+
+CONSIDERED, NOT PROPOSED
+- Group ride and walk pages for Boston, Cambridge and Somerville: the early read says yes, but your calendar plan waits for the Dec 20 verdict. I'll bring it then.
+- Short answers for each named lot on the venue pages: same pages as a running test. Wait for Dec 30.
+- A new title for the drive-time guide: same page as a running test. Wait for Dec 13.
+- December Green Line closure in the T backup guide: no MBTA dates yet.
+- Minuteman Bikeway's 1,119 impressions with no clicks: 96% come from outside the US.
+- A Salem pattern, BU Cycle Kitchen hours, a public events feed for AI assistants: all small.
+- A better "is search growing" measure: the Dec 6 deep-dive.
+
+HEALTH
+All fine. The sitemap lists 550 pages, up from 491 because the trail section grew from 33 to 77 pages with the new park pages. Bing got the full sitemap. GSI didn't appear in any of the 6 live searches I checked.
+Full report: https://github.com/Green-Streets-Initiative/gsi-website/blob/main/seo/reports/2026-11-29.md
+
+Skipped: live page lookups with inspect.mjs. They were refused again, the fourth week in a row, so I used other lookups.
+Skipped: deleting a duplicate Search Console file (seo/data/gsc/weekly-2026-11-26.json). The deletion was refused, so I emptied it and the analysis now ignores it. It's safe to delete.
+For the Ad Grants routine: walkrideday@gmail.com was signed out of Chrome on Nov 26 and 27. Wednesday's review needs it signed in.

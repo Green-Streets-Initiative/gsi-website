@@ -1,8 +1,9 @@
 {
   "_comment": "Run state for the SEO/AEO routine. Updated each run. Baselines are a cache; the authoritative time series is the committed seo/data/gsc/ files.",
-  "last_run": "2026-11-22",
+  "last_run": "2026-11-29",
   "last_deep_dive": "2026-11",
-  "serp_rotation_index": 31,
+  "serp_rotation_index": 34,
+  "_serp_rotation_note_2026_11_29": "Index 31 selected brand-navigational / venue-parking / white-stadium, query 1: 'greenstreets' (EPA, Toronto, FEMA, NYC: generic stormwater term), 'td garden parking' (tdgarden.com, NHL, SpotHero, parking.com, StubHub), 'white stadium boston' (Wikipedia, boston.gov, stadiumdb, Stantec, Legacy FC). Sentinels as before. GSI absent on all 6. Next 34 -> (34,35,36) mod 16 = 2,3,4 = used-car-to-ebike / new-to-boston / family-logistics, query floor(34/16)=2.",
   "_serp_rotation_note_2026_11_22": "Index 28 selected employers-rto / schools-wellness / local-business-partners, query 1: 'workplace commuter challenge ideas' (Sustrans, WWF, CDOT, RideAmigos, U Alberta), 'walking school bus how to start' (portland.gov x many, pedbikeinfo, Streetsblog 2023), 'partner with local nonprofit Boston' (TBF, Boston Cares, TSNE, BMC). Sentinels: cheapest way (Harvard College, remitly, freetoursbyfoot, Lonely Planet), winter biking (boston.gov, Streetsblog 2022, BCU, GBH 2014), need a car (viatravelers, Fodor's, bostonpads, Budget, boston.com). GSI absent on all 6. Next 31 -> (31,32,33) mod 16 = 15,0,1 = brand-navigational / venue-parking / white-stadium, query floor(31/16)=1.",
   "_serp_rotation_note_2026_11_15": "Index 25 selected town-commuters / drive-time-conversion / ebike-curious, query 1: 'biking in Cambridge', 'what is a 5 minute drive in walking', 'e-bike rebate Massachusetts'. GSI absent on all 6 (3 sentinels + 3). Next 28 -> clusters 12,13,14 = employers-rto / schools-wellness / local-business-partners, query floor(28/16)=1.",
   "_serp_rotation_note_2026_11_08": "n is now 16 non-sentinel clusters (venue-parking, white-stadium added 11-02 at the top of the file), so index 18 -> clusters 2,3,4 would have repeated the 11-01 set. Hand-corrected to 22 (6,7,8 = students-campus / roams-trails / events-programs, query 1: 'mit t pass', 'fresh pond loop distance', 'learn to bike class cambridge'). GSI absent on all 6. Next 25 -> 9,10,11 = town-commuters / drive-time-conversion / ebike-curious, query floor(25/16)=1.",
@@ -15,6 +16,14 @@
   "_serp_rotation_note": "Index selects clusters (excluding aeo-sentinels) in portfolio order: for k in 0..2, cluster[(index+k) % n], query[floor(index/n) % len]. History: 0 = used-car-to-ebike / new-to-boston / family-logistics; 3 = year-round-weather / town-commuters / ebike-curious; 6 = employers-rto / schools-wellness / local-business-partners; 9-11 hand-advanced on 2026-09-14 to students-campus / drive-time-conversion / brand-navigational and the index parked at 12. On 2026-09-21 n was 13 (roams-trails shipped), so 12 wrapped to 0 on its own and the hand-correction that note predicted was NOT needed — the cycle restarted cleanly at used-car-to-ebike / new-to-boston / family-logistics. Index now 3. NOTE: if item 3 of 2026-09-21 ships, events-programs takes n from 13 to 14 and the cycle shifts again; the point is coverage over time, not a fixed cycle, so hand-correct and say so.",
   "stagnant_weeks": 0,
   "north_star": {
+    "week_of_2026_11_16": 16,
+    "by_channel_week_of_2026_11_16": {
+      "organic_search": { "sessions": 197, "activated": 7, "app_intent": 3 },
+      "paid_search": { "sessions": 178, "activated": 8, "app_intent": 3 },
+      "paid_other": { "sessions": 616, "activated": 12, "app_intent": 10 },
+      "answer_engine": { "sessions": 0, "activated": 0, "app_intent": 0 }
+    },
+    "_note_2026_11_29": "North star 16 (prior-4 mean 19.0, -16%), up from 8. First week with lesson requests counted: paid /bike-lessons 352 -> 757 sessions since 09-14, activated 0 -> 6. Trail pages have no PostHog outcome (trail_gpx_download is GA4-only): paid /trails 148 / 0 activated, organic 84 / 1; hyp-27. Landing outcomes since 09-14: /events 3/742 (77 activated), home 9/127, towns 3/93, guides 1/103, trails 0/84. Paid guides 39 activated / 758. gclid 222 landings/7d vs grant ~167/wk (595 clicks Nov 1-25): ~1.3x. Meta 7d: lessons-boston 135, shift-downloads 102; Reddit logan 19.",
     "week_of_2026_11_09": 8,
     "by_channel_week_of_2026_11_09": {
       "organic_search": { "sessions": 151, "activated": 11, "app_intent": 1 },
@@ -106,10 +115,16 @@
     "_note": "paid_other is almost entirely the Reddit 'semester' campaign (rdt_cid, 393 landings in 7d, mostly /shift-your-semester/<school>). paid_search (gclid) shows 9-11 sessions/wk while the Ad Grants snapshot shows 1 click MTD at 2026-09-24 — unreconciled; gclid may include Google Ads traffic outside the grant account. Report the gap, don't pick a side."
   },
   "baselines": {
-    "clicks_4wk": 122.0,
-    "clicks_12wk": 82.08,
-    "impressions_4wk": 11200.0,
-    "impressions_12wk": 6625.8,
+    "clicks_4wk": 114.0,
+    "clicks_12wk": 89.08,
+    "impressions_4wk": 12172.5,
+    "impressions_12wk": 7607.3,
+    "_cache_2026_11_29": "Week to 2026-11-27 (pulled --end-lag 2, contiguous; Thanksgiving week): clicks 114, impressions 14,329 (record), CTR 0.80%, pos 8.2. Cache INCLUDES this week. Comparison baselines excluding it: 122.0 / 82.08 clicks, 11,200.0 / 6,625.8 impr. US ONLY: 10,995 impr / 111 clicks (prior 9,813 / 114: +12% / -3%); Brazil 827 / 1. Query sample 999 of 14,329 = 7.0% (fourth week under 15%; 322 of it one Chinese query). Non-brand 989, trailing-4 805.3 vs prior-4 1,744.3 (-54%): a fall, not the +-2% band; stagnant_weeks 0, 12 experiments mid-flight. Coverage 55%. /guides 3,510 / 14; /trails 2,168 / 21 (18 urls); /parking 1,937 / 6; locale 3,452 / 11; /events 1,527 / 41 (cohort +13%); towns 686 / 1. Kind pages walking-groups 129/8, group-rides 119/9. weekly-2026-11-26.json is an emptied overlap stub (no site_totals), safe to delete.",
+    "us_impressions_wk_2026_11_27": 10995,
+    "us_clicks_wk_2026_11_27": 111,
+    "nonbrand_discovery_impressions_wk_2026_11_27": 989,
+    "nonbrand_4wk_2026_11_27": 805.3,
+    "nonbrand_prior_4wk_2026_11_27": 1744.3,
     "_cache_2026_11_22": "Week to 2026-11-20 (pulled --end-lag 2, contiguous): clicks 125, impressions 13,088 (record), CTR 0.96%, pos 7.8. Cache INCLUDES this week. Comparison baselines excluding it: 125.5 / 72.58 clicks, 9,880.3 / 5,648.9 impr. US ONLY: 9,813 impr / 114 clicks (prior 7,982 / 93: +23% / +23%); Brazil 1,193 / 3. Query sample 838 of 13,088 = 6.4% (third week under 15%). Non-brand 829, trailing-4 1,023.8 vs prior-4 1,415.0 (-28%): falling, not flat, so the +-2% stagnation rule does not increment; stagnant_weeks 0, 12 experiments mid-flight. Coverage 85%. /guides 3,702 / 19 (cohort +28%); es 1,405 / 5, pt-BR 1,224 / 3, zh-Hans 818 / 3 (locale 3,447 / 11 = 0.32%); /parking 1,373 / 8; /events 1,331 / 41 (cohort -13%); /trails 1,022 / 13 (9 urls); roams 828 / 11; towns 784 / 7.",
     "us_impressions_wk_2026_11_20": 9813,
     "us_clicks_wk_2026_11_20": 114,
@@ -169,8 +184,9 @@
     "_aeo_referral_note": "THREE answer-engine referral sessions in the 7 days to 2026-09-21 — chatgpt.com 1, www.perplexity.ai 1, gemini.google.com 1 — against 0 for the two prior runs. n=3 is noise and must not be reported as a trend. What is new is the SHAPE: one session each from three different engines, where every previous answer-engine referral came from one engine pointing at one contest-rules page and stopped when the contest ended. First weekly pulse after the Roams and Campus sections landed in llms.txt (79 -> 122 links); both facts are true and neither proves the other. Watch whether it persists."
   },
   "health": {
-    "sitemap_loc_count": 491,
-    "sitemap_non_event_loc_count": 312,
+    "sitemap_loc_count": 550,
+    "sitemap_non_event_loc_count": 357,
+    "_sitemap_2026_11_29": "550 = 193 events + 357 non-event. Non-event 312 -> 357: trails 33 -> 77 (park pages added, e.g. the 10 Parks and Paths ad destinations); a rise, not a blip. Locale 29 each. llms.txt 399 links / 13 sections. Robots unchanged 3c9f1fe9. Key pages 200, canonical ok. IndexNow 200, 550 URLs.",
     "_sitemap_2026_11_22": "491 = 179 events + 312 non-event. Non-event 224 -> 312: the translated guides are back (es / pt-BR / zh-Hans 29 each) plus trails 33, guides 35, parking 5, together 2, trip 1. Events 205 (ship day 11-15) -> 179 is the season. llms.txt 354 links / 13 sections. Robots hash changed 09755d6b -> 3c9f1fe9: benign, 7196c2ea (11-19) keeps /today out. Key pages 200, canonical ok. IndexNow 200, 491 URLs.",
     "_sitemap_2026_11_15": "453 = 229 events + 224 non-event. Events 333 -> 229 is intended (7cdf3d28, 11-12: one date per repeating series). Non-event 298 -> 224 is a REGRESSION: es / pt-BR / zh-Hans 1 URL each instead of ~28-29 (hyp-18, play 1 of 2026-11-15; sitemap.ts reads content_item_translations unfiltered and the table passed 1,000 rows). Expected non-event after the fix: ~308. llms.txt 350 links / 13 sections (three language sections added by c2257fc4). Robots unchanged. Key pages 200, canonical ok. IndexNow 200, 453 URLs. health-check.mjs now warns on this gap.",
     "_sitemap_2026_11_08": "631 = 333 events + 298 non-event (+25: /trails 30 new, /shift/roams 26 -> 12 as trail-tour Roams forward to trails, towns 90). A rise, not a DB blip. llms.txt 254 links / 10 sections (Trails, Parking at big venues added); locale classes still missing. Robots hash changed to 09755d6b...: benign, 3d8e97bb (11-06) disallows /shift/schools/*/preview. Key pages 200, canonical ok. IndexNow 200 OK, 631 URLs.",
@@ -179,11 +195,11 @@
     "_sitemap_2026_10_12": "264 = 119 events + 145 non-event (+2 incl. the winter guide). llms.txt 188 links / 8 sections. Robots unchanged. Winter + cargo guides verified in sitemap, llms.txt and /guides (inspect.mjs listed).",
     "_sitemap_2026_10_05": "261 = 118 events + 143 non-event (+2: cargo guide, Brandeis page). llms.txt 184 links / 8 sections. Robots unchanged. Event URLs now readable slugs (b2efdef/111f37c, 2026-09-30); legacy ids 308.",
     "_sitemap_2026_09_28": "293 = 152 events + 141 non-event. Non-event is the stable fingerprint (was ~142). llms.txt 182 links / 8 sections unchanged; robots hash unchanged.",
-    "llms_txt_link_count": 350,
+    "llms_txt_link_count": 399,
     "llms_txt_section_count": 13,
     "_llms_note": "/llms.txt is generated per request, so its hash changes whenever content is published — treat hash drift as expected; link and section counts are the meaningful signals. 2026-09-22 after SEO item 2: 8 sections, 182 links (60 of them the capped 'What is on' event list). The sitemap count is now EVENT-DRIVEN and will swing week to week as events are added and pass — a fall is not automatically a regression. Read the non-event portion (~142) as the stable fingerprint and treat a drop THERE as the DB-blip signal.",
     "robots_hash": "3c9f1fe9c5ce (prefix as printed by health-check.mjs 2026-11-22; before: 09755d6b9c0b)",
-    "_last_fingerprint_update": "2026-11-22",
+    "_last_fingerprint_update": "2026-11-29",
     "_llms_gap_note": "The 2026-09-14 Roams gap is CLOSED — health-check.mjs now groups two segments deep under /shift and reports no missing class. A residual blind spot remains and is item 2: the check is satisfied at CLASS level by the single /events hub line in llms.txt, while 33 individual event pages — the best-converting class on the site — are listed in neither llms.txt nor the sitemap.",
     "_robots_note": "Hash changed 2026-09-21 and the cause is benign: commit 228e503 ('Challenges goes live') added `Disallow: /preview` for the review harnesses, which also carry noindex. Not a regression.",
     "llms_txt_hash": null,
@@ -400,24 +416,36 @@
   ],
   "pending": [
     {
-      "report_date": "2026-11-22",
+      "report_date": "2026-11-29",
       "item_n": 1,
+      "carried_from": "2026-11-22 item 1",
       "type": "search console (no code)",
       "experiment_id": "hyp-24",
-      "title": "Request indexing for the pay-for-the-T guide, the /trails hub and the trail pages with no impressions",
+      "title": "Request indexing for the T guide, /trails, Bruce Freeman and the Parks and Paths pages (Ad Grants now sends clicks to them)",
       "ref": "no code",
-      "ship_steps": "Search Console (sc-domain:gogreenstreets.org) -> URL inspection -> Request indexing for https://www.gogreenstreets.org/guides/how-to-pay-for-the-t, /trails, /trails/bruce-freeman-rail-trail, then up to 7 more trail pages NOT in this list of 9 with impressions: minuteman-bikeway, battle-road-trail, fresh-pond-reservation, somerville-community-path, northern-strand-trail, mystic-river-greenway, mass-central-rail-trail, fort-river-trail, marblehead-rail-trail. Record each inspection result (indexed / discovered / unknown) in experiments.md hyp-24. Check a week later with pull-gsc.mjs --mode page-queries --page <path without leading slash>.",
-      "base": "0 impressions each in the 28 days to 2026-11-20; /trails class 1,022 impr / 13 clicks / 9 urls"
+      "ship_steps": "Search Console (sc-domain:gogreenstreets.org) -> URL inspection -> Request indexing, in order (~10/day): https://www.gogreenstreets.org/guides/how-to-pay-for-the-t, /trails, /trails/bruce-freeman-rail-trail, /trails/middlesex-fells-reservation-trails, /trails/rose-kennedy-greenway, /trails/breakheart-reservation, /trails/spy-pond-park-path, /trails/horn-pond-loop, /trails/mystic-lakes-shore-paths-upper-mystic-lake, /trails/beaver-brook-reservation; next day /trails/belle-isle-marsh-reservation-paths, /trails/quincy-shore. Record each inspection result in experiments.md hyp-24. Check a week later with pull-gsc.mjs --mode page-queries --page <path without leading slash>.",
+      "base": "0 impressions each in the 28 days to 2026-11-27 (Chestnut Hill 5, not on the list); /trails class 2,168 impr / 21 clicks / 18 urls (week to 11-27)"
     },
     {
-      "report_date": "2026-11-22",
+      "report_date": "2026-11-29",
       "item_n": 2,
+      "type": "page edit (tracking) + instrument",
+      "experiment_id": "hyp-27",
+      "title": "Trail GPX download to PostHog, counted as activated",
+      "ref": "not built (page code; branch worktrees live under .claude/, unwritable unattended)",
+      "ship_steps": "src/components/trails/GpxLink.tsx: import posthog from 'posthog-js'; in onClick add posthog.capture('trail_gpx_download', { trail: trailId }) beside gaEvent. scripts/seo/pull-posthog.mjs: add 'trail_gpx_download' to ACTIVATION_EVENTS. Typecheck, ship, record in experiments.md 'Shipped infrastructure'. Re-pull PostHog the next run; activated for /trails landings should be > 0 from the first full week.",
+      "base": "paid /trails 148 sessions / 0 activated; organic 84 / 1 (09-14 -> 11-29)"
+    },
+    {
+      "report_date": "2026-11-29",
+      "item_n": 3,
+      "carried_from": "2026-11-22 item 2",
       "type": "page edit",
       "experiment_id": "hyp-25",
       "title": "Bike lessons search title: free, adult, Boston",
-      "ref": "not built (another session has uncommitted edits to the same strings file in the shared tree)",
-      "ship_steps": "In src/lib/site-strings/bike-lessons.ts (English only): 'lessons.meta_title' -> 'Free adult bike lessons in Boston and nearby towns | Green Streets Initiative'; 'lessons.meta_description' -> 'Free one-on-one bike lessons with a local instructor, from your first ride to riding busy streets in Boston and nearby towns. Learn-to-ride classes and easy group rides too.' Check the shared tree's uncommitted edit to that file first. Typecheck, ship, inspect.mjs meta /bike-lessons --expect 'Free adult bike lessons', request indexing, record the ship date in experiments.md.",
-      "base": "187 impr / 3 clicks (1.6%), avg pos 12.9, 28 days to 2026-11-20"
+      "ref": "not built. The shared tree's uncommitted edit to the same file only touches lessons.photo_alt (4 languages), not the meta lines",
+      "ship_steps": "In src/lib/site-strings/bike-lessons.ts (English only): 'lessons.meta_title' -> 'Free adult bike lessons in Boston and nearby towns | Green Streets Initiative'; 'lessons.meta_description' -> 'Free one-on-one bike lessons with a local instructor, from your first ride to riding busy streets in Boston and nearby towns. Learn-to-ride classes and easy group rides too.' Typecheck, ship, inspect.mjs meta /bike-lessons --expect 'Free adult bike lessons', request indexing, record the ship date in experiments.md.",
+      "base": "326 impr / 3 clicks (0.9%), avg pos 15.1, 28 days to 2026-11-27 (was 187 / 3 at 12.9 to 11-20)"
     }
   ],
   "_shipped_2026_11_08": "exp-2026-11-4 (SEO item 1 of 2026-11-08, Boston in the translated guides' titles) shipped straight to main 2026-11-08 in an interactive session; 79 of 84 titles changed. Verdict 2026-12-20 on locale-page CTR (base 16 / 2,912 = 0.55%).",

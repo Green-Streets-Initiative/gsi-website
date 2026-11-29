@@ -129,6 +129,16 @@ bed.
 One line per verdict or hard-won observation, newest first. Next hypotheses
 come from here.
 
+- 2026-11-29 (observed): two weeks after their hand indexing request, the
+  walking-groups and group-rides pages took 248 impressions and 17 clicks in
+  a week (6.9% CTR), the best click rate of any page class. A lasting page
+  for a kind of event, once Google has found it, beats a dated page that
+  expires. No verdicts were due this week.
+- 2026-11-29 (observed): an ad does not get a page found. Ad Grants started
+  sending paid clicks to the T fares guide and 10 park pages on 11-26; 11 of
+  those 12 pages still have 0 search impressions in 28 days. Request indexing
+  for a page before ads point at it.
+
 - 2026-11-22 (verdict, "How to pay for the T" search title, lost): six weeks
   at 0 impressions while the page was live, in the sitemap, and its
   translations ranked. A title only works on a page Google already shows;
