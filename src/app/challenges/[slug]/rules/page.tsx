@@ -31,7 +31,7 @@ type Search = Promise<{ preview?: string | string[]; lang?: string | string[] }>
 export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
   const { slug } = await params
   const t = translator(creativeStrings, await siteLocale((await searchParams).lang))
-  return { title: t('meta.rules', { name: slug.replace(/-/g, ' ') }), robots: { index: false, follow: true } }
+  return { title: t('meta.rules', { name: titleFromSlug(slug) }), robots: { index: false, follow: true } }
 }
 
 const ET = 'America/New_York'
@@ -189,4 +189,9 @@ function Ul({ items }: { items: string[] }) {
       ))}
     </ul>
   )
+}
+
+/** "photo-of-the-month" -> "Photo of the Month", for the tab title (no fetch needed). */
+function titleFromSlug(slug: string): string {
+  return slug.split('-').map((w, i) => (i > 0 && ['of', 'the', 'a', 'and'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')
 }

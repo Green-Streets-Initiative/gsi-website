@@ -673,16 +673,16 @@ export const callRulesStrings = defineStrings(
     governs: '',
     english_link: '',
     title: 'Official rules',
-    sub: '{title}, a monthly call from Green Streets Initiative',
-    's1.title': 'The call and who runs it',
+    sub: '{title}, a monthly contest from Green Streets Initiative',
+    's1.title': 'The contest and who runs it',
     's1.p1':
-      '{title} is a call for images that runs all year, with one pick each month judged on skill. It is run by Green Streets Initiative, Inc., a 501(c)(3) nonprofit in Somerville, Massachusetts (“GSI”). It is not a drawing, and chance plays no part in what is picked. No purchase or payment is needed to send an image or to be picked.',
+      '{title} is a contest that runs all year, with one pick each month judged on skill. It is run by Green Streets Initiative, Inc., a 501(c)(3) nonprofit in Somerville, Massachusetts (“GSI”). It is not a drawing, and chance plays no part in what is picked. No purchase or payment is needed to send an image or to be picked.',
     's2.title': 'Who can send',
     's2.p1':
       'Anyone 18 or older. GSI’s employees and directors and their immediate families can send images but can’t be picked. A person picked receives the prize; we confirm their age before it is sent.',
     's3.title': 'Dates',
     's3.p1':
-      'The call opens at {open} and runs until {close}, unless GSI ends it sooner with notice on its page. Each image belongs to the calendar month (Eastern Time) in which it is sent.',
+      'The contest opens at {open} and runs until {close}, unless GSI ends it sooner with notice on its page. Each image belongs to the calendar month (Eastern Time) in which it is sent.',
     's4.title': 'What to send',
     's4.make': 'An image about walking, biking or riding transit: {what}',
     's4.limit': 'Up to {n} images per person each month, each a different image.',
@@ -712,41 +712,41 @@ export const callRulesStrings = defineStrings(
       'A person can be picked up to three times in any 12 months, so prizes spread around.',
     's7.title': 'Prize',
     's7.p1':
-      'Each month’s pick receives a {amount} digital gift card, sent by email through GSI’s gift card partner, Tremendous, where the winner picks from the cards offered, and the top of the call’s page with their name. Prizes have no cash value and can’t be transferred; GSI may substitute a prize of equal or greater value.',
+      'Each month’s pick receives a {amount} digital gift card, sent by email through GSI’s gift card partner, Tremendous, where the winner picks from the cards offered, and the top of the contest’s page with their name. Prizes have no cash value and can’t be transferred; GSI may substitute a prize of equal or greater value.',
     's7.p2':
       'Picks are told by email at the address they sent from. Winners are responsible for any taxes on a prize; anyone whose GSI prizes pass $600 in a year is asked for a tax form.',
     's8.title': 'General conditions',
     's8.p1':
-      'By sending an image, you agree to these rules. GSI’s decisions on eligibility and picks are final. GSI may disqualify anyone who breaks these rules, and may change, pause or end the call with notice on its page.',
+      'By sending an image, you agree to these rules. GSI’s decisions on eligibility and picks are final. GSI may disqualify anyone who breaks these rules, and may change, pause or end the contest with notice on its page.',
     's8.p2':
       'Nothing here asks anyone to take a photo in a way that is unsafe. You are responsible for your own safety, for obeying traffic laws, and for any permission a location needs.',
     's9.title': 'Privacy',
     's9.p1':
-      'GSI uses your email and name to run the call and send prizes, as the {link} describes. Only your credit name, title, description and image are public. GSI doesn’t sell personal information and shares a winner’s name and email only with the gift card partner, to send the prize. You get GSI’s newsletter only if you tick the box for it.',
+      'GSI uses your email and name to run the contest and send prizes, as the {link} describes. Only your credit name, title, description and image are public. GSI doesn’t sell personal information and shares a winner’s name and email only with the gift card partner, to send the prize. You get GSI’s newsletter only if you tick the box for it.',
     's9.link': 'GSI Privacy Policy',
     's10.title': 'Liability and disputes',
     's10.p1':
-      'By sending an image, you release GSI, its directors, officers, employees and volunteers from liability for loss or harm arising from the call or a prize, and you agree that you, not GSI, are responsible for any claim that your image uses someone else’s work or likeness without permission. These rules are governed by Massachusetts law; any dispute is resolved in the state or federal courts in Massachusetts.',
+      'By sending an image, you release GSI, its directors, officers, employees and volunteers from liability for loss or harm arising from the contest or a prize, and you agree that you, not GSI, are responsible for any claim that your image uses someone else’s work or likeness without permission. These rules are governed by Massachusetts law; any dispute is resolved in the state or federal courts in Massachusetts.',
     's11.title': 'Questions',
     's11.p1': 'Email {email}.',
     'what.meme': 'a meme, funny and positive, made from your own photo or drawing.',
-    'what.photo': 'a real photo of people in Massachusetts, from the shot list on the call’s page.',
+    'what.photo': 'a real photo of people in Massachusetts, from the shot list on the contest’s page.',
   },
   {
     es: {
       governs: 'Esta es una traducción. Si hay diferencias, rige la versión en inglés:',
       english_link: 'leer las reglas en inglés',
       title: 'Reglas oficiales',
-      sub: '{title}, una convocatoria mensual de Green Streets Initiative',
-      's1.title': 'La convocatoria y quién la organiza',
+      sub: '{title}, un concurso mensual de Green Streets Initiative',
+      's1.title': 'El concurso y quién lo organiza',
       's1.p1':
-        '{title} es una convocatoria de imágenes abierta todo el año, con una elección cada mes basada en la calidad. La organiza Green Streets Initiative, Inc., una organización sin fines de lucro 501(c)(3) de Somerville, Massachusetts (“GSI”). No es un sorteo: el azar no influye en lo que se elige. No hace falta comprar ni pagar nada para enviar una imagen ni para ser elegido.',
+        '{title} es un concurso abierto todo el año, con una elección cada mes basada en la calidad. Lo organiza Green Streets Initiative, Inc., una organización sin fines de lucro 501(c)(3) de Somerville, Massachusetts (“GSI”). No es un sorteo: el azar no influye en lo que se elige. No hace falta comprar ni pagar nada para enviar una imagen ni para ser elegido.',
       's2.title': 'Quién puede participar',
       's2.p1':
         'Cualquier persona de 18 años o más. El personal y la junta directiva de GSI y sus familiares directos pueden enviar imágenes, pero no pueden ser elegidos. La persona elegida recibe el premio; confirmamos su edad antes de enviarlo.',
       's3.title': 'Fechas',
       's3.p1':
-        'La convocatoria abre el {open} y sigue abierta hasta el {close}, salvo que GSI la cierre antes y lo avise en su página. Cada imagen cuenta para el mes del calendario (hora del Este) en que se envía.',
+        'El concurso abre el {open} y sigue abierto hasta el {close}, salvo que GSI lo cierre antes y lo avise en su página. Cada imagen cuenta para el mes del calendario (hora del Este) en que se envía.',
       's4.title': 'Qué enviar',
       's4.make': 'Una imagen sobre caminar, ir en bici o en transporte público: {what}',
       's4.limit': 'Hasta {n} imágenes por persona cada mes, cada una distinta.',
@@ -773,40 +773,40 @@ export const callRulesStrings = defineStrings(
       's6.p2': 'Una persona puede ser elegida hasta tres veces en cualquier período de 12 meses, para que los premios se repartan.',
       's7.title': 'Premio',
       's7.p1':
-        'La imagen elegida cada mes recibe una tarjeta de regalo digital de {amount}, enviada por correo a través de Tremendous, el socio de tarjetas de regalo de GSI, donde la persona ganadora elige entre las tarjetas disponibles, y el primer lugar de la página de la convocatoria con su nombre. Los premios no tienen valor en efectivo y no se pueden transferir; GSI puede sustituirlos por un premio de igual o mayor valor.',
+        'La imagen elegida cada mes recibe una tarjeta de regalo digital de {amount}, enviada por correo a través de Tremendous, el socio de tarjetas de regalo de GSI, donde la persona ganadora elige entre las tarjetas disponibles, y el primer lugar de la página del concurso con su nombre. Los premios no tienen valor en efectivo y no se pueden transferir; GSI puede sustituirlos por un premio de igual o mayor valor.',
       's7.p2':
         'Avisamos a las personas elegidas por correo, a la dirección desde la que enviaron. Cada ganador es responsable de los impuestos del premio; a quien reciba más de $600 en premios de GSI en un año se le pide un formulario de impuestos.',
       's8.title': 'Condiciones generales',
       's8.p1':
-        'Al enviar una imagen, aceptas estas reglas. Las decisiones de GSI sobre quién puede participar y qué se elige son definitivas. GSI puede descalificar a quien no cumpla estas reglas y puede cambiar, pausar o cerrar la convocatoria avisándolo en su página.',
+        'Al enviar una imagen, aceptas estas reglas. Las decisiones de GSI sobre quién puede participar y qué se elige son definitivas. GSI puede descalificar a quien no cumpla estas reglas y puede cambiar, pausar o cerrar el concurso avisándolo en su página.',
       's8.p2':
         'Nada de esto pide a nadie tomar una foto de forma insegura. Eres responsable de tu seguridad, de cumplir las normas de tránsito y de cualquier permiso que necesite un lugar.',
       's9.title': 'Privacidad',
       's9.p1':
-        'GSI usa tu correo y tu nombre para organizar la convocatoria y enviar premios, como describe la {link}. Solo son públicos tu nombre de crédito, el título, la descripción y la imagen. GSI no vende información personal y solo comparte el nombre y el correo de quien gana con el socio de tarjetas de regalo, para enviar el premio. Solo recibes el boletín de GSI si marcas la casilla.',
+        'GSI usa tu correo y tu nombre para organizar el concurso y enviar premios, como describe la {link}. Solo son públicos tu nombre de crédito, el título, la descripción y la imagen. GSI no vende información personal y solo comparte el nombre y el correo de quien gana con el socio de tarjetas de regalo, para enviar el premio. Solo recibes el boletín de GSI si marcas la casilla.',
       's9.link': 'Política de privacidad de GSI',
       's10.title': 'Responsabilidad y disputas',
       's10.p1':
-        'Al enviar una imagen, liberas a GSI, su junta, sus directivos, empleados y voluntarios de responsabilidad por pérdidas o daños derivados de la convocatoria o de un premio, y aceptas que tú, y no GSI, respondes ante cualquier reclamo de que tu imagen usa obra o imagen ajena sin permiso. Estas reglas se rigen por las leyes de Massachusetts; cualquier disputa se resuelve en los tribunales estatales o federales de Massachusetts.',
+        'Al enviar una imagen, liberas a GSI, su junta, sus directivos, empleados y voluntarios de responsabilidad por pérdidas o daños derivados del concurso o de un premio, y aceptas que tú, y no GSI, respondes ante cualquier reclamo de que tu imagen usa obra o imagen ajena sin permiso. Estas reglas se rigen por las leyes de Massachusetts; cualquier disputa se resuelve en los tribunales estatales o federales de Massachusetts.',
       's11.title': 'Preguntas',
       's11.p1': 'Escribe a {email}.',
       'what.meme': 'un meme, divertido y positivo, hecho con tu propia foto o dibujo.',
-      'what.photo': 'una foto real de personas en Massachusetts, de la lista de fotos de la página de la convocatoria.',
+      'what.photo': 'una foto real de personas en Massachusetts, de la lista de fotos de la página del concurso.',
     },
     'pt-BR': {
       governs: 'Esta é uma tradução. Em caso de diferença, vale a versão em inglês:',
       english_link: 'ler o regulamento em inglês',
       title: 'Regulamento oficial',
-      sub: '{title}, uma chamada mensal da Green Streets Initiative',
-      's1.title': 'A chamada e quem a organiza',
+      sub: '{title}, um concurso mensal da Green Streets Initiative',
+      's1.title': 'O concurso e quem o organiza',
       's1.p1':
-        '{title} é uma chamada de imagens aberta o ano todo, com uma escolha por mês baseada na qualidade. É organizada pela Green Streets Initiative, Inc., uma organização sem fins lucrativos 501(c)(3) de Somerville, Massachusetts (“GSI”). Não é um sorteio: o acaso não influencia o que é escolhido. Não é preciso comprar nem pagar nada para enviar uma imagem ou ser escolhido.',
+        '{title} é um concurso aberto o ano todo, com uma escolha por mês baseada na qualidade. É organizado pela Green Streets Initiative, Inc., uma organização sem fins lucrativos 501(c)(3) de Somerville, Massachusetts (“GSI”). Não é um sorteio: o acaso não influencia o que é escolhido. Não é preciso comprar nem pagar nada para enviar uma imagem ou ser escolhido.',
       's2.title': 'Quem pode enviar',
       's2.p1':
         'Qualquer pessoa com 18 anos ou mais. Funcionários e diretores da GSI e seus familiares diretos podem enviar imagens, mas não podem ser escolhidos. A pessoa escolhida recebe o prêmio; confirmamos a idade antes do envio.',
       's3.title': 'Datas',
       's3.p1':
-        'A chamada abre em {open} e fica aberta até {close}, a menos que a GSI a encerre antes com aviso na página. Cada imagem conta para o mês do calendário (horário do Leste) em que foi enviada.',
+        'O concurso abre em {open} e fica aberto até {close}, a menos que a GSI o encerre antes com aviso na página. Cada imagem conta para o mês do calendário (horário do Leste) em que foi enviada.',
       's4.title': 'O que enviar',
       's4.make': 'Uma imagem sobre andar a pé, de bicicleta ou de transporte público: {what}',
       's4.limit': 'Até {n} imagens por pessoa a cada mês, cada uma diferente.',
@@ -833,38 +833,38 @@ export const callRulesStrings = defineStrings(
       's6.p2': 'Uma pessoa pode ser escolhida até três vezes em qualquer período de 12 meses, para que os prêmios sejam distribuídos.',
       's7.title': 'Prêmio',
       's7.p1':
-        'A escolha de cada mês recebe um vale-presente digital de {amount}, enviado por e-mail pela Tremendous, parceira de vales-presente da GSI, onde a pessoa escolhe entre os cartões disponíveis, além do topo da página da chamada com o seu nome. Os prêmios não têm valor em dinheiro e não podem ser transferidos; a GSI pode substituí-los por um prêmio de valor igual ou maior.',
+        'A escolha de cada mês recebe um vale-presente digital de {amount}, enviado por e-mail pela Tremendous, parceira de vales-presente da GSI, onde a pessoa escolhe entre os cartões disponíveis, além do topo da página do concurso com o seu nome. Os prêmios não têm valor em dinheiro e não podem ser transferidos; a GSI pode substituí-los por um prêmio de valor igual ou maior.',
       's7.p2':
         'Avisamos as pessoas escolhidas por e-mail, no endereço usado para o envio. Cada vencedor é responsável pelos impostos sobre o prêmio; quem receber mais de US$ 600 em prêmios da GSI em um ano precisa enviar um formulário fiscal.',
       's8.title': 'Condições gerais',
       's8.p1':
-        'Ao enviar uma imagem, você concorda com este regulamento. As decisões da GSI sobre elegibilidade e escolhas são definitivas. A GSI pode desclassificar quem descumprir este regulamento e pode mudar, pausar ou encerrar a chamada com aviso na página.',
+        'Ao enviar uma imagem, você concorda com este regulamento. As decisões da GSI sobre elegibilidade e escolhas são definitivas. A GSI pode desclassificar quem descumprir este regulamento e pode mudar, pausar ou encerrar o concurso com aviso na página.',
       's8.p2':
         'Nada aqui pede que alguém tire uma foto de forma insegura. Você é responsável pela própria segurança, por seguir as leis de trânsito e por qualquer autorização que um local exija.',
       's9.title': 'Privacidade',
       's9.p1':
-        'A GSI usa seu e-mail e seu nome para organizar a chamada e enviar prêmios, como descreve a {link}. Só são públicos seu nome de crédito, o título, a descrição e a imagem. A GSI não vende informações pessoais e só compartilha o nome e o e-mail de quem ganha com a parceira de vales-presente, para enviar o prêmio. Você só recebe a newsletter da GSI se marcar a caixa.',
+        'A GSI usa seu e-mail e seu nome para organizar o concurso e enviar prêmios, como descreve a {link}. Só são públicos seu nome de crédito, o título, a descrição e a imagem. A GSI não vende informações pessoais e só compartilha o nome e o e-mail de quem ganha com a parceira de vales-presente, para enviar o prêmio. Você só recebe a newsletter da GSI se marcar a caixa.',
       's9.link': 'Política de Privacidade da GSI',
       's10.title': 'Responsabilidade e disputas',
       's10.p1':
-        'Ao enviar uma imagem, você isenta a GSI, seus diretores, dirigentes, funcionários e voluntários de responsabilidade por perdas ou danos decorrentes da chamada ou de um prêmio, e concorda que você, e não a GSI, responde por qualquer alegação de que sua imagem usa obra ou imagem alheia sem permissão. Este regulamento é regido pelas leis de Massachusetts; qualquer disputa é resolvida nos tribunais estaduais ou federais de Massachusetts.',
+        'Ao enviar uma imagem, você isenta a GSI, seus diretores, dirigentes, funcionários e voluntários de responsabilidade por perdas ou danos decorrentes do concurso ou de um prêmio, e concorda que você, e não a GSI, responde por qualquer alegação de que sua imagem usa obra ou imagem alheia sem permissão. Este regulamento é regido pelas leis de Massachusetts; qualquer disputa é resolvida nos tribunais estaduais ou federais de Massachusetts.',
       's11.title': 'Dúvidas',
       's11.p1': 'Escreva para {email}.',
       'what.meme': 'um meme, engraçado e positivo, feito com sua própria foto ou desenho.',
-      'what.photo': 'uma foto real de pessoas em Massachusetts, da lista de fotos na página da chamada.',
+      'what.photo': 'uma foto real de pessoas em Massachusetts, da lista de fotos na página do concurso.',
     },
     'zh-Hans': {
       governs: '本页为译文。如有出入，以英文版为准：',
       english_link: '阅读英文规则',
       title: '正式规则',
-      sub: '{title}，Green Streets Initiative 的每月征集',
-      's1.title': '征集活动及主办方',
+      sub: '{title}，Green Streets Initiative 的每月比赛',
+      's1.title': '比赛及主办方',
       's1.p1':
-        '{title} 是全年开放的图片征集，每月根据作品水平评选一件。主办方为 Green Streets Initiative, Inc.，一家位于马萨诸塞州萨默维尔的 501(c)(3) 非营利组织（“GSI”）。本活动不是抽奖，评选结果与运气无关。提交图片或入选均无需购买或付费。',
+        '{title} 是全年开放的图片比赛，每月根据作品水平评选一件。主办方为 Green Streets Initiative, Inc.，一家位于马萨诸塞州萨默维尔的 501(c)(3) 非营利组织（“GSI”）。本活动不是抽奖，评选结果与运气无关。提交图片或入选均无需购买或付费。',
       's2.title': '谁可以参加',
       's2.p1': '年满 18 岁的任何人。GSI 的员工、董事及其直系亲属可以提交图片，但不能入选。入选者领取奖品；发奖前我们会确认其年龄。',
       's3.title': '日期',
-      's3.p1': '征集于 {open} 开始，持续到 {close}，除非 GSI 在页面上提前通知结束。每张图片计入其提交时所在的日历月（美国东部时间）。',
+      's3.p1': '比赛于 {open} 开始，持续到 {close}，除非 GSI 在页面上提前通知结束。每张图片计入其提交时所在的日历月（美国东部时间）。',
       's4.title': '提交什么',
       's4.make': '一张关于步行、骑车或乘坐公共交通的图片：{what}',
       's4.limit': '每人每月最多提交 {n} 张，每张须不同。',
@@ -886,22 +886,22 @@ export const callRulesStrings = defineStrings(
       's6.p2': '为让奖品惠及更多人，同一人在任意 12 个月内最多入选三次。',
       's7.title': '奖品',
       's7.p1':
-        '每月入选作品可获得一张 {amount} 电子礼品卡，由 GSI 的礼品卡合作方 Tremendous 通过电子邮件发送，获奖者可从提供的礼品卡中选择；作品还会署名放在征集页面最上方。奖品不可兑换现金，不可转让；GSI 可以用等值或更高价值的奖品替代。',
+        '每月入选作品可获得一张 {amount} 电子礼品卡，由 GSI 的礼品卡合作方 Tremendous 通过电子邮件发送，获奖者可从提供的礼品卡中选择；作品还会署名放在比赛页面最上方。奖品不可兑换现金，不可转让；GSI 可以用等值或更高价值的奖品替代。',
       's7.p2': '我们会通过提交时使用的邮箱通知入选者。获奖者自行承担奖品的相关税费；一年内获得 GSI 奖品超过 600 美元的人需要提交税表。',
       's8.title': '一般条款',
-      's8.p1': '提交图片即表示你同意本规则。GSI 对参赛资格和评选结果的决定为最终决定。GSI 可以取消违反本规则者的资格，并可在页面上通知后更改、暂停或结束征集。',
+      's8.p1': '提交图片即表示你同意本规则。GSI 对参赛资格和评选结果的决定为最终决定。GSI 可以取消违反本规则者的资格，并可在页面上通知后更改、暂停或结束比赛。',
       's8.p2': '本活动不要求任何人以不安全的方式拍照。你须自行负责自身安全、遵守交通法规，并取得拍摄地点所需的许可。',
       's9.title': '隐私',
       's9.p1':
-        'GSI 使用你的邮箱和姓名来组织征集和发放奖品，详见{link}。只有你的署名、标题、说明和图片会公开。GSI 不出售个人信息，只会为发放奖品而把获奖者的姓名和邮箱提供给礼品卡合作方。只有勾选相应选项，你才会收到 GSI 通讯。',
+        'GSI 使用你的邮箱和姓名来组织比赛和发放奖品，详见{link}。只有你的署名、标题、说明和图片会公开。GSI 不出售个人信息，只会为发放奖品而把获奖者的姓名和邮箱提供给礼品卡合作方。只有勾选相应选项，你才会收到 GSI 通讯。',
       's9.link': 'GSI 隐私政策',
       's10.title': '责任与争议',
       's10.p1':
-        '提交图片即表示你免除 GSI 及其董事、管理人员、员工和志愿者因本征集或奖品而产生的损失或伤害责任，并同意如有人主张你的图片未经许可使用他人作品或肖像，由你而非 GSI 负责。本规则受马萨诸塞州法律管辖；任何争议由马萨诸塞州的州法院或联邦法院解决。',
+        '提交图片即表示你免除 GSI 及其董事、管理人员、员工和志愿者因本比赛或奖品而产生的损失或伤害责任，并同意如有人主张你的图片未经许可使用他人作品或肖像，由你而非 GSI 负责。本规则受马萨诸塞州法律管辖；任何争议由马萨诸塞州的州法院或联邦法院解决。',
       's11.title': '问题',
       's11.p1': '请发邮件至 {email}。',
       'what.meme': '一张有趣、积极的表情包，用你自己的照片或画作制作。',
-      'what.photo': '一张在马萨诸塞州拍摄的真实人物照片，从征集页面的拍摄清单中选择。',
+      'what.photo': '一张在马萨诸塞州拍摄的真实人物照片，从比赛页面的拍摄清单中选择。',
     },
   },
 )
