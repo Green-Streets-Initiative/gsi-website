@@ -1,7 +1,8 @@
 /**
  * Ride organizers on GSI Today (Shift 01864, 01869): each step of the
- * invitation as a bar out of the links sent, then the organizers who opened
- * their link and haven't saved a ride yet, so Keith knows who to check in
+ * invitation as a bar out of the links sent (opened the invitation, from
+ * PostHog; signed in; saved a ride...), then the organizers who signed in
+ * and haven't saved a ride yet, so Keith knows who to check in
  * with. Matches the morning email (supabase/functions/gsi-today/compose.ts).
  */
 
@@ -39,12 +40,12 @@ export default function OrganizerFunnel({ links, steps, waiting }: {
       </ol>
       {waiting.length > 0 && (
         <div className="mt-6">
-          <h3 className="text-[1rem] font-bold text-ink">Opened their link, no ride saved yet</h3>
+          <h3 className="text-[1rem] font-bold text-ink">Signed in, no ride saved yet</h3>
           <ul className="mt-2 divide-y divide-[#E3E8DA]">
             {waiting.map((w) => (
               <li key={w.name} className="flex items-baseline justify-between gap-3 py-2">
                 <span className="text-[1rem] font-bold text-ink">{w.name}</span>
-                <span className="shrink-0 text-[0.9375rem] text-ink-muted">opened {w.opened}</span>
+                <span className="shrink-0 text-[0.9375rem] text-ink-muted">signed in {w.opened}</span>
               </li>
             ))}
           </ul>

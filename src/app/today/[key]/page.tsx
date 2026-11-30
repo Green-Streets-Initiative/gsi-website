@@ -57,6 +57,9 @@ const GROUPS: Record<string, [string, Icon]> = {
   logan_asked: ['Logan', AirplaneTilt],
   logan_matched: ['Logan', AirplaneTilt],
   logan_booked: ['Logan', AirplaneTilt],
+  // Shift 2026-11-30: an organizer opened their invitation page or tapped a link in it (gsi-today/posthog.ts).
+  org_invite_opened: ['Organizer', Flag],
+  org_invite_tapped: ['Organizer', Flag],
   org_opened: ['Organizer', Flag],
   org_first_ride: ['Organizer', Flag],
   org_three_going: ['Organizer', Flag],
@@ -212,8 +215,10 @@ export default async function GsiTodayPage({ params }: { params: Promise<{ key: 
   const showLessons = Number(s.lessons_asked) > 0
   // Logan shows once someone has added a flight; a block of zeros reads as a verdict on a new launch.
   const showLogan = Number(s.logan_flights) > 0
-  // Organizer tools show once an organizer has opened their link (Shift 01864).
-  const showOrg = Number(s.org_opened) > 0
+  // Organizer tools show once an organizer has opened their invitation (Shift 01864;
+  // the page visits come from PostHog via gsi_today_days, 2026-11-30).
+  const orgInvited = Math.max(Number(s.org_invite_opened ?? 0), Number(s.org_opened ?? 0))
+  const showOrg = orgInvited > 0
   const showParking = s.parking_visitors !== undefined
   const sections: [string, string][] = [
     [`wins-${today}`, 'Today'],
@@ -331,7 +336,8 @@ export default async function GsiTodayPage({ params }: { params: Promise<{ key: 
             <OrganizerFunnel
               links={Number(s.org_links)}
               steps={[
-                { value: Number(s.org_opened), label: 'opened their link' },
+                { value: orgInvited, label: 'opened their invitation' },
+                { value: Number(s.org_opened ?? 0), label: 'signed in' },
                 { value: Number(s.org_first_rides), label: 'saved a ride or walk' },
                 { value: Number(s.org_three_going), label: 'had 3 or more people coming' },
                 { value: Number(s.org_feedback), label: 'sent feedback after a ride' },
