@@ -8,7 +8,12 @@
 // failed, or nothing after 20 minutes).
 
 import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
+
+// The scheduled routine's shell has no Homebrew on its PATH (2026-11-30: the
+// bare "gh" failed silently every pass and the wait ran out).
+const GH = existsSync('/opt/homebrew/bin/gh') ? '/opt/homebrew/bin/gh' : 'gh'
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..')
 const sha = process.argv[2] ?? execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
@@ -17,7 +22,7 @@ const repo = 'Green-Streets-Initiative/gsi-website'
 for (let i = 0; i < 80; i++) {
   let state = ''
   try {
-    state = execFileSync('gh', ['api', `repos/${repo}/commits/${sha}/statuses`, '--jq', '[.[]|select(.context|test("Vercel"))][0].state'], { encoding: 'utf8' }).trim()
+    state = execFileSync(GH, ['api', `repos/${repo}/commits/${sha}/statuses`, '--jq', '[.[]|select(.context|test("Vercel"))][0].state'], { encoding: 'utf8' }).trim()
   } catch {
     // a failed request is retried on the next pass
   }
