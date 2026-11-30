@@ -11,7 +11,7 @@
  * A store badge tap now copies a page tag the app reads once during setup
  * (Shift lib/referral-code.ts parseWebFrom, lib/signup-source.ts):
  *
- *   SHIFTFROM:trail:<trail id>            /trails/<id>: setup opens on that route
+ *   SHIFTFROM:trail:<trail id>            /trails/<id>, or /shift/roams/<id> (the route's id): setup opens on that route
  *   SHIFTFROM:plan:<lat>,<lng>;<lat>,<lng> a commute or trip plan: setup opens on those options
  *   SHIFTFROM:town:<slug>                 /shift/towns/<slug>
  *   SHIFTFROM:ad:<campaign token>         a paid visit (utm_medium cpc, paid, ...)
@@ -49,6 +49,12 @@ export function handoffTag(attr: StoreAttribution | null, pathname?: string): st
   }
   if (parts[0] === 'trails' && parts[1] && parts[1] !== 'conditions') {
     const id = clean(decodeURIComponent(parts[1]))
+    if (id) return `SHIFTFROM:trail:${id}`
+  }
+  // A roam's own page: the app's trail setup takes a route id too
+  // (app/(onboarding)/trail.tsx findRoute), so setup opens on that route.
+  if (parts[0] === 'shift' && parts[1] === 'roams' && parts[2]) {
+    const id = clean(decodeURIComponent(parts[2]))
     if (id) return `SHIFTFROM:trail:${id}`
   }
   if (attr?.medium && PAID.test(attr.medium)) return `SHIFTFROM:ad:${clean(campaignToken(attr))}`

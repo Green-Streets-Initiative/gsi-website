@@ -7,6 +7,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import StoreButtons from '@/components/StoreButtons'
 import RoamMap from '@/components/roams/RoamMap'
+import SendToPhone from '@/components/trails/SendToPhone'
 import RoamNotes from '@/components/notes/RoamNotes'
 import { parseVideoEmbed } from '@/components/roams/CreatorVideo'
 import RoamHeroMedia from '@/components/roams/RoamHeroMedia'
@@ -501,6 +502,20 @@ export default async function RoamDetailPage({ params, searchParams }: PageProps
                       <p className="mt-2 text-[0.8125rem] text-ink-soft">
                         {tr(bonusStops.length > 0 ? 'route.pins_bonus' : 'route.pins')}
                       </p>
+                      {/* PLG L-29: computer visitors send the route to their phone. */}
+                      <SendToPhone
+                        id={roam.id}
+                        page="roam"
+                        roamId={roam.id}
+                        iosUrl={iosUrl}
+                        androidUrl={androidUrl}
+                        phone={false}
+                        labels={{
+                          send: tr('phone.send'), email: tr('phone.email'), placeholder: tr('phone.placeholder'), submit: tr('phone.submit'),
+                          busy: tr('phone.busy'), hint: tr('phone.hint'), sent: tr('phone.sent'), limit: tr('phone.limit'),
+                          error: tr('phone.error'), get: '', open: '',
+                        }}
+                      />
                     </div>
                   )}
                   {/* Route notes on this Roam's line, while the switch is on (Shift 01763). */}

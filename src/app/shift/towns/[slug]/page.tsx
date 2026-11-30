@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import StoreButtons from '@/components/StoreButtons'
 import TownDigestSignup from '@/components/towns/TownDigestSignup'
 import TownToc from '@/components/towns/TownToc'
+import TownKitSection from '@/components/towns/TownKitSection'
 import NewInTown from '@/components/towns/NewInTown'
 import { newInfraInTown } from '@/lib/server/new-infra'
 import { NO_NEW_INFRA } from '@/lib/new-infra'
@@ -234,6 +235,9 @@ export default async function TownPage({ params, searchParams }: Props) {
             </div>
           </div>
         </section>
+
+        {/* PLG L-31: a free getting-around kit for your home (Boston only, lib/towns/kit.ts). */}
+        <TownKitSection townSlug={slug} townName={name} />
 
         {/* Table of contents — scrollspy chips, sticky under the site nav */}
         <TownToc

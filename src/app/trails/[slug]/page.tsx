@@ -8,6 +8,7 @@ import StoreButtons from '@/components/StoreButtons'
 import PhotoCredit from '@/components/PhotoCredit'
 import TrailMap from '@/components/trails/TrailMap'
 import GpxLink from '@/components/trails/GpxLink'
+import SendToPhone from '@/components/trails/SendToPhone'
 import TrainsHome from '@/components/roams/TrainsHome'
 import RoamDisruptions from '@/components/roams/RoamDisruptions'
 import RoamSectionNav from '@/components/roams/RoamSectionNav'
@@ -229,6 +230,8 @@ export default async function TrailPage({ params, searchParams }: PageProps) {
   const tourPhoto = tour?.hero_image_url && !/unsplash/i.test(`${tour.hero_image_attribution ?? ''} ${tour.hero_image_url}`) ? tour : null
   const photoUrl = t.hero_image_url ?? tourPhoto?.hero_image_url ?? null
   const otherRoams = roams.filter((r) => r !== tour && r.relation === 'uses')
+  // The route Shift opens for this trail (the app's setup ranks them the same way).
+  const appRoam = tour ?? roams.find((r) => r.relation === 'uses') ?? roams[0] ?? null
   // Directions to the trail by bike, or on foot for a walking roam, as the app's
   // trail links do (parity gap-web-directions-drive).
   const travelmode = tour?.mode === 'walk' ? 'walking' : 'bicycling'
@@ -512,7 +515,7 @@ export default async function TrailPage({ params, searchParams }: PageProps) {
             <h2 id="map-h" className="font-serif text-[clamp(1.75rem,3.2vw,2.25rem)] font-normal leading-[1.1] text-navy">{tr('map.h2')}</h2>
             <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
               <div className="lg:sticky lg:top-[124px]">
-                <div className="h-[320px] overflow-hidden rounded-[18px] border border-navy/10 sm:h-[400px] lg:h-[min(560px,calc(100vh-240px))]">
+                <div className="h-[320px] overflow-hidden rounded-[18px] border border-navy/10 sm:h-[400px] lg:h-[min(520px,calc(100vh-360px))]">
                   <TrailMap locale={locale} name={t.name} lines={lines} points={pts.map((p) => ({ name: p.name, lat: p.lat, lng: p.lng, parking: !!p.parking }))} closed={closedLines} places={places} reports={reportLines} />
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -530,6 +533,19 @@ export default async function TrailPage({ params, searchParams }: PageProps) {
                 {lines.length > 0 && (
                   <p className="text-[0.875rem] text-ink-soft">{tr('map.gpx_for')}</p>
                 )}
+                {/* PLG L-29: computer visitors send the trail to their phone. */}
+                <SendToPhone
+                  id={t.id}
+                  page="trail"
+                  roamId={appRoam?.id ?? null}
+                  iosUrl={iosUrl}
+                  androidUrl={androidUrl}
+                  labels={{
+                    send: tr('phone.send'), email: tr('phone.email'), placeholder: tr('phone.placeholder'), submit: tr('phone.submit'),
+                    busy: tr('phone.busy'), hint: tr('phone.hint'), sent: tr('phone.sent'), limit: tr('phone.limit'),
+                    error: tr('phone.error'), get: tr('phone.get'), open: tr('phone.open'),
+                  }}
+                />
               </div>
               <ol className="divide-y divide-navy/[0.07] rounded-[16px] bg-white shadow-[0_1px_2px_rgba(25,26,46,0.05),0_0_0_1px_rgba(25,26,46,0.06)]">
                 {pts.map((p, i) => (
