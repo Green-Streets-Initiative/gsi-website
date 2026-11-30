@@ -337,6 +337,23 @@ export default function EventDetail({ event, nextUp = null, isPast = false, tone
     return () => io.disconnect()
   }, [])
 
+  // The app card, counted once when it scrolls into view, so store taps can be
+  // read per visitor who saw it (product item 45: the card now names the
+  // day-before reminder; copy 'reminder' from 2026-11-30).
+  const showAppCard = !deadline && !town && STORE_LIVE
+  const appCardRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = appCardRef.current
+    if (!showAppCard || !el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      posthog.capture('event_app_card_seen', { event_id: event.id, event_type: event.event_type, is_past: isPast, copy: 'reminder' })
+      io.disconnect()
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [showAppCard, event.id, event.event_type, isPast])
+
   const H2 = 'font-(family-name:--font-headline) text-[22px] font-extrabold leading-tight text-(--ev-ink)'
   const PRIMARY = 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-(--ev-primary) px-4 text-[16px] font-bold text-white transition-opacity hover:opacity-90'
   const SECONDARY = 'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-(--ev-ink) px-4 text-[16px] font-bold text-(--ev-ink) transition-colors hover:bg-(--ev-panel)'
@@ -822,8 +839,8 @@ export default function EventDetail({ event, nextUp = null, isPast = false, tone
 
               {/* An event with no town page keeps the app card (exp-2026-11-1);
                   one with a town page links there under Getting there. */}
-              {!deadline && !town && STORE_LIVE && (
-                <div className="rounded-[14px] border border-(--ev-line-strong) px-5 py-4">
+              {showAppCard && (
+                <div ref={appCardRef} className="rounded-[14px] border border-(--ev-line-strong) px-5 py-4">
                   <p className="text-[16px] font-bold text-(--ev-ink)">{t('detail.app_title')}</p>
                   <p className="mt-1 text-[15px] leading-relaxed text-(--ev-ink-80)">{t('detail.app_body')}</p>
                   <StoreButtons

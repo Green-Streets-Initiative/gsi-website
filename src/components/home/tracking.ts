@@ -24,7 +24,21 @@ export type Placement =
   | 'roam_bottom'
   // /trails/<id>: the app box under "Roams on this trail"
   | 'trail_roams'
+  // /trails/<id>: the Directions button, each parking spot's directions, and
+  // the roam button at the top (product item 42, 2026-11-30)
+  | 'trail_directions'
+  | 'trail_parking_directions'
+  | 'trail_roam_top'
   | 'event_detail'
+  // /programs: one placement per button (product item 42, 2026-11-30)
+  | 'programs_wrd'
+  | 'programs_wmu_past'
+  | 'programs_wmu_commission'
+  | 'programs_corporate'
+  | 'programs_schools'
+  | 'programs_bridge'
+  | 'programs_bring'
+  | 'programs_join'
 
 export type Audience =
   | 'individual'

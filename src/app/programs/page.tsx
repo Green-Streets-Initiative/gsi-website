@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import TrackedLink from '@/components/TrackedLink'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
@@ -66,12 +66,15 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Sea
                 <p className="mb-8 text-[1.0625rem] leading-[1.65] text-ink-soft">
                   {t('programs.wrd_body_2')}
                 </p>
-                <Link
+                <TrackedLink
+                  placement="programs_wrd"
+                  audience="town"
+                  destination="walk_ride_days"
                   href={withLang('/programs/walk-ride-days', locale)}
                   className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-navy px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
                 >
                   {t('programs.learn_more')}
-                </Link>
+                </TrackedLink>
               </div>
 
               {/* Stat callouts */}
@@ -130,18 +133,24 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Sea
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row">
-              <Link
+              <TrackedLink
+                placement="programs_wmu_past"
+                audience="general"
+                destination="what_moves_us"
                 href={withLang('/programs/what-moves-us', locale)}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-navy px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
               >
                 {t('programs.wmu_past')}
-              </Link>
-              <Link
+              </TrackedLink>
+              <TrackedLink
+                placement="programs_wmu_commission"
+                audience="general"
+                destination="contact_commission"
                 href={withLang('/contact?inquiry=general', locale)}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-navy/25 px-6 text-[15px] font-semibold text-navy transition-colors hover:bg-navy/[0.05]"
               >
                 {t('programs.wmu_commission')}
-              </Link>
+              </TrackedLink>
             </div>
           </div>
         </section>
@@ -181,12 +190,15 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Sea
               ))}
             </div>
 
-            <Link
+            <TrackedLink
+              placement="programs_corporate"
+              audience="employer"
+              destination="corporate_challenge"
               href={withLang('/programs/corporate-challenge', locale)}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-blue px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
             >
               {t('programs.learn_more')}
-            </Link>
+            </TrackedLink>
           </div>
         </section>
 
@@ -206,12 +218,15 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Sea
                 <p className="mb-8 text-[1.0625rem] leading-[1.65] text-ink-soft">
                   {t('programs.schools_body')}
                 </p>
-                <Link
+                <TrackedLink
+                  placement="programs_schools"
+                  audience="school"
+                  destination="shift_schools"
                   href={withLang('/shift/schools', locale)}
                   className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-navy px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
                 >
                   {t('programs.learn_more')}
-                </Link>
+                </TrackedLink>
               </div>
 
               <div className="flex flex-col gap-4">
@@ -249,12 +264,15 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Sea
             <p className="mb-8 text-[1.0625rem] leading-[1.65] text-ink-soft">
               {t('programs.bridge_body')}
             </p>
-            <Link
+            <TrackedLink
+              placement="programs_bridge"
+              audience="general"
+              destination="shift"
               href={withLang('/shift', locale)}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-navy px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
             >
               {t('programs.bridge_cta')}
-            </Link>
+            </TrackedLink>
           </div>
         </section>
 
@@ -270,12 +288,15 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Sea
               <p className="mb-6 text-[0.9375rem] leading-[1.6] text-ink-soft">
                 {t('programs.bring_body')}
               </p>
-              <Link
+              <TrackedLink
+                placement="programs_bring"
+                audience="general"
+                destination="contact"
                 href={withLang('/contact', locale)}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-navy px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
               >
                 {t('programs.bring_cta')}
-              </Link>
+              </TrackedLink>
             </div>
 
             <div className="rounded-[14px] border border-navy/10 bg-cream p-8">
@@ -285,12 +306,15 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Sea
               <p className="mb-6 text-[0.9375rem] leading-[1.6] text-ink-soft">
                 {t('programs.join_body')}
               </p>
-              <Link
+              <TrackedLink
+                placement="programs_join"
+                audience="individual"
+                destination="shift"
                 href={withLang('/shift', locale)}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-navy/25 px-6 text-[15px] font-semibold text-navy transition-colors hover:bg-navy/[0.05]"
               >
                 {t('programs.join_cta')}
-              </Link>
+              </TrackedLink>
             </div>
           </div>
         </section>

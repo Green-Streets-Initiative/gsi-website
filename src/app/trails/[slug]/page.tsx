@@ -5,6 +5,7 @@ import { Ruler, Route, MapPin, Flag, Navigation, Bike, TrainFront, ParkingCircle
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import StoreButtons from '@/components/StoreButtons'
+import TrackedLink from '@/components/TrackedLink'
 import PhotoCredit from '@/components/PhotoCredit'
 import TrailMap from '@/components/trails/TrailMap'
 import GpxLink from '@/components/trails/GpxLink'
@@ -485,22 +486,25 @@ export default async function TrailPage({ params, searchParams }: PageProps) {
 
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 {tour ? (
-                  <Link
+                  <TrackedLink
+                    placement="trail_roam_top"
+                    destination="roams_section"
                     href="#roams"
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-navy/90"
                   >
                     {tr(tour.mode === 'walk' ? 'cta.walk_roam' : 'cta.ride_roam')} <ArrowRight size={16} aria-hidden />
-                  </Link>
+                  </TrackedLink>
                 ) : null}
                 {first && (
-                  <a
+                  <TrackedLink
+                    external
+                    placement="trail_directions"
+                    destination="google_maps"
                     href={`https://www.google.com/maps/dir/?api=1&destination=${first.lat},${first.lng}&travelmode=${travelmode}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold transition-colors ${tour ? 'bg-white text-navy ring-1 ring-navy/15 hover:bg-navy/[0.04]' : 'bg-navy text-white hover:bg-navy/90'}`}
                   >
                     <Navigation size={16} aria-hidden /> {place(first.name).length <= 18 ? tr('cta.directions_to', { place: place(first.name) }) : tr('cta.directions_trail')}
-                  </a>
+                  </TrackedLink>
                 )}
               </div>
             </div>
@@ -570,14 +574,15 @@ export default async function TrailPage({ params, searchParams }: PageProps) {
                           )}
                         </dl>
                       )}
-                      <a
+                      <TrackedLink
+                        external
+                        placement="trail_parking_directions"
+                        destination="google_maps"
                         href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=${travelmode}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 text-[0.875rem] font-semibold text-forest underline-offset-4 hover:underline"
                       >
                         <Navigation size={13} aria-hidden /> {tr('pt.directions')}
-                      </a>
+                      </TrackedLink>
                     </div>
                   </li>
                 ))}
