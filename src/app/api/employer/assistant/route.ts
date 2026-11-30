@@ -54,8 +54,11 @@ const SUMMARY_MODEL = 'claude-haiku-5-5'
 const NOTE_MAX = 280
 /** Tools whose words before them are the reply: buttons, notes and approval cards. */
 const showsWords = (name: string) => name === 'open_page' || name === 'note_feedback' || name === 'offer_choices' || NEEDS_APPROVAL.has(name)
+// A card that carries its own message makes short words beside it a working
+// note too ("Exact title match exists, draft with no answers.", 2026-11-30).
 const isNote = (text: string, blocks: Record<string, unknown>[]) =>
-  text.trim().length <= NOTE_MAX && blocks.some((b) => b.type === 'tool_use' && !showsWords(String(b.name)))
+  text.trim().length <= NOTE_MAX &&
+  blocks.some((b) => b.type === 'tool_use' && (!showsWords(String(b.name)) || (NEEDS_APPROVAL.has(String(b.name)) && !!messageOf(b.input))))
 /**
  * Every action with a card takes the words the admin reads above it. On this
  * model, words written between two tool calls come back as hidden progress
