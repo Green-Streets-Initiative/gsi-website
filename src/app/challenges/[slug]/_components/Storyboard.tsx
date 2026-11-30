@@ -12,11 +12,12 @@ const FRAMES = [
   { src: '/images/whats-new/minuteman-bikeway.jpg', time: '0:45', key: 'story.payoff' },
 ] as const
 
-export const STORYBOARD_CREDITS = [
-  { text: 'Reservoir shuttle bus: 4300streetcar / Wikimedia Commons, CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:MBTA_D_branch_shuttle_bus_at_Reservoir_September_2026.jpg' },
-  { text: 'Concord: 4300streetcar / Wikimedia Commons, CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Bicyclists_boarding_MBTA_train_in_Concord.jpg' },
-  { text: 'Minuteman Bikeway: Daderot / Wikimedia Commons, public domain', url: 'https://commons.wikimedia.org/wiki/File:Minuteman_Bikeway_-_Arlington,_MA_-_01.jpg' },
-]
+/** Each frame's credit, in frame order, shown under the frames as the photos' own credit line. */
+const CREDITS = [
+  { name: '4300streetcar', url: 'https://commons.wikimedia.org/wiki/File:MBTA_D_branch_shuttle_bus_at_Reservoir_September_2026.jpg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+  { name: '4300streetcar', url: 'https://commons.wikimedia.org/wiki/File:Bicyclists_boarding_MBTA_train_in_Concord.jpg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+  { name: 'Daderot', url: 'https://commons.wikimedia.org/wiki/File:Minuteman_Bikeway_-_Arlington,_MA_-_01.jpg', license: 'public domain', licenseUrl: null },
+] as const
 
 export default function Storyboard({ locale = 'en' }: { locale?: SiteLocale }) {
   const t = translator(creativeStrings, locale)
@@ -34,7 +35,20 @@ export default function Storyboard({ locale = 'en' }: { locale?: SiteLocale }) {
           </li>
         ))}
       </ol>
-      <figcaption className="mt-3 border-t border-white/20 px-0.5 pt-2 text-[14px] text-white/80">{t('story.caption')}</figcaption>
+      <figcaption className="mt-3 border-t border-white/20 px-0.5 pt-2 text-[14px] text-white/80">
+        {t('story.caption')}
+        <span className="mt-1.5 block text-[13px] leading-snug text-white/75">
+          {t('story.credits')}{' '}
+          {CREDITS.map((x, i) => (
+            <span key={x.url}>
+              {i > 0 && '; '}
+              <a href={x.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{x.name}</a>
+              {' / Wikimedia Commons, '}
+              {x.licenseUrl ? <a href={x.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{x.license}</a> : x.license}
+            </span>
+          ))}
+        </span>
+      </figcaption>
     </figure>
   )
 }

@@ -10,7 +10,7 @@ import {
 import { EntryCard, PlayerDialog } from './Video'
 import EmailGate, { PRIMARY } from './EmailGate'
 import ShareButton from './ShareButton'
-import Storyboard, { STORYBOARD_CREDITS } from './Storyboard'
+import Storyboard from './Storyboard'
 import { track } from '../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
@@ -286,13 +286,6 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
           <a href="mailto:info@gogreenstreets.org" className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.questions')}</a>
         </div>
         <p className="mt-6 max-w-[640px] text-[15px] leading-relaxed text-ink-soft">{t('closing.fine')}</p>
-        {(c.phase === 'soon' || c.phase === 'open') && (
-          <p className="mt-4 text-[13px] leading-relaxed text-ink-soft">
-            {STORYBOARD_CREDITS.map((x, i) => (
-              <span key={x.url}>{i > 0 && ' · '}<a href={x.url} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{x.text}</a></span>
-            ))}
-          </p>
-        )}
       </StreetSection>
 
       <PlayerDialog c={c} entry={playing} onClose={() => setPlaying(null)} locale={locale}>
