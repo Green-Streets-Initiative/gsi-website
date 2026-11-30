@@ -36,6 +36,15 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
   const link = (path: string) => withLang(withPreview(path, preview), locale)
   const back = link(`/challenges/${c.slug}`)
   const title = t(meme ? 'enter.title_meme' : 'enter.title_photo')
+  // This month's ask, above the email step and the form, so nobody has to go back to the contest page to remember it.
+  const ask = (
+    <div className="mb-6 rounded-[16px] bg-forest px-5 py-4 text-white">
+      <p className="text-[17px] font-bold leading-snug">{c.prompt ?? t(meme ? 'ask.default_meme' : 'ask.default_photo')}</p>
+      <Link href={withLang(withPreview(`/challenges/${c.slug}#send`, preview), locale)} className="mt-1 inline-flex min-h-[44px] items-center font-bold text-white underline underline-offset-4">
+        {t(meme ? 'enter.see_meme' : 'enter.see_photo')}
+      </Link>
+    </div>
+  )
 
   if (c.phase !== 'open') {
     return (
@@ -84,6 +93,7 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
   if (!person) {
     return (
       <Panel title={title}>
+        {ask}
         <EmailGate slug={c.slug} preview={preview} intro={t('enter.intro')} onVerified={setPerson} locale={locale} />
       </Panel>
     )
@@ -91,6 +101,7 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
 
   return (
     <Panel title={title}>
+      {ask}
       <ImageForm c={c} meme={meme} preview={preview} person={person} onDone={setDone} locale={locale}
         onSignOut={() => { writePerson(null); setPerson(null) }} />
     </Panel>
@@ -220,7 +231,7 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
       </p>
 
       <fieldset>
-        <legend className={LABEL}>{t('form.image')}</legend>
+        <legend className={LABEL}>{t(meme ? 'form.image_meme' : 'form.image_photo')}</legend>
         <div className="mt-2">
           {read && file ? (
             <div className="rounded-[16px] bg-white p-3">
@@ -251,6 +262,7 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
 
       <fieldset>
         <legend className={LABEL}>{t(meme ? 'form.about_meme' : 'form.about_photo')}</legend>
+        {!meme && <p className="mt-1 text-[15px] text-ink-soft">{t('form.about_photo_hint')}</p>}
         <div className="mt-2 flex flex-wrap gap-2">
           {c.categories.map((k) => (
             <label key={k.key} className={`inline-flex min-h-[46px] cursor-pointer items-center rounded-full border-2 px-5 text-[16px] font-bold ${category === k.key ? 'border-forest bg-forest text-white' : 'border-navy/[0.16] bg-white text-navy hover:border-navy/40'}`}>

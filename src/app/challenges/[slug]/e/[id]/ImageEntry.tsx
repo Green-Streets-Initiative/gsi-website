@@ -81,8 +81,8 @@ export default function ImageEntry({ initial, preview, locale = 'en' }: { initia
       )}
 
       <div className="mt-8 rounded-[20px] bg-white p-5 sm:p-6">
-        <p className="font-headline text-[1.375rem] font-extrabold text-navy">{t('entry.make')}</p>
-        <p className="mt-1 text-[16px] text-ink-soft">{t('entry.make_d')}</p>
+        <p className="font-headline text-[1.375rem] font-extrabold text-navy">{t(meme ? 'entry.make' : 'entry.make_photo')}</p>
+        <p className="mt-1 text-[16px] text-ink-soft">{t('entry.make_d', { title: c.title })}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           {c.phase === 'open' && (
             <Link href={link(`/challenges/${c.slug}/enter`)} className={PRIMARY}>{t(meme ? 'cta.meme' : 'cta.photo')}</Link>

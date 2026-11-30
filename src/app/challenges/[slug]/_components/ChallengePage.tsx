@@ -102,6 +102,36 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
     ? t('when.counting', { date: longDay(c.results_at) })
     : null
 
+  // Before and while entries are open, How it works sits right under the hero; later, the finalists and winners come first.
+  const early = c.phase === 'soon' || c.phase === 'open'
+  const how = (
+    <StreetSection id="how" tone={early ? 'white' : 'cream'}>
+      <StreetHeading title={t('how.title')} />
+      <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { t: t('how.make'), d: t('how.make_d', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60, date: lastDay(c.entries_close_at) }) },
+          { t: t('how.judges'), d: t('how.judges_d', { n: c.finalist_count, date: shortDay(c.judging_close_at) }) },
+          { t: t('how.votes'), d: t('how.votes_d', { start: shortDay(c.judging_close_at), end: lastDay(c.voting_close_at) }) },
+          { t: t('how.winners'), d: t(c.slug.endsWith('commercial-break') ? 'how.winners_d_game' : 'how.winners_d', { date: shortDay(c.results_at) }) },
+        ].map((s, i) => (
+          <li key={s.t} className="flex gap-4">
+            <StepSign n={i + 1} />
+            <div>
+              <p className="font-headline text-[1.125rem] font-extrabold text-navy">{s.t}</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {data.judges.length > 0 && (
+        <p className="mt-8 text-[16px] text-navy">
+          <span className="font-bold">{t('judges.label')}</span>
+          {data.judges.map((j) => j.affiliation ? `${j.name}, ${j.affiliation}` : j.name).join(' · ')}
+        </p>
+      )}
+    </StreetSection>
+  )
+
   return (
     <>
       <SignHero
@@ -124,6 +154,8 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
           </div>
         }
       />
+
+      {early && how}
 
       {data.me && data.me.entries.length > 0 && (
         <StreetSection tone="white">
@@ -195,7 +227,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
       )}
 
       {(c.phase === 'soon' || c.phase === 'open') && (
-        <StreetSection tone="white">
+        <StreetSection>
           <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
             <div>
               <StreetHeading title={t('make.title')} />
@@ -227,31 +259,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
         </StreetSection>
       )}
 
-      <StreetSection>
-        <StreetHeading title={t('how.title')} />
-        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { t: t('how.make'), d: t('how.make_d', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60, date: lastDay(c.entries_close_at) }) },
-            { t: t('how.judges'), d: t('how.judges_d', { n: c.finalist_count, date: shortDay(c.judging_close_at) }) },
-            { t: t('how.votes'), d: t('how.votes_d', { start: shortDay(c.judging_close_at), end: lastDay(c.voting_close_at) }) },
-            { t: t('how.winners'), d: t(c.slug.endsWith('commercial-break') ? 'how.winners_d_game' : 'how.winners_d', { date: longDay(c.results_at) }) },
-          ].map((s, i) => (
-            <li key={s.t} className="flex gap-4">
-              <StepSign n={i + 1} />
-              <div>
-                <p className="font-headline text-[1.125rem] font-extrabold text-navy">{s.t}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.d}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        {data.judges.length > 0 && (
-          <p className="mt-8 text-[16px] text-navy">
-            <span className="font-bold">{t('judges.label')}</span>
-            {data.judges.map((j) => j.affiliation ? `${j.name}, ${j.affiliation}` : j.name).join(' · ')}
-          </p>
-        )}
-      </StreetSection>
+      {!early && how}
 
       {showEntries && (
       <StreetSection tone="white" id="entries">

@@ -51,8 +51,8 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const at = (iso: string) => locale === 'en'
     ? `${new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: ET })} Eastern Time on ${fullDay(iso)}`
     : t('at', { time: siteTime(locale, iso, { hour: 'numeric', minute: '2-digit', timeZone: ET }), date: day(iso) })
-  const entriesEnd = new Date(new Date(c.entries_close_at).getTime() - 60_000).toISOString()
-  const votingEnd = new Date(new Date(c.voting_close_at).getTime() - 60_000).toISOString()
+  const entriesEnd = lastMinute(c.entries_close_at)
+  const votingEnd = lastMinute(c.voting_close_at)
   const catList = categoryList(c, locale)
   const here = withPreview(`/challenges/${c.slug}/rules`, preview)
   const english = `${here}${here.includes('?') ? '&' : '?'}lang=en`
@@ -194,4 +194,10 @@ function Ul({ items }: { items: string[] }) {
 /** "photo-of-the-month" -> "Photo of the Month", for the tab title (no fetch needed). */
 function titleFromSlug(slug: string): string {
   return slug.split('-').map((w, i) => (i > 0 && ['of', 'the', 'a', 'and'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')
+}
+
+/** The last minute people can act in: a close at midnight shows as 11:59 PM the day before; one at 11:59 PM stays. */
+function lastMinute(iso: string): string {
+  const t = new Date(iso).getTime()
+  return new Date(t % 3_600_000 === 0 ? t - 60_000 : t).toISOString()
 }
