@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
-import { SignHero, SignTop, StreetHeading, StreetSection, StepSign, H3 } from './street'
+import { SignHero, StreetHeading, StreetSection, StepSign, H3 } from './street'
 import { PRIMARY } from './EmailGate'
 import ShareButton from './ShareButton'
 import {
@@ -125,7 +125,6 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
   return (
     <>
       <SignHero
-        top={<SignTop strong={c.phase === 'soon' ? t('hero.soon', { date: longDay(c.opens_at, locale) }) : undefined}>{t('hero.kicker')}</SignTop>}
         title={c.title}
         lede={<p>{c.tagline}</p>}
         after={
@@ -133,6 +132,7 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
               {cta}
               <ul className="flex flex-wrap gap-2 text-[15px] font-semibold text-navy">
+                {c.phase === 'soon' && <li className="rounded-full bg-white px-3.5 py-1.5">{t('hero.soon', { date: longDay(c.opens_at, locale) })}</li>}
                 <li className="rounded-full bg-white px-3.5 py-1.5">{t('chip.prize')}</li>
                 <li className="rounded-full bg-white px-3.5 py-1.5">{t('chip.limit', { n: c.max_entries_per_person })}</li>
               </ul>
@@ -151,13 +151,11 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
 
       {c.prompt && month && (
         <StreetSection tone={tone()}>
-          <div className="grid gap-4 lg:grid-cols-[1fr_2fr] lg:items-baseline">
-            <h2 className="text-[1.125rem] font-bold text-forest">{t('prompt.label', { month })}</h2>
-            <div>
-              <p className="font-headline text-[clamp(1.5rem,3vw,2.125rem)] font-extrabold leading-[1.15] text-navy">{c.prompt}</p>
-              <p className="mt-3 max-w-[560px] text-[16px] leading-relaxed text-ink-soft">{t(meme ? 'prompt.any_meme' : 'prompt.any_photo')}</p>
-            </div>
-          </div>
+          {/* The prompt is the heading; its month goes in the line under it (no eyebrow: Keith 2026-11-30). */}
+          <h2 className="max-w-[860px] font-headline text-[clamp(1.5rem,3vw,2.125rem)] font-extrabold leading-[1.15] text-navy">{c.prompt}</h2>
+          <p className="mt-3 max-w-[640px] text-[16px] leading-relaxed text-ink-soft">
+            <span className="font-bold text-navy">{t('prompt.label', { month })}.</span> {t(meme ? 'prompt.any_meme' : 'prompt.any_photo')}
+          </p>
         </StreetSection>
       )}
 
@@ -305,12 +303,12 @@ function LeadImage({ entry, c, href, locale }: { entry: EntryView; c: ChallengeV
       </div>
       {/* Labels sit under the picture: a chip on top would cover a meme's caption. */}
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-navy">
+        <span><span className="font-bold">{entry.title}</span> · {entry.credit_name} · {callCategory(c, entry.category, locale)}</span>
         {entry.picked && entry.round && (
           <span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">
             {t('picked.badge', { month: monthLabel(entry.round, locale) })}
           </span>
         )}
-        <span><span className="font-bold">{entry.title}</span> · {entry.credit_name} · {callCategory(c, entry.category, locale)}</span>
       </p>
     </Link>
   )
@@ -419,9 +417,9 @@ function ImageCard({ entry, c, href, badge, locale }: { entry: EntryView; c: Cha
             <img src={entry.image_url} alt={entry.says} loading="lazy" className="aspect-[4/3] w-full rounded-[14px] bg-white object-cover transition-opacity group-hover:opacity-90" />
           )}
         </div>
-        {badge && <p className="mt-3"><span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{badge}</span></p>}
         <p className="mt-3 font-headline text-[1.125rem] font-extrabold leading-snug text-navy">{entry.title}</p>
         <p className="text-[15px] text-ink-soft">{entry.credit_name} · {callCategory(c, entry.category, locale)}</p>
+        {badge && <p className="mt-2"><span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{badge}</span></p>}
       </Link>
     </li>
   )

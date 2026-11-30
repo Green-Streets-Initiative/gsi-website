@@ -89,7 +89,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
                     )}
                   </Link>
                   <p className="mt-2 font-bold leading-snug text-navy">{e.title}</p>
-                  {e.credit_line && <p className="mt-0.5 font-mono text-[14px] text-navy">{e.credit_line}</p>}
+                  {e.credit_line && <p className="mt-0.5 text-[15px] text-ink-soft">{e.credit_line}</p>}
                   {e.download_url && (
                     <a href={e.download_url} className="mt-1 inline-flex min-h-[44px] items-center text-[15px] font-bold text-forest underline-offset-4 hover:underline">
                       {t('lib.download')}

@@ -100,18 +100,15 @@ export function EntryCard({ c, entry, onOpen, footer, locale = 'en' }: {
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="#191A2E" /></svg>
           </span>
         </span>
-        {prize && (
-          <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{prize.label}</span>
-        )}
-        {!prize && entry.finalist_rank && (
-          <span className="absolute left-3 top-3 rounded-full bg-lime px-3 py-1 text-[14px] font-bold text-navy">{t('card.finalist')}</span>
-        )}
       </button>
       <div className="mt-3 flex-1">
         <p className="font-headline text-[1.125rem] font-extrabold leading-snug text-navy">{entry.title}</p>
         <p className="mt-1 text-[15px] text-ink-soft">
           {entry.credit_name} · {categoryLabel(c, entry.category, locale)}
         </p>
+        {/* Under the title, off the picture (no labels on photos, no eyebrows: Keith 2026-11-30). */}
+        {prize && <p className="mt-2"><span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{prize.label}</span></p>}
+        {!prize && entry.finalist_rank && <p className="mt-2"><span className="rounded-full bg-lime px-3 py-1 text-[14px] font-bold text-navy">{t('card.finalist')}</span></p>}
       </div>
       {footer}
     </li>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { SignHero, SignTop, StreetHeading, StreetSection, StepSign, H3 } from './street'
+import { SignHero, StreetHeading, StreetSection, StepSign, H3 } from './street'
 import {
   categoryLabel, errorText, fetchChallenge, joinNewsletter, lastDay as lastDayEn, longDay as longDayEn, post, prizeFor,
   readPerson, shortDay as shortDayEn, withPreview, writePerson, type ChallengeResponse, type EntryView, type Person,
@@ -14,15 +14,6 @@ import Storyboard, { STORYBOARD_CREDITS } from './Storyboard'
 import { track } from '../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
-
-const PHASE_TOP = {
-  soon: 'phase.soon',
-  open: 'phase.open',
-  judging: 'phase.judging',
-  voting: 'phase.voting',
-  counting: 'phase.counting',
-  results: 'phase.results',
-} as const
 
 export default function ChallengePage({ initial, preview, locale = 'en' }: { initial: ChallengeResponse; preview: string; locale?: SiteLocale }) {
   const t = translator(creativeStrings, locale)
@@ -114,7 +105,6 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
   return (
     <>
       <SignHero
-        top={<SignTop strong={t(PHASE_TOP[c.phase])}>{t('hero.kicker')}</SignTop>}
         title={c.title}
         lede={<p>{c.tagline}</p>}
         aside={c.phase === 'soon' || c.phase === 'open' ? <Storyboard locale={locale} /> : undefined}

@@ -12,29 +12,18 @@ import type { ReactNode } from 'react'
 
 export const CONTAINER = 'mx-auto w-full max-w-[1120px] px-6 lg:px-8'
 
-/** The line at the top of the sign: "Friday, October 30  Walk/Ride Day". */
-export function SignTop({ strong, children }: { strong?: ReactNode; children?: ReactNode }) {
-  return (
-    <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[1.0625rem] leading-snug text-white md:text-[1.25rem]">
-      {strong && <span className="font-bold">{strong}</span>}
-      {children && <span>{children}</span>}
-    </p>
-  )
-}
-
 /**
- * The page's hero: a forest-green sign holding the top line, the headline
- * and the lede. `after` sits under the sign on the page background (store
+ * The page's hero: a forest-green sign holding the headline and the lede.
+ * Nothing goes above the headline (no eyebrow: Keith 2026-11-30), so there
+ * is no slot for it. `after` sits under the sign on the page background (store
  * buttons, a next-date line); `aside` sits beside it on wide screens.
  */
 export function SignHero({
-  top,
   title,
   lede,
   after,
   aside,
 }: {
-  top?: ReactNode
   title: ReactNode
   lede?: ReactNode
   after?: ReactNode
@@ -43,8 +32,7 @@ export function SignHero({
   const sign = (
     <div>
       <div className="rounded-[20px] bg-forest px-5 pb-8 pt-7 text-white sm:px-10 sm:pb-11 sm:pt-9 md:rounded-[24px]">
-        {top}
-        <h1 className={`${top ? 'mt-4 md:mt-5' : ''} font-headline text-[clamp(2rem,5.2vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.01em] text-white`}>
+        <h1 className={`font-headline text-[clamp(2rem,5.2vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.01em] text-white`}>
           {title}
         </h1>
         {lede && <div className="mt-5 max-w-[600px] text-[1.0625rem] leading-[1.55] text-white md:text-[1.1875rem]">{lede}</div>}

@@ -61,13 +61,13 @@ export default function EntryShare({ initial, preview, locale = 'en' }: { initia
       <Link href={back} className="inline-flex min-h-[44px] items-center text-[15px] font-bold text-forest underline-offset-4 hover:underline">
         &larr; {c.title}
       </Link>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      {/* Title first; the prize and the category sit with the byline under it (no eyebrow: Keith 2026-11-30). */}
+      <h1 className="mt-3 font-headline text-[clamp(2rem,4.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-navy">{e.title}</h1>
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-ink-soft">
+        <span>{t('entry.by', { name: e.credit_name })} · {categoryLabel(c, e.category, locale)}</span>
         {prize && <span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{prize.label}</span>}
         {!prize && e.finalist_rank && <span className="rounded-full bg-lime px-3 py-1 text-[14px] font-bold text-navy">{t('card.finalist')}</span>}
-        <span className="rounded-full bg-white px-3 py-1 text-[14px] font-bold text-navy">{categoryLabel(c, e.category, locale)}</span>
-      </div>
-      <h1 className="mt-3 font-headline text-[clamp(2rem,4.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-navy">{e.title}</h1>
-      <p className="mt-2 text-[16px] text-ink-soft">{t('entry.by', { name: e.credit_name })}</p>
+      </p>
 
       <div className="mt-6"><Player entry={e} locale={locale} /></div>
       <p className="mt-5 text-[1.125rem] leading-relaxed text-navy">&ldquo;{e.says}&rdquo;</p>

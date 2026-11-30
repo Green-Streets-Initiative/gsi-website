@@ -42,14 +42,14 @@ export default function ImageEntry({ initial, preview, locale = 'en' }: { initia
       <Link href={link(`/challenges/${c.slug}`)} className="inline-flex min-h-[44px] items-center text-[15px] font-bold text-forest underline-offset-4 hover:underline">
         &larr; {c.title}
       </Link>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      {/* Title first; the pick and the category sit with the byline under it (no eyebrow: Keith 2026-11-30). */}
+      <h1 className="mt-3 font-headline text-[clamp(2rem,4.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-navy">{e.title}</h1>
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-ink-soft">
+        <span>{t('entry.by', { name: e.credit_name })} · {callCategory(c, e.category, locale)}</span>
         {e.picked && e.round && (
           <span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{t('picked.badge', { month: monthLabel(e.round, locale) })}</span>
         )}
-        <span className="rounded-full bg-white px-3 py-1 text-[14px] font-bold text-navy">{callCategory(c, e.category, locale)}</span>
-      </div>
-      <h1 className="mt-3 font-headline text-[clamp(2rem,4.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-navy">{e.title}</h1>
-      <p className="mt-2 text-[16px] text-ink-soft">{t('entry.by', { name: e.credit_name })}</p>
+      </p>
 
       {e.image_url && (
         <figure className="mt-6">
@@ -66,9 +66,8 @@ export default function ImageEntry({ initial, preview, locale = 'en' }: { initia
 
       {e.credit_line && (
         <div className="mt-6 rounded-[16px] border-2 border-navy/[0.12] bg-white p-4">
-          <p className="text-[14px] font-bold uppercase tracking-[0.04em] text-ink-soft">{t('entry.credit')}</p>
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <p className="font-mono text-[15px] text-navy">{e.credit_line}</p>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p className="text-[16px] text-navy"><span className="font-bold">{t('entry.credit')}:</span> {e.credit_line}</p>
             <button type="button" onClick={copy} className="inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline">
               {copied ? t('entry.copied') : t('entry.copy')}
             </button>
