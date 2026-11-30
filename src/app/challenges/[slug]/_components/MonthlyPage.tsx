@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { Check } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState } from 'react'
 import { SignHero, StreetHeading, StreetSection, StepSign, H3 } from './street'
 import { PRIMARY } from './EmailGate'
@@ -24,10 +25,11 @@ import { callStrings } from '@/lib/site-strings/creative-calls'
 /** Real photos of the shots we mean, each credited at the foot of the page. */
 const EXAMPLES: Record<string, { src: string; w: number; h: number; alt: string; credit: string; url: string }> = {
   trail: {
-    src: '/images/whats-new/minuteman-bikeway.jpg', w: 1000, h: 667,
-    alt: 'A rider on the Minuteman Bikeway in Arlington, under green trees',
-    credit: 'Minuteman Bikeway: Daderot / Wikimedia Commons, public domain',
-    url: 'https://commons.wikimedia.org/wiki/File:Minuteman_Bikeway_-_Arlington,_MA_-_01.jpg',
+    // Our "Charles River paths" trail page has no photo yet (checked 2026-11-30).
+    src: '/images/together/charles-river-path.jpg', w: 1920, h: 1280,
+    alt: 'People biking and walking the Charles River path near the John Weeks Bridge',
+    credit: 'Charles River path: 4300streetcar / Wikimedia Commons, CC BY 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Charles_River_Bike_Path_near_John_Weeks_Bridge_2.jpg',
   },
   how_to: {
     src: '/images/together/concord-bikes-on-the-train.jpg', w: 1400, h: 933,
@@ -48,10 +50,11 @@ const EXAMPLES: Record<string, { src: string; w: number; h: number; alt: string;
     url: 'https://commons.wikimedia.org/wiki/File:Older_woman_with_flowers_protected_bike_lane_boston.jpg',
   },
   roam: {
-    src: '/images/together/charles-river-path.jpg', w: 1920, h: 1280,
-    alt: 'People biking and walking the Charles River path near the John Weeks Bridge',
-    credit: 'Charles River path: 4300streetcar / Wikimedia Commons, CC BY 4.0',
-    url: 'https://commons.wikimedia.org/wiki/File:Charles_River_Bike_Path_near_John_Weeks_Bridge_2.jpg',
+    // On the route of our Minuteman Bikeway Roam (Alewife to Lexington, through Arlington).
+    src: '/images/whats-new/minuteman-bikeway.jpg', w: 1000, h: 667,
+    alt: 'A rider on the Minuteman Bikeway in Arlington, on the route of our Minuteman Bikeway Roam',
+    credit: 'Minuteman Bikeway: Daderot / Wikimedia Commons, public domain',
+    url: 'https://commons.wikimedia.org/wiki/File:Minuteman_Bikeway_-_Arlington,_MA_-_01.jpg',
   },
 }
 
@@ -98,9 +101,9 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
   // Before it opens there is no gallery yet, so no section and no link to it.
   const showGallery = c.phase !== 'soon' || data.count > 0
   const jumps = [
-    ...(showGallery ? [{ href: '#entries', label: t('jump.entries', { month: month || '' }) }] : []),
-    { href: '#send', label: t(meme ? 'jump.send_meme' : 'jump.shots') },
     { href: '#how', label: t('how.title') },
+    { href: '#send', label: t(meme ? 'jump.what_meme' : 'jump.what_photo') },
+    ...(showGallery ? [{ href: '#entries', label: t('jump.entries', { month: month || '' }) }] : []),
   ]
 
   const reload = useCallback(async (p: Person | null) => {
@@ -149,15 +152,26 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
           : meme ? <MemeExample label={t('example.meme')} /> : <PhotoExample label={t('example.photo')} />}
       />
 
-      {c.prompt && month && (
-        <StreetSection tone={tone()}>
-          {/* The prompt is the heading; its month goes in the line under it (no eyebrow: Keith 2026-11-30). */}
-          <h2 className="max-w-[860px] font-headline text-[clamp(1.5rem,3vw,2.125rem)] font-extrabold leading-[1.15] text-navy">{c.prompt}</h2>
-          <p className="mt-3 max-w-[640px] text-[16px] leading-relaxed text-ink-soft">
-            <span className="font-bold text-navy">{t('prompt.label', { month })}.</span> {t(meme ? 'prompt.any_meme' : 'prompt.any_photo')}
-          </p>
-        </StreetSection>
-      )}
+      {/* How it works first: a visitor needs to know what this is before what to send (Keith 2026-11-30). */}
+      <StreetSection tone={tone()} id="how">
+        <StreetHeading title={t('how.title')} />
+        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { t: t(meme ? 'how.make_meme' : 'how.take_photo'), d: t(meme ? 'how.make_meme_d' : 'how.take_photo_d') },
+            { t: t('how.send'), d: t('how.send_d') },
+            { t: t('how.pick'), d: t('how.pick_d') },
+            { t: t('how.share'), d: t('how.share_d') },
+          ].map((s, i) => (
+            <li key={s.t} className="flex gap-4">
+              <StepSign n={i + 1} />
+              <div>
+                <p className="font-headline text-[1.125rem] font-extrabold text-navy">{s.t}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </StreetSection>
 
       {data.me && data.me.entries.length > 0 && (
         <StreetSection tone={tone()}>
@@ -187,29 +201,29 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
       )}
 
       <StreetSection tone={tone()} id="send">
-        <StreetHeading title={t('send.title')} />
-        <ul className="max-w-[760px] space-y-3">
-          {c.brief.map((line, i) => (
-            <li key={i} className="flex gap-3 text-[1.0625rem] leading-relaxed text-navy">
-              <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-forest" />
-              <span>{line}</span>
-            </li>
-          ))}
-        </ul>
+        {/* This month's request is the heading, written as a full sentence ("This December, show us ..."). */}
+        <h2 className="max-w-[900px] font-headline text-[clamp(1.625rem,3.4vw,2.375rem)] font-extrabold leading-[1.15] text-navy">
+          {c.prompt ?? t(meme ? 'ask.default_meme' : 'ask.default_photo')}
+        </h2>
+        <p className="mt-3 max-w-[680px] text-[1.0625rem] leading-relaxed text-navy">{t(meme ? 'ask.any_meme' : 'ask.any_photo')}</p>
         {meme && (
-          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {/* The first example is the hero's picture until real memes arrive. */}
-            {(lead ? MEME_EXAMPLES : MEME_EXAMPLES.slice(1)).map((m) => (
-              <li key={m.src}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.src} alt={m.alt} width={m.w} height={m.h} loading="lazy" className="h-auto w-full rounded-[12px]" />
-              </li>
-            ))}
-          </ul>
+          <>
+            {/* The first example is the hero's picture until real memes arrive: four examples sit in one row, three in one row. */}
+            <ul className={`mt-8 grid grid-cols-2 gap-4 ${lead ? 'lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
+              {(lead ? MEME_EXAMPLES : MEME_EXAMPLES.slice(1)).map((m) => (
+                <li key={m.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.src} alt={m.alt} width={m.w} height={m.h} loading="lazy" className="h-auto w-full rounded-[12px]" />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[15px] text-ink-soft">{t('send.examples')}</p>
+          </>
         )}
-        {meme && <p className="mt-3 text-[15px] text-ink-soft">{t('send.examples')}</p>}
-        {!meme && (c.shot_list?.length ?? 0) > 0 && <ShotList c={c} locale={locale} />}
-        {!meme && (c.scenarios?.length ?? 0) > 0 && <Scenarios c={c} locale={locale} />}
+        {!meme && (c.shot_list?.length ?? 0) > 0 && <ShotList c={c} />}
+        {!meme && (c.scenarios?.length ?? 0) > 0 && <Scenarios c={c} locale={locale} link={link} />}
+        <Before lines={c.brief} title={t('send.before')} />
+        {cta && <div className="mt-8">{cta}</div>}
       </StreetSection>
 
       {showGallery && (
@@ -252,26 +266,6 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
         </StreetSection>
       )}
 
-      <StreetSection tone={tone()} id="how">
-        <StreetHeading title={t('how.title')} />
-        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { t: t('how.send'), d: t('how.send_d') },
-            { t: t('how.check'), d: t('how.check_d') },
-            { t: t('how.pick'), d: t('how.pick_d') },
-            { t: t('how.share'), d: t('how.share_d') },
-          ].map((s, i) => (
-            <li key={s.t} className="flex gap-4">
-              <StepSign n={i + 1} />
-              <div>
-                <p className="font-headline text-[1.125rem] font-extrabold text-navy">{s.t}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.d}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </StreetSection>
-
       <StreetSection closing tone={tone()}>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[16px]">
           {cta}
@@ -299,7 +293,7 @@ function LeadImage({ entry, c, href, locale }: { entry: EntryView; c: ChallengeV
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={entry.image_url ?? ''} alt={entry.says} width={entry.image_width ?? undefined} height={entry.image_height ?? undefined}
-          className="mx-auto h-auto max-h-[460px] w-auto max-w-full rounded-[20px] bg-white shadow-[0_8px_24px_rgba(25,26,46,0.12)]" />
+          className={`w-full rounded-[20px] bg-white shadow-[0_8px_24px_rgba(25,26,46,0.12)] ${c.slug.startsWith('meme') ? 'h-auto' : 'aspect-[4/3] object-cover'}`} />
       </div>
       {/* Labels sit under the picture: a chip on top would cover a meme's caption. */}
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-navy">
@@ -345,58 +339,60 @@ function MemeExample({ label }: { label: string }) {
   )
 }
 
-function ShotList({ c, locale }: { c: ChallengeView; locale: SiteLocale }) {
-  const t = translator(callStrings, locale)
+/**
+ * What to photograph: one card per kind of photo, each with a real example,
+ * what to shoot, and what we'll do with it (linking to those pages today).
+ * Phones get a compact row per kind so all five fit on a couple of screens.
+ */
+function ShotList({ c }: { c: ChallengeView }) {
   return (
-    <div className="mt-12">
-      <h3 className={H3}>{t('shots.title')}</h3>
-      <p className="mt-2 max-w-[600px] text-[16px] leading-relaxed text-ink-soft">{t('shots.lede')}</p>
-      {/* Phones swipe through the five shots; wider screens see them in a grid. */}
-      <ol className="-mx-6 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-        {(c.shot_list ?? []).map((s, i) => {
-          const ex = EXAMPLES[s.key]
-          return (
-            <li key={s.key} className="w-[78%] shrink-0 snap-start sm:w-auto">
-              {ex && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={ex.src} alt={ex.alt} width={ex.w} height={ex.h} loading="lazy" className="aspect-[3/2] w-full rounded-[14px] object-cover" />
-              )}
-              <p className="mt-3 flex items-baseline gap-2 font-headline text-[1.125rem] font-extrabold leading-snug text-navy">
-                <span className="text-forest">{i + 1}.</span>
-                <span>{s.shot}</span>
+    <ul className="-mx-6 mt-8 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+      {(c.shot_list ?? []).map((s) => {
+        const ex = EXAMPLES[s.key]
+        return (
+          <li key={s.key} className="w-[84%] shrink-0 snap-start rounded-[16px] bg-white pb-5 sm:w-auto">
+            {ex && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={ex.src} alt={ex.alt} width={ex.w} height={ex.h} loading="lazy"
+                className="aspect-[3/2] w-full rounded-t-[16px] object-cover" />
+            )}
+            <div className="px-5 pt-4">
+              <h3 className="font-headline text-[1.1875rem] font-extrabold leading-snug text-navy">{s.shot}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-navy">{s.tip}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+                {s.where}{' '}
+                {s.href && s.link && <Link href={s.href} className="font-bold text-forest underline underline-offset-4">{s.link}</Link>}
               </p>
-              <p className="mt-2"><span className="rounded-full bg-accent-soft px-3 py-1 text-[14px] font-bold text-navy">{t('shots.need_n', { need: s.need })}</span></p>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{s.why}.</p>
-            </li>
-          )
-        })}
-      </ol>
-    </div>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
-function Scenarios({ c, locale }: { c: ChallengeView; locale: SiteLocale }) {
+/** The how-to moments, grouped, each linked to the guide it would illustrate. */
+function Scenarios({ c, locale, link }: { c: ChallengeView; locale: SiteLocale; link: (path: string) => string }) {
   const t = translator(callStrings, locale)
   const groups = c.scenarios ?? []
   const total = groups.reduce((a, g) => a + g.items.length, 0)
   return (
-    <details className="group mt-10 rounded-[16px] border-2 border-navy/[0.12] bg-white" id="scenarios">
+    <details className="group mt-6 rounded-[16px] border-2 border-navy/[0.12] bg-white" id="scenarios">
       <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3">
-        <span>
-          <span className="block font-headline text-[1.25rem] font-extrabold text-navy">{t('scen.title_n', { n: total })}</span>
-          <span className="block text-[15px] text-ink-soft">{t('scen.lede')}</span>
-        </span>
+        <span className="font-headline text-[1.1875rem] font-extrabold text-navy">{t('scen.title_n', { n: total })}</span>
         <span aria-hidden className="text-[1.5rem] font-bold text-forest transition-transform group-open:rotate-45">+</span>
       </summary>
-      <div className="grid gap-8 px-5 pb-6 pt-2 md:grid-cols-2">
+      <div className="grid gap-8 px-5 pb-6 pt-1 md:grid-cols-2">
         {groups.map((g) => (
           <div key={g.group}>
-            <h4 className="text-[1.0625rem] font-bold text-forest">{g.group}</h4>
+            <h4 className="text-[1.0625rem] font-bold text-navy">{g.group}</h4>
             <ul className="mt-2 divide-y-2 divide-navy/[0.08] border-y-2 border-navy/[0.12]">
               {g.items.map((it) => (
                 <li key={it.scenario} className="py-2.5">
                   <p className="text-[16px] leading-snug text-navy">{it.scenario}</p>
-                  <p className="mt-0.5 text-[14px] text-ink-soft">{t('scen.goes_on', { guide: it.guide })}</p>
+                  {it.guide_slug
+                    ? <Link href={link(`/guides/${it.guide_slug}`)} className="mt-0.5 inline-block text-[15px] font-bold text-forest underline-offset-4 hover:underline">{t('scen.guide', { guide: it.guide })}</Link>
+                    : <p className="mt-0.5 text-[15px] text-ink-soft">{t('scen.guide', { guide: it.guide })}</p>}
                 </li>
               ))}
             </ul>
@@ -404,6 +400,24 @@ function Scenarios({ c, locale }: { c: ChallengeView; locale: SiteLocale }) {
         ))}
       </div>
     </details>
+  )
+}
+
+/** What every entry needs, as a short checklist. */
+function Before({ lines, title }: { lines: string[]; title: string }) {
+  if (!lines?.length) return null
+  return (
+    <div className="mt-10">
+      <h3 className={H3}>{title}</h3>
+      <ul className="mt-4 grid max-w-[900px] gap-x-8 gap-y-3 md:grid-cols-2">
+        {lines.map((line) => (
+          <li key={line} className="flex gap-3 text-[1.0625rem] leading-relaxed text-navy">
+            <Check size={22} weight="regular" className="mt-0.5 shrink-0 text-forest" aria-hidden />
+            <span>{line}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

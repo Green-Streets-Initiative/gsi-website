@@ -44,7 +44,7 @@ export function SignHero({
     <section className="bg-cream pt-[60px]">
       <div className={`${CONTAINER} pb-8 pt-6 md:pt-10 lg:pb-10`}>
         {aside ? (
-          <div className="grid items-center gap-8 lg:grid-cols-[7fr_5fr] lg:gap-10">
+          <div className="grid items-start gap-8 lg:grid-cols-[7fr_5fr] lg:gap-10">
             {sign}
             {aside}
           </div>

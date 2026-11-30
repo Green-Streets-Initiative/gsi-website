@@ -93,12 +93,8 @@ function CallRow({ c, locale }: { c: LiveCall; locale: SiteLocale }) {
         </span>
         <span className="block">
           {c.tagline && <span className="block text-[15px] leading-relaxed text-ink-soft">{c.tagline}</span>}
-          {c.prompt && c.round && (
-            <span className="mt-3 block text-[15px] leading-relaxed text-navy">
-              <span className="font-semibold">{t('prompt.label', { month: monthName(c.round, locale) })}:</span> {c.prompt}
-            </span>
-          )}
-          <span className="mt-1.5 block text-[13px] text-ink-soft">{t('chip.prize')} · {t('hero.kicker')}</span>
+          {/* The prompt is a full sentence ("This December, show us ..."); the tagline already names the prize. */}
+          {c.prompt && <span className="mt-3 block text-[15px] font-semibold leading-relaxed text-navy">{c.prompt}</span>}
           <span className="mt-3 block text-[15px] font-semibold text-forest">{t(meme ? 'cta.meme' : 'cta.photo')}</span>
         </span>
         <ArrowRight
@@ -108,11 +104,6 @@ function CallRow({ c, locale }: { c: LiveCall; locale: SiteLocale }) {
       </TrackedLink>
     </li>
   )
-}
-
-function monthName(round: string, locale: SiteLocale): string {
-  const [y, m] = round.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString(locale === 'zh-Hans' ? 'zh-CN' : locale, { month: 'long', timeZone: 'UTC' })
 }
 
 function ContestRow({ c, locale }: { c: LiveCreativeChallenge; locale: SiteLocale }) {

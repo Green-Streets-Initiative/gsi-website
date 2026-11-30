@@ -56,8 +56,9 @@ export interface ChallengeView {
   scenarios?: ScenarioGroup[]
 }
 
-export interface Shot { key: string; shot: string; need: string; why: string }
-export interface ScenarioGroup { group: string; items: { scenario: string; guide: string }[] }
+/** One kind of photo we want: what it is, how to take it, and what we'll do with it (with a page to see). */
+export interface Shot { key: string; shot: string; tip: string; where: string; href?: string; link?: string }
+export interface ScenarioGroup { group: string; items: { scenario: string; guide: string; guide_slug?: string }[] }
 
 export const isMonthly = (c: ChallengeView) => c.kind === 'monthly'
 
