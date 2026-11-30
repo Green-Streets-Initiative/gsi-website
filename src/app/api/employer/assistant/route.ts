@@ -66,7 +66,7 @@ const isNote = (text: string, blocks: Record<string, unknown>[]) =>
 const MESSAGE_FIELD = {
   type: 'string',
   description:
-    'What the admin reads right above this card, word for word: your reply to them in whole sentences (what this does and why; the answer to anything else they asked, such as skipping the card). Put those words here, not as text before the call.',
+    'What the admin reads right above this card, word for word: your reply to them in one or two short whole sentences (what this does and why; the answer to anything else they asked, such as skipping the card). The card itself shows the details and any name to type, so leave those out. Put those words here, not as text before the call.',
 }
 function withMessage(t: Anthropic.Tool): Anthropic.Tool {
   return { ...t, input_schema: { ...t.input_schema, properties: { ...(t.input_schema.properties ?? {}), message: MESSAGE_FIELD } } }
