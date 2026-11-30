@@ -33,7 +33,20 @@ export default async function KitCardPage({ params, searchParams }: {
     .select('id, town_slug, address, street, lat, lng, code, print_token')
     .eq('id', id)
     .maybeSingle()
-  if (!order || order.print_token !== t) notFound()
+  // A test or removed order: say so, rather than the site's general "couldn't
+  // find that page" (Keith 2026-11-30 opened a test order's link after the
+  // test rows were deleted).
+  if (!order) {
+    return (
+      <main className="mx-auto max-w-[36rem] px-6 py-16 text-[#191A2E]">
+        <h1 className="font-serif text-[2rem] leading-[1.1]">This kit order has been removed</h1>
+        <p className="mt-3 text-[1.0625rem] leading-relaxed">
+          It was a test or was taken off the list, so there is nothing to print. Each new order sends its own email to info@gogreenstreets.org with working links.
+        </p>
+      </main>
+    )
+  }
+  if (order.print_token !== t) notFound()
 
   const label = order.street ?? order.address.split(',')[0]
   const sheet = `/nearby/print?lat=${order.lat.toFixed(5)}&lng=${order.lng.toFixed(5)}&label=${encodeURIComponent(label)}`

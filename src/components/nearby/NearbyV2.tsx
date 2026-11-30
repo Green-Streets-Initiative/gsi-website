@@ -192,7 +192,18 @@ function DockRow({ dock, onTap }: { dock: BluebikeStationLive; onTap: () => void
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.9375rem] font-semibold leading-snug text-(--nb-ink)">{place}</span>
         <span className="block truncate text-[0.8125rem] text-(--nb-ink-70)">
-          <span className="font-semibold text-(--nb-ink)">{tr('v2.dock_kind', { system: dock.system_name ?? 'Bluebikes' })}</span>
+          {(dock.system_id ?? 'bluebikes') === 'bluebikes' ? (
+            <>
+              {/* The system's own wordmark, as on event pages (EventPageParts SubLine). */}
+              <span className="mr-1 inline-flex h-[20px] items-center rounded-[5px] bg-[#1D5FA8] px-1.5 align-[-5px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/assets/nearby/bluebikes.svg" alt="Bluebikes" className="block h-[11px] w-auto" />
+              </span>
+              <span className="font-semibold text-(--nb-ink)">{tr('v2.dock_word')}</span>
+            </>
+          ) : (
+            <span className="font-semibold text-(--nb-ink)">{tr('v2.dock_kind', { system: dock.system_name ?? 'Bluebikes' })}</span>
+          )}
           {' · '}{tr('v2.walk_min', { minutes: walkMinutes(dock.distance_meters) })}
           {note ? ` · ${note}` : ''}
         </span>

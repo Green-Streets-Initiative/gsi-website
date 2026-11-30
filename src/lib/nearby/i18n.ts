@@ -453,6 +453,7 @@ const en: Dict = {
   'v2.distance_to': '{distance} to the nearest point',
   'v2.more_bike': 'More bike options',
   'v2.dock_kind': '{system} dock',
+  'v2.dock_word': 'dock',
   'v2.dock_bike': 'bike',
   'v2.dock_bikes': 'bikes',
   'v2.dock_ebikes': 'e-bikes',
