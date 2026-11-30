@@ -92,8 +92,9 @@ const TODAY = [
   'Late riders text the group, or ask someone else to share theirs.',
 ]
 const WITH_SHIFT = [
-  'Turn sharing on once. Every ride day, your phone shares the group’s spot from start to finish.',
-  'Everyone going sees the group on the ride page, in the app or a web browser.',
+  'Turn on live location once, when you set up the ride.',
+  'Every ride after that, it starts by itself 10 minutes before the start time and stops when the ride ends. The leader’s phone can stay in a pocket.',
+  'Everyone going sees the group on the ride page, in the app or any web browser.',
   'Running late? Shift shows a spot on the route to meet the group, with directions.',
 ]
 
@@ -404,7 +405,7 @@ export default async function OrganizerKitPage({ searchParams }: { searchParams:
             {BEFORE.map((s) => <StageCard key={s.ask} s={s} />)}
           </ol>
 
-          {/* Ride day: what it takes today, and what Shift does on its own. */}
+          {/* Ride day: what it takes today, and what Shift does automatically (Keith 2026-11-30: make it obvious it happens automatically). */}
           <div className="mt-5 rounded-[18px] border border-navy/10 bg-white p-5 sm:p-7 print:break-inside-avoid">
             <p className="text-[15px] font-bold text-forest">At the meetup</p>
             <h3 className={`${HEAD} mt-1 text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.15]`}>Nobody has to text &ldquo;where are you guys?&rdquo;</h3>
@@ -420,7 +421,7 @@ export default async function OrganizerKitPage({ searchParams }: { searchParams:
                 </ul>
               </div>
               <div className="rounded-[14px] bg-lime/40 p-5">
-                <p className="text-[19px] font-extrabold text-navy">With Shift, on its own</p>
+                <p className="text-[19px] font-extrabold text-navy">With Shift, it&rsquo;s automatic</p>
                 <ul className="mt-3 flex flex-col gap-3">
                   {WITH_SHIFT.map((t) => (
                     <li key={t} className="flex gap-2.5 text-[17px] leading-[1.45] text-navy">
@@ -428,7 +429,7 @@ export default async function OrganizerKitPage({ searchParams }: { searchParams:
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 border-t border-navy/10 pt-3 text-[16px] leading-[1.45] text-navy/85">Whoever leads carries a phone with the Shift app. Nobody else needs it.</p>
+                <p className="mt-4 border-t border-navy/10 pt-3 text-[16px] leading-[1.45] text-navy/85">The ride leader needs the Shift app on their phone. Everyone else can follow along in a web browser.</p>
               </div>
               <figure className="mx-auto w-full max-w-[250px] overflow-hidden rounded-[22px] border-[6px] border-navy bg-navy md:max-w-none">
                 <Image src="/organizer-kit/live-group.jpg" width={640} height={723} alt="The Shift app's live ride screen: the group's bike marker on the route map, marked Live and updated 8 seconds ago" className="h-auto w-full" sizes="280px" />
@@ -584,15 +585,15 @@ export default async function OrganizerKitPage({ searchParams }: { searchParams:
           )}
         </Section>
 
-        {/* Short facts, not a Q&A. */}
+        {/* Short facts, each a plain sentence (Keith 2026-11-30: clearer for people, not terse labels). */}
         <Section id="facts" title="Good to know">
           <dl className="grid gap-x-8 gap-y-5 rounded-[18px] border border-navy/10 bg-white p-5 sm:grid-cols-2 sm:p-6">
             {[
-              ['Why it’s free', 'Helping people start riding and walking is our mission.'],
-              ['The people who come', 'They answer in any browser and get changes by email.'],
-              ['Names', 'Others see a first name and last initial.'],
-              ['Our calendar', 'Public rides you make on Shift show on our events calendar.'],
-              ['Co-leaders', 'People going can sign up to ride at the back, or to wait at a busy crossing until everyone is through.'],
+              ['Free for you and everyone who comes', 'Green Streets Initiative is a nonprofit. Helping more people start biking and walking is our mission, so there’s nothing to pay.'],
+              ['People sign up from any phone or computer', 'They say they’re coming with a name and email, and we email them if you change the time or place.'],
+              ['Privacy for the people who come', 'Others going see only a first name and last initial, like Maria S.'],
+              ['Your public rides reach more people', 'Public rides you set up on Shift appear on our statewide events calendar automatically.'],
+              ['Riders can pitch in', 'You can ask people coming to help: lead from the front, stay at the back, or wait at a busy crossing until everyone is through.'],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="text-[18px] font-bold">{k}</dt>
