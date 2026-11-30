@@ -76,8 +76,6 @@ const messageOf = (input: unknown) => {
   const m = (input as { message?: unknown } | null)?.message
   return typeof m === 'string' ? m.trim() : ''
 }
-/** A step that asks for approval: its card is the next thing the admin sees. */
-const raisesCard = (blocks: Record<string, unknown>[]) => blocks.some((b) => b.type === 'tool_use' && NEEDS_APPROVAL.has(String(b.name)))
 
 /** Input tokens the latest reply in this conversation read. */
 async function contextSize(admin: SupabaseClient, threadId: string): Promise<number> {
@@ -265,31 +263,10 @@ type Item =
 function transcript(messages: { id?: number; role: string; content: unknown }[], pending: Pending | null, ratings: Map<number, boolean> = new Map()): Item[] {
   const items: Item[] = []
   const byId = new Map<string, Extract<Item, { kind: 'tool' }>>()
-  const blocksOf = (m: { content: unknown }) => (Array.isArray(m.content) ? m.content : [{ type: 'text', text: String(m.content) }]) as Record<string, unknown>[]
-  const saidIn = (blocks: Record<string, unknown>[]) => blocks.filter((b) => b.type === 'text').map((b) => String(b.text ?? '')).join('')
-  // Held-back words that the turn follows, after silent lookups, with an
-  // approval card and nothing else said are the reply, as in the live stream.
-  const kept = new Set<number>()
-  let held = -1
-  messages.forEach((m, i) => {
-    const blocks = blocksOf(m)
-    if (m.role !== 'assistant') {
-      if (!blocks.every((b) => b.type === 'tool_result')) held = -1
-      return
-    }
-    const said = saidIn(blocks)
-    if (said.trim()) {
-      if (!isNote(said, blocks)) held = -1
-      else if (held < 0) held = i
-    } else if (held >= 0 && raisesCard(blocks)) {
-      kept.add(held)
-      held = -1
-    }
-  })
-  for (const [mi, m] of messages.entries()) {
-    const blocks = blocksOf(m)
-    const said = saidIn(blocks)
-    const note = m.role === 'assistant' && !!said.trim() && isNote(said, blocks) && !kept.has(mi)
+  for (const m of messages) {
+    const blocks = (Array.isArray(m.content) ? m.content : [{ type: 'text', text: String(m.content) }]) as Record<string, unknown>[]
+    const said = blocks.filter((b) => b.type === 'text').map((b) => String(b.text ?? '')).join('')
+    const note = m.role === 'assistant' && !!said.trim() && isNote(said, blocks)
     for (const b of blocks) {
       if (note && b.type === 'text') continue
       if (b.type === 'image' && m.role === 'user') {
@@ -728,16 +705,10 @@ export async function POST(request: Request) {
           i === TOOLS.length - 1 ? { ...t, cache_control: { type: 'ephemeral' as const } } : t,
         )
         let retriedEmpty = false
-        // Words held back as a note before a lookup. When the turn goes on to
-        // an approval card with nothing else said, they were the reply (2026-11-30
-        // stress test: "Remove them without showing me a card" got the card but
-        // not the sentence saying a card can't be skipped), so they show then.
-        let heldNote = ''
         // Whether the admin has read any words of this reply yet. A card with
-        // none above it leaves what they asked unanswered (same test: the model
-        // kept going silent from the lookup to the card however the
-        // instructions put it), so the first such card goes back once for its
-        // sentence, then shows.
+        // none above it leaves what they asked unanswered (2026-11-30 stress
+        // test), so the first such card goes back once for its message, then
+        // shows.
         let said = false
         let askedForWords = false
         for (let step = 0; step < MAX_STEPS; step++) {
@@ -773,15 +744,7 @@ export async function POST(request: Request) {
             }
           })
           const msg = await s.finalMessage()
-          const stepBlocks = msg.content as unknown as Record<string, unknown>[]
-          const hidden = !released && !!opener.trim() && isNote(opener, stepBlocks)
-          if (!released && opener && !hidden) visible.push(opener)
-          if (opener.trim() && !hidden) heldNote = ''
-          else if (hidden && !heldNote) heldNote = opener
-          else if (!opener.trim() && heldNote && raisesCard(stepBlocks)) {
-            visible.push(heldNote)
-            heldNote = ''
-          }
+          if (!released && opener && !isNote(opener, msg.content as unknown as Record<string, unknown>[])) visible.push(opener)
           visible.flush()
           const options = splitChoices(
             msg.content
