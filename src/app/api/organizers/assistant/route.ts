@@ -197,6 +197,8 @@ function transcript(messages: { id?: number; role: string; content: unknown }[],
         if (sp.options.length) items.push({ kind: 'choices', options: sp.options })
       } else if (b.type === 'tool_use') {
         const name = String(b.name)
+        const words = NEEDS_APPROVAL.has(name) ? messageOf(b.input) : ''
+        if (words) items.push({ kind: 'assistant', text: words, msgId: m.id })
         const it: Extract<Item, { kind: 'tool' }> = { kind: 'tool', id: String(b.id), label: name === 'open_page' ? '' : ACTIVITY[name] ?? name }
         byId.set(String(b.id), it)
         items.push(it)
@@ -206,6 +208,8 @@ function transcript(messages: { id?: number; role: string; content: unknown }[],
         let parsed: Record<string, unknown> = {}
         try { parsed = JSON.parse(String(b.content ?? '{}')) } catch { /* not ours */ }
         it.ok = !b.is_error
+        // A card sent back for its message never reached the organizer.
+        if (parsed._unshown) it.label = ''
         if (parsed._link) it.link = parsed._link as ToolResult['link']
         if (parsed._card) it.card = parsed._card as { title: string; decision: 'approved' | 'declined' }
       }
@@ -216,6 +220,27 @@ function transcript(messages: { id?: number; role: string; content: unknown }[],
   const cleaned = items.filter((i, idx) => i.kind !== 'choices' || idx > lastUser)
   for (const c of pending?.cards ?? []) if (!c.decided) cleaned.push({ kind: 'approval', tool_use_id: c.tool_use_id, card: c.card })
   return cleaned.filter((i) => i.kind !== 'tool' || ((i.label || i.link) && !waiting.has(i.id)))
+}
+
+/**
+ * Every action with a card takes the words the organizer reads above it.
+ * Words written before a tool call are hidden here (and this model returns
+ * them as empty progress notes anyway), so from 2026-10-23 to 2026-11-30 all
+ * 31 cards organizers saw had nothing above them. A tool's input arrives word
+ * for word. Same design as the employer assistant.
+ */
+const MESSAGE_FIELD = {
+  type: 'string',
+  description:
+    'What the organizer reads right above this card, word for word: your reply to them in one or two short whole sentences (what this does and why; the answer to anything else they asked, such as skipping the card). The card itself shows the details, so leave those out. Put those words here, not as text before the call.',
+}
+function withMessage(t: Anthropic.Tool): Anthropic.Tool {
+  return { ...t, input_schema: { ...t.input_schema, properties: { ...(t.input_schema.properties ?? {}), message: MESSAGE_FIELD } } }
+}
+/** The words an approval action carries for the organizer, if any. */
+const messageOf = (input: unknown) => {
+  const m = (input as { message?: unknown } | null)?.message
+  return typeof m === 'string' ? m.trim() : ''
 }
 
 function resultBlock(id: string, r: ToolResult, extra?: Record<string, unknown>): Anthropic.Beta.BetaToolResultBlockParam {
@@ -479,7 +504,11 @@ export async function POST(request: Request) {
         // 2. The model's turn, with tools, until it finishes or waits on a card.
         const client = new Anthropic()
         const today = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
-        const tools = TOOLS.map((t, i) => (i === TOOLS.length - 1 ? { ...t, cache_control: { type: 'ephemeral' as const } } : t))
+        const tools = TOOLS.map((t) => (NEEDS_APPROVAL.has(t.name) ? withMessage(t) : t)).map((t, i) =>
+          i === TOOLS.length - 1 ? { ...t, cache_control: { type: 'ephemeral' as const } } : t,
+        )
+        // A card with no words above it goes back once for its message, then shows.
+        let askedForWords = false
         for (let step = 0; step < MAX_STEPS; step++) {
           const history = await loadMessages(admin, threadId)
           const s = client.beta.messages.stream({
@@ -526,10 +555,15 @@ export async function POST(request: Request) {
 
           const results: Record<string, Anthropic.Beta.BetaToolResultBlockParam> = {}
           const cards: PendingCard[] = []
+          const cardWords: string[] = []
           for (const u of uses) {
             const input = (u.input ?? {}) as Record<string, unknown>
             if (NEEDS_APPROVAL.has(u.name)) {
+              // The words are for the organizer; the action itself never sees them.
+              const words = messageOf(input)
+              delete input.message
               const a = await approvalCard(ctx, u.name, input)
+              if ('card' in a && words) cardWords.push(words)
               if ('card' in a) cards.push({ tool_use_id: u.id, name: u.name, input: a.input, card: await tr.card(a.card) })
               else results[u.id] = resultBlock(u.id, a.result)
               continue
@@ -539,8 +573,24 @@ export async function POST(request: Request) {
             emit({ type: 'tool_done', id: u.id, ok: !r.isError, link: await tr.link(r.link) })
             results[u.id] = resultBlock(u.id, r)
           }
+          if (cards.length && !cardWords.length && !askedForWords) {
+            askedForWords = true
+            for (const c of cards) {
+              results[c.tool_use_id] = resultBlock(c.tool_use_id, {
+                isError: true,
+                content: {
+                  _unshown: true,
+                  error:
+                    "Not shown yet: the organizer hasn't read a word from you in this reply. Call this again with your reply to them in its message field (what this does and why, and the answer to anything else they asked).",
+                },
+              })
+            }
+            await append('user', uses.map((u) => results[u.id]))
+            continue
+          }
           if (cards.length) {
             await setPending({ results, order: uses.map((u) => u.id), cards })
+            if (cardWords.length) emit({ type: 'text', delta: cardWords.join('\n\n') })
             for (const c of cards) emit({ type: 'approval', tool_use_id: c.tool_use_id, card: c.card })
             break
           }
