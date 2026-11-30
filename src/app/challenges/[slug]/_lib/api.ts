@@ -47,7 +47,7 @@ export interface ChallengeView {
   share_url: string
   /** 'monthly' for Photo and Meme of the Month (Shift 01909). */
   kind?: 'season' | 'monthly'
-  license?: 'maker_keeps' | 'cc_by'
+  license?: 'maker_keeps' | 'cc_by' | 'cc_by_nc'
   min_long_side?: number | null
   /** A monthly call's current month, 'YYYY-MM' in Boston time, and its prompt. */
   round?: string | null
@@ -61,6 +61,15 @@ export interface Shot { key: string; shot: string; tip: string; where: string; h
 export interface ScenarioGroup { group: string; items: { scenario: string; guide: string; guide_slug?: string }[] }
 
 export const isMonthly = (c: ChallengeView) => c.kind === 'monthly'
+
+/** Which monthly call this is: Photo, Meme or Art of the Month. */
+export type CallKind = 'photo' | 'meme' | 'art'
+export const callKind = (slug: string): CallKind => slug.startsWith('meme') ? 'meme' : slug.startsWith('art') ? 'art' : 'photo'
+/** Picks the value for this kind of call, keeping string keys literal for t(). */
+export const byKind = <T extends string>(kind: CallKind, o: Record<CallKind, T>): T => o[kind]
+
+/** The license monthly entries are shared under (Keith 2026-11-30: non-commercial). */
+export const LICENSE = { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' }
 
 export interface EntryView {
   id: string

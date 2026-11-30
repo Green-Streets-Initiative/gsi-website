@@ -6,17 +6,19 @@ import { useCallback, useEffect, useState } from 'react'
 import { SignHero, StreetHeading, StreetSection, StepSign, H3 } from './street'
 import { PRIMARY } from './EmailGate'
 import ShareButton from './ShareButton'
+import Faq from './Faq'
 import {
-  fetchChallenge, longDay, monthLabel, readPerson, withPreview, writePerson,
-  type ChallengeResponse, type ChallengeView, type EntryView, type Person,
+  byKind, callKind, fetchChallenge, longDay, monthLabel, readPerson, withPreview, writePerson,
+  type CallKind, type ChallengeResponse, type ChallengeView, type EntryView, type Person,
 } from '../_lib/api'
 import { callCategory } from '../enter/ImageEnterFlow'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
- * Meme of the Month and Photo of the Month (Shift 01909): open all year, one
- * staff pick a month for a $50 gift card, every entry shared under CC BY 4.0.
+ * Photo, Art and Meme of the Month (Shift 01909): open all year, one staff
+ * pick a month for a $50 gift card, every entry shared under CC BY-NC 4.0
+ * (free to use with credit, not to make money: Keith 2026-11-30).
  * The page leads with the pictures: the latest pick (or an example of the
  * kind of picture we mean), this month's prompt, then what to send, with a
  * real example photo for each shot on the list.
@@ -86,11 +88,47 @@ const MEME_EXAMPLES = [
   },
 ]
 
+/**
+ * Real art of the kind we mean, all public domain on Wikimedia Commons: Boston
+ * painters of the 1880s and 90s, and the kids' tile mural at Davis station.
+ */
+const ART_EXAMPLES = [
+  {
+    src: '/challenges/art/boston-common-twilight.jpg', w: 1200, h: 832,
+    alt: 'Boston Common at Twilight, an oil painting by Childe Hassam: people walking along the Common on a winter evening, with streetcars on Tremont Street',
+    label: 'Oil paint: Boston Common at Twilight, Childe Hassam, 1885–86',
+    credit: 'Boston Common at Twilight: Childe Hassam / Museum of Fine Arts, Boston, via Wikimedia Commons, public domain',
+    url: 'https://commons.wikimedia.org/wiki/File:Childe_Hassam,_%27Boston_Common_at_Twilight%27,_1885%E2%80%9386.jpg',
+  },
+  {
+    src: '/challenges/art/rainy-day-boston.jpg', w: 1000, h: 816,
+    alt: 'A pen drawing by Childe Hassam of people with umbrellas walking a wet Boston street',
+    label: 'Pen and ink: Rainy Day, Boston, Childe Hassam, 1886',
+    credit: 'Rainy Day, Boston: Childe Hassam / National Gallery of Art, via Wikimedia Commons, public domain',
+    url: 'https://commons.wikimedia.org/wiki/File:Childe_Hassam,_Rainy_Day,_Boston,_1886,_NGA_180939.jpg',
+  },
+  {
+    src: '/challenges/art/huntington-streetcar.jpg', w: 957, h: 1200,
+    alt: 'A watercolor sketch by Maurice Prendergast of a woman in a pink dress and red hat at the Huntington Avenue streetcar',
+    label: 'Watercolor: The Huntington Avenue Streetcar, Maurice Prendergast, 1890s',
+    credit: 'The Huntington Avenue Streetcar: Maurice Prendergast / The Met, via Wikimedia Commons, public domain',
+    url: 'https://commons.wikimedia.org/wiki/File:Large_Boston_Public_Garden_Sketchbook-_The_Huntington_Avenue_Streetcar_MET_DT737.jpg',
+  },
+  {
+    src: '/challenges/art/davis-tile-mural.jpg', w: 1000, h: 750,
+    alt: 'Kids’ drawings fired into tiles, set into the brick wall of Davis station in Somerville',
+    label: 'Tiles: kids’ drawings on the wall of Davis station, Somerville',
+    credit: 'Davis station tile mural: Wikimedia Commons, public domain',
+    url: 'https://commons.wikimedia.org/wiki/File:Children%27s_Tile_Mural_at_Davis_station,_October_2006.jpg',
+  },
+]
+
 export default function MonthlyPage({ initial, preview, locale = 'en' }: { initial: ChallengeResponse; preview: string; locale?: SiteLocale }) {
   const t = translator(callStrings, locale)
   const [data, setData] = useState<ChallengeResponse>(initial)
   const c = data.challenge
-  const meme = c.slug.startsWith('meme')
+  const kind = callKind(c.slug)
+  const meme = kind === 'meme'
   const link = (path: string) => withLang(withPreview(path, preview), locale)
   const enterHref = link(`/challenges/${c.slug}/enter`)
   const month = c.round ? monthLabel(c.round, locale) : ''
@@ -102,8 +140,9 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
   const showGallery = c.phase !== 'soon' || data.count > 0
   const jumps = [
     { href: '#how', label: t('how.title') },
-    { href: '#send', label: t(meme ? 'jump.what_meme' : 'jump.what_photo') },
+    { href: '#send', label: t(byKind(kind, { photo: 'jump.what_photo', meme: 'jump.what_meme', art: 'jump.what_art' })) },
     ...(showGallery ? [{ href: '#entries', label: t('jump.entries', { month: month || '' }) }] : []),
+    { href: '#faq', label: t('faq.title') },
   ]
 
   const reload = useCallback(async (p: Person | null) => {
@@ -122,7 +161,7 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
   const tone = (): 'white' | 'cream' => (n++ % 2 === 0 ? 'white' : 'cream')
 
   const cta = c.phase === 'open'
-    ? <Link href={enterHref} className={PRIMARY}>{t(meme ? 'cta.meme' : 'cta.photo')}</Link>
+    ? <Link href={enterHref} className={PRIMARY}>{t(byKind(kind, { photo: 'cta.photo', meme: 'cta.meme', art: 'cta.art' }))}</Link>
     : null
 
   return (
@@ -149,15 +188,19 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
         }
         aside={lead
           ? <LeadImage entry={lead} c={c} href={link(`/challenges/${c.slug}/e/${lead.id}`)} locale={locale} />
-          : meme ? <MemeExample label={t('example.meme')} /> : <PhotoExample label={t('example.photo')} />}
+          : meme ? <MemeExample label={t('example.meme')} /> : kind === 'art' ? <ArtExample /> : <PhotoExample label={t('example.photo')} />}
       />
 
       {/* How it works first: a visitor needs to know what this is before what to send (Keith 2026-11-30). */}
       <StreetSection tone={tone()} id="how">
-        <StreetHeading title={t('how.title')} />
+        {/* Who we are and what happens to the work, in the first lines (Keith 2026-11-30). */}
+        <StreetHeading title={t('how.title')} lede={t('how.lede')} />
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { t: t(meme ? 'how.make_meme' : 'how.take_photo'), d: t(meme ? 'how.make_meme_d' : 'how.take_photo_d') },
+            {
+              t: t(byKind(kind, { photo: 'how.take_photo', meme: 'how.make_meme', art: 'how.make_art' })),
+              d: t(byKind(kind, { photo: 'how.take_photo_d', meme: 'how.make_meme_d', art: 'how.make_art_d' })),
+            },
             { t: t('how.send'), d: t('how.send_d') },
             { t: t('how.pick'), d: t('how.pick_d') },
             { t: t('how.share'), d: t('how.share_d') },
@@ -203,9 +246,9 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
       <StreetSection tone={tone()} id="send">
         {/* This month's request is the heading, written as a full sentence ("This December, show us ..."). */}
         <h2 className="max-w-[900px] font-headline text-[clamp(1.625rem,3.4vw,2.375rem)] font-extrabold leading-[1.15] text-navy">
-          {c.prompt ?? t(meme ? 'ask.default_meme' : 'ask.default_photo')}
+          {c.prompt ?? t(byKind(kind, { photo: 'ask.default_photo', meme: 'ask.default_meme', art: 'ask.default_art' }))}
         </h2>
-        <p className="mt-3 max-w-[680px] text-[1.0625rem] leading-relaxed text-navy">{t(meme ? 'ask.any_meme' : 'ask.any_photo')}</p>
+        <p className="mt-3 max-w-[680px] text-[1.0625rem] leading-relaxed text-navy">{t(byKind(kind, { photo: 'ask.any_photo', meme: 'ask.any_meme', art: 'ask.any_art' }))}</p>
         {meme && (
           <>
             {/* The first example is the hero's picture until real memes arrive: four examples sit in one row, three in one row. */}
@@ -220,8 +263,23 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
             <p className="mt-3 text-[15px] text-ink-soft">{t('send.examples')}</p>
           </>
         )}
-        {!meme && (c.shot_list?.length ?? 0) > 0 && <ShotList c={c} />}
-        {!meme && (c.scenarios?.length ?? 0) > 0 && <Scenarios c={c} locale={locale} link={link} />}
+        {kind === 'art' && (
+          <>
+            {/* The first example is the hero's picture until real art arrives. */}
+            <ul className={`mt-8 grid items-start gap-6 sm:grid-cols-2 ${lead ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+              {(lead ? ART_EXAMPLES : ART_EXAMPLES.slice(1)).map((a) => (
+                <li key={a.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.src} alt={a.alt} width={a.w} height={a.h} loading="lazy" className="aspect-[4/3] w-full rounded-[12px] bg-white object-contain p-2" />
+                  <p className="mt-2 text-[15px] leading-snug text-navy">{a.label}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-[680px] text-[15px] text-ink-soft">{t('send.examples_art')}</p>
+          </>
+        )}
+        {kind === 'photo' && (c.shot_list?.length ?? 0) > 0 && <ShotList c={c} />}
+        {kind === 'photo' && (c.scenarios?.length ?? 0) > 0 && <Scenarios c={c} locale={locale} link={link} />}
         <Before lines={c.brief} title={t('send.before')} />
         {cta && <div className="mt-8">{cta}</div>}
       </StreetSection>
@@ -230,7 +288,7 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
       <StreetSection tone={tone()} id="entries">
         <StreetHeading
           title={t('gallery.title', { month: month || monthLabel(new Date().toISOString().slice(0, 7), locale) })}
-          lede={data.count === 0 && c.phase === 'open' ? t(meme ? 'gallery.first_meme' : 'gallery.first_photo') : undefined}
+          lede={data.count === 0 && c.phase === 'open' ? t(byKind(kind, { photo: 'gallery.first_photo', meme: 'gallery.first_meme', art: 'gallery.first_art' })) : undefined}
           aside={data.count > 0 ? <span className="text-[16px] font-bold text-navy">{t(data.count === 1 ? 'gallery.one' : 'gallery.other', { n: data.count })}</span> : undefined}
         />
         {data.count === 0 && cta}
@@ -266,6 +324,16 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
         </StreetSection>
       )}
 
+      <Faq tone={tone()} title={t('faq.title')} items={[
+        { q: t('faq.who_q'), a: t('faq.who_a') },
+        { q: t('faq.use_q'), a: t('faq.use_a') },
+        { q: t('faq.sell_q'), a: t('faq.sell_a') },
+        { q: t('faq.who_can_q'), a: t('faq.who_can_a', { n: c.max_entries_per_person }) },
+        { q: t('faq.pick_q'), a: t('faq.pick_a') },
+        { q: t('faq.remove_q'), a: t('faq.remove_a') },
+        { q: t('faq.ai_q'), a: t('faq.ai_a') },
+      ]} />
+
       <StreetSection closing tone={tone()}>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[16px]">
           {cta}
@@ -274,9 +342,9 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
           <Link href={link(`/challenges/${c.slug}/rules`)} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.rules')}</Link>
           <a href="mailto:info@gogreenstreets.org" className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.questions')}</a>
         </div>
-        <p className="mt-6 max-w-[640px] text-[15px] leading-relaxed text-ink-soft">{t('closing.fine')}</p>
-        <p className="mt-4 max-w-[760px] text-[13px] leading-relaxed text-ink-soft">
-          {(meme ? MEME_EXAMPLES : Object.values(EXAMPLES)).map((p, i) => (
+        {/* How the pick is made is in the FAQ above, so the foot carries only the picture credits. */}
+        <p className="mt-6 max-w-[760px] text-[13px] leading-relaxed text-ink-soft">
+          {exampleCredits(kind).map((p, i) => (
             <span key={p.src}>{i > 0 && ' · '}<a href={p.url} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{p.credit}</a></span>
           ))}
         </p>
@@ -293,7 +361,7 @@ function LeadImage({ entry, c, href, locale }: { entry: EntryView; c: ChallengeV
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={entry.image_url ?? ''} alt={entry.says} width={entry.image_width ?? undefined} height={entry.image_height ?? undefined}
-          className={`w-full rounded-[20px] bg-white shadow-[0_8px_24px_rgba(25,26,46,0.12)] ${c.slug.startsWith('meme') ? 'h-auto' : 'aspect-[4/3] object-cover'}`} />
+          className={`w-full rounded-[20px] bg-white shadow-[0_8px_24px_rgba(25,26,46,0.12)] ${callKind(c.slug) === 'photo' ? 'aspect-[4/3] object-cover' : 'h-auto'}`} />
       </div>
       {/* Labels sit under the picture: a chip on top would cover a meme's caption. */}
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-navy">
@@ -321,6 +389,23 @@ function PhotoExample({ label }: { label: string }) {
         <span className="mr-2 rounded-full bg-white px-3 py-1 text-[14px] font-bold text-navy">{label}</span>
         {p.alt}
       </figcaption>
+    </figure>
+  )
+}
+
+/** The pictures credited at the foot of the page, for this kind of call. */
+function exampleCredits(kind: CallKind): { src: string; credit: string; url: string }[] {
+  return kind === 'meme' ? MEME_EXAMPLES : kind === 'art' ? ART_EXAMPLES : Object.values(EXAMPLES)
+}
+
+/** Before the first entry: a real painting of people walking in Boston, with what it is under it. */
+function ArtExample() {
+  const a = ART_EXAMPLES[0]
+  return (
+    <figure>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={a.src} alt={a.alt} width={a.w} height={a.h} className="h-auto w-full rounded-[20px] shadow-[0_8px_24px_rgba(25,26,46,0.12)]" />
+      <figcaption className="mt-3 text-[15px] text-navy">{a.label}</figcaption>
     </figure>
   )
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { fullDay, type ChallengeView } from '../_lib/api'
+import { callKind, fullDay, type ChallengeView } from '../_lib/api'
 import { siteTime, translator, type SiteLocale } from '@/lib/site-i18n'
 import { creativeRulesStrings, rich } from '@/lib/site-strings/challenges'
 import { callRulesStrings } from '@/lib/site-strings/creative-calls'
@@ -7,14 +7,16 @@ import { callRulesStrings } from '@/lib/site-strings/creative-calls'
 const ET = 'America/New_York'
 
 /**
- * Official rules for a monthly call (Meme of the Month, Photo of the Month):
+ * Official rules for a monthly call (Photo, Art and Meme of the Month):
  * the contest rules' eligibility, privacy and liability, with what differs
- * for an open call: a staff pick each month, the CC BY 4.0 license, photo
+ * for an open call: a staff pick each month, the CC BY-NC 4.0 license plus
+ * GSI's own license, photo, art
  * and people requirements, and three picks per person a year.
  */
 export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: SiteLocale }) {
   const t = translator(callRulesStrings, locale)
-  const meme = c.slug.startsWith('meme')
+  const kind = callKind(c.slug)
+  const px = (c.min_long_side ?? 2000).toLocaleString('en-US')
   const at = (iso: string) => locale === 'en'
     ? `${new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: ET })} Eastern Time on ${fullDay(iso)}`
     : translator(creativeRulesStrings, locale)('at', { time: siteTime(locale, iso, { hour: 'numeric', minute: '2-digit', timeZone: ET }), date: fullDay(iso, locale) })
@@ -28,10 +30,10 @@ export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: 
       <S n={3} title={t('s3.title')}><P>{t('s3.p1', { open: at(c.opens_at), close: at(end) })}</P></S>
       <S n={4} title={t('s4.title')}>
         <Ul items={[
-          t('s4.make', { what: t(meme ? 'what.meme' : 'what.photo') }),
+          t('s4.make', { what: t(kind === 'meme' ? 'what.meme' : kind === 'art' ? 'what.art' : 'what.photo') }),
           t('s4.limit', { n: c.max_entries_per_person }),
           t('s4.made'),
-          ...(meme ? [t('s4.template')] : [t('s4.photo', { px: (c.min_long_side ?? 2000).toLocaleString('en-US') })]),
+          kind === 'meme' ? t('s4.template') : t(kind === 'art' ? 's4.art' : 's4.photo', { px }),
           t('s4.people'),
           t('s4.positive'),
         ]} />
@@ -39,8 +41,9 @@ export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: 
       </S>
       <S n={5} title={t('s5.title')}>
         <P>{t('s5.p1')}</P>
+        <P>{t('s5.gsi')}</P>
         <P>{t('s5.p2')}</P>
-        {!meme && <P>{t('s5.p3')}</P>}
+        <P>{t('s5.p3')}</P>
       </S>
       <S n={6} title={t('s6.title')}>
         <P>{t('s6.p1')}</P>

@@ -1,4 +1,4 @@
-import { ArrowRight, Camera, FilmSlate, Smiley } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, Camera, FilmSlate, PaintBrush, Smiley } from '@phosphor-icons/react/dist/ssr'
 import TrackedLink from '@/components/TrackedLink'
 import { longDateET } from '@/lib/campaigns/format'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
@@ -13,7 +13,7 @@ import { callStrings } from '@/lib/site-strings/creative-calls'
  * creative_challenges switch is off, so the row shows only once the
  * challenge is public. Drawn like ChallengeRow, so it sits in Happening now.
  *
- * The monthly calls (Meme of the Month, Photo of the Month, Shift 01909)
+ * The monthly calls (Photo, Art and Meme of the Month, Shift 01909)
  * come in the same answer as `calls` and get a row each, under the contest
  * or on their own once it has ended.
  */
@@ -77,8 +77,8 @@ export default function CreativeChallengeRow({ c, locale = 'en' }: { c: LiveCrea
 
 function CallRow({ c, locale }: { c: LiveCall; locale: SiteLocale }) {
   const t = translator(callStrings, locale)
-  const meme = c.slug.startsWith('meme')
-  const Icon = meme ? Smiley : Camera
+  const kind = c.slug.startsWith('meme') ? 'meme' : c.slug.startsWith('art') ? 'art' : 'photo'
+  const Icon = kind === 'meme' ? Smiley : kind === 'art' ? PaintBrush : Camera
   return (
     <li className="border-b border-navy/15">
       <TrackedLink
@@ -95,7 +95,7 @@ function CallRow({ c, locale }: { c: LiveCall; locale: SiteLocale }) {
           {c.tagline && <span className="block text-[15px] leading-relaxed text-ink-soft">{c.tagline}</span>}
           {/* The prompt is a full sentence ("This December, show us ..."); the tagline already names the prize. */}
           {c.prompt && <span className="mt-3 block text-[15px] font-semibold leading-relaxed text-navy">{c.prompt}</span>}
-          <span className="mt-3 block text-[15px] font-semibold text-forest">{t(meme ? 'cta.meme' : 'cta.photo')}</span>
+          <span className="mt-3 block text-[15px] font-semibold text-forest">{t(kind === 'meme' ? 'cta.meme' : kind === 'art' ? 'cta.art' : 'cta.photo')}</span>
         </span>
         <ArrowRight
           size={20}

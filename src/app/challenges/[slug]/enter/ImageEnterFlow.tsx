@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
-  ApiError, categoryLabel, errorText, joinNewsletter, longDay, monthLabel, post, readPerson, withPreview, writePerson,
-  type ChallengeView, type EntryView, type Person,
+  ApiError, byKind, callKind, categoryLabel, errorText, LICENSE, joinNewsletter, longDay, monthLabel, post, readPerson, withPreview, writePerson,
+  type CallKind, type ChallengeView, type EntryView, type Person,
 } from '../_lib/api'
 import EmailGate, { INPUT, LABEL, PRIMARY } from '../_components/EmailGate'
 import ShareButton from '../_components/ShareButton'
@@ -16,14 +16,14 @@ import { rich } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
- * Sending a photo or meme to a monthly call: confirm an email (first time
+ * Sending a photo, meme or artwork to a monthly call: confirm an email (first time
  * only), choose the image, four short fields and four boxes. The browser
  * reads the image's size and makes the gallery copy; the original goes
  * straight to storage.
  */
 export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: ChallengeView; preview: string; locale?: SiteLocale }) {
   const t = translator(callStrings, locale)
-  const meme = c.slug.startsWith('meme')
+  const kind = callKind(c.slug)
   const [person, setPerson] = useState<Person | null>(null)
   const [ready, setReady] = useState(false)
   const [done, setDone] = useState<{ entry: EntryView; share_url: string } | null>(null)
@@ -35,13 +35,13 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
 
   const link = (path: string) => withLang(withPreview(path, preview), locale)
   const back = link(`/challenges/${c.slug}`)
-  const title = t(meme ? 'enter.title_meme' : 'enter.title_photo')
+  const title = t(byKind(kind, { photo: 'enter.title_photo', meme: 'enter.title_meme', art: 'enter.title_art' }))
   // This month's ask, above the email step and the form, so nobody has to go back to the contest page to remember it.
   const ask = (
     <div className="mb-6 rounded-[16px] bg-forest px-5 py-4 text-white">
-      <p className="text-[17px] font-bold leading-snug">{c.prompt ?? t(meme ? 'ask.default_meme' : 'ask.default_photo')}</p>
+      <p className="text-[17px] font-bold leading-snug">{c.prompt ?? t(byKind(kind, { photo: 'ask.default_photo', meme: 'ask.default_meme', art: 'ask.default_art' }))}</p>
       <Link href={withLang(withPreview(`/challenges/${c.slug}#send`, preview), locale)} className="mt-1 inline-flex min-h-[44px] items-center font-bold text-white underline underline-offset-4">
-        {t(meme ? 'enter.see_meme' : 'enter.see_photo')}
+        {t(byKind(kind, { photo: 'enter.see_photo', meme: 'enter.see_meme', art: 'enter.see_art' }))}
       </Link>
     </div>
   )
@@ -57,7 +57,7 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
 
   if (done) {
     return (
-      <Panel title={t(meme ? 'done.title_meme' : 'done.title_photo')}>
+      <Panel title={t(byKind(kind, { photo: 'done.title_photo', meme: 'done.title_meme', art: 'done.title_art' }))}>
         {done.entry.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={done.entry.image_url} alt={done.entry.says} className="mb-5 max-h-[360px] w-auto rounded-[16px] bg-white" />
@@ -102,7 +102,7 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
   return (
     <Panel title={title}>
       {ask}
-      <ImageForm c={c} meme={meme} preview={preview} person={person} onDone={setDone} locale={locale}
+      <ImageForm c={c} kind={kind} preview={preview} person={person} onDone={setDone} locale={locale}
         onSignOut={() => { writePerson(null); setPerson(null) }} />
     </Panel>
   )
@@ -128,9 +128,9 @@ function callError(err: unknown, locale: SiteLocale, c: ChallengeView, fallback:
   }
 }
 
-function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
+function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   c: ChallengeView
-  meme: boolean
+  kind: CallKind
   preview: string
   person: Person
   onDone: (d: { entry: EntryView; share_url: string }) => void
@@ -231,7 +231,7 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
       </p>
 
       <fieldset>
-        <legend className={LABEL}>{t(meme ? 'form.image_meme' : 'form.image_photo')}</legend>
+        <legend className={LABEL}>{t(byKind(kind, { photo: 'form.image_photo', meme: 'form.image_meme', art: 'form.image_art' }))}</legend>
         <div className="mt-2">
           {read && file ? (
             <div className="rounded-[16px] bg-white p-3">
@@ -249,9 +249,9 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
             </div>
           ) : (
             <label className="flex min-h-[160px] cursor-pointer flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-navy/[0.24] bg-white px-4 py-6 text-center hover:border-navy/50">
-              <span className="text-[17px] font-bold text-navy">{reading ? t('form.reading') : t(meme ? 'form.choose_meme' : 'form.choose_photo')}</span>
+              <span className="text-[17px] font-bold text-navy">{reading ? t('form.reading') : t(byKind(kind, { photo: 'form.choose_photo', meme: 'form.choose_meme', art: 'form.choose_art' }))}</span>
               <span className="mt-1 text-[14px] text-ink-soft">
-                {meme ? t('form.hint_meme', { mb: IMAGE_MAX_MB }) : t('form.hint_photo', { mb: IMAGE_MAX_MB, px: (minPx ?? 2000).toLocaleString() })}
+                {kind === 'meme' ? t('form.hint_meme', { mb: IMAGE_MAX_MB }) : t(kind === 'art' ? 'form.hint_art' : 'form.hint_photo', { mb: IMAGE_MAX_MB, px: (minPx ?? 2000).toLocaleString() })}
               </span>
               <input id="cc-image" type="file" accept={IMAGE_ACCEPT} className="sr-only" disabled={reading} onChange={(e) => void pick(e.target.files?.[0] ?? null)} />
             </label>
@@ -261,8 +261,8 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
       </fieldset>
 
       <fieldset>
-        <legend className={LABEL}>{t(meme ? 'form.about_meme' : 'form.about_photo')}</legend>
-        {!meme && <p className="mt-1 text-[15px] text-ink-soft">{t('form.about_photo_hint')}</p>}
+        <legend className={LABEL}>{t(kind === 'photo' ? 'form.about_photo' : 'form.about_meme')}</legend>
+        {kind === 'photo' && <p className="mt-1 text-[15px] text-ink-soft">{t('form.about_photo_hint')}</p>}
         <div className="mt-2 flex flex-wrap gap-2">
           {c.categories.map((k) => (
             <label key={k.key} className={`inline-flex min-h-[46px] cursor-pointer items-center rounded-full border-2 px-5 text-[16px] font-bold ${category === k.key ? 'border-forest bg-forest text-white' : 'border-navy/[0.16] bg-white text-navy hover:border-navy/40'}`}>
@@ -276,13 +276,13 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
       <label className="block">
         <span className={LABEL}>{t('form.title')}</span>
         <input required value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80}
-          placeholder={t(meme ? 'form.title_ph_meme' : 'form.title_ph_photo')} className={INPUT} />
+          placeholder={t(byKind(kind, { photo: 'form.title_ph_photo', meme: 'form.title_ph_meme', art: 'form.title_ph_art' }))} className={INPUT} />
       </label>
 
       <label className="block">
-        <span className={LABEL}>{t(meme ? 'form.says_meme' : 'form.says_photo')}</span>
+        <span className={LABEL}>{t(kind === 'photo' ? 'form.says_photo' : 'form.says_meme')}</span>
         <input required value={says} onChange={(e) => setSays(e.target.value)} maxLength={200}
-          placeholder={t(meme ? 'form.says_ph_meme' : 'form.says_ph_photo')} className={INPUT} />
+          placeholder={t(byKind(kind, { photo: 'form.says_ph_photo', meme: 'form.says_ph_meme', art: 'form.says_ph_art' }))} className={INPUT} />
       </label>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -305,7 +305,7 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
         <Check checked={license} onChange={setLicense}>
           {rich(t('confirm.license'), {
             link: (
-              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">
+              <a href={LICENSE.url} target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">
                 {t('confirm.license_link')}
               </a>
             ),
@@ -327,7 +327,7 @@ function ImageForm({ c, meme, preview, person, onDone, onSignOut, locale }: {
 
       {error && <p role="alert" className="text-[15px] font-semibold text-ep-danger">{error}</p>}
       <button type="submit" disabled={busy || !allTicked} className={PRIMARY}>
-        {progress != null ? t('form.uploading', { pct: Math.round(progress * 100) }) : busy ? t('form.checking') : t(meme ? 'form.submit_meme' : 'form.submit_photo')}
+        {progress != null ? t('form.uploading', { pct: Math.round(progress * 100) }) : busy ? t('form.checking') : t(byKind(kind, { photo: 'form.submit_photo', meme: 'form.submit_meme', art: 'form.submit_art' }))}
       </button>
     </form>
   )

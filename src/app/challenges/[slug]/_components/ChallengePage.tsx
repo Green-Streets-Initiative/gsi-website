@@ -11,6 +11,7 @@ import { EntryCard, PlayerDialog } from './Video'
 import EmailGate, { PRIMARY } from './EmailGate'
 import ShareButton from './ShareButton'
 import Storyboard from './Storyboard'
+import Faq from './Faq'
 import { track } from '../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
@@ -106,7 +107,8 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
   const early = c.phase === 'soon' || c.phase === 'open'
   const how = (
     <StreetSection id="how" tone={early ? 'white' : 'cream'}>
-      <StreetHeading title={t('how.title')} />
+      {/* Who we are and what we do with the ads, in the first lines (Keith 2026-11-30). */}
+      <StreetHeading title={t('how.title')} lede={t('how.lede')} />
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { t: t('how.make'), d: t('how.make_d', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60, date: lastDay(c.entries_close_at) }) },
@@ -278,7 +280,16 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
       </StreetSection>
       )}
 
-      <StreetSection closing tone={showEntries ? 'cream' : 'white'}>
+      <Faq tone={showEntries ? 'cream' : 'white'} title={t('faq.title')} items={[
+        { q: t('faq.who_q'), a: t('faq.who_a') },
+        { q: t('faq.rights_q'), a: t('faq.rights_a') },
+        { q: t('faq.enter_q'), a: t('faq.enter_a') },
+        { q: t('faq.gear_q'), a: t('faq.gear_a') },
+        { q: t('faq.music_q'), a: t('faq.music_a') },
+        { q: t('faq.win_q'), a: t('faq.win_a', { n: c.finalist_count, total: c.total_prizes }) },
+      ]} />
+
+      <StreetSection closing tone={showEntries ? 'white' : 'cream'}>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[16px]">
           {c.phase === 'open' && <Link href={enterHref} className={PRIMARY}>{t('cta.enter')}</Link>}
           <ShareButton url={c.share_url} title={c.title} locale={locale} />

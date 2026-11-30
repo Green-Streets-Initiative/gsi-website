@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { fetchEntry, monthLabel, readPerson, withPreview, type EntryResponse } from '../../_lib/api'
+import { byKind, callKind, fetchEntry, LICENSE, monthLabel, readPerson, withPreview, type EntryResponse } from '../../_lib/api'
 import { PRIMARY } from '../../_components/EmailGate'
 import ShareButton from '../../_components/ShareButton'
 import { callCategory } from '../../enter/ImageEnterFlow'
@@ -11,8 +11,8 @@ import { rich } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
- * One photo or meme's page: the image first, who made it, the credit line to
- * copy (anyone may use it under CC BY 4.0), then the one next step: make
+ * One photo, meme or artwork's page: the image first, who made it, the credit line to
+ * copy (anyone may use it under CC BY-NC 4.0), then the one next step: make
  * your own.
  */
 export default function ImageEntry({ initial, preview, locale = 'en' }: { initial: EntryResponse; preview: string; locale?: SiteLocale }) {
@@ -20,7 +20,7 @@ export default function ImageEntry({ initial, preview, locale = 'en' }: { initia
   const [data, setData] = useState(initial)
   const [copied, setCopied] = useState(false)
   const { challenge: c, entry: e } = data
-  const meme = c.slug.startsWith('meme')
+  const kind = callKind(c.slug)
   const link = (path: string) => withLang(withPreview(path, preview), locale)
 
   useEffect(() => {
@@ -74,18 +74,18 @@ export default function ImageEntry({ initial, preview, locale = 'en' }: { initia
           </div>
           <p className="mt-2 text-[15px] text-ink-soft">
             {rich(t('entry.license'), {
-              link: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">CC BY 4.0</a>,
+              link: <a href={LICENSE.url} target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">{LICENSE.name}</a>,
             })}
           </p>
         </div>
       )}
 
       <div className="mt-8 rounded-[20px] bg-white p-5 sm:p-6">
-        <p className="font-headline text-[1.375rem] font-extrabold text-navy">{t(meme ? 'entry.make' : 'entry.make_photo')}</p>
+        <p className="font-headline text-[1.375rem] font-extrabold text-navy">{t(kind === 'photo' ? 'entry.make_photo' : 'entry.make')}</p>
         <p className="mt-1 text-[16px] text-ink-soft">{t('entry.make_d', { title: c.title })}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           {c.phase === 'open' && (
-            <Link href={link(`/challenges/${c.slug}/enter`)} className={PRIMARY}>{t(meme ? 'cta.meme' : 'cta.photo')}</Link>
+            <Link href={link(`/challenges/${c.slug}/enter`)} className={PRIMARY}>{t(byKind(kind, { photo: 'cta.photo', meme: 'cta.meme', art: 'cta.art' }))}</Link>
           )}
           <Link href={link(`/challenges/${c.slug}#entries`)} className="inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline">
             {t('entry.see_all')}

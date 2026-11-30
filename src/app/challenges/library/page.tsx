@@ -4,15 +4,16 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
-import { fetchLibrary, withPreview } from '../[slug]/_lib/api'
+import { fetchLibrary, LICENSE, withPreview } from '../[slug]/_lib/api'
 import { SignHero, StreetSection } from '../[slug]/_components/street'
 import { translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
- * The open library: every photo and meme sent to Photo and Meme of the
- * Month that passed the automatic check, shared under CC BY 4.0, each with
+ * The open library: every photo, meme and artwork sent to the monthly calls
+ * that passed the automatic check, shared under CC BY-NC 4.0 (free to use
+ * with credit, not to make money: Keith 2026-11-30), each with
  * its credit line and the original to download. Any town, group or paper can
  * use them. Not-found to the public while the creative_challenges switch is
  * off (a call's preview key opens it).
@@ -105,7 +106,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
           <h2 className="font-headline text-[1.375rem] font-extrabold text-navy">{t('lib.how')}</h2>
           <p className="mt-2 max-w-[640px] text-[16px] leading-relaxed text-navy">
             {t('lib.how_d')}{' '}
-            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">CC BY 4.0</a>
+            <a href={LICENSE.url} target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">{LICENSE.name}</a>
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6">
             {data.calls.map((x) => (

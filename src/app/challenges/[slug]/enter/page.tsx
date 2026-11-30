@@ -5,7 +5,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import EnterFlow from './EnterFlow'
 import ImageEnterFlow from './ImageEnterFlow'
-import { fetchChallenge, isMonthly, withPreview } from '../_lib/api'
+import { byKind, callKind, fetchChallenge, isMonthly, withPreview } from '../_lib/api'
 import HtmlLang from '@/components/HtmlLang'
 import { translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
@@ -20,7 +20,12 @@ type Search = Promise<{ preview?: string | string[]; lang?: string | string[] }>
 export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
   const locale = await siteLocale((await searchParams).lang)
   // Photo and Meme of the Month say "Send it in"; the contests say "Enter".
-  if (/-of-the-month$/.test((await params).slug)) return { title: translator(callStrings, locale)('meta.send'), robots: { index: false, follow: true } }
+  const slug = (await params).slug
+  if (/-of-the-month$/.test(slug)) {
+    const t = translator(callStrings, locale)
+    const kind = callKind(slug)
+    return { title: `${t(byKind(kind, { photo: 'enter.title_photo', meme: 'enter.title_meme', art: 'enter.title_art' }))} | Green Streets Initiative`, robots: { index: false, follow: true } }
+  }
   return { title: translator(creativeStrings, locale)('meta.enter'), robots: { index: false, follow: true } }
 }
 
