@@ -96,7 +96,11 @@ export default function FreeLessonForm({
   // Kept for the tab, so a language switch or a second look at the page keeps it.
   useEffect(() => {
     try {
-      const raw = new URLSearchParams(window.location.search).get('utm_source') || sessionStorage.getItem('gsi_lesson_src') || ''
+      const params = new URLSearchParams(window.location.search)
+      // A ZIP from the link (the getting-around kit's card): looked up at once, so they see who teaches there.
+      const zip = params.get('zip')
+      if (zip && /^\d{5}$/.test(zip)) setPlace(zip)
+      const raw = params.get('utm_source') || sessionStorage.getItem('gsi_lesson_src') || ''
       const clean = raw.toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 30)
       if (clean) {
         setSource(clean)
