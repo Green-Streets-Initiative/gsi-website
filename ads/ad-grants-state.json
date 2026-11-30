@@ -277,58 +277,6 @@
   ],
   "pulse_log": [
     {
-      "date": "2026-10-08",
-      "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-8",
-      "mtd": {
-        "window": "2026-10-01..2026-10-08",
-        "impressions": 441,
-        "clicks": 31,
-        "ctr_pct": 7.03,
-        "cost": 203.73,
-        "conversions": 0
-      },
-      "by_campaign": {
-        "How-to Guides": {
-          "impressions": 357,
-          "clicks": 30
-        },
-        "GSI — Brand": {
-          "impressions": 4,
-          "clicks": 1
-        },
-        "Town Walking & Biking": {
-          "impressions": 48,
-          "clicks": 0
-        },
-        "New Routes — Movers": {
-          "impressions": 27,
-          "clicks": 0
-        },
-        "Shift App — Massachusetts": {
-          "impressions": 4,
-          "clicks": 0
-        },
-        "Shift Your Semester — Students": {
-          "impressions": 1,
-          "clicks": 0
-        }
-      },
-      "campaign_status": "status column did not render text; all 6 serving (impressions this month); no Paused/Removed/Not eligible text on the page",
-      "banners": [
-        "Set up conversion tracking",
-        "Add Dynamic Image Assets"
-      ],
-      "ads": {
-        "total": 36,
-        "disapproved_seen": 0,
-        "strength": "17 Average, 13+ Pending, 1 Excellent, 1 Poor (Walking School Bus Ideas, already known)",
-        "note": "Paying for the MBTA RSA 283 impr / 23 clicks (8.1%), still Pending re-rating"
-      },
-      "search_terms": "93 named terms read; all transit how-to lookups in How-to Guides plus a few New Routes map/bike-share terms at 2 impr (bike trail map, blue bike) and 'boston bike paths' 4/0 in Town. None off-target at 3+ impr; 'mapa metro boston pdf' 3/0 is transit-related and Paying for the T changed 10-05 (<14 days), so no negatives proposed",
-      "alerts": [],
-      "emailed": false
-    },
-    {
       "date": "2026-10-09",
       "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-9",
       "mtd": {
@@ -1755,6 +1703,82 @@
       "alerts": [
         "account not reachable: walkrideday@gmail.com signed out of Chrome (pulse day 2 in a row)"
       ],
+      "emailed": false
+    },
+    {
+      "date": "2026-11-30",
+      "source": "scheduled quick check (ad-grants-pulse), ~10:05 ET, live account via authuser=walkrideday%40gmail.com (resolved to 5; signed in again). This month = Nov 1-30.",
+      "mtd": {
+        "window": "2026-11-01..2026-11-30",
+        "impressions": 10062,
+        "clicks": 797,
+        "ctr_pct": 7.92,
+        "cost": 3752.83,
+        "conversions": 84
+      },
+      "by_campaign": {
+        "How-to Guides": {
+          "impressions": 6744,
+          "clicks": 518,
+          "ctr_pct": 7.68,
+          "conversions": 76
+        },
+        "Venue Parking": {
+          "impressions": 1884,
+          "clicks": 76,
+          "ctr_pct": 4.04,
+          "conversions": 3,
+          "note": "TD Garden and Gillette paused 11-25; Logan groups added 11-26. Already handled by the 11-25 weekly."
+        },
+        "Town Walking & Biking": {
+          "impressions": 1191,
+          "clicks": 179,
+          "ctr_pct": 15.03,
+          "conversions": 2
+        },
+        "Parks and Paths": {
+          "impressions": 259,
+          "clicks": 24,
+          "ctr_pct": 9.49,
+          "conversions": 0,
+          "note": "Launched 11-26."
+        },
+        "GSI — Brand": {
+          "impressions": 14,
+          "clicks": 3,
+          "conversions": 3
+        },
+        "Shift Your Semester — Students": {
+          "impressions": 3,
+          "clicks": 1
+        },
+        "Shift App — Massachusetts": {
+          "impressions": 25,
+          "clicks": 0
+        },
+        "Shift Together - Start Biking": {
+          "impressions": 0,
+          "clicks": 0,
+          "note": "Still 0 impr, Eligible. Already scheduled: read on 12-03 (14 days after the 11-19 rewrite), so no alert."
+        },
+        "New Routes — Movers": {
+          "impressions": 0,
+          "clicks": 0,
+          "note": "Paused 11-04"
+        }
+      },
+      "campaign_status": "How-to Guides, Town, Venue Parking, Parks and Paths and Brand Eligible (Limited) Limited by search volume; Semester, Shift App, Shift Together Eligible; New Routes Paused. Account budget $650.00/day.",
+      "banners": "Known 'Protect your account from unauthorized activity' notice; 'Add broad match keywords' card (not applied); Google tip 'How-to Guides increased conversions by 100% this month while reducing cost per conversion by 39.67%'. Nothing serving-related.",
+      "ads": {
+        "total": 95,
+        "status": "72 Eligible, 13 Paused, 10 Not eligible (4 Movers campaign paused, 6 in paused ad groups: T closures, TD Garden, Gillette)",
+        "disapproved_seen": 0,
+        "limited_by_policy": 0,
+        "poor": "9 Eligible ads rated Poor: 2 known with 0 impr (Walk More Win More; Walking School Bus Ideas), 2 pinned Logan: share a ride ads (11-20), 5 created 11-26 (Getting to Logan, Logan Express, Horn Pond x2, Belle Isle Marsh). All new ones inside 14 days; the 2 Logan Express ads under review on 11-26 are now Eligible."
+      },
+      "search_terms": "1,881 term rows; top ~30 by impressions read. All on target: Paying for the T (boston public transportation 12/116 2 conv, charliecard 10/50, boston subway 6/44, boston transit 3/55), Venue Parking (north station garage 4/70, gillette stadium parking 2/54, td garden parking 0/31, parking near fenway park 0/26), Trails (bruce freeman rail trail 15/48, mass central rail trail 5/24), Parks and Paths (middlesex fells reservation 0/52, breakheart reservation 1/21), 'green line closure' 0/33 (T closures, paused 11-25), 'bradford rail trail' 0/23. Zero-click terms with 3+ impr are all venue parking, T fares, closures or the new parks, i.e. on target; Parks and Paths is 4 days old (14-day rule). No negatives proposed.",
+      "month_end_math": "7.92% on 10,062 impr with the month ending today; November closes well above 5%. 84 conversions.",
+      "alerts": [],
       "emailed": false
     }
   ],
