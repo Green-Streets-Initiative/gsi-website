@@ -27,7 +27,7 @@ export interface ChallengeView {
   title: string
   tagline: string
   brief: string[]
-  format: 'video_link'
+  format: 'video_link' | 'image'
   min_seconds: number | null
   max_seconds: number | null
   categories: { key: string; label: string }[]
@@ -45,7 +45,21 @@ export interface ChallengeView {
   finalists_ready: boolean
   results_ready: boolean
   share_url: string
+  /** 'monthly' for Photo and Meme of the Month (Shift 01909). */
+  kind?: 'season' | 'monthly'
+  license?: 'maker_keeps' | 'cc_by'
+  min_long_side?: number | null
+  /** A monthly call's current month, 'YYYY-MM' in Boston time, and its prompt. */
+  round?: string | null
+  prompt?: string | null
+  shot_list?: Shot[]
+  scenarios?: ScenarioGroup[]
 }
+
+export interface Shot { key: string; shot: string; need: string; why: string }
+export interface ScenarioGroup { group: string; items: { scenario: string; guide: string }[] }
+
+export const isMonthly = (c: ChallengeView) => c.kind === 'monthly'
 
 export interface EntryView {
   id: string
@@ -53,7 +67,7 @@ export interface EntryView {
   says: string
   category: string
   credit_name: string
-  platform: 'youtube' | 'vimeo' | 'tiktok' | 'upload'
+  platform: 'youtube' | 'vimeo' | 'tiktok' | 'upload' | 'image'
   /** Null for an uploaded file. */
   link_url: string | null
   embed_url: string | null
@@ -67,6 +81,17 @@ export interface EntryView {
   vote_count: number | null
   share_url: string
   created_at: string
+  /** Photos and memes: the gallery copy (up to 1,600 px) and the original's size. */
+  image_url?: string | null
+  image_width?: number | null
+  image_height?: number | null
+  round?: string | null
+  /** This month's (or a past month's) pick. */
+  picked?: boolean
+  /** "Photo: Maria G. / GSI, CC BY 4.0" on the CC BY calls. */
+  credit_line?: string | null
+  /** On a past pick: "December 2026". */
+  month?: string | null
   /** Only on the person's own entries. */
   status?: 'pending' | 'ok' | 'blocked'
   mine?: boolean
@@ -88,6 +113,20 @@ export interface ChallengeResponse {
   count: number
   judges: { name: string; affiliation: string | null }[]
   me: Me | null
+  /** Monthly calls: every past pick, newest first. */
+  picks?: EntryView[]
+}
+
+export interface LibraryEntry extends EntryView {
+  call: string
+  call_title: string
+  /** A six-hour link to the original file. */
+  download_url: string | null
+}
+
+export interface LibraryResponse {
+  calls: { slug: string; title: string }[]
+  entries: LibraryEntry[]
 }
 
 export interface EntryResponse {
@@ -131,6 +170,11 @@ async function getJson<T>(q: Record<string, string>, token?: string | null, init
 /** The challenge page's data, or null when it isn't there for this visitor. */
 export function fetchChallenge(slug: string, preview: string, token?: string | null) {
   return getJson<ChallengeResponse>({ slug, ...(preview ? { preview } : {}) }, token)
+}
+
+/** The open library of CC BY photos and memes. */
+export function fetchLibrary(preview: string) {
+  return getJson<LibraryResponse>({ library: '1', ...(preview ? { preview } : {}) })
 }
 
 export function fetchEntry(id: string, preview: string, token?: string | null) {
@@ -189,6 +233,15 @@ export async function joinNewsletter(email: string, firstName: string) {
 // the default and reads exactly as before.
 
 const ET = 'America/New_York'
+
+/** "December 2026" (or the page's language) for a round 'YYYY-MM'. */
+export function monthLabel(round: string, locale: SiteLocale = 'en'): string {
+  const [y, m] = round.split('-').map(Number)
+  const iso = new Date(Date.UTC(y, m - 1, 15, 12)).toISOString()
+  const opts: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric', timeZone: ET }
+  if (locale !== 'en') return siteDate(locale, iso, opts)
+  return new Date(iso).toLocaleDateString('en-US', opts)
+}
 
 /** "Sun, Jan 17" */
 export function shortDay(iso: string, locale: SiteLocale = 'en'): string {

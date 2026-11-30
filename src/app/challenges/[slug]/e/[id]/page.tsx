@@ -3,11 +3,13 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import EntryShare from './EntryShare'
-import { fetchEntry } from '../../_lib/api'
+import ImageEntry from './ImageEntry'
+import { fetchEntry, isMonthly } from '../../_lib/api'
 import HtmlLang from '@/components/HtmlLang'
 import { translator } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeStrings } from '@/lib/site-strings/challenges'
+import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
  * One entry's page, the link entrants send around ("vote for my ad"). Its
@@ -24,10 +26,25 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const { id } = await params
   const sp = await searchParams
   const preview = previewOf(sp.preview)
-  const t = translator(creativeStrings, await siteLocale(sp.lang))
+  const locale = await siteLocale(sp.lang)
+  const t = translator(creativeStrings, locale)
   const data = await fetchEntry(id, preview).catch(() => null)
   if (!data) return { title: t('meta.not_found'), robots: { index: false } }
   const { challenge: c, entry: e } = data
+  if (isMonthly(c)) {
+    // A photo or meme: its own image is the link preview, and it may be indexed.
+    const tc = translator(callStrings, locale)
+    const title = tc('meta.entry', { title: e.title, credit: e.credit_name, call: c.title })
+    const description = `${e.says} ${tc('meta.entry_d', { tagline: c.tagline })}`
+    const images = e.image_url ? [{ url: e.image_url, alt: e.says }] : undefined
+    return {
+      title,
+      description,
+      robots: preview ? { index: false, follow: false } : undefined,
+      openGraph: { title, description, siteName: 'Green Streets Initiative', type: 'article', url: e.share_url, images },
+      twitter: { card: images ? 'summary_large_image' : 'summary', title, description, images: e.image_url ? [e.image_url] : undefined },
+    }
+  }
   const title = t('meta.entry_title', { title: e.title, credit: e.credit_name, challenge: c.title })
   const description = c.phase === 'voting' && e.finalist_rank
     ? t('meta.entry_finalist', { challenge: c.title })
@@ -54,7 +71,9 @@ export default async function Page({ params, searchParams }: { params: Params; s
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
       <main className="min-h-[70vh] bg-cream">
-        <EntryShare initial={data} preview={preview} locale={locale} />
+        {isMonthly(data.challenge)
+          ? <ImageEntry initial={data} preview={preview} locale={locale} />
+          : <EntryShare initial={data} preview={preview} locale={locale} />}
       </main>
       <Footer variant="light" locale={locale} />
     </div>

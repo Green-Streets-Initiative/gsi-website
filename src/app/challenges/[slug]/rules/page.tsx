@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
-import { categoryList, fetchChallenge, fullDay, withPreview } from '../_lib/api'
+import { categoryList, fetchChallenge, fullDay, isMonthly, withPreview } from '../_lib/api'
+import MonthlyRules from './MonthlyRules'
 import { siteTime, translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeRulesStrings, creativeStrings, rich } from '@/lib/site-strings/challenges'
+import { callRulesStrings } from '@/lib/site-strings/creative-calls'
 
 /**
  * Official rules for a creative challenge, written from the challenge's own
@@ -44,6 +46,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const data = await fetchChallenge(slug, preview).catch(() => null)
   if (!data) notFound()
   const c = data.challenge
+  const monthly = isMonthly(c)
   const day = (iso: string) => fullDay(iso, locale)
   const at = (iso: string) => locale === 'en'
     ? `${new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: ET })} Eastern Time on ${fullDay(iso)}`
@@ -66,7 +69,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
           <h1 className="mt-4 font-headline text-[clamp(2.25rem,5vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-navy">
             {t('title')}
           </h1>
-          <p className="mt-3 text-[16px] text-ink-soft">{t('sub', { title: c.title })}</p>
+          <p className="mt-3 text-[16px] text-ink-soft">{monthly ? translator(callRulesStrings, locale)('sub', { title: c.title }) : t('sub', { title: c.title })}</p>
           {locale !== 'en' && (
             <p className="mt-4 rounded-[14px] bg-white px-4 py-3 text-[15px] leading-relaxed text-navy">
               {t('governs')}{' '}
@@ -76,6 +79,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
             </p>
           )}
 
+          {monthly ? <MonthlyRules c={c} locale={locale} /> : (<>
           <S n={1} title={t('s1.title')}>
             <P>{t('s1.p1', { title: c.title })}</P>
             <P>{t('s1.p2', { title: c.title })}</P>
@@ -153,6 +157,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
           <S n={12} title={t('s12.title')}>
             <P>{rich(t('s12.p1'), { email: <a href="mailto:info@gogreenstreets.org" className="font-bold text-forest underline underline-offset-4">info@gogreenstreets.org</a> })}</P>
           </S>
+          </>)}
         </article>
       </main>
       <Footer variant="light" locale={locale} />

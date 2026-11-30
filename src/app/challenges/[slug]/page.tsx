@@ -3,11 +3,13 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import ChallengePage from './_components/ChallengePage'
-import { fetchChallenge } from './_lib/api'
+import MonthlyPage from './_components/MonthlyPage'
+import { fetchChallenge, isMonthly } from './_lib/api'
 import HtmlLang from '@/components/HtmlLang'
 import { translator } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeStrings } from '@/lib/site-strings/challenges'
+import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
  * A creative challenge (Commercial Break first): the brief, the prizes, the
@@ -36,7 +38,9 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const data = await fetchChallenge(slug, preview).catch(() => null)
   if (!data) return { title: t('meta.not_found'), robots: { index: false } }
   const c = data.challenge
-  const title = t('meta.title', { title: c.title, prizes: c.total_prizes })
+  const title = isMonthly(c)
+    ? translator(callStrings, await siteLocale(sp.lang))('meta.title', { title: c.title })
+    : t('meta.title', { title: c.title, prizes: c.total_prizes })
   return {
     title,
     description: c.tagline,
@@ -59,7 +63,9 @@ export default async function Page({ params, searchParams }: { params: Params; s
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
       <main className="bg-cream">
-        <ChallengePage initial={data} preview={preview} locale={locale} />
+        {isMonthly(data.challenge)
+          ? <MonthlyPage initial={data} preview={preview} locale={locale} />
+          : <ChallengePage initial={data} preview={preview} locale={locale} />}
       </main>
       <Footer variant="light" locale={locale} />
     </div>

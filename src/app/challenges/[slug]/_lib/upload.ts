@@ -17,8 +17,8 @@ import { creativeStrings } from '@/lib/site-strings/challenges'
 
 export const UPLOAD_TYPES: Record<string, string> = { mp4: 'video/mp4', mov: 'video/quicktime', m4v: 'video/mp4', webm: 'video/webm' }
 export const ACCEPT = 'video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm'
-/** The storage project's own limit today; the server says the same. */
-export const MAX_MB = 50
+/** The storage project limit (raised to 100 MB 2026-11-30); the server says the same. */
+export const MAX_MB = 100
 
 export function typeOf(file: File): string | null {
   if (Object.values(UPLOAD_TYPES).includes(file.type)) return file.type

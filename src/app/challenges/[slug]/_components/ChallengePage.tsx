@@ -10,6 +10,7 @@ import {
 import { EntryCard, PlayerDialog } from './Video'
 import EmailGate, { PRIMARY } from './EmailGate'
 import ShareButton from './ShareButton'
+import Storyboard, { STORYBOARD_CREDITS } from './Storyboard'
 import { track } from '../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
@@ -96,6 +97,8 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
     ? <a href="#winners" className={PRIMARY}>{t('cta.winners')}</a>
     : null
 
+  // Before entries open, an empty gallery is a dead end: show it once there is something in it.
+  const showEntries = c.phase !== 'soon' || data.count > 0
   const when = c.phase === 'soon'
     ? t('when.soon', { date: longDay(c.opens_at) })
     : c.phase === 'open'
@@ -114,6 +117,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
         top={<SignTop strong={t(PHASE_TOP[c.phase])}>{t('hero.kicker')}</SignTop>}
         title={c.title}
         lede={<p>{c.tagline}</p>}
+        aside={c.phase === 'soon' || c.phase === 'open' ? <Storyboard locale={locale} /> : undefined}
         after={
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
             {cta}
@@ -259,6 +263,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
         )}
       </StreetSection>
 
+      {showEntries && (
       <StreetSection tone="white" id="entries">
         <StreetHeading
           title={c.phase === 'open' || c.phase === 'soon' ? t('gallery.so_far') : t('gallery.every')}
@@ -273,8 +278,9 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
           </ul>
         )}
       </StreetSection>
+      )}
 
-      <StreetSection closing>
+      <StreetSection closing tone={showEntries ? 'cream' : 'white'}>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[16px]">
           {c.phase === 'open' && <Link href={enterHref} className={PRIMARY}>{t('cta.enter')}</Link>}
           <ShareButton url={c.share_url} title={c.title} locale={locale} />
@@ -282,6 +288,13 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
           <a href="mailto:info@gogreenstreets.org" className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.questions')}</a>
         </div>
         <p className="mt-6 max-w-[640px] text-[15px] leading-relaxed text-ink-soft">{t('closing.fine')}</p>
+        {(c.phase === 'soon' || c.phase === 'open') && (
+          <p className="mt-4 text-[13px] leading-relaxed text-ink-soft">
+            {STORYBOARD_CREDITS.map((x, i) => (
+              <span key={x.url}>{i > 0 && ' · '}<a href={x.url} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{x.text}</a></span>
+            ))}
+          </p>
+        )}
       </StreetSection>
 
       <PlayerDialog c={c} entry={playing} onClose={() => setPlaying(null)} locale={locale}>

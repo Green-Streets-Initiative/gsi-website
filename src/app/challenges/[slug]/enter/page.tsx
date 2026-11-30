@@ -4,20 +4,24 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import EnterFlow from './EnterFlow'
-import { fetchChallenge, withPreview } from '../_lib/api'
+import ImageEnterFlow from './ImageEnterFlow'
+import { fetchChallenge, isMonthly, withPreview } from '../_lib/api'
 import HtmlLang from '@/components/HtmlLang'
 import { translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeStrings } from '@/lib/site-strings/challenges'
+import { callStrings } from '@/lib/site-strings/creative-calls'
 
 export const dynamic = 'force-dynamic'
 
 type Params = Promise<{ slug: string }>
 type Search = Promise<{ preview?: string | string[]; lang?: string | string[] }>
 
-export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
-  const t = translator(creativeStrings, await siteLocale((await searchParams).lang))
-  return { title: t('meta.enter'), robots: { index: false, follow: true } }
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
+  const locale = await siteLocale((await searchParams).lang)
+  // Photo and Meme of the Month say "Send it in"; the contests say "Enter".
+  if (/-of-the-month$/.test((await params).slug)) return { title: translator(callStrings, locale)('meta.send'), robots: { index: false, follow: true } }
+  return { title: translator(creativeStrings, locale)('meta.enter'), robots: { index: false, follow: true } }
 }
 
 export default async function Page({ params, searchParams }: { params: Params; searchParams: Search }) {
@@ -38,7 +42,9 @@ export default async function Page({ params, searchParams }: { params: Params; s
             &larr; {data.challenge.title}
           </Link>
         </div>
-        <EnterFlow c={data.challenge} preview={preview} locale={locale} />
+        {isMonthly(data.challenge)
+          ? <ImageEnterFlow c={data.challenge} preview={preview} locale={locale} />
+          : <EnterFlow c={data.challenge} preview={preview} locale={locale} />}
       </main>
       <Footer variant="light" locale={locale} />
     </div>

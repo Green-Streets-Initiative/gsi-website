@@ -312,6 +312,10 @@ export const creativeStrings = defineStrings(
     'phase.counting': 'Votes are in',
     'phase.results': 'The winners',
     'hero.kicker': 'A Green Streets creative challenge',
+    'story.open': 'Open on a moment people know',
+    'story.switch': 'Show the trip',
+    'story.payoff': 'End on how it feels',
+    'story.caption': 'An ad in three shots. Yours can be 30 to 60 seconds, shot on a phone.',
     'cta.enter': 'Enter your ad',
     'vote.peoples': 'Vote for People’s Choice',
     'cta.winners': 'See the winners',
@@ -516,6 +520,10 @@ export const creativeStrings = defineStrings(
       'phase.counting': 'Votación cerrada',
       'phase.results': 'Los ganadores',
       'hero.kicker': 'Un desafío creativo de Green Streets',
+      'story.open': 'Empieza con un momento que todos conocen',
+      'story.switch': 'Muestra el viaje',
+      'story.payoff': 'Termina con cómo se siente',
+      'story.caption': 'Un anuncio en tres tomas. El tuyo puede durar de 30 a 60 segundos, grabado con un teléfono.',
       'cta.enter': 'Envía tu anuncio',
       'vote.peoples': 'Vota por el Premio del Público',
       'cta.winners': 'Ver los ganadores',
@@ -726,6 +734,10 @@ export const creativeStrings = defineStrings(
       'phase.counting': 'Votação encerrada',
       'phase.results': 'Os vencedores',
       'hero.kicker': 'Um desafio criativo da Green Streets',
+      'story.open': 'Comece com um momento que todos conhecem',
+      'story.switch': 'Mostre o trajeto',
+      'story.payoff': 'Termine com a sensação',
+      'story.caption': 'Um anúncio em três cenas. O seu pode ter de 30 a 60 segundos, gravado no celular.',
       'cta.enter': 'Envie seu anúncio',
       'vote.peoples': 'Vote na Escolha do Público',
       'cta.winners': 'Ver os vencedores',
@@ -936,6 +948,10 @@ export const creativeStrings = defineStrings(
       'phase.counting': '投票已结束',
       'phase.results': '获奖作品',
       'hero.kicker': 'Green Streets 创意挑战',
+      'story.open': '从大家熟悉的一刻开始',
+      'story.switch': '展示这段出行',
+      'story.payoff': '以感受收尾',
+      'story.caption': '一支广告的三个镜头。你的广告可以是 30 到 60 秒，用手机拍就行。',
       'cta.enter': '提交你的广告',
       'vote.peoples': '为人气奖投票',
       'cta.winners': '查看获奖作品',
@@ -1151,7 +1167,7 @@ export const creativeRulesStrings = defineStrings(
     's4.title': 'How to enter',
     's4.make': 'Make an ad of {min} to {max} seconds that promotes {cats} in Massachusetts.',
     's4.upload':
-      'Upload the video file (MP4, MOV or WebM, up to 50 MB), or post it publicly or as unlisted on YouTube, Vimeo or TikTok and keep it up until the winners are announced.',
+      'Upload the video file (MP4, MOV or WebM, up to 100 MB), or post it publicly or as unlisted on YouTube, Vimeo or TikTok and keep it up until the winners are announced.',
     's4.enter':
       'Enter it on the challenge page with your email, name and town. Up to {n} entries per person, each a different ad.',
     's4.original':
@@ -1229,7 +1245,7 @@ export const creativeRulesStrings = defineStrings(
       's4.title': 'Cómo participar',
       's4.make': 'Haz un anuncio de {min} a {max} segundos que promueva {cats} en Massachusetts.',
       's4.upload':
-        'Sube el archivo de video (MP4, MOV o WebM, hasta 50 MB), o publícalo como público o no listado en YouTube, Vimeo o TikTok y mantenlo publicado hasta que se anuncien los ganadores.',
+        'Sube el archivo de video (MP4, MOV o WebM, hasta 100 MB), o publícalo como público o no listado en YouTube, Vimeo o TikTok y mantenlo publicado hasta que se anuncien los ganadores.',
       's4.enter':
         'Inscríbelo en la página del desafío con tu correo, nombre y ciudad. Hasta {n} anuncios por persona, cada uno distinto.',
       's4.original':
@@ -1307,7 +1323,7 @@ export const creativeRulesStrings = defineStrings(
       's4.title': 'Como participar',
       's4.make': 'Faça um anúncio de {min} a {max} segundos que promova {cats} em Massachusetts.',
       's4.upload':
-        'Envie o arquivo de vídeo (MP4, MOV ou WebM, até 50 MB), ou publique como público ou não listado no YouTube, Vimeo ou TikTok e mantenha no ar até o anúncio dos vencedores.',
+        'Envie o arquivo de vídeo (MP4, MOV ou WebM, até 100 MB), ou publique como público ou não listado no YouTube, Vimeo ou TikTok e mantenha no ar até o anúncio dos vencedores.',
       's4.enter':
         'Inscreva no site do desafio com seu e-mail, nome e cidade. Até {n} inscrições por pessoa, cada uma com um anúncio diferente.',
       's4.original':
@@ -1384,7 +1400,7 @@ export const creativeRulesStrings = defineStrings(
       's4.title': '参赛方式',
       's4.make': '制作一则 {min} 到 {max} 秒的广告，宣传在马萨诸塞州{cats}。',
       's4.upload':
-        '上传视频文件（MP4、MOV 或 WebM，最大 50 MB），或在 YouTube、Vimeo 或 TikTok 上公开或以不公开列出方式发布，并保留到获奖名单公布。',
+        '上传视频文件（MP4、MOV 或 WebM，最大 100 MB），或在 YouTube、Vimeo 或 TikTok 上公开或以不公开列出方式发布，并保留到获奖名单公布。',
       's4.enter': '在挑战页面用你的邮箱、姓名和城镇提交。每人最多 {n} 个作品，每个须是不同的广告。',
       's4.original':
         '你的广告必须是你（或你的团队）的原创作品。你必须拥有其中所有内容的权利，包括音乐、影像和图片，且片中任何可被认出的人都必须同意出镜。',
