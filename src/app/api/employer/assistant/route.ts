@@ -56,6 +56,26 @@ const NOTE_MAX = 280
 const showsWords = (name: string) => name === 'open_page' || name === 'note_feedback' || name === 'offer_choices' || NEEDS_APPROVAL.has(name)
 const isNote = (text: string, blocks: Record<string, unknown>[]) =>
   text.trim().length <= NOTE_MAX && blocks.some((b) => b.type === 'tool_use' && !showsWords(String(b.name)))
+/**
+ * Every action with a card takes the words the admin reads above it. On this
+ * model, words written between two tool calls come back as hidden progress
+ * notes, not text (2026-11-30: asked to skip a card, the reply saying cards
+ * can't be skipped never reached the screen), while a tool's input arrives
+ * word for word.
+ */
+const MESSAGE_FIELD = {
+  type: 'string',
+  description:
+    'What the admin reads right above this card, word for word: your reply to them in whole sentences (what this does and why; the answer to anything else they asked, such as skipping the card). Put those words here, not as text before the call.',
+}
+function withMessage(t: Anthropic.Tool): Anthropic.Tool {
+  return { ...t, input_schema: { ...t.input_schema, properties: { ...(t.input_schema.properties ?? {}), message: MESSAGE_FIELD } } }
+}
+/** The words an approval action carries for the admin, if any. */
+const messageOf = (input: unknown) => {
+  const m = (input as { message?: unknown } | null)?.message
+  return typeof m === 'string' ? m.trim() : ''
+}
 /** A step that asks for approval: its card is the next thing the admin sees. */
 const raisesCard = (blocks: Record<string, unknown>[]) => blocks.some((b) => b.type === 'tool_use' && NEEDS_APPROVAL.has(String(b.name)))
 
@@ -304,6 +324,8 @@ function transcript(messages: { id?: number; role: string; content: unknown }[],
           if (inp.message?.trim()) items.push({ kind: 'assistant', text: inp.message })
           items.push({ kind: 'choices', options: (inp.options ?? []).slice(0, 5) })
         } else if (name !== 'open_page') {
+          const words = NEEDS_APPROVAL.has(name) ? messageOf(b.input) : ''
+          if (words) items.push({ kind: 'assistant', text: words, msgId: m.id })
           const it: Extract<Item, { kind: 'tool' }> = { kind: 'tool', id: String(b.id), label: ACTIVITY[name] ?? name }
           byId.set(String(b.id), it)
           items.push(it)
@@ -702,7 +724,9 @@ export async function POST(request: Request) {
         // 2. The model's turn, with tools, until it finishes or waits on a card.
         const client = new Anthropic()
         const today = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
-        const tools = TOOLS.map((t, i) => (i === TOOLS.length - 1 ? { ...t, cache_control: { type: 'ephemeral' as const } } : t))
+        const tools = TOOLS.map((t) => (NEEDS_APPROVAL.has(t.name) ? withMessage(t) : t)).map((t, i) =>
+          i === TOOLS.length - 1 ? { ...t, cache_control: { type: 'ephemeral' as const } } : t,
+        )
         let retriedEmpty = false
         // Words held back as a note before a lookup. When the turn goes on to
         // an approval card with nothing else said, they were the reply (2026-11-30
@@ -793,10 +817,15 @@ export async function POST(request: Request) {
 
           const results: Record<string, Anthropic.Beta.BetaToolResultBlockParam> = {}
           const cards: PendingCard[] = []
+          const cardWords: string[] = []
           for (const u of uses) {
             const input = (u.input ?? {}) as Record<string, unknown>
             if (NEEDS_APPROVAL.has(u.name)) {
+              // The words are for the admin; the action itself never sees them.
+              const words = messageOf(input)
+              delete input.message
               const a = await approvalCard(ctx, u.name, input)
+              if ('card' in a && words) cardWords.push(words)
               if ('card' in a) {
                 cards.push({
                   tool_use_id: u.id,
@@ -824,7 +853,7 @@ export async function POST(request: Request) {
             results[u.id] = resultBlock(u.id, r)
           }
 
-          if (cards.length && !said && !askedForWords) {
+          if (cards.length && !said && !cardWords.length && !askedForWords) {
             askedForWords = true
             for (const c of cards) {
               results[c.tool_use_id] = resultBlock(c.tool_use_id, {
@@ -832,7 +861,7 @@ export async function POST(request: Request) {
                 content: {
                   _unshown: true,
                   error:
-                    "Not shown yet: nothing you've written has reached the admin in this reply. Write your reply to them first (what this does, and the answer to anything they asked, such as skipping the card), then call this again in the same reply.",
+                    "Not shown yet: the admin hasn't read a word from you in this reply. Call this again with your reply to them in its message field (what this does, and the answer to anything else they asked, such as skipping the card).",
                 },
               })
             }
@@ -841,6 +870,7 @@ export async function POST(request: Request) {
           }
           if (cards.length) {
             await setPending({ results, order: uses.map((u) => u.id), cards })
+            if (cardWords.length) emit({ type: 'text', delta: (said ? '\n\n' : '') + cardWords.join('\n\n') })
             for (const c of cards) emit({ type: 'approval', tool_use_id: c.tool_use_id, card: c.card })
             break
           }
