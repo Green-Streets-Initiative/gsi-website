@@ -21,7 +21,7 @@ const SECTIONS: [id: string, count: number][] = [
   ['trip-tracking', 9],
   ['getting-around', 4],
   ['points-rewards', 9],
-  ['badges-streaks-tiers', 6],
+  ['badges-streaks-tiers', 8],
   ['roams', 7],
   ['competitions', 4],
   ['for-rewards-partners', 5],
