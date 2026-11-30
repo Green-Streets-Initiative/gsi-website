@@ -17,7 +17,8 @@ import {
   alertHasMore, alertSummary, eventThisWeek, leavingSoon, lineCount, nearestComfortableRoute,
   walkMinutes, type BoardRow, type BoardStation,
 } from '@/lib/nearby/leaving-soon'
-import { dockStatsText } from './markers'
+import { dockCounts } from './markers'
+import { COMFORT_COLORS } from '@/lib/comfort-colors'
 import type { NearbyEvent, ReachRow } from './types'
 import { useNearbyT, useNearbyLocale } from './NearbyI18n'
 
@@ -162,6 +163,92 @@ function BoardRowView({ row, alerted, onTap }: { row: BoardRow; alerted: boolean
   )
 }
 
+/* ── Bikes ── */
+
+/** "Conway Park at Central Street (Temporary Winter Location)" → the place,
+ *  and the note in brackets said after the walk. */
+function splitDockName(name: string): { place: string; note: string | null } {
+  const m = name.match(/^(.*?)\s*\(([^)]+)\)\s*$/)
+  return m ? { place: m[1], note: m[2].toLowerCase() } : { place: name, note: null }
+}
+
+/**
+ * The nearest bike-share dock, said as one (Keith 2026-11-30: "someone that
+ * didn't design this page wouldn't know that Conway Park is a Bluebikes
+ * dock"): the system's blue bike tile, "Bluebikes dock" before the walk, and
+ * the live count on the right where departures show their minutes.
+ */
+function DockRow({ dock, onTap }: { dock: BluebikeStationLive; onTap: () => void }) {
+  const tr = useNearbyT()
+  const { place, note } = splitDockName(dock.name)
+  const { classic, ebikes } = dockCounts(dock.num_bikes_available, dock.num_ebikes_available)
+  const count = dock.num_bikes_available
+  const unit = classic === 0 && ebikes > 0 ? tr('v2.dock_ebikes') : count === 1 ? tr('v2.dock_bike') : tr('v2.dock_bikes')
+  return (
+    <button type="button" onClick={onTap} className="flex w-full items-center gap-3 py-2.5 text-left hover:bg-(--nb-panel-faint)">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#0A5EB0] text-white">
+        <Bicycle size={20} weight="bold" aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[0.9375rem] font-semibold leading-snug text-(--nb-ink)">{place}</span>
+        <span className="block truncate text-[0.8125rem] text-(--nb-ink-70)">
+          <span className="font-semibold text-(--nb-ink)">{tr('v2.dock_kind', { system: dock.system_name ?? 'Bluebikes' })}</span>
+          {' · '}{tr('v2.walk_min', { minutes: walkMinutes(dock.distance_meters) })}
+          {note ? ` · ${note}` : ''}
+        </span>
+      </span>
+      <span className="shrink-0 text-right">
+        <span className="block font-display text-[1.375rem] font-bold leading-none text-(--nb-accent)">{count}</span>
+        <span className="block text-[0.8125rem] text-(--nb-ink-70)">{unit}</span>
+      </span>
+      <CaretRight size={16} className="shrink-0 text-(--nb-ink-60)" aria-hidden />
+    </button>
+  )
+}
+
+/** A short stretch of lane in the map's colour for that kind of lane, so the
+ *  row reads as the line the reader sees on the map. */
+function LaneSwatch({ color }: { color: string }) {
+  return (
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-(--nb-line) bg-(--nb-panel-faint)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden>
+        <path d="M4 20 C 10 16, 8 9, 20 4" fill="none" stroke={color} strokeWidth="5" strokeLinecap="round" />
+      </svg>
+    </span>
+  )
+}
+
+const PATH_WORDS = /\b(path|trail|bikeway|greenway|way|parkway|esplanade|walk)\b/i
+
+/**
+ * The nearest path or separated lane, named as bike infrastructure (Keith
+ * 2026-11-30: "Central St isn't clear enough that we're referring to bike
+ * infrastructure"): "Bike lane on Central Street", then what keeps you apart
+ * from traffic and how far it is.
+ */
+function LaneRow({ ride, onTap }: { ride: BikeCorridor; onTap: () => void }) {
+  const tr = useNearbyT()
+  const isPath = ride.protection === 'path'
+  const title = isPath
+    ? (PATH_WORDS.test(ride.name) ? ride.name : tr('v2.path_along', { name: ride.name }))
+    : tr('v2.lane_on', { name: ride.name })
+  const kind = isPath ? 'v2.lane_path' : ride.protection === 'mostly-protected' ? 'v2.lane_mostly' : 'v2.lane_protected'
+  return (
+    <button type="button" onClick={onTap} className="flex w-full items-center gap-3 border-t border-(--nb-line) py-2.5 text-left hover:bg-(--nb-panel-faint)">
+      <LaneSwatch color={isPath ? COMFORT_COLORS.path : COMFORT_COLORS.protected} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[0.9375rem] font-semibold leading-snug text-(--nb-ink)">{title}</span>
+        <span className="block truncate text-[0.8125rem] text-(--nb-ink-70)">
+          <span className="font-semibold text-(--nb-ink)">{tr(kind)}</span>
+          {ride.onewayOnly ? tr('bikelabel.one_direction') : ''}
+          {' · '}{tr('v2.away', { distance: formatDistance(ride.accessDistanceMeters) })}
+        </span>
+      </span>
+      <CaretRight size={16} className="shrink-0 text-(--nb-ink-60)" aria-hidden />
+    </button>
+  )
+}
+
 /* ── The blocks ── */
 
 export function V2Blocks({
@@ -230,42 +317,8 @@ export function V2Blocks({
       {(dock || ride) && (
         <section>
           <BlockHeading>{tr('v2.bikes')}</BlockHeading>
-          {dock && (
-            <button
-              type="button"
-              onClick={() => onDock(dock.station_id)}
-              className="flex w-full items-center gap-3 py-2.5 text-left hover:bg-(--nb-panel-faint)"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0A5EB0] text-[0.8125rem] font-bold text-white">
-                {dock.num_bikes_available}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[0.9375rem] font-semibold text-(--nb-ink)">{dock.name}</span>
-                <span className="block truncate text-[0.8125rem] text-(--nb-ink-70)">
-                  {dockStatsText(dock.num_bikes_available, dock.num_ebikes_available, tr)} · {tr('v2.walk_min', { minutes: walkMinutes(dock.distance_meters) })}
-                </span>
-              </span>
-              <CaretRight size={16} className="shrink-0 text-(--nb-ink-60)" aria-hidden />
-            </button>
-          )}
-          {ride && (
-            <button
-              type="button"
-              onClick={() => onBikeRoute(ride.id)}
-              className="flex w-full items-center gap-3 border-t border-(--nb-line) py-2.5 text-left hover:bg-(--nb-panel-faint)"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--nb-accent-tint) text-(--nb-accent)">
-                <Bicycle size={20} weight="bold" aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[0.9375rem] font-semibold text-(--nb-ink)">{ride.name}</span>
-                <span className="block truncate text-[0.8125rem] text-(--nb-ink-70)">
-                  {tr(ride.protection === 'path' ? 'bike.path' : 'bike.protected')} · {tr('v2.distance_to', { distance: formatDistance(ride.accessDistanceMeters) })}
-                </span>
-              </span>
-              <CaretRight size={16} className="shrink-0 text-(--nb-ink-60)" aria-hidden />
-            </button>
-          )}
+          {dock && <DockRow dock={dock} onTap={() => onDock(dock.station_id)} />}
+          {ride && <LaneRow ride={ride} onTap={() => onBikeRoute(ride.id)} />}
           <MoreToggle open={moreBikeOpen} label={tr('v2.more_bike')} onToggle={() => toggle(moreBikeOpen, onMoreBike, 'more_bike')} />
           {moreBikeOpen && <div className="mt-2">{renderMoreBike()}</div>}
         </section>
