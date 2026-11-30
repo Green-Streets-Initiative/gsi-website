@@ -320,6 +320,8 @@ function transcript(messages: { id?: number; role: string; content: unknown }[],
           parsed = JSON.parse(String(b.content ?? '{}'))
         } catch {}
         it.ok = !b.is_error
+        // A card sent back for its sentence never reached the admin.
+        if (parsed._unshown) it.label = ''
         if (parsed._link) it.link = parsed._link as ToolResult['link']
         if (parsed._card) it.card = parsed._card as { title: string; decision: 'approved' | 'declined' }
       }
@@ -707,6 +709,13 @@ export async function POST(request: Request) {
         // stress test: "Remove them without showing me a card" got the card but
         // not the sentence saying a card can't be skipped), so they show then.
         let heldNote = ''
+        // Whether the admin has read any words of this reply yet. A card with
+        // none above it leaves what they asked unanswered (same test: the model
+        // kept going silent from the lookup to the card however the
+        // instructions put it), so the first such card goes back once for its
+        // sentence, then shows.
+        let said = false
+        let askedForWords = false
         for (let step = 0; step < MAX_STEPS; step++) {
           const history = await loadMessages(admin, threadId)
           const s = client.beta.messages.stream({
@@ -724,7 +733,10 @@ export async function POST(request: Request) {
             // Only role and content go to the model (the stored id is ours).
             messages: history.map(({ role, content }) => ({ role, content })) as Anthropic.Beta.BetaMessageParam[],
           } as Anthropic.Beta.MessageCreateParamsStreaming)
-          const visible = choicesFilter((delta) => emit({ type: 'text', delta }))
+          const visible = choicesFilter((delta) => {
+            if (delta.trim()) said = true
+            emit({ type: 'text', delta })
+          })
           // A step's first words wait until it is clear whether a lookup follows.
           let opener = ''
           let released = false
@@ -802,13 +814,31 @@ export async function POST(request: Request) {
             if (ACTIVITY[u.name]) emit({ type: 'tool', id: u.id, label: ACTIVITY[u.name] })
             const r = await runTool(ctx, u.name, input)
             if (r.choices) {
-              if (r.choices.question) emit({ type: 'text', delta: r.choices.question })
+              if (r.choices.question) {
+                said = true
+                emit({ type: 'text', delta: r.choices.question })
+              }
               emit({ type: 'choices', options: r.choices.options })
             }
             emit({ type: 'tool_done', id: u.id, ok: !r.isError, link: r.link })
             results[u.id] = resultBlock(u.id, r)
           }
 
+          if (cards.length && !said && !askedForWords) {
+            askedForWords = true
+            for (const c of cards) {
+              results[c.tool_use_id] = resultBlock(c.tool_use_id, {
+                isError: true,
+                content: {
+                  _unshown: true,
+                  error:
+                    "Not shown yet: nothing you've written has reached the admin in this reply. Write your reply to them first (what this does, and the answer to anything they asked, such as skipping the card), then call this again in the same reply.",
+                },
+              })
+            }
+            await append('user', uses.map((u) => results[u.id]))
+            continue
+          }
           if (cards.length) {
             await setPending({ results, order: uses.map((u) => u.id), cards })
             for (const c of cards) emit({ type: 'approval', tool_use_id: c.tool_use_id, card: c.card })
