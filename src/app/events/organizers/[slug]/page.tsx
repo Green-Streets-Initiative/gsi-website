@@ -150,7 +150,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <h2 id="up-h" className="font-display text-[22px] font-extrabold text-(--ev-ink)">Coming up</h2>
                 {upcoming.length === 0 ? (
                   <p className="mt-2 text-[15px] text-(--ev-ink-75)">
-                    Nothing scheduled yet. Follow the calendar on the right and new dates show up on their own.
+                    Nothing scheduled yet. Follow the calendar on the right and new dates show up automatically.
                   </p>
                 ) : (
                   <ol className="mt-3 space-y-2">{upcoming.slice(0, 20).map((ev) => <EventRow key={ev.id} ev={ev} />)}</ol>

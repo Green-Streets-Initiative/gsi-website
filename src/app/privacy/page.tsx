@@ -369,7 +369,7 @@ export default function PrivacyPage() {
                 pick a public place to meet. If you choose, you can share your live location with
                 the other person around the meeting time (from 15 minutes before a first trip until
                 30 minutes after, or around a carpool pickup) so you can find each other. You see
-                their location only if you share yours, and sharing stops on its own soon after you
+                their location only if you share yours, and sharing stops automatically soon after you
                 meet. To record whether you went together, Shift compares your recorded trip with
                 theirs.
               </P>

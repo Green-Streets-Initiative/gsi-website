@@ -44,7 +44,7 @@ export function staffNote(team: { company: string; code: string; challengeId: st
     '',
     `1. Get the free Shift app and join our team: shift.gogreenstreets.org/join/${team.code}`,
     `   (or enter our invite code ${team.code} when you sign up)`,
-    '2. Turn on trip tracking. The app records your trips by itself, so there’s nothing to log by hand. A carpool takes one tap.',
+    '2. Turn on trip tracking. The app records your trips automatically, so there’s nothing to log by hand. A carpool takes one tap.',
     '3. Check our team board in the app.',
     '',
     ...(rules ? [`Our challenge’s rules: ${SITE}${rules}`] : []),

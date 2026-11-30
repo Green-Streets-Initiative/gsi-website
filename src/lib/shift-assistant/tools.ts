@@ -661,7 +661,7 @@ export const TOOLS: Anthropic.Tool[] = [
         notifications: nullable('object', 'Notification keys to set, e.g. {"weekly_summary": false}.'),
         emails: nullable('array', 'Email lists to set: [{"id": "...", "on": false}].'),
         vacation: nullable('object', 'Vacation mode (tracking pauses, streak freezes, notices go quiet): {"until": "YYYY-MM-DD"} turns it on through that day (within 30 days, in the future), {"end": true} ends it now.'),
-        tracking_mode: nullable('string', 'Trip tracking: "auto" (Shift records trips by itself) or "manual" (they log trips by hand).'),
+        tracking_mode: nullable('string', 'Trip tracking: "auto" (Shift records trips automatically) or "manual" (they log trips by hand).'),
         language: nullable('string', 'The app\'s language: "en", "es", "pt-BR" or "zh-Hans".'),
         vehicle_type: nullable('string', 'The car they would otherwise drive, for CO₂ estimates: "gas", "hybrid", "ev" or "none".'),
         profile_public: nullable('boolean', 'Whether other members can see their profile.'),

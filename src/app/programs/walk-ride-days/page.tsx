@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 const STEPS: { title: string; body: string }[] = [
-  { title: 'Get Shift', body: 'Free on iOS and Android. Make an account once, and Shift counts your trips on its own.' },
+  { title: 'Get Shift', body: 'Free on iOS and Android. Make an account once, and Shift counts your trips automatically.' },
   { title: 'Make a trip that day', body: 'Walk to the store, bike to work, take the bus to class. One trip is enough; more trips are more chances.' },
   { title: 'You’re in the drawing', body: 'Each trip that day enters you automatically. Winners are drawn the next morning and claim their gift card in the app.' },
 ]

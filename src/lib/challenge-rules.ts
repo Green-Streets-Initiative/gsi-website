@@ -417,10 +417,10 @@ function buildKickoff(i: AnnouncementInput): Announcement {
   const officeNote = r.commute_only ? ' This one is about getting to and from the office.' : ''
 
   const intro = `${capitalizeFirst(host)} is running ${theName(i.challengeName)}, a friendly commute challenge for everyone at ${i.employer}, from ${dates}. The goal is to help all of us explore the options for getting to and from work, like walking, biking, transit and carpooling, and to find what works for each of us.${officeNote}`
-  const shiftLine = `We're using Shift, a free app from Green Streets Initiative, a Boston-area nonprofit. It records your walks, bike rides, transit trips and carpools on its own, so there's nothing to log. ${i.employer} sees your name and your trip totals, never your routes or where you go.`
+  const shiftLine = `We're using Shift, a free app from Green Streets Initiative, a Boston-area nonprofit. It records your walks, bike rides, transit trips and carpools automatically, so there's nothing to log. ${i.employer} sees your name and your trip totals, never your routes or where you go.`
   const steps = [
     `Download Shift and join our group: ${i.joinUrl}`,
-    'Turn on trip tracking. Shift records your trips on its own from then on.',
+    'Turn on trip tracking. Shift records your trips automatically from then on.',
     ...(elig ? [elig] : []),
   ]
   const email = [
@@ -445,7 +445,7 @@ function buildKickoff(i: AnnouncementInput): Announcement {
   ].join('\n')
   const chat = [
     `*${i.challengeName}* (${dates}): a friendly commute challenge for everyone at ${i.employer}, run by ${hostIsEmployer ? 'us' : host}. The idea is to try walking, biking, transit or carpooling for more of your trips to work and see what works for you.${officeNote}`,
-    `It uses Shift, a free app that records your trips on its own. ${prize}`,
+    `It uses Shift, a free app that records your trips automatically. ${prize}`,
     `Join here: ${i.joinUrl}`,
     ...(elig ? [elig] : []),
     `Rules and what counts: ${i.rulesUrl}`,

@@ -262,8 +262,8 @@ export default async function EmployerFlyerPage({
   const startsLater = challenge ? new Date(challenge.starts_at).getTime() > nowMs : false
   // Carpools are confirmed with a tap, never detected; say so.
   const lede = isChallenge
-    ? `A friendly commute challenge for everyone at ${group.name}. It runs on Shift, a free app from Green Streets Initiative, a Boston-area nonprofit. Shift records your trips on its own.`
-    : 'Shift is a free app from Green Streets Initiative, a Boston-area nonprofit. It records your walks, bike rides and transit trips on its own (a carpool takes one tap to confirm), and you can win prizes along the way.'
+    ? `A friendly commute challenge for everyone at ${group.name}. It runs on Shift, a free app from Green Streets Initiative, a Boston-area nonprofit. Shift records your trips automatically.`
+    : 'Shift is a free app from Green Streets Initiative, a Boston-area nonprofit. It records your walks, bike rides and transit trips automatically (a carpool takes one tap to confirm), and you can win prizes along the way.'
 
   // A team with no challenge of its own (a Walk/Ride Day trial team, or a
   // customer between challenges) gets the next Walk/Ride Day and its GSI

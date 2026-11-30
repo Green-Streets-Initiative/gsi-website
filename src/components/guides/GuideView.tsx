@@ -179,7 +179,7 @@ const appStripBySlug: Record<string, { headline: string; line: string }> = {
     // started with the one-line pick, Keith 2026-11-04. Baseline Oct 7-Nov 3:
     // 331 visitors, 3 tapped a store button.
     headline: 'Your T trips count in Shift.',
-    line: 'Shift counts your T trips on its own and shows when the next bus or train is coming. Find better ways to get around, and get rewarded when you try them. Free.',
+    line: 'Shift counts your T trips automatically and shows when the next bus or train is coming. Find better ways to get around, and get rewarded when you try them. Free.',
   },
   'boston-traffic': {
     headline: 'See when the next train or bus is coming.',
@@ -191,7 +191,7 @@ const appStripBySlug: Record<string, { headline: string; line: string }> = {
   },
   'keeping-a-car-in-boston': {
     headline: 'See how often you really drive.',
-    line: 'Shift records your trips on its own, so you can count your driving days, and shows the bus, train and bike options near you. Find better ways to get around, and get rewarded when you try them. Free.',
+    line: 'Shift records your trips automatically, so you can count your driving days, and shows the bus, train and bike options near you. Find better ways to get around, and get rewarded when you try them. Free.',
   },
   'backup-plans-for-the-t': {
     headline: 'Have your backup ready before you need it.',
@@ -205,7 +205,7 @@ const appStripBySlug: Record<string, { headline: string; line: string }> = {
 const appStripBySlugEs: Record<string, { headline: string; line: string }> = {
   'how-to-pay-for-the-t': {
     headline: 'Tus viajes en la T cuentan en Shift.',
-    line: 'Shift cuenta tus viajes en la T por sí solo y te muestra cuándo llega el próximo autobús o tren. Encuentra mejores formas de moverte y recibe recompensas cuando las pruebes. Gratis.',
+    line: 'Shift cuenta automáticamente tus viajes en la T y te muestra cuándo llega el próximo autobús o tren. Encuentra mejores formas de moverte y recibe recompensas cuando las pruebes. Gratis.',
   },
   'boston-traffic': {
     headline: 'Mira cuándo llega el próximo tren o autobús.',
@@ -217,7 +217,7 @@ const appStripBySlugEs: Record<string, { headline: string; line: string }> = {
   },
   'keeping-a-car-in-boston': {
     headline: 'Mira cuántas veces manejas de verdad.',
-    line: 'Shift registra tus viajes solo, para que cuentes tus días en auto, y te muestra las opciones de autobús, tren y bici cerca de ti. Encuentra mejores formas de moverte y recibe recompensas cuando las pruebes. Gratis.',
+    line: 'Shift registra automáticamente tus viajes, para que cuentes tus días en auto, y te muestra las opciones de autobús, tren y bici cerca de ti. Encuentra mejores formas de moverte y recibe recompensas cuando las pruebes. Gratis.',
   },
   'backup-plans-for-the-t': {
     headline: 'Ten tu plan B listo antes de necesitarlo.',
@@ -353,7 +353,7 @@ const appStripDefault = {
 const appStripBySlugPt: Record<string, { headline: string; line: string }> = {
   'how-to-pay-for-the-t': {
     headline: 'Suas viagens na T contam no Shift.',
-    line: 'O Shift conta suas viagens na T sozinho e mostra quando chega o próximo ônibus ou trem. Encontre jeitos melhores de se locomover e seja recompensado quando experimentar. Grátis.',
+    line: 'O Shift conta automaticamente suas viagens na T e mostra quando chega o próximo ônibus ou trem. Encontre jeitos melhores de se locomover e seja recompensado quando experimentar. Grátis.',
   },
   'boston-traffic': {
     headline: 'Veja quando chega o próximo trem ou ônibus.',
@@ -365,7 +365,7 @@ const appStripBySlugPt: Record<string, { headline: string; line: string }> = {
   },
   'keeping-a-car-in-boston': {
     headline: 'Veja quantas vezes você realmente dirige.',
-    line: 'O Shift registra suas viagens sozinho, para você contar seus dias de carro, e mostra as opções de ônibus, trem e bicicleta perto de você. Encontre jeitos melhores de se locomover e seja recompensado quando experimentar. Grátis.',
+    line: 'O Shift registra automaticamente suas viagens, para você contar seus dias de carro, e mostra as opções de ônibus, trem e bicicleta perto de você. Encontre jeitos melhores de se locomover e seja recompensado quando experimentar. Grátis.',
   },
   'backup-plans-for-the-t': {
     headline: 'Tenha seu plano B pronto antes de precisar.',

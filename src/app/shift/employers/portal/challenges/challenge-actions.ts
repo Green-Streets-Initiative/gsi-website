@@ -296,7 +296,7 @@ export function reasonText(reason: string | null | undefined): string {
     case 'conflict':
       return 'Someone else on your team changed this draft.'
     case 'awaiting_payment':
-      return 'Your bank payment is still clearing. It launches by itself when the money arrives, usually in 3 to 5 business days.'
+      return 'Your bank payment is still clearing. It launches automatically when the money arrives, usually in 3 to 5 business days.'
     case 'insufficient_balance':
     case 'no_balance':
       return 'Your rewards balance no longer covers it. Add funds and launch again.'

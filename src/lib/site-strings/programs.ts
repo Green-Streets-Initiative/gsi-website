@@ -80,7 +80,7 @@ export const programsStrings = defineStrings(
     'programs.wrd_next_is': 'The next one is {date}.',
     'programs.wrd_moved': ' Moved off the last Friday for the holiday.',
     'programs.wrd_step_1_title': 'Get Shift',
-    'programs.wrd_step_1_body': 'Free on iOS and Android. Make an account once, and Shift counts your trips on its own.',
+    'programs.wrd_step_1_body': 'Free on iOS and Android. Make an account once, and Shift counts your trips automatically.',
     'programs.wrd_step_2_title': 'Make a trip that day',
     'programs.wrd_step_2_body':
       'Walk to the store, bike to work, take the bus to class. One trip is enough; more trips are more chances.',
@@ -169,7 +169,7 @@ export const programsStrings = defineStrings(
         'Una competencia de traslados por equipos que motiva a los empleados a probar caminar, ir en bici y el transporte público. Datos verificados, tablas de posiciones privadas e informe de impacto al final del reto, todo con Shift.',
       'programs.cc_card_1_title': 'Viajes verificados',
       'programs.cc_card_1_body':
-        'Viajes detectados automáticamente, sin reportes propios. Cada viaje a pie, en bici o en transporte público se verifica solo.',
+        'Viajes detectados automáticamente, sin reportes propios. Cada viaje a pie, en bici o en transporte público se verifica automáticamente.',
       'programs.cc_card_2_title': 'Tablas de posiciones propias',
       'programs.cc_card_2_body':
         'Un grupo privado para tu equipo, con código de invitación. Los empleados compiten dentro de tu organización.',
@@ -285,7 +285,7 @@ export const programsStrings = defineStrings(
         'Uma competição de trajetos em equipe que motiva os funcionários a caminhar, pedalar e usar o transporte público. Dados verificados, rankings privados e relatório de impacto no fim do desafio, tudo com o Shift.',
       'programs.cc_card_1_title': 'Viagens verificadas',
       'programs.cc_card_1_body':
-        'Viagens detectadas automaticamente, sem autodeclaração. Cada viagem a pé, de bike ou de transporte público é verificada sozinha.',
+        'Viagens detectadas automaticamente, sem autodeclaração. Cada viagem a pé, de bike ou de transporte público é verificada automaticamente.',
       'programs.cc_card_2_title': 'Rankings próprios',
       'programs.cc_card_2_body':
         'Um grupo privado da equipe, com código de convite. Os funcionários competem dentro da sua organização.',

@@ -35,7 +35,7 @@ export default function HostFollowCard({ hostId, hostName }: { hostId: string; h
     <div className="rounded-2xl border border-(--ev-line-mid) bg-(--ev-card) p-5 shadow-(--ev-shadow) lg:sticky lg:top-24">
       <p className="text-[17px] font-bold text-(--ev-ink)">Never miss a ride</p>
       <p className="mt-1 text-[14px] text-(--ev-ink-80)">
-        Add {hostName} to your calendar. New dates show up there on their own.
+        Add {hostName} to your calendar. New dates show up there automatically.
       </p>
       <div className="mt-3 flex flex-col gap-2">
         <a href={google} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('host_follow', { host: hostId, method: 'google' })}

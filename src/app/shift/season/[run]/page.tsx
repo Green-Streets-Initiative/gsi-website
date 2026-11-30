@@ -115,7 +115,7 @@ export default async function SeasonalBoardPage({ params }: { params: Promise<{ 
 
         <p className="mt-6 text-[13px] text-gray-600">
           Only workplaces that chose to appear on public leaderboards are listed. Shift is a free app from Green Streets
-          Initiative that records walks, bike rides and transit trips on its own; people mark carpools themselves.
+          Initiative that records walks, bike rides and transit trips automatically; people mark carpools themselves.
         </p>
       </div>
     </main>

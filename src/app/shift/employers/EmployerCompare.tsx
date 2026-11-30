@@ -24,7 +24,7 @@ const ROWS: Row[] = [
   },
   {
     question: 'What do my employees have to do?',
-    shift: 'Download the free app and enter your code. Walking, biking and transit trips are noticed on their own; a carpool is confirmed with a tap.',
+    shift: 'Download the free app and enter your code. Walking, biking and transit trips are recorded automatically; a carpool is confirmed with a tap.',
     perUser: 'Log each trip by hand, or track bikes only.',
     enterprise: 'Log trips, with optional tracking.',
     spreadsheet: 'Fill in a form, every time.',

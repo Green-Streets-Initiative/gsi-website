@@ -2,7 +2,7 @@ import { Section, SectionHeading } from './Section'
 
 const STEPS: { title: string; body: string }[] = [
   { title: 'Get Shift', body: 'Free on iOS and Android. Join the challenge from the Community tab under Events.' },
-  { title: 'Take active trips', body: 'Walk, bike, or ride transit. Shift counts the trip on its own, so there is nothing to log.' },
+  { title: 'Take active trips', body: 'Walk, bike, or ride transit. Shift counts the trip automatically, so there is nothing to log.' },
   {
     title: 'Win prizes',
     body: 'Every active trip is a prize entry. Earn extra entries by referring friends, completing Roams, and sharing a What Moves Us video.',

@@ -258,7 +258,7 @@ const PROJECT_1: Step[] = [
         </p>
         <ul className="m-0">
           <li>On each school&rsquo;s page, the <strong>Route analysis</strong> card shows every candidate route on one map. Open each route for its Street View gallery, scores, and flagged concerns.</li>
-          <li>If the scores look right, say so. If not, suggest a corrected score and say why — Keith reviews every suggestion, and when he applies one the school&rsquo;s Sidewalks and Walkshed scores update on their own.</li>
+          <li>If the scores look right, say so. If not, suggest a corrected score and say why — Keith reviews every suggestion, and when he applies one the school&rsquo;s Sidewalks and Walkshed scores update automatically.</li>
           <li>Be most skeptical of generous scores on busy multi-lane roads — that&rsquo;s the tool&rsquo;s suspected weak spot. Spot-check those in <a href={LINKS.streetview} target="_blank" rel="noopener" className="text-[#2966E5] underline underline-offset-2">Street View</a> yourself.</li>
         </ul>
       </div>

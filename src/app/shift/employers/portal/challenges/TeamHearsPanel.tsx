@@ -205,7 +205,7 @@ export default function TeamHearsPanel({
       {open && (
         <div className="mt-4 grid gap-5">
           <p className="text-[14px] leading-[1.55] text-ink">
-            These go out on their own as a phone notification and a note in the app&apos;s inbox, never by email. Anyone
+            These go out automatically as a phone notification and a note in the app&apos;s inbox, never by email. Anyone
             who turned off challenge updates or is on vacation mode in Shift doesn&apos;t get them. The examples use
             made-up numbers; each person sees their own.
           </p>

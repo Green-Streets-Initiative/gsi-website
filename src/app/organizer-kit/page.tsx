@@ -93,7 +93,7 @@ const TODAY = [
 ]
 const WITH_SHIFT = [
   'Turn on live location once, when you set up the ride.',
-  'Every ride after that, it starts by itself 10 minutes before the start time and stops when the ride ends. The leader’s phone can stay in a pocket.',
+  'Every ride after that, it starts automatically 10 minutes before the start time and stops when the ride ends. The leader’s phone can stay in a pocket.',
   'Everyone going sees the group on the ride page, in the app or any web browser.',
   'Running late? Shift shows a spot on the route to meet the group, with directions.',
 ]

@@ -853,7 +853,7 @@ export async function runApproved(ctx: ToolCtx, name: string, input: Record<stri
         const r = await edgeTopUp(ctx, { draft_id: input.draft_id, confirm_cents: card.confirmCents ?? 0, mode: 'checkout' })
         if (typeof r.url === 'string') {
           return {
-            content: { payment_page_ready: true, note: "The admin has a button to Stripe's page. The challenge launches by itself when the money arrives; the Challenges page shows it." },
+            content: { payment_page_ready: true, note: "The admin has a button to Stripe's page. The challenge launches automatically when the money arrives; the Challenges page shows it." },
             link: { href: r.url, label: 'Pay on Stripe', external: true },
           }
         }

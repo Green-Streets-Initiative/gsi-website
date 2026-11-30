@@ -1615,7 +1615,7 @@ function PrizeCard({
         const still = moneyBack
           ? await confirm({
               title: 'Refunds are not on yet',
-              body: `${name} can still be taken off the winners list, but the ${amount} already spent won't come back to your rewards balance on its own. Write to info@gogreenstreets.org if you'd like it back.`,
+              body: `${name} can still be taken off the winners list, but the ${amount} already spent won't come back to your rewards balance automatically. Write to info@gogreenstreets.org if you'd like it back.`,
               confirmLabel: 'Take them off the list',
               tone: 'danger',
             })

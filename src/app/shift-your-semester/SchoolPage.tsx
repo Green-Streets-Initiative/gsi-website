@@ -184,7 +184,7 @@ export default function SchoolPage({ d, capture = true }: { d: SchoolData; captu
                 <h3 className="font-serif text-[1.375rem] leading-tight text-navy">Do both.</h3>
                 <p className="mt-2 text-[1.0625rem] leading-[1.65] text-ink-soft">
                   The same walk to class counts in each. Log it in {challenge.logsWith} for the {school.shortName} drawings, and let Shift
-                  count it on its own toward your {SEMESTER_REWARD}.
+                  count it automatically toward your {SEMESTER_REWARD}.
                 </p>
               </div>
             </div>

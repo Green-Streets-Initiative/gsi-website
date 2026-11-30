@@ -106,7 +106,7 @@ export default function AgreementGate({ children }: { children: ReactNode }) {
         <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
           {group!.name}&apos;s Employer Platform Agreement hasn&apos;t been accepted
           yet, and only an admin can accept it. Ask {who} to sign in and accept it.
-          Once they do, your access opens on its own.
+          Once they do, your access opens automatically.
         </p>
       </Card>
     )

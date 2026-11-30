@@ -44,7 +44,7 @@ const HELP_CONTENT: Record<string, HelpItem[]> = {
   dashboard: [
     {
       title: 'What the numbers on Home mean',
-      body: 'Home shows the last 30 days of your team\'s commuting: total trips, active trips (walks, bike and scooter rides, and transit trips), miles and Shift Rate. They update on their own as employees log trips in the Shift app.',
+      body: 'Home shows the last 30 days of your team\'s commuting: total trips, active trips (walks, bike and scooter rides, and transit trips), miles and Shift Rate. They update automatically as employees log trips in the Shift app.',
     },
     {
       title: 'How the shift rate is worked out',

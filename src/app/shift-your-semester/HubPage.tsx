@@ -24,7 +24,7 @@ const STEPS_LIVE = [
   { title: 'Get the Shift app', body: 'Free on iOS and Android. Sign up with whatever email you already use: Gmail, Apple, anything.' },
   { title: `Enter code ${SEMESTER_CODE}`, body: 'Tap your school’s link from this site, or type it in the code field when you sign up. Installing from the store? The link won’t carry over, the code does.' },
   { title: 'Verify your school email in the app', body: 'Add your .edu address. We match it to your school, put you in your campus group, and you’re enrolled. Your account stays on the email you signed up with.' },
-  { title: `Take ${SEMESTER_TRIPS} active trips in ${SEMESTER_WINDOW_DAYS} days`, body: 'Walk to class, bike the Esplanade, ride the T or the ferry. Shift counts them on its own, no check-ins.' },
+  { title: `Take ${SEMESTER_TRIPS} active trips in ${SEMESTER_WINDOW_DAYS} days`, body: 'Walk to class, bike the Esplanade, ride the T or the ferry. Shift counts them automatically, no check-ins.' },
   { title: `Pick your ${SEMESTER_REWARD} reward`, body: 'A gift card at one of ~60 local shops in the rewards catalog, or a digital gift card you choose.' },
 ]
 

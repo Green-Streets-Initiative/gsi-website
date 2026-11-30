@@ -76,7 +76,7 @@ const STEPS = [
   },
   {
     title: 'Staff join the free app',
-    body: 'They download Shift and enter the code. The app records their trips by itself, so nobody logs anything by hand. A carpool takes one tap.',
+    body: 'They download Shift and enter the code. The app records their trips automatically, so nobody logs anything by hand. A carpool takes one tap.',
   },
   {
     title: 'See the results',
@@ -112,7 +112,7 @@ export default function TeamChallengePage() {
                 )}
               </div>
               <p className={`mt-7 max-w-[620px] ${BODY}`}>
-                Your team joins Green Streets Initiative&rsquo;s statewide {c.label.monthName} challenge, which ends on Walk/Ride Day, {c.label.wrd}. Staff download the free Shift app and join with your invite code. The app records their trips by itself, so nobody logs anything by hand.
+                Your team joins Green Streets Initiative&rsquo;s statewide {c.label.monthName} challenge, which ends on Walk/Ride Day, {c.label.wrd}. Staff download the free Shift app and join with your invite code. The app records their trips automatically, so nobody logs anything by hand.
               </p>
 
               {open && (
