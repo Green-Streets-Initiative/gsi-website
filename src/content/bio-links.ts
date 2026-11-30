@@ -43,9 +43,16 @@ export const BIO_LINKS: BioLink[] = [
     until: '2026-12-02T19:30:00-05:00',
   },
   {
+    slug: 'arbfamily',
+    label: 'Arnold Arboretum family walk: sign up',
+    sublabel: 'Sat Dec 5, 8 AM. About a mile, for families with school-age kids. Free. In front of the Hunnewell Building, 125 Arborway',
+    url: 'https://arboretum.harvard.edu/event/family-wellness-walk-3/',
+    until: '2026-12-05T08:00:00-05:00',
+  },
+  {
     slug: 'arbwalks',
-    label: 'Arnold Arboretum walks on Saturday',
-    sublabel: 'Sat Dec 5: family walk 8 AM, late-autumn walk 11:30 AM. Free, sign up. In front of the Hunnewell Building, 125 Arborway',
+    label: 'Arnold Arboretum late-autumn walk: sign up',
+    sublabel: 'Sat Dec 5, 11:30 AM. Free. In front of the Hunnewell Building, 125 Arborway',
     url: 'https://arboretum.harvard.edu/event/late-autumn-in-the-arboretum/',
     until: '2026-12-05T11:30:00-05:00',
   },
