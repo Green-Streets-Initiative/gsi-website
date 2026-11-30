@@ -15,6 +15,9 @@
  *   SHIFTFROM:plan:<lat>,<lng>;<lat>,<lng> a commute or trip plan: setup opens on those options
  *   SHIFTFROM:town:<slug>                 /shift/towns/<slug>
  *   SHIFTFROM:ad:<campaign token>         a paid visit (utm_medium cpc, paid, ...)
+ *   SHIFTFROM:events:<slug>               /events/<slug>: setup asks about trips and the
+ *                                         day-before reminder for that event, then opens it
+ *                                         in the app with Save offered (2026-11-30)
  *   SHIFTFROM:events | guide:<slug> | home | other
  *
  * Builds of the app from before this read the tag as "not an invite" and
@@ -32,6 +35,11 @@ export function setHandoffPlan(next: { from: LatLng; to: LatLng } | null): void 
   plan = next
 }
 
+/** The pages under /events that list events rather than show one (src/app/events/*). */
+const EVENT_LISTS = new Set([
+  'bike-repair', 'feeds', 'fix', 'group-rides', 'organizers', 'series',
+  'shift-your-summer', 'submit', 'this-weekend', 'walk-ride-day', 'walking-groups',
+])
 const PAID = /^(cpc|ppc|paid|paid[_-]?social|paidsocial|display|cpm)$/i
 const clean = (s: string) => s.replace(/[^A-Za-z0-9._~-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
 const coord = (n: number) => (Math.round(n * 1e4) / 1e4).toString()
@@ -56,6 +64,13 @@ export function handoffTag(attr: StoreAttribution | null, pathname?: string): st
   if (parts[0] === 'shift' && parts[1] === 'roams' && parts[2]) {
     const id = clean(decodeURIComponent(parts[2]))
     if (id) return `SHIFTFROM:trail:${id}`
+  }
+  // One event's page (by slug, or an older content id): the app opens that
+  // event once setup is done, so like a trail it wins over an ad's tag. The
+  // kind pages under /events are lists and fall through to plain "events".
+  if (parts[0] === 'events' && parts[1] && !EVENT_LISTS.has(parts[1])) {
+    const key = clean(decodeURIComponent(parts[1]))
+    if (key) return `SHIFTFROM:events:${key}`
   }
   if (attr?.medium && PAID.test(attr.medium)) return `SHIFTFROM:ad:${clean(campaignToken(attr))}`
   if (parts[0] === 'shift' && parts[1] === 'towns' && parts[2]) return `SHIFTFROM:town:${clean(parts[2])}`
