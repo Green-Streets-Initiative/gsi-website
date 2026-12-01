@@ -32,7 +32,7 @@ const en = {
   'appStrip.howItWorks': 'See how Shift works',
   'plan.heading': 'Try it on your own trip',
   'plan.body': "Type where you're going and see the walking, biking and transit options from where you are, with live arrivals. No app needed.",
-  'plan.button': 'Plan your trip',
+  'plan.button': 'Plan your route',
   'plan.topLink': 'Plan your own trip, no app needed',
 
   // Trip planner
@@ -135,7 +135,7 @@ const es: Record<GuideKey, string> = {
   'appStrip.howItWorks': 'Mira cómo funciona Shift (en inglés)',
   'plan.heading': 'Pruébalo con tu propio viaje',
   'plan.body': 'Escribe adónde vas y mira cómo llegar a pie, en bici o en transporte público desde donde estás, con llegadas en tiempo real. Sin descargar nada.',
-  'plan.button': 'Planea tu viaje',
+  'plan.button': 'Planea tu ruta',
   'plan.topLink': 'Planea tu propio viaje, sin descargar nada',
 
   'planner.from': 'Desde',
@@ -232,7 +232,7 @@ const ptBR: Record<GuideKey, string> = {
   'appStrip.howItWorks': 'Veja como o Shift funciona (em inglês)',
   'plan.heading': 'Experimente na sua própria viagem',
   'plan.body': 'Digite para onde você vai e veja como chegar a pé, de bicicleta ou de transporte público a partir de onde você está, com chegadas em tempo real. Sem baixar nada.',
-  'plan.button': 'Planeje sua viagem',
+  'plan.button': 'Planeje sua rota',
   'plan.topLink': 'Planeje sua própria viagem, sem baixar nada',
 
   'planner.from': 'De',
@@ -328,7 +328,7 @@ const zhHans: Record<GuideKey, string> = {
   'appStrip.howItWorks': '了解 Shift 如何运作（英文）',
   'plan.heading': '用你自己的行程试一试',
   'plan.body': '输入目的地，查看从你所在位置步行、骑车或乘坐公共交通的方式，并显示实时到站信息。无需下载应用。',
-  'plan.button': '规划行程',
+  'plan.button': '规划路线',
   'plan.topLink': '规划你自己的行程，无需下载应用',
 
   'planner.from': '出发地',

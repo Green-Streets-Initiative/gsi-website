@@ -8,7 +8,7 @@ export const runtime = 'nodejs'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 export const revalidate = 86400
-export const alt = 'Plan a trip in Greater Boston: walk, bike, transit and drive side by side, over a map of the bike paths'
+export const alt = 'Plan a route in Greater Boston: walk, bike, transit and drive side by side, over a map of the bike paths'
 
 export default async function OGImage() {
   let lines: [number, number][][] = []
@@ -22,7 +22,7 @@ export default async function OGImage() {
     lines = []
   }
   return trailCard({
-    kicker: 'Plan a trip',
+    kicker: 'Plan a route',
     title: 'Every way there, side by side, with safer bike routes',
     chips: ['Walk', 'Bike', 'Transit', 'Drive'],
     lines,

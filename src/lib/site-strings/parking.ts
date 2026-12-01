@@ -55,7 +55,7 @@ export const parkingStrings = defineStrings(
     'parking.no_trains_listed': 'No event trains are listed right now.',
     'parking.times_from': 'Times and dates from',
     'parking.fares_from': 'Fares from',
-    'parking.plan': 'Plan your trip to {name}',
+    'parking.plan': 'Plan your route to {name}',
     'parking.logan_title': 'Flying out for the holidays?',
 
     // Bikes and rideshare.
@@ -143,7 +143,7 @@ export const parkingStrings = defineStrings(
       'parking.no_trains_listed': 'Por ahora no hay trenes de eventos anunciados.',
       'parking.times_from': 'Horarios y fechas de',
       'parking.fares_from': 'Tarifas de',
-      'parking.plan': 'Planea tu viaje a {name}',
+      'parking.plan': 'Planea tu ruta a {name}',
       'parking.logan_title': '¿Viajas en avión para las fiestas?',
 
       'parking.docks_nearby': 'Estaciones de Bluebikes cercanas',
@@ -226,7 +226,7 @@ export const parkingStrings = defineStrings(
       'parking.no_trains_listed': 'Nenhum trem de evento anunciado no momento.',
       'parking.times_from': 'Horários e datas de',
       'parking.fares_from': 'Tarifas de',
-      'parking.plan': 'Planeje sua ida ao {name}',
+      'parking.plan': 'Planeje sua rota até o {name}',
       'parking.logan_title': 'Vai viajar de avião nas festas?',
 
       'parking.docks_nearby': 'Estações da Bluebikes por perto',
@@ -309,7 +309,7 @@ export const parkingStrings = defineStrings(
       'parking.no_trains_listed': '目前没有公布赛事列车。',
       'parking.times_from': '时刻和日期来自',
       'parking.fares_from': '票价来自',
-      'parking.plan': '规划去 {name} 的行程',
+      'parking.plan': '规划去 {name} 的路线',
       'parking.logan_title': '假期要坐飞机出行？',
 
       'parking.docks_nearby': '附近的 Bluebikes 站点',

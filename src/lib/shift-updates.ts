@@ -193,7 +193,7 @@ export const SHIFT_UPDATES: ShiftUpdate[] = [
     date: '2026-10-29',
     where: 'app',
     title: 'Save your regular trips and plan them again in one tap',
-    body: 'Plan a trip once and tap "Save this trip." Next time it\'s on Home, on foot, by bike or by transit.',
+    body: 'Plan a route once and tap "Save this trip." Next time it\'s on Home, on foot, by bike or by transit.',
     link: { href: '/shift', label: 'Get Shift' },
     picture: {
       kind: 'app',

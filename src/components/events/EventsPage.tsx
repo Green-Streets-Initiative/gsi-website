@@ -28,6 +28,8 @@ import { useEventFilters } from './useEventFilters'
 import { useSavedEvents } from './useSavedEvents'
 import { DateTile } from './EventPageParts'
 import StateTrace from './StateTrace'
+import LessonStrip from './LessonStrip'
+import { parseStyleFilter } from '@/lib/ride-style'
 
 /** On phones the email sign-up sits after this many events. */
 const PHONE_SIGNUP_AFTER = 5
@@ -214,6 +216,7 @@ export default function EventsPage({ events, tone = 'dark', hrefBase = '/events'
     notify: showToast,
     locale,
   })
+  const easyRides = parseStyleFilter(f.typeFilter) === 'easy'
 
   // Any filter change starts paging over (state adjusted during render, the
   // React-sanctioned way to derive a reset from props/state).
@@ -366,6 +369,7 @@ export default function EventsPage({ events, tone = 'dark', hrefBase = '/events'
                   <h3 className="font-(family-name:--font-headline) text-[19px] font-extrabold text-(--ev-ink)">{dayPanelTitle}</h3>
                   <span className="text-[14px] text-(--ev-ink-75)">{locale === 'en' ? t('count.events_other', { count: f.filtered.length }) : eventCount(t, f.filtered.length)}</span>
                 </div>
+                {easyRides && <LessonStrip className="mb-4" />}
                 {f.filtered.length === 0 ? (
                   <div className="rounded-2xl border border-(--ev-line) bg-(--ev-card) px-8 py-12 text-center">
                     <p className="text-[15px] text-(--ev-ink-75)">
@@ -416,6 +420,8 @@ export default function EventsPage({ events, tone = 'dark', hrefBase = '/events'
           <div className={`${phoneView === 'calendar' ? 'hidden lg:grid' : 'grid'} lg:grid-cols-[minmax(0,1fr)_248px] lg:items-start lg:gap-8`}>
             <div className="min-w-0">
               <AppliedFilters filters={f.activeFilters} onClearAll={f.clearAll} className="mb-4 hidden lg:flex" />
+              {/* Beginner rides picked: the free street lesson first (Keith 2026-12-01). */}
+              {easyRides && <LessonStrip className="mb-5" />}
               <Agenda
                 events={f.filtered}
                 entries={f.entries}

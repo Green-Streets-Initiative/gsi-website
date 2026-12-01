@@ -109,7 +109,7 @@ export default async function BigEventPage({ params }: { params: Promise<{ id: s
             <h2 id="getting-title" className={H3}>Getting there</h2>
             <p className={`mt-1 ${BODY}`}>Live trains, bike docks and parking prices for {venue.name}.</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {planUrl && <Link href={planUrl} className={BUTTON}>Plan your trip</Link>}
+              {planUrl && <Link href={planUrl} className={BUTTON}>Plan your route</Link>}
               <Link href={`/parking/${venue.slug}#transit`} className={GHOST}>{venue.shuttles ? 'Shuttles and the T' : 'The T'}</Link>
               <Link href={`/parking/${venue.slug}#bike`} className={GHOST}>{venue.walk ? 'Bike or walk' : venue.bikes ? 'Bike or rideshare' : 'Rideshare'}</Link>
               <Link href={`/parking/${venue.slug}#garages`} className={GHOST}>Parking</Link>

@@ -156,6 +156,9 @@ export const eventsStrings = defineStrings(
     'empty.day': 'Nothing on this day yet. Pick another date, or host your own.',
     'empty.filters': 'No events match your filters.',
     'alerts.jump': 'Get these by email',
+    'lesson.title': 'Nervous on busy streets?',
+    'lesson.body': 'Take a free one-on-one lesson. A local instructor rides with you on the streets you normally take.',
+    'lesson.cta': 'Ask for a free lesson',
     'host.title': 'Hosting a ride, walk, or workshop?',
     'host.body': 'Add it here and it reaches people across the state.',
 
@@ -526,6 +529,9 @@ export const eventsStrings = defineStrings(
       'empty.day': 'Aún no hay nada este día. Elige otra fecha u organiza el tuyo.',
       'empty.filters': 'Ningún evento coincide con tus filtros.',
       'alerts.jump': 'Recíbelos por correo',
+      'lesson.title': '¿Te ponen nervioso las calles con mucho tráfico?',
+      'lesson.body': 'Toma una clase individual gratis. Un instructor de tu zona va contigo en bici por las calles que sueles usar.',
+      'lesson.cta': 'Pide una clase gratis',
       'host.title': '¿Organizas un paseo, una caminata o un taller?',
       'host.body': 'Agrégalo aquí y llegará a gente de todo el estado.',
 
@@ -886,6 +892,9 @@ export const eventsStrings = defineStrings(
       'empty.day': 'Ainda não há nada neste dia. Escolha outra data ou organize o seu.',
       'empty.filters': 'Nenhum evento combina com seus filtros.',
       'alerts.jump': 'Receba por e-mail',
+      'lesson.title': 'Fica nervoso em ruas movimentadas?',
+      'lesson.body': 'Faça uma aula individual grátis. Um instrutor da sua região pedala com você pelas ruas que você costuma usar.',
+      'lesson.cta': 'Peça uma aula grátis',
       'host.title': 'Vai organizar um passeio, caminhada ou oficina?',
       'host.body': 'Adicione aqui e ele chega a pessoas de todo o estado.',
 
@@ -1246,6 +1255,9 @@ export const eventsStrings = defineStrings(
       'empty.day': '这一天还没有活动。请选择其他日期，或自己发起一个。',
       'empty.filters': '没有符合筛选条件的活动。',
       'alerts.jump': '通过邮件接收',
+      'lesson.title': '在车多的街道上骑车会紧张？',
+      'lesson.body': '上一节免费的一对一课程。本地教练陪你骑你平时常走的街道。',
+      'lesson.cta': '申请免费课程',
       'host.title': '要组织骑行、步行或工作坊吗？',
       'host.body': '在这里发布，让全州的人都能看到。',
 

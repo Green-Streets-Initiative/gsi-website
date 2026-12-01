@@ -4,7 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import TripPlanPage from '@/components/trip/TripPlanPage'
 
-const TITLE = 'Plan a trip in Greater Boston: walk, bike, transit or drive'
+const TITLE = 'Plan a route: a trip planner for walking, biking, transit and driving in Greater Boston'
 const DESCRIPTION =
   'Compare every way there side by side: a walking route, the safest bike route with its share of protected lanes, transit leaving now, and the drive, with weekly costs and help for your first try.'
 const URL = 'https://www.gogreenstreets.org/trip'
@@ -13,7 +13,7 @@ const URL = 'https://www.gogreenstreets.org/trip'
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'Plan a trip',
+  name: 'Plan a route',
   url: URL,
   description: DESCRIPTION,
   applicationCategory: 'TravelApplication',
