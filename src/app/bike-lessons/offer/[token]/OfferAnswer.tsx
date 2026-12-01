@@ -241,7 +241,11 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
           )}
         </dl>
         <p className="mt-5 text-[1rem] leading-relaxed text-navy">
-          {t.calls_first && c.phone ? `Give ${l.first} a call to pick a time.` : `Email ${l.first} to pick a time.`} We’ve told them
+          {t.calls_first && c.phone
+            ? `Give ${l.first} a call to pick a time.`
+            : c.phone
+              ? `Email ${l.first} to pick a time, or call if email isn’t reaching them.`
+              : `Email ${l.first} to pick a time.`} We’ve told them
           you’ll be in touch, and emailed you these details too. Put the code on your invoice to Green Streets.
         </p>
         {hours}
@@ -305,7 +309,7 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
       </div>
       {retry}
       <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy/80">
-        Yes shows you {l.first}’s email{t.calls_first ? ' and phone' : ''}. No answer in two days, and we ask someone else.
+        Yes shows you how to reach {l.first}. No answer in two days, and we ask someone else.
       </p>
       {hours}
     </div>

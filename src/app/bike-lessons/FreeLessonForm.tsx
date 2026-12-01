@@ -240,7 +240,8 @@ export default function FreeLessonForm({
       setTypoShown(true)
       return fail(t('lessons.typo_check'), 'email_typo')
     }
-    if (chosen.calls_first && phone.replace(/\D/g, '').length < 10) return fail(t('lessons.err_phone', { name: chosen.name }), 'phone')
+    // Required for an instructor who calls first; otherwise optional, but a number typed has to be whole.
+    if ((chosen.calls_first || phone.trim()) && phone.replace(/\D/g, '').length < 10) return fail(t('lessons.err_phone', { name: chosen.name }), 'phone')
     setStatus('sending')
     try {
       const res = await fetch('/api/free-lesson', {
@@ -578,26 +579,31 @@ export default function FreeLessonForm({
                   </div>
                 </div>
               )}
-              {chosen?.calls_first && (
-                <label className="mt-3 block">
-                  <span className={LABEL}>{t('lessons.label_phone')}</span>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => {
-                      setPhone(e.target.value)
-                      clearError()
-                    }}
-                    autoComplete="tel"
-                    maxLength={30}
-                    required
-                    className={FIELD}
-                  />
-                  <span className="mt-1 block text-[0.875rem] leading-snug text-navy/80">
-                    {t('lessons.phone_why', { name: chosen.name })}
-                  </span>
-                </label>
-              )}
+              {/* Everyone gets the box (Evan, 2026-12-01: a number helps when email isn't getting through);
+                  required only for an instructor who calls first. Instructors see it after they say yes. */}
+              <label className="mt-3 block">
+                <span className={LABEL}>
+                  {t('lessons.label_phone')}
+                  {!chosen?.calls_first && <span className="font-normal text-navy/80"> {t('lessons.optional')}</span>}
+                </span>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value)
+                    clearError()
+                  }}
+                  autoComplete="tel"
+                  maxLength={30}
+                  required={!!chosen?.calls_first}
+                  className={FIELD}
+                />
+                <span className="mt-1 block text-[0.875rem] leading-snug text-navy/80">
+                  {chosen?.calls_first
+                    ? t('lessons.phone_why', { name: chosen.name })
+                    : t('lessons.phone_share')}
+                </span>
+              </label>
               {/* Optional, so it stays a link: the long note was where one learner stalled (Nov 13 to 17). */}
               {noteOpen ? (
                 <label className="mt-3 block">
