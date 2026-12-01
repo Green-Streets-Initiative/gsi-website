@@ -111,7 +111,7 @@ Pick the place you go most and compare the calmest route with the fastest. The d
 
 ```yaml
 id: mg_first_bike_lane
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "Your first ride in a bike lane"
 summary: "Protected, painted, sharrows, green paint — what each kind of bike lane means and how to ride it without overthinking."
 slug: your-first-ride-in-a-bike-lane
@@ -124,23 +124,23 @@ topics: [safety, getting-started, infrastructure]
 related: [mg_low_stress_routes, mg_bike_commute_gear]
 ```
 
-Bike lanes in Boston range from painted lines on the road to fully separated paths with their own signals. Here's what to know for your first time in one.
+Bike lanes in Boston, Cambridge and Somerville range from painted lines on the road to fully separated paths with their own signals. Here's what to know for your first time in one.
 
 ### Protected lanes
 
-Also called separated or cycle tracks. These have a physical barrier between you and car traffic — usually parked cars, posts, or a curb. The most comfortable lanes in the city. Stay to the right, pass on the left, and watch for pedestrians stepping into the lane at crossings.
+Also called separated bike lanes or cycle tracks. These have a physical barrier between you and car traffic — usually parked cars, posts, or a curb. The most comfortable lanes in the area. Stay to the right, pass on the left, and watch for people stepping into the lane at crossings and bus stops.
 
 ### Painted bike lanes
 
-Marked with white lines and bike symbols on the road surface. Cars aren't supposed to be in them, but doors from parked cars can swing open. Ride toward the left side of the lane — far enough from parked cars that an opening door won't reach you. Cyclists call this the "door zone," and avoiding it becomes second nature fast.
+Marked with white lines and bike symbols on the road surface. Many run right next to parked cars, and that strip beside them is the "door zone": someone opening a car door can hit a person on a bike. Ride on the left edge of the bike lane, out of reach of an opening door. If cars are passing closer than you like, you can take the lane: ride in the middle of the travel lane so drivers change lanes to pass you.
 
 ### Green paint
 
-Marks areas where bikes and cars are likely to cross paths — intersections, merge zones, driveways. It's a heads-up, not a hazard. Just keep your line and make eye contact with turning drivers when you can.
+Marks areas where bikes and cars are likely to cross paths — intersections, merge zones, driveways. It's a heads-up to everyone. Keep your line and make eye contact with turning drivers when you can.
 
 ### Sharrows
 
-Shared lane arrows, the ones with the chevrons. They mean you share the lane with cars. You're allowed to take the full lane — ride in the center so cars pass you safely by changing lanes rather than squeezing by.
+Shared lane arrows, the ones with the chevrons. They mean you share the lane with cars. Massachusetts law lets you use the full lane — ride in the center so cars pass you safely by changing lanes rather than squeezing by.
 
 ### The one habit that matters most
 
@@ -243,9 +243,9 @@ An e-cargo bike (a long-tail or front-bucket frame with pedal-assist) can carry 
 
 ```yaml
 id: mg_bike_sweat
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "How to bike-commute without breaking a sweat"
-summary: "Pace, route, gear, and the desk-side kit that makes August humidity manageable on a bike."
+summary: "Pace, route, clothes, and the desk-side kit that keep you fresh on a bike, from August humidity to bundled-up winter rides."
 slug: bike-commute-without-sweat
 mode: cycling
 barrier: sweating
@@ -260,15 +260,15 @@ Worrying about arriving sweaty stops a lot of people from biking to work. There 
 
 ### 1. The simplest fix: sweat less to begin with.
 
-An e-bike does most of the work for you — you'll arrive at a 5-mile destination feeling about the same as after a 1-mile walk. Bluebikes has a growing fleet of e-bikes, and with a Monthly or Annual membership the rate drops to {{price:bluebikes.ebikePerMinMember}}/min on top of the membership — affordable for daily commute use.
+An e-bike does most of the work for you — you'll arrive at a 5-mile destination feeling about the same as after a 1-mile walk. Bluebikes e-bikes cost {{price:bluebikes.ebikePerMinMember}}/min on top of a Monthly or Annual membership ({{price:bluebikes.ebikePerMinNonMember}}/min without one) — affordable for daily commute use.
 
 ### 2. Pace yourself on a regular bike.
 
-You control the pace. Riding at "conversation pace" — slow enough you could chat with someone alongside you — generates very little sweat, even on warm days. The few extra minutes is less time than the cool-down you'd otherwise need.
+You control the pace. Riding at "conversation pace" — slow enough you could chat with someone alongside you — generates very little sweat, even on warm days. The few extra minutes take less time than the cool-down you'd otherwise need.
 
 ### 3. Pick a flatter route.
 
-A 200-foot climb makes a real difference in sweat output. Google Maps' cycling layer shows elevation; a route that's a half-mile longer is often far cooler if it avoids a hill.
+A 200-foot climb makes a real difference in sweat output. Google Maps' bike directions show the climbs on each route; a route that's a half-mile longer is often far cooler if it avoids a hill.
 
 ### 4. Wear the right stuff for the ride.
 
@@ -276,7 +276,7 @@ You don't need cycling-specific clothes, but a few choices help:
 
 - **Synthetic or wool layers wick sweat better than cotton.** Cotton holds moisture and stays heavy.
 - **For longer rides, ride in athletic clothes and change at your destination.** Pack work clothes the night before, or keep a few days' worth at the office.
-- **A breathable layer beats a heavy coat, even in cold weather.** You'll warm up fast on the bike.
+- **In cold weather, start a little chilly.** A breathable layer beats a heavy coat; you'll warm up within a few minutes, and overdressing is the most common cause of a sweaty winter arrival.
 
 ### 5. Build an arrival kit.
 
@@ -822,7 +822,7 @@ About 35 minutes, {{price:mbta.subwaySingle}}, and 18 minutes of walking built i
 
 ```yaml
 id: mg_transit_planning
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "Planning a transit trip — it's mostly the apps doing the work"
 summary: "Real-time apps do the work that printed schedules used to. Five rules for getting the most out of them."
 slug: planning-a-transit-trip
@@ -832,22 +832,23 @@ status: approved
 content_type: micro_guide
 surfaces: [home_feed, guide_library]
 topics: [planning, apps, getting-started]
-related: [mg_subway_vs_bus, mg_transit_plus_walking]
+related: [mg_subway_vs_bus, mg_transit_plus_walking, mg_t_backup_plans]
 ```
 
-Planning a transit trip used to mean reading printed schedules and hoping the bus showed up. Today the apps do all of that. Here's how to use them well.
+Planning a transit trip used to mean reading printed schedules and hoping the bus showed up. Today the apps do most of that. Here's how to use them well.
 
-### 1. Use the Transit app or Google Maps.
+### 1. Pick an app that shows live arrivals.
 
-Both pull live MBTA data — real-time bus and train locations, predicted arrivals, and full route options.
+All of these pull live MBTA data — real-time bus and train locations, predicted arrivals, and full route options.
 
-- **Transit (the app):** Best for transit-specific use. Faster, cleaner, with countdown clocks for nearby stops the moment you open it.
-- **Google Maps:** Best when comparing transit against walking or biking. The "Transit" tab shows multiple options ranked by total time.
-- **MBTA's own app and mbta.com/trip-planner:** Useful for service alerts and accessibility info.
+- **Transit (the app):** Best for everyday use. Countdown clocks for nearby stops the moment you open it.
+- **Google Maps:** Good for door-to-door directions. The transit tab shows several options ranked by total time.
+- **MBTA Go (the MBTA's own app) and mbta.com/trip-planner:** Best for service alerts, shuttle buses during closures, and accessibility info like working elevators.
+- **[Plan a trip](https://www.gogreenstreets.org/trip) on our site:** Compares the train, walking and a calmer bike route side by side, with what each costs.
 
-### 2. Trust the predicted arrivals.
+### 2. Trust live predictions over the printed schedule.
 
-Real-time predictions are usually within a minute or two. Don't pad your schedule based on the printed schedule — that's the worst-case version, not the typical one.
+Live predictions for the subway are usually close. Bus predictions get more accurate as the bus gets closer, so check again a few minutes before you head out. If an app shows only a scheduled time for a bus, it isn't being tracked yet; leave a little margin.
 
 ### 3. Allow extra time for transfers, but only the first time.
 
@@ -855,7 +856,7 @@ Apps build in standard transfer time. The first time you make an unfamiliar tran
 
 ### 4. Have a backup plan for delays.
 
-If your bus or train is late, the same app shows the next one. Sometimes the answer is wait; sometimes it's switch routes or grab a Bluebike for the rest of the leg.
+If your bus or train is late, the same app shows the next one. Sometimes the answer is wait; sometimes it's switch routes or grab a Bluebike for the rest of the leg. Check MBTA Go or mbta.com/alerts before weekend trips, when lines are more often replaced by shuttle buses. [Backup plans for the T](https://www.gogreenstreets.org/guides/backup-plans-for-the-t) has the full list.
 
 ### 5. Save your common trips.
 
@@ -863,7 +864,7 @@ Both Transit and Google Maps let you favorite or pin frequent destinations. Afte
 
 ### One last thing
 
-For first-time multi-leg trips, screenshot the directions in case signal drops on the platform.
+For first-time multi-leg trips, screenshot the directions in case your signal drops along the way.
 
 ---
 
@@ -871,9 +872,9 @@ For first-time multi-leg trips, screenshot the directions in case signal drops o
 
 ```yaml
 id: mg_transit_time
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "When transit is actually the faster option"
-summary: "On most trips into or across downtown, transit door-to-door beats driving once you count the parking search."
+summary: "On most trips into or across downtown, transit door-to-door is as fast or faster once you count the parking search."
 slug: when-transit-is-faster
 mode: transit
 barrier: time
@@ -881,26 +882,26 @@ status: approved
 content_type: micro_guide
 surfaces: [home_feed, guide_library]
 topics: [motivation, mbta-basics]
-related: [mg_subway_vs_bus, mg_transit_plus_walking]
+related: [mg_subway_vs_bus, mg_transit_plus_walking, mg_t_backup_plans]
 ```
 
-Transit can feel slower than driving, but on most trips into or across downtown Boston, it isn't — once you count the full door-to-door time and what driving actually costs you in stress and parking. Here's when transit wins.
+Transit can feel slower than driving, but on many trips into or across downtown Boston, it isn't — once you count the full door-to-door time, including parking. Here's when transit wins.
 
 ### 1. Anywhere downtown, in or out.
 
-Driving into Back Bay, Downtown Crossing, the Seaport, or anywhere along the Red Line corridor means crawling traffic plus a parking search. The subway is signal-independent — it runs the same speed at 8 AM and 11 AM. For most downtown trips from the inner suburbs, the Red, Orange, or Green Line is usually the faster option door-to-door.
+Driving into Back Bay, Downtown Crossing, the Seaport, or Kendall at rush hour means slow traffic plus a parking search. The subway runs on its own tracks, so it isn't stuck in that traffic — a rush-hour trip takes about as long as a midday one. For most downtown trips from the inner suburbs, the Red, Orange, Blue or Green Line is the faster option door-to-door.
 
-### 2. Commuter Rail into Boston, from anywhere with a station.
+### 2. Commuter Rail into Boston, at rush hour.
 
-From Worcester, Lowell, Beverly, or any commuter rail town, the train is hard to beat by car. It runs at consistent highway-equivalent speeds, drops you at South Station or North Station, and you skip the whole parking situation. For longer commutes, this is usually the fastest option, period.
+From Worcester, Lowell, Beverly, or any commuter rail town, the train holds its time when the highways back up, drops you at South Station, North Station or Back Bay, and you skip the parking. Where a line runs express trains, those are the fastest; check the schedule for one that fits. For a long rush-hour commute it's often the quickest way in.
 
-### 3. Across the river, anytime.
+### 3. Across the river.
 
-Cambridge to Boston (or vice versa) by car is a coin flip on the bridge timing. The Red Line is consistently 10-15 minutes across the same stretch, rush hour or midnight.
+Cambridge to Boston (or vice versa) by car depends on the bridge traffic. The Red Line from Kendall, Central or Harvard to Park Street or Downtown Crossing takes about 5 to 15 minutes, rush hour or evening.
 
 ### 4. The "predictable arrival" advantage.
 
-Even when transit isn't the absolute fastest option on a given day, it's the most predictable. A 25-minute transit trip is 25 minutes most days. A 25-minute drive can be 25, 35, or 50 depending on traffic. Predictability is its own kind of fast — you don't have to leave 15 minutes early "just in case."
+Even when transit isn't the fastest option on a given day, a subway trip is usually the same length day to day. A 25-minute rush-hour drive can be 25, 35, or 50 depending on traffic. Predictability is its own kind of fast — you don't have to leave 15 minutes early "just in case." When the T does have a bad day, the app shows it before you leave, and [Backup plans for the T](https://www.gogreenstreets.org/guides/backup-plans-for-the-t) has your other options.
 
 ### 5. What you do with the time.
 
@@ -955,7 +956,7 @@ A 15-minute walk lets you notice your neighborhood, and ends with you in a bette
 
 ```yaml
 id: mg_walking_carrying
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "Walking with stuff: how to carry what you need"
 summary: "A rolling cart, a good backpack, and one delivery a week cover almost any load people typically drive for."
 slug: walking-with-stuff
@@ -968,11 +969,11 @@ topics: [carrying, gear, errands]
 related: [mg_cargo_bike, mg_walking_vs_driving]
 ```
 
-Carrying stuff is the most overstated walking barrier. Most things people assume require a car can be carried on foot with the right setup. For the rest, there are still good options. Here's what works.
+Carrying stuff is easier on foot than most people expect. With the right setup, a walk handles most everyday loads, and there are good options for the rest. Here's what works.
 
 ### 1. A rolling cart is the unsung hero.
 
-A folding utility cart (sometimes called a "granny cart") holds 50+ pounds of groceries, pulls easily on sidewalks, and folds flat at home. They cost $30-60 and have changed the game for plenty of car-free families. Ikea, Amazon, and most hardware stores carry them.
+A folding utility cart (sometimes called a "granny cart") holds a big grocery run, pulls easily on sidewalks, and folds flat at home. They cost about $30-60 at hardware stores and online, and plenty of car-free families swear by them.
 
 ### 2. A backpack and a few foldable bags cover most everyday loads.
 
@@ -980,7 +981,7 @@ A backpack is hands-free and distributes weight; foldable bags tucked inside mea
 
 ### 3. For loads beyond walking, an e-cargo bike covers the middle ground.
 
-An e-cargo bike handles a Costco run, a beach-day load, a trip to the lumber yard — most of what people assume requires a car. You don't have to buy one to find out; see *What you can do with an e-cargo bike* for the rental and library options that let you try one for a weekend.
+An e-cargo bike handles a Costco run, a beach-day load, a trip to the hardware store — most of what people assume requires a car. You don't have to buy one to find out: [CargoB](https://www.ridecargob.com/) rents cargo bikes by the minute, and [Community Pedal Power](https://communitypedalpower.org/) lends them free for up to a week (its library takes a winter break: last loans December 15, back in March). [What you can do with an e-cargo bike](https://www.gogreenstreets.org/guides/what-you-can-do-with-an-e-cargo-bike) has more.
 
 ### 4. Use delivery for the truly bulky.
 
@@ -992,7 +993,7 @@ Two smaller walking trips a week often work better than one big haul. Smaller lo
 
 ### Putting it together
 
-A rolling cart, an e-cargo bike, and a delivery subscription cover almost any load people typically drive for.
+A rolling cart, a backpack, an e-cargo bike when you need one, and the odd delivery cover almost any load.
 
 ---
 
@@ -1000,9 +1001,9 @@ A rolling cart, an e-cargo bike, and a delivery subscription cover almost any lo
 
 ```yaml
 id: mg_walking_weather
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "Walking through the weather"
-summary: "Most weather is more walkable than it looks from the warm side of a window. The shoes, layers, and bail-out plan that get you out the door."
+summary: "Most weather is more walkable than it looks from the warm side of a window. The shoes, layers, ice tips and bail-out plan that get you out the door."
 slug: walking-through-the-weather
 mode: walking
 barrier: weather
@@ -1021,17 +1022,21 @@ Waterproof shoes (any decent pair, not specialty gear) make rain a non-event. In
 
 ### 2. Cold weather is a layering question, not a temperature question.
 
-A light shell over your normal layers extends your comfort range a long way. The "dress like it's 15°F warmer" rule from biking applies here too — you'll warm up within a few blocks. Cover your ears and hands; everything else takes care of itself.
+A light shell over your normal layers extends your comfort range a long way. You'll warm up within a few blocks, so dress a little lighter than feels right standing at the door. Cover your ears and hands; everything else takes care of itself.
 
-### 3. Light rain is fine.
+### 3. Ice is the one to plan for.
+
+After a storm, sidewalks, curb cuts and crosswalk corners can stay icy for days. Slip-on traction cleats (about $20-30 at hardware and outdoor stores) stretch over any boots and make icy blocks feel ordinary. Without them, take short, flat-footed steps, keep your hands free, and treat shiny dark patches as ice.
+
+### 4. Light rain is fine.
 
 A waterproof jacket and a hood handle the typical drizzle that stops people from walking. An umbrella works for steady rain on a calm day; in wind, a hooded shell is better.
 
-### 4. Hot weather is about pace and hydration.
+### 5. Hot weather is about pace and hydration.
 
 On 90°F days, walk slower, take a water bottle, stay on the shadier side of the street, and consider a hat. Pre-9 AM and post-7 PM hours are usually perfectly walkable even in summer.
 
-### 5. Know your bail-out options.
+### 6. Know your bail-out options.
 
 Real bad weather — sleet, lightning, dangerous heat — is the right time to take the T, take a rideshare, or stay home. Walking should be a default, not an obligation. Knowing the bail-out option in advance makes you more willing to start.
 

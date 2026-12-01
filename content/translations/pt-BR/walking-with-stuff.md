@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_walking_carrying
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "Caminhar carregando coisas: como levar o que você precisa"
 summary: "Um carrinho de feira, uma boa mochila e uma entrega em casa por semana dão conta de quase tudo que as pessoas costumam levar de carro."
 slug: walking-with-stuff
@@ -16,11 +16,11 @@ topics: [carrying, gear, errands]
 related: [mg_cargo_bike, mg_walking_vs_driving]
 ```
 
-Carregar coisas é o obstáculo para caminhar que mais se exagera. Quase tudo que as pessoas acham que precisa de carro dá para levar a pé, com o equipamento certo. E para o resto, ainda há boas opções. Veja o que funciona.
+Carregar coisas a pé é mais fácil do que a maioria das pessoas imagina. Com o equipamento certo, uma caminhada dá conta da maior parte das cargas do dia a dia, e para o resto há boas opções. Veja o que funciona.
 
 ### 1. O carrinho de feira é o herói esquecido.
 
-Um carrinho dobrável com rodinhas, o famoso carrinho de feira, aguenta mais de 50 libras (23 kg) de compras, é fácil de puxar na calçada e fica dobrado em casa. Custa de $30 a $60 e facilitou muito a vida de várias famílias que fazem as compras a pé. A Ikea, a Amazon e a maioria das lojas de ferragens vendem.
+Um carrinho dobrável com rodinhas, o famoso carrinho de feira, aguenta uma compra grande de mercado, é fácil de puxar na calçada e fica dobrado em casa. Custa mais ou menos de $30 a $60 em lojas de ferragens e na internet, e muitas famílias que vivem sem carro não abrem mão do seu.
 
 ### 2. Uma mochila e algumas sacolas dobráveis dão conta de quase tudo do dia a dia.
 
@@ -28,7 +28,7 @@ A mochila deixa as mãos livres e divide o peso. Com sacolas dobráveis guardada
 
 ### 3. Para cargas grandes demais para levar a pé, uma bicicleta de carga elétrica resolve.
 
-Uma bicicleta de carga elétrica (uma bicicleta com motor e espaço para levar muita carga) dá conta de uma compra grande na Costco, de tudo para um dia de praia ou de uma ida à madeireira: quase tudo que as pessoas acham que precisa de carro. Você não precisa comprar uma para descobrir. Leia o nosso guia "O que dá para fazer com uma bicicleta de carga elétrica" para ver as opções de aluguel e de empréstimo em bibliotecas que deixam você testar uma por um fim de semana.
+Uma bicicleta de carga elétrica (uma bicicleta com motor e espaço para levar muita carga) dá conta de uma compra grande na Costco, de tudo para um dia de praia ou de uma ida à loja de ferragens: quase tudo que as pessoas acham que precisa de carro. Você não precisa comprar uma para descobrir: a [CargoB](https://www.ridecargob.com/) (em inglês) aluga bicicletas de carga por minuto, e a [Community Pedal Power](https://communitypedalpower.org/) (em inglês) empresta de graça por até uma semana (a biblioteca fecha no inverno: os últimos empréstimos são em 15 de dezembro, e ela volta em março). O guia [O que dá para fazer com uma bicicleta elétrica de carga](https://www.gogreenstreets.org/pt-BR/guides/what-you-can-do-with-an-e-cargo-bike) tem mais informações.
 
 ### 4. Para o que é muito volumoso, use a entrega em casa.
 
@@ -40,4 +40,4 @@ Duas compras pequenas a pé por semana muitas vezes funcionam melhor do que uma 
 
 ### Juntando tudo
 
-Um carrinho de feira, uma bicicleta de carga elétrica e um serviço de entrega em casa dão conta de quase qualquer carga que as pessoas costumam levar de carro.
+Um carrinho de feira, uma mochila, uma bicicleta de carga elétrica quando você precisar e uma entrega em casa de vez em quando dão conta de quase qualquer carga.

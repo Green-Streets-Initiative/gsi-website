@@ -170,12 +170,12 @@ Si solo vas a comprar dos cosas, que sean luces y un candado en U. Lo demás pue
     'mg_bike_sweat',
     'es',
     'Cómo ir en bici al trabajo sin llegar sudado',
-    'Ritmo, ruta, ropa y lo que puedes dejar en tu escritorio para que la humedad de agosto no sea un problema en la bici.',
+    'Ritmo, ruta, ropa y lo que puedes dejar en tu escritorio para llegar fresco en bici, desde la humedad de agosto hasta los viajes de invierno bien abrigado.',
     $guidebody$El miedo a llegar sudado hace que mucha gente no vaya en bici al trabajo. Hay varias formas de resolverlo, y la que mejor funciona no necesita nada de equipo extra.
 
 ### 1. Lo más sencillo: sudar menos desde el principio.
 
-Una bici eléctrica hace casi todo el trabajo por ti: después de 5 millas (8 km) llegas más o menos como después de caminar 1 milla (1.6 km). Bluebikes tiene cada vez más bicis eléctricas. Con una membresía mensual o anual, pagas $0.10 por minuto, además de la membresía. Es un precio accesible para usarla todos los días para ir al trabajo.
+Una bici eléctrica hace casi todo el trabajo por ti: después de 5 millas (8 km) llegas más o menos como después de caminar 1 milla (1.6 km). Las bicis eléctricas de Bluebikes cuestan $0.10 por minuto, además de una membresía mensual o anual ($0.33 por minuto si no tienes membresía). Es un precio accesible para usarla todos los días para ir al trabajo.
 
 ### 2. Ve a tu ritmo en una bici normal.
 
@@ -183,7 +183,7 @@ Tú decides qué tan rápido vas. Si vas a "ritmo de conversación", o sea, lo b
 
 ### 3. Elige una ruta más plana.
 
-Una subida de 200 pies (60 m) hace una gran diferencia en cuánto sudas. La capa de bicicleta de Google Maps muestra las subidas y bajadas del terreno. Una ruta media milla (800 m) más larga muchas veces te deja mucho más fresco si evita una cuesta.
+Una subida de 200 pies (60 m) hace una gran diferencia en cuánto sudas. Las indicaciones en bici de Google Maps te muestran las subidas de cada ruta. Una ruta media milla (800 m) más larga muchas veces te deja mucho más fresco si evita una cuesta.
 
 ### 4. Ponte la ropa adecuada para el viaje.
 
@@ -191,7 +191,7 @@ No necesitas ropa especial de ciclismo, pero algunas decisiones ayudan:
 
 - **Las telas sintéticas o de lana sacan el sudor mejor que el algodón.** El algodón guarda la humedad y se queda pesado.
 - **Para viajes más largos, ve con ropa deportiva y cámbiate al llegar.** Prepara la ropa del trabajo la noche antes, o deja ropa para varios días en la oficina.
-- **Una capa que deje pasar el aire es mejor que un abrigo pesado, aun cuando hace frío.** En la bici entras en calor rápido.
+- **Cuando hace frío, sal sintiendo un poco de frío.** Una capa que deje pasar el aire es mejor que un abrigo pesado: vas a entrar en calor en unos pocos minutos, y abrigarte de más es la razón más común por la que la gente llega sudada en invierno.
 
 ### 5. Arma un kit para cuando llegues.
 
@@ -204,7 +204,7 @@ La humedad de agosto es fuerte. En esos pocos días que son los peores, toma el 
 
 ### 1. Lo más sencillo: sudar menos desde el principio.
 
-Una bici eléctrica hace casi todo el trabajo por ti: después de 5 millas (8 km) llegas más o menos como después de caminar 1 milla (1.6 km). Bluebikes tiene cada vez más bicis eléctricas. Con una membresía mensual o anual, pagas {{price:bluebikes.ebikePerMinMember}} por minuto, además de la membresía. Es un precio accesible para usarla todos los días para ir al trabajo.
+Una bici eléctrica hace casi todo el trabajo por ti: después de 5 millas (8 km) llegas más o menos como después de caminar 1 milla (1.6 km). Las bicis eléctricas de Bluebikes cuestan {{price:bluebikes.ebikePerMinMember}} por minuto, además de una membresía mensual o anual ({{price:bluebikes.ebikePerMinNonMember}} por minuto si no tienes membresía). Es un precio accesible para usarla todos los días para ir al trabajo.
 
 ### 2. Ve a tu ritmo en una bici normal.
 
@@ -212,7 +212,7 @@ Tú decides qué tan rápido vas. Si vas a "ritmo de conversación", o sea, lo b
 
 ### 3. Elige una ruta más plana.
 
-Una subida de 200 pies (60 m) hace una gran diferencia en cuánto sudas. La capa de bicicleta de Google Maps muestra las subidas y bajadas del terreno. Una ruta media milla (800 m) más larga muchas veces te deja mucho más fresco si evita una cuesta.
+Una subida de 200 pies (60 m) hace una gran diferencia en cuánto sudas. Las indicaciones en bici de Google Maps te muestran las subidas de cada ruta. Una ruta media milla (800 m) más larga muchas veces te deja mucho más fresco si evita una cuesta.
 
 ### 4. Ponte la ropa adecuada para el viaje.
 
@@ -220,7 +220,7 @@ No necesitas ropa especial de ciclismo, pero algunas decisiones ayudan:
 
 - **Las telas sintéticas o de lana sacan el sudor mejor que el algodón.** El algodón guarda la humedad y se queda pesado.
 - **Para viajes más largos, ve con ropa deportiva y cámbiate al llegar.** Prepara la ropa del trabajo la noche antes, o deja ropa para varios días en la oficina.
-- **Una capa que deje pasar el aire es mejor que un abrigo pesado, aun cuando hace frío.** En la bici entras en calor rápido.
+- **Cuando hace frío, sal sintiendo un poco de frío.** Una capa que deje pasar el aire es mejor que un abrigo pesado: vas a entrar en calor en unos pocos minutos, y abrigarte de más es la razón más común por la que la gente llega sudada en invierno.
 
 ### 5. Arma un kit para cuando llegues.
 
@@ -229,7 +229,7 @@ Ten esto en tu escritorio y el problema casi desaparece: desodorante, toallitas 
 ### 6. Planea los peores días.
 
 La humedad de agosto es fuerte. En esos pocos días que son los peores, toma el T o trabaja desde casa. Mantener tu racha el resto de los días importa más que ser perfecto.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -540,7 +540,7 @@ Los trenes también pueden llegar tarde, así que revisa [T-Alerts](https://aler
 
 ### Prueba esto primero
 
-Elige un día de la semana que viene para hacer tu viaje de siempre de otra forma: [estaciona en una estación del T](https://www.gogreenstreets.org/es/guides/boston-traffic#station-parking) y sigue el viaje en el T, o [planéalo en tren](https://www.gogreenstreets.org/nearby?plan=1&lang=es). Mide el tiempo de puerta a puerta y compáralo con un día normal.$guidebody$,
+Elige un día de la semana que viene para hacer tu viaje de siempre de otra forma: [estaciona en una estación del T](https://www.gogreenstreets.org/es/guides/boston-traffic#station-parking) y sigue el viaje en el T, o [planéalo en tren](https://www.gogreenstreets.org/trip?lang=es). Mide el tiempo de puerta a puerta y compáralo con un día normal.$guidebody$,
     $guidebody$El tráfico de Boston está entre los peores del país. En 2025, una persona que maneja aquí perdió en promedio 83 horas en el tráfico, la quinta cifra más alta de todas las ciudades de EE. UU. ([INRIX](https://inrix.com/press-releases/2025-global-traffic-scorecard-us/)). Muchos de los empleos del estado están en la zona de Boston, y para llegar hay pocos puentes, túneles y autopistas. Esas vías van tan llenas que un solo choque o una tormenta atasca todo. No puedes arreglar el tráfico, pero en muchos viajes puedes evitarlo.
 
 ### ¿Por qué es tan malo?
@@ -570,7 +570,7 @@ Los trenes también pueden llegar tarde, así que revisa [T-Alerts](https://aler
 
 ### Prueba esto primero
 
-Elige un día de la semana que viene para hacer tu viaje de siempre de otra forma: [estaciona en una estación del T](https://www.gogreenstreets.org/es/guides/boston-traffic#station-parking) y sigue el viaje en el T, o [planéalo en tren](https://www.gogreenstreets.org/nearby?plan=1&lang=es). Mide el tiempo de puerta a puerta y compáralo con un día normal.$guidebody$,
+Elige un día de la semana que viene para hacer tu viaje de siempre de otra forma: [estaciona en una estación del T](https://www.gogreenstreets.org/es/guides/boston-traffic#station-parking) y sigue el viaje en el T, o [planéalo en tren](https://www.gogreenstreets.org/trip?lang=es). Mide el tiempo de puerta a puerta y compáralo con un día normal.$guidebody$,
     timezone('America/New_York', '2026-10-17 12:00'::timestamp),
     'ai',
     NULL
@@ -1253,48 +1253,20 @@ Elige el lugar al que más vas y compara la ruta más tranquila con la más ráp
     'es',
     'Cómo planear un viaje en transporte público: las apps hacen casi todo',
     'Las apps en tiempo real hacen el trabajo que antes hacían los horarios impresos. Cinco reglas para sacarles el mayor provecho.',
-    $guidebody$Antes, planear un viaje en transporte público quería decir leer horarios impresos y esperar que el autobús llegara. Hoy las apps hacen todo eso. Así puedes usarlas bien.
+    $guidebody$Antes, planear un viaje en transporte público quería decir leer horarios impresos y esperar que el autobús llegara. Hoy las apps hacen casi todo eso. Así puedes usarlas bien.
 
-### 1. Usa la app Transit o Google Maps.
+### 1. Elige una app que muestre las llegadas en vivo.
 
-Las dos usan datos de la MBTA en vivo: dónde están los autobuses y trenes en este momento, cuándo van a llegar y todas las opciones de ruta.
+Todas estas usan datos de la MBTA en vivo: dónde están los autobuses y trenes en este momento, cuándo van a llegar y todas las opciones de ruta.
 
-- **Transit (la app):** La mejor si solo usas transporte público. Es más rápida y más clara, y apenas la abres te muestra cuántos minutos faltan para que llegue el autobús o el tren a las paradas cercanas.
-- **Google Maps:** La mejor para comparar el transporte público con caminar o ir en bici. La pestaña "Transporte público" muestra varias opciones, ordenadas por tiempo total.
-- **La app de la MBTA y mbta.com/trip-planner (en inglés):** Sirven para ver avisos de servicio e información de accesibilidad.
+- **Transit (la app):** La mejor para el día a día. Apenas la abres te muestra cuántos minutos faltan para que llegue el autobús o el tren a las paradas cercanas.
+- **Google Maps:** Buena para las indicaciones de puerta a puerta. La pestaña "Transporte público" muestra varias opciones, ordenadas por tiempo total.
+- **MBTA Go (la app de la MBTA) y mbta.com/trip-planner (en inglés):** Las mejores para ver avisos de servicio, los autobuses de reemplazo cuando una línea está cerrada e información de accesibilidad, como qué ascensores funcionan.
+- **[Planea un viaje](https://www.gogreenstreets.org/trip?lang=es) en nuestro sitio web:** Compara el tren, caminar y una ruta en bici más tranquila, una al lado de la otra, con lo que cuesta cada opción.
 
-### 2. Confía en las llegadas previstas.
+### 2. Confía más en las predicciones en vivo que en el horario impreso.
 
-Las predicciones en tiempo real casi siempre aciertan con uno o dos minutos de diferencia. No planees tu tiempo según el horario impreso. Ese horario muestra el peor caso, y lo normal es que el viaje vaya mejor.
-
-### 3. Date tiempo extra para los transbordos, pero solo la primera vez.
-
-Un transbordo es cuando cambias de un autobús o tren a otro. Las apps ya incluyen el tiempo normal para hacerlo. La primera vez que hagas un transbordo que no conoces, date 5 minutos extra para encontrar el andén o la parada del siguiente. Cuando ya conozcas el lugar, vas a tardar lo mismo que dice la app.
-
-### 4. Ten un plan B para los retrasos.
-
-Si tu autobús o tren llega tarde, la misma app te muestra el siguiente. A veces lo mejor es esperar. Otras veces es mejor cambiar de ruta o tomar una Bluebike (una bici compartida) para el resto del tramo.
-
-### 5. Guarda tus viajes frecuentes.
-
-Transit y Google Maps te dejan marcar como favoritos o fijar los lugares adonde vas seguido. Después de una semana haciéndolo, tu rutina de la mañana es solo abrir la app y ver a qué hora salir.
-
-### Una última cosa
-
-La primera vez que hagas un viaje con varios tramos, toma una captura de pantalla de las indicaciones por si pierdes la señal en el andén.$guidebody$,
-    $guidebody$Antes, planear un viaje en transporte público quería decir leer horarios impresos y esperar que el autobús llegara. Hoy las apps hacen todo eso. Así puedes usarlas bien.
-
-### 1. Usa la app Transit o Google Maps.
-
-Las dos usan datos de la MBTA en vivo: dónde están los autobuses y trenes en este momento, cuándo van a llegar y todas las opciones de ruta.
-
-- **Transit (la app):** La mejor si solo usas transporte público. Es más rápida y más clara, y apenas la abres te muestra cuántos minutos faltan para que llegue el autobús o el tren a las paradas cercanas.
-- **Google Maps:** La mejor para comparar el transporte público con caminar o ir en bici. La pestaña "Transporte público" muestra varias opciones, ordenadas por tiempo total.
-- **La app de la MBTA y mbta.com/trip-planner (en inglés):** Sirven para ver avisos de servicio e información de accesibilidad.
-
-### 2. Confía en las llegadas previstas.
-
-Las predicciones en tiempo real casi siempre aciertan con uno o dos minutos de diferencia. No planees tu tiempo según el horario impreso. Ese horario muestra el peor caso, y lo normal es que el viaje vaya mejor.
+Las predicciones en vivo del metro suelen acertar. Las de los autobuses son más exactas a medida que el autobús se acerca, así que vuelve a revisar unos minutos antes de salir. Si una app muestra solo la hora programada de un autobús, quiere decir que todavía no lo están siguiendo en vivo; date un poco de margen.
 
 ### 3. Date tiempo extra para los transbordos, pero solo la primera vez.
 
@@ -1302,7 +1274,7 @@ Un transbordo es cuando cambias de un autobús o tren a otro. Las apps ya incluy
 
 ### 4. Ten un plan B para los retrasos.
 
-Si tu autobús o tren llega tarde, la misma app te muestra el siguiente. A veces lo mejor es esperar. Otras veces es mejor cambiar de ruta o tomar una Bluebike (una bici compartida) para el resto del tramo.
+Si tu autobús o tren llega tarde, la misma app te muestra el siguiente. A veces lo mejor es esperar. Otras veces es mejor cambiar de ruta o tomar una Bluebike (una bici compartida) para el resto del tramo. Antes de viajar un fin de semana, revisa MBTA Go o mbta.com/alerts (en inglés): los fines de semana es más común que una línea se reemplace por autobuses. La guía [Tu plan B para cuando el T llega tarde o está cerrado](https://www.gogreenstreets.org/es/guides/backup-plans-for-the-t) tiene la lista completa.
 
 ### 5. Guarda tus viajes frecuentes.
 
@@ -1310,8 +1282,38 @@ Transit y Google Maps te dejan marcar como favoritos o fijar los lugares adonde 
 
 ### Una última cosa
 
-La primera vez que hagas un viaje con varios tramos, toma una captura de pantalla de las indicaciones por si pierdes la señal en el andén.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+La primera vez que hagas un viaje con varios tramos, toma una captura de pantalla de las indicaciones por si pierdes la señal en el camino.$guidebody$,
+    $guidebody$Antes, planear un viaje en transporte público quería decir leer horarios impresos y esperar que el autobús llegara. Hoy las apps hacen casi todo eso. Así puedes usarlas bien.
+
+### 1. Elige una app que muestre las llegadas en vivo.
+
+Todas estas usan datos de la MBTA en vivo: dónde están los autobuses y trenes en este momento, cuándo van a llegar y todas las opciones de ruta.
+
+- **Transit (la app):** La mejor para el día a día. Apenas la abres te muestra cuántos minutos faltan para que llegue el autobús o el tren a las paradas cercanas.
+- **Google Maps:** Buena para las indicaciones de puerta a puerta. La pestaña "Transporte público" muestra varias opciones, ordenadas por tiempo total.
+- **MBTA Go (la app de la MBTA) y mbta.com/trip-planner (en inglés):** Las mejores para ver avisos de servicio, los autobuses de reemplazo cuando una línea está cerrada e información de accesibilidad, como qué ascensores funcionan.
+- **[Planea un viaje](https://www.gogreenstreets.org/trip?lang=es) en nuestro sitio web:** Compara el tren, caminar y una ruta en bici más tranquila, una al lado de la otra, con lo que cuesta cada opción.
+
+### 2. Confía más en las predicciones en vivo que en el horario impreso.
+
+Las predicciones en vivo del metro suelen acertar. Las de los autobuses son más exactas a medida que el autobús se acerca, así que vuelve a revisar unos minutos antes de salir. Si una app muestra solo la hora programada de un autobús, quiere decir que todavía no lo están siguiendo en vivo; date un poco de margen.
+
+### 3. Date tiempo extra para los transbordos, pero solo la primera vez.
+
+Un transbordo es cuando cambias de un autobús o tren a otro. Las apps ya incluyen el tiempo normal para hacerlo. La primera vez que hagas un transbordo que no conoces, date 5 minutos extra para encontrar el andén o la parada del siguiente. Cuando ya conozcas el lugar, vas a tardar lo mismo que dice la app.
+
+### 4. Ten un plan B para los retrasos.
+
+Si tu autobús o tren llega tarde, la misma app te muestra el siguiente. A veces lo mejor es esperar. Otras veces es mejor cambiar de ruta o tomar una Bluebike (una bici compartida) para el resto del tramo. Antes de viajar un fin de semana, revisa MBTA Go o mbta.com/alerts (en inglés): los fines de semana es más común que una línea se reemplace por autobuses. La guía [Tu plan B para cuando el T llega tarde o está cerrado](https://www.gogreenstreets.org/es/guides/backup-plans-for-the-t) tiene la lista completa.
+
+### 5. Guarda tus viajes frecuentes.
+
+Transit y Google Maps te dejan marcar como favoritos o fijar los lugares adonde vas seguido. Después de una semana haciéndolo, tu rutina de la mañana es solo abrir la app y ver a qué hora salir.
+
+### Una última cosa
+
+La primera vez que hagas un viaje con varios tramos, toma una captura de pantalla de las indicaciones por si pierdes la señal en el camino.$guidebody$,
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -1429,7 +1431,7 @@ Unos 35 minutos, {{price:mbta.subwaySingle}} y 18 minutos de caminata incluidos 
     'mg_walking_weather',
     'es',
     'Caminar con cualquier clima',
-    'Casi siempre se puede caminar mejor de lo que parece desde adentro, junto a la ventana. Los zapatos, las capas de ropa y el plan B que te ayudan a salir.',
+    'Casi siempre se puede caminar mejor de lo que parece desde adentro, junto a la ventana. Los zapatos, las capas de ropa, los consejos para el hielo y el plan B que te ayudan a salir.',
     $guidebody$El clima es lo que más frena a la gente para caminar. Pero casi siempre se puede caminar mejor de lo que parece desde adentro, junto a la ventana. Esto es lo que debes saber.
 
 ### 1. Los zapatos correctos son el primer paso.
@@ -1438,17 +1440,21 @@ Con zapatos impermeables (cualquier par decente, no hace falta equipo especial),
 
 ### 2. Con el frío, la clave son las capas de ropa, más que la temperatura.
 
-Una chaqueta ligera encima de tu ropa normal te deja estar cómodo con mucho más frío. La regla de los ciclistas, "vístete como si hiciera 15°F (unos 8 °C) más de calor", también sirve aquí: vas a entrar en calor en unas pocas cuadras. Cúbrete las orejas y las manos. Lo demás se arregla solo.
+Una chaqueta ligera encima de tu ropa normal te deja estar cómodo con mucho más frío. Vas a entrar en calor en unas pocas cuadras, así que vístete un poco más ligero de lo que te parece cuando estás en la puerta a punto de salir. Cúbrete las orejas y las manos. Lo demás se arregla solo.
 
-### 3. La lluvia ligera no es problema.
+### 3. El hielo es lo que sí hay que planear.
+
+Después de una tormenta, las aceras, las rampas de las esquinas y las esquinas de los cruces peatonales pueden seguir con hielo por días. Unos crampones ligeros que se ponen sobre el calzado (cuestan unos $20 a $30 en ferreterías y tiendas de deportes al aire libre) se estiran sobre cualquier bota y hacen que caminar por cuadras con hielo se sienta normal. Si no los tienes, da pasos cortos con todo el pie plano, lleva las manos libres y piensa que cualquier mancha oscura y brillante es hielo.
+
+### 4. La lluvia ligera no es problema.
 
 Una chaqueta impermeable con capucha basta para la llovizna típica que hace que la gente no salga a caminar. Un paraguas sirve para la lluvia constante en un día sin viento. Con viento, es mejor una chaqueta con capucha.
 
-### 4. Con calor, lo importante es el ritmo y tomar agua.
+### 5. Con calor, lo importante es el ritmo y tomar agua.
 
 En días de 90°F (32 °C), camina más despacio, lleva una botella de agua, ve por el lado de la calle con más sombra y piensa en usar sombrero. Antes de las 9 de la mañana y después de las 7 de la noche casi siempre se puede caminar bien, incluso en verano.
 
-### 5. Ten un plan B.
+### 6. Ten un plan B.
 
 El mal tiempo de verdad (aguanieve, rayos, calor peligroso) es el momento de tomar el T (el metro y los autobuses de Boston), pedir un auto por app o quedarte en casa. Caminar debería ser tu opción de siempre, no una obligación. Si ya sabes cuál es tu plan B, te animas más a salir.
 
@@ -1463,24 +1469,28 @@ Con zapatos impermeables (cualquier par decente, no hace falta equipo especial),
 
 ### 2. Con el frío, la clave son las capas de ropa, más que la temperatura.
 
-Una chaqueta ligera encima de tu ropa normal te deja estar cómodo con mucho más frío. La regla de los ciclistas, "vístete como si hiciera 15°F (unos 8 °C) más de calor", también sirve aquí: vas a entrar en calor en unas pocas cuadras. Cúbrete las orejas y las manos. Lo demás se arregla solo.
+Una chaqueta ligera encima de tu ropa normal te deja estar cómodo con mucho más frío. Vas a entrar en calor en unas pocas cuadras, así que vístete un poco más ligero de lo que te parece cuando estás en la puerta a punto de salir. Cúbrete las orejas y las manos. Lo demás se arregla solo.
 
-### 3. La lluvia ligera no es problema.
+### 3. El hielo es lo que sí hay que planear.
+
+Después de una tormenta, las aceras, las rampas de las esquinas y las esquinas de los cruces peatonales pueden seguir con hielo por días. Unos crampones ligeros que se ponen sobre el calzado (cuestan unos $20 a $30 en ferreterías y tiendas de deportes al aire libre) se estiran sobre cualquier bota y hacen que caminar por cuadras con hielo se sienta normal. Si no los tienes, da pasos cortos con todo el pie plano, lleva las manos libres y piensa que cualquier mancha oscura y brillante es hielo.
+
+### 4. La lluvia ligera no es problema.
 
 Una chaqueta impermeable con capucha basta para la llovizna típica que hace que la gente no salga a caminar. Un paraguas sirve para la lluvia constante en un día sin viento. Con viento, es mejor una chaqueta con capucha.
 
-### 4. Con calor, lo importante es el ritmo y tomar agua.
+### 5. Con calor, lo importante es el ritmo y tomar agua.
 
 En días de 90°F (32 °C), camina más despacio, lleva una botella de agua, ve por el lado de la calle con más sombra y piensa en usar sombrero. Antes de las 9 de la mañana y después de las 7 de la noche casi siempre se puede caminar bien, incluso en verano.
 
-### 5. Ten un plan B.
+### 6. Ten un plan B.
 
 El mal tiempo de verdad (aguanieve, rayos, calor peligroso) es el momento de tomar el T (el metro y los autobuses de Boston), pedir un auto por app o quedarte en casa. Caminar debería ser tu opción de siempre, no una obligación. Si ya sabes cuál es tu plan B, te animas más a salir.
 
 ### Una última cosa
 
 Casi siempre, quien decide que "hace muy mal tiempo" está adentro y vestido para estar adentro. Antes de decidir que no es día para caminar, camina 5 minutos hasta la esquina y regresa. Muchas veces la respuesta es distinta de lo que esperabas.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -1489,11 +1499,11 @@ Casi siempre, quien decide que "hace muy mal tiempo" está adentro y vestido par
     'es',
     'Caminar con cosas: cómo llevar lo que necesitas',
     'Un carrito con ruedas, una buena mochila y una entrega a domicilio por semana cubren casi cualquier carga por la que la gente suele usar el auto.',
-    $guidebody$Cargar cosas es el obstáculo para caminar que más se exagera. Casi todo lo que la gente cree que necesita un auto se puede llevar a pie, con lo necesario. Y para lo demás, igual hay buenas opciones. Esto es lo que funciona.
+    $guidebody$Cargar cosas a pie es más fácil de lo que la mayoría de la gente cree. Con lo necesario, puedes llevar caminando casi todo lo del día a día, y para lo demás hay buenas opciones. Esto es lo que funciona.
 
 ### 1. El carrito con ruedas es el héroe olvidado.
 
-Un carrito plegable para las compras (a veces le dicen "carrito de abuela") aguanta más de 50 libras (23 kg) de compras, se jala fácil por la acera y se dobla para guardarlo en casa. Cuestan de $30 a $60 y les han cambiado la vida a muchas familias que hacen sus mandados a pie. Los venden en Ikea, Amazon y la mayoría de las ferreterías.
+Un carrito plegable para las compras (a veces le dicen "carrito de abuela") aguanta una compra grande del súper, se jala fácil por la acera y se dobla para guardarlo en casa. Cuestan más o menos de $30 a $60 en ferreterías y por internet, y muchas familias que hacen sus mandados a pie no lo cambian por nada.
 
 ### 2. Una mochila y unas bolsas plegables cubren casi todo lo del día a día.
 
@@ -1501,7 +1511,7 @@ Con una mochila tienes las manos libres y el peso se reparte. Si llevas bolsas p
 
 ### 3. Para cargas que no puedes llevar a pie, una bici de carga eléctrica cubre lo que falta.
 
-Una bici de carga eléctrica (una bici con motor y espacio para llevar mucha carga) sirve para una compra grande en Costco, todo lo de un día de playa o una vuelta al depósito de madera: casi todo lo que la gente cree que necesita un auto. No tienes que comprar una para probar. Lee nuestra guía "Qué puedes hacer con una bici de carga eléctrica" para ver las opciones de alquiler y de préstamo en bibliotecas que te dejan probar una por un fin de semana.
+Una bici de carga eléctrica (una bici con motor y espacio para llevar mucha carga) sirve para una compra grande en Costco, todo lo de un día de playa o una vuelta a la ferretería: casi todo lo que la gente cree que necesita un auto. No tienes que comprar una para probar: [CargoB](https://www.ridecargob.com/) (en inglés) renta bicis de carga por minuto, y [Community Pedal Power](https://communitypedalpower.org/) (en inglés) las presta gratis hasta por una semana (su biblioteca cierra en invierno: los últimos préstamos son el 15 de diciembre y vuelve en marzo). La guía [Lo que puedes hacer con una bici de carga eléctrica](https://www.gogreenstreets.org/es/guides/what-you-can-do-with-an-e-cargo-bike) tiene más información.
 
 ### 4. Para lo más voluminoso, usa la entrega a domicilio.
 
@@ -1513,12 +1523,12 @@ Dos compras pequeñas a pie por semana muchas veces funcionan mejor que una comp
 
 ### Todo junto
 
-Un carrito con ruedas, una bici de carga eléctrica y un servicio de entrega a domicilio cubren casi cualquier carga por la que la gente suele usar el auto.$guidebody$,
-    $guidebody$Cargar cosas es el obstáculo para caminar que más se exagera. Casi todo lo que la gente cree que necesita un auto se puede llevar a pie, con lo necesario. Y para lo demás, igual hay buenas opciones. Esto es lo que funciona.
+Un carrito con ruedas, una mochila, una bici de carga eléctrica cuando la necesites y una entrega a domicilio de vez en cuando cubren casi cualquier carga.$guidebody$,
+    $guidebody$Cargar cosas a pie es más fácil de lo que la mayoría de la gente cree. Con lo necesario, puedes llevar caminando casi todo lo del día a día, y para lo demás hay buenas opciones. Esto es lo que funciona.
 
 ### 1. El carrito con ruedas es el héroe olvidado.
 
-Un carrito plegable para las compras (a veces le dicen "carrito de abuela") aguanta más de 50 libras (23 kg) de compras, se jala fácil por la acera y se dobla para guardarlo en casa. Cuestan de $30 a $60 y les han cambiado la vida a muchas familias que hacen sus mandados a pie. Los venden en Ikea, Amazon y la mayoría de las ferreterías.
+Un carrito plegable para las compras (a veces le dicen "carrito de abuela") aguanta una compra grande del súper, se jala fácil por la acera y se dobla para guardarlo en casa. Cuestan más o menos de $30 a $60 en ferreterías y por internet, y muchas familias que hacen sus mandados a pie no lo cambian por nada.
 
 ### 2. Una mochila y unas bolsas plegables cubren casi todo lo del día a día.
 
@@ -1526,7 +1536,7 @@ Con una mochila tienes las manos libres y el peso se reparte. Si llevas bolsas p
 
 ### 3. Para cargas que no puedes llevar a pie, una bici de carga eléctrica cubre lo que falta.
 
-Una bici de carga eléctrica (una bici con motor y espacio para llevar mucha carga) sirve para una compra grande en Costco, todo lo de un día de playa o una vuelta al depósito de madera: casi todo lo que la gente cree que necesita un auto. No tienes que comprar una para probar. Lee nuestra guía "Qué puedes hacer con una bici de carga eléctrica" para ver las opciones de alquiler y de préstamo en bibliotecas que te dejan probar una por un fin de semana.
+Una bici de carga eléctrica (una bici con motor y espacio para llevar mucha carga) sirve para una compra grande en Costco, todo lo de un día de playa o una vuelta a la ferretería: casi todo lo que la gente cree que necesita un auto. No tienes que comprar una para probar: [CargoB](https://www.ridecargob.com/) (en inglés) renta bicis de carga por minuto, y [Community Pedal Power](https://communitypedalpower.org/) (en inglés) las presta gratis hasta por una semana (su biblioteca cierra en invierno: los últimos préstamos son el 15 de diciembre y vuelve en marzo). La guía [Lo que puedes hacer con una bici de carga eléctrica](https://www.gogreenstreets.org/es/guides/what-you-can-do-with-an-e-cargo-bike) tiene más información.
 
 ### 4. Para lo más voluminoso, usa la entrega a domicilio.
 
@@ -1538,8 +1548,8 @@ Dos compras pequeñas a pie por semana muchas veces funcionan mejor que una comp
 
 ### Todo junto
 
-Un carrito con ruedas, una bici de carga eléctrica y un servicio de entrega a domicilio cubren casi cualquier carga por la que la gente suele usar el auto.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+Un carrito con ruedas, una mochila, una bici de carga eléctrica cuando la necesites y una entrega a domicilio de vez en cuando cubren casi cualquier carga.$guidebody$,
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -1774,50 +1784,50 @@ Una bici de carga eléctrica (con un marco largo atrás o una caja adelante, y u
     'mg_transit_time',
     'es',
     'Cuándo el transporte público es más rápido de verdad',
-    'En la mayoría de los viajes hacia el centro o a través del centro, el transporte público le gana al auto de puerta a puerta cuando cuentas el tiempo de buscar estacionamiento.',
-    $guidebody$El transporte público puede parecer más lento que manejar. Pero en la mayoría de los viajes hacia el centro de Boston o a través del centro no lo es, si cuentas el tiempo total de puerta a puerta y lo que manejar te cuesta en estrés y estacionamiento. Estos son los casos en que gana el transporte público.
+    'En la mayoría de los viajes hacia el centro o a través del centro, el transporte público es igual de rápido o más rápido de puerta a puerta cuando cuentas el tiempo de buscar estacionamiento.',
+    $guidebody$El transporte público puede parecer más lento que manejar. Pero en muchos viajes hacia el centro de Boston o a través del centro no lo es, si cuentas el tiempo total de puerta a puerta, incluido el estacionamiento. Estos son los casos en que gana el transporte público.
 
 ### 1. Cualquier lugar del centro, de ida o de vuelta.
 
-Manejar a Back Bay, Downtown Crossing, el Seaport o cualquier lugar a lo largo de la Línea Roja quiere decir avanzar despacio en el tráfico y después buscar estacionamiento. El metro no depende de los semáforos: va a la misma velocidad a las 8 de la mañana y a las 11 de la mañana. Para la mayoría de los viajes al centro desde los suburbios cercanos, la Línea Roja, Naranja o Verde suele ser la opción más rápida de puerta a puerta.
+Manejar a Back Bay, Downtown Crossing, el Seaport o Kendall en hora pico quiere decir avanzar despacio en el tráfico y después buscar estacionamiento. El metro va por sus propias vías, así que no se queda atascado en ese tráfico: un viaje en hora pico tarda más o menos lo mismo que uno a mediodía. Para la mayoría de los viajes al centro desde los suburbios cercanos, la Línea Roja, Naranja, Azul o Verde es la opción más rápida de puerta a puerta.
 
-### 2. El tren de cercanías hacia Boston, desde cualquier lugar con estación.
+### 2. El tren de cercanías hacia Boston, en hora pico.
 
-Desde Worcester, Lowell, Beverly o cualquier pueblo con tren de cercanías, es difícil ganarle al tren en auto. Va siempre a una velocidad parecida a la de la autopista, te deja en South Station o North Station y no tienes que buscar estacionamiento. Para los viajes largos al trabajo, casi siempre es la opción más rápida, y punto.
+Desde Worcester, Lowell, Beverly o cualquier pueblo con tren de cercanías, el tren mantiene su tiempo cuando las autopistas se llenan, te deja en South Station, North Station o Back Bay, y no tienes que buscar estacionamiento. En las líneas que tienen trenes expresos, esos son los más rápidos; busca en el horario uno que te sirva. Para un viaje largo al trabajo en hora pico, muchas veces es la forma más rápida de llegar.
 
-### 3. Al otro lado del río, a cualquier hora.
+### 3. Al otro lado del río.
 
-Ir de Cambridge a Boston (o al revés) en auto es cuestión de suerte, según cómo esté el tráfico en el puente. La Línea Roja tarda siempre de 10 a 15 minutos en el mismo tramo, en hora pico o a medianoche.
+Ir de Cambridge a Boston (o al revés) en auto depende del tráfico en el puente. La Línea Roja tarda unos 5 a 15 minutos de Kendall, Central o Harvard a Park Street o Downtown Crossing, en hora pico o de noche.
 
 ### 4. La ventaja de saber cuándo vas a llegar.
 
-Aunque algún día el transporte público no sea lo más rápido, es lo más predecible. Un viaje de 25 minutos en transporte público dura 25 minutos casi todos los días. Uno de 25 minutos en auto puede durar 25, 35 o 50, según el tráfico. Saber cuánto vas a tardar también es una forma de ir rápido: no tienes que salir 15 minutos antes "por si acaso".
+Aunque algún día el transporte público no sea lo más rápido, un viaje en metro suele durar lo mismo de un día a otro. Un viaje de 25 minutos en auto en hora pico puede durar 25, 35 o 50, según el tráfico. Saber cuánto vas a tardar también es una forma de ir rápido: no tienes que salir 15 minutos antes "por si acaso". Y cuando el T tiene un mal día, la app te lo muestra antes de salir, y la guía [Tu plan B para cuando el T llega tarde o está cerrado](https://www.gogreenstreets.org/es/guides/backup-plans-for-the-t) tiene tus otras opciones.
 
 ### 5. Lo que haces con ese tiempo.
 
 Media hora manejando son 30 minutos de manejar. Media hora en tren son 30 minutos para leer, trabajar, escuchar un podcast o descansar la mente. En un viaje diario al trabajo, eso suma varias horas a la semana que puedes usar en otra cosa.$guidebody$,
-    $guidebody$El transporte público puede parecer más lento que manejar. Pero en la mayoría de los viajes hacia el centro de Boston o a través del centro no lo es, si cuentas el tiempo total de puerta a puerta y lo que manejar te cuesta en estrés y estacionamiento. Estos son los casos en que gana el transporte público.
+    $guidebody$El transporte público puede parecer más lento que manejar. Pero en muchos viajes hacia el centro de Boston o a través del centro no lo es, si cuentas el tiempo total de puerta a puerta, incluido el estacionamiento. Estos son los casos en que gana el transporte público.
 
 ### 1. Cualquier lugar del centro, de ida o de vuelta.
 
-Manejar a Back Bay, Downtown Crossing, el Seaport o cualquier lugar a lo largo de la Línea Roja quiere decir avanzar despacio en el tráfico y después buscar estacionamiento. El metro no depende de los semáforos: va a la misma velocidad a las 8 de la mañana y a las 11 de la mañana. Para la mayoría de los viajes al centro desde los suburbios cercanos, la Línea Roja, Naranja o Verde suele ser la opción más rápida de puerta a puerta.
+Manejar a Back Bay, Downtown Crossing, el Seaport o Kendall en hora pico quiere decir avanzar despacio en el tráfico y después buscar estacionamiento. El metro va por sus propias vías, así que no se queda atascado en ese tráfico: un viaje en hora pico tarda más o menos lo mismo que uno a mediodía. Para la mayoría de los viajes al centro desde los suburbios cercanos, la Línea Roja, Naranja, Azul o Verde es la opción más rápida de puerta a puerta.
 
-### 2. El tren de cercanías hacia Boston, desde cualquier lugar con estación.
+### 2. El tren de cercanías hacia Boston, en hora pico.
 
-Desde Worcester, Lowell, Beverly o cualquier pueblo con tren de cercanías, es difícil ganarle al tren en auto. Va siempre a una velocidad parecida a la de la autopista, te deja en South Station o North Station y no tienes que buscar estacionamiento. Para los viajes largos al trabajo, casi siempre es la opción más rápida, y punto.
+Desde Worcester, Lowell, Beverly o cualquier pueblo con tren de cercanías, el tren mantiene su tiempo cuando las autopistas se llenan, te deja en South Station, North Station o Back Bay, y no tienes que buscar estacionamiento. En las líneas que tienen trenes expresos, esos son los más rápidos; busca en el horario uno que te sirva. Para un viaje largo al trabajo en hora pico, muchas veces es la forma más rápida de llegar.
 
-### 3. Al otro lado del río, a cualquier hora.
+### 3. Al otro lado del río.
 
-Ir de Cambridge a Boston (o al revés) en auto es cuestión de suerte, según cómo esté el tráfico en el puente. La Línea Roja tarda siempre de 10 a 15 minutos en el mismo tramo, en hora pico o a medianoche.
+Ir de Cambridge a Boston (o al revés) en auto depende del tráfico en el puente. La Línea Roja tarda unos 5 a 15 minutos de Kendall, Central o Harvard a Park Street o Downtown Crossing, en hora pico o de noche.
 
 ### 4. La ventaja de saber cuándo vas a llegar.
 
-Aunque algún día el transporte público no sea lo más rápido, es lo más predecible. Un viaje de 25 minutos en transporte público dura 25 minutos casi todos los días. Uno de 25 minutos en auto puede durar 25, 35 o 50, según el tráfico. Saber cuánto vas a tardar también es una forma de ir rápido: no tienes que salir 15 minutos antes "por si acaso".
+Aunque algún día el transporte público no sea lo más rápido, un viaje en metro suele durar lo mismo de un día a otro. Un viaje de 25 minutos en auto en hora pico puede durar 25, 35 o 50, según el tráfico. Saber cuánto vas a tardar también es una forma de ir rápido: no tienes que salir 15 minutos antes "por si acaso". Y cuando el T tiene un mal día, la app te lo muestra antes de salir, y la guía [Tu plan B para cuando el T llega tarde o está cerrado](https://www.gogreenstreets.org/es/guides/backup-plans-for-the-t) tiene tus otras opciones.
 
 ### 5. Lo que haces con ese tiempo.
 
 Media hora manejando son 30 minutos de manejar. Media hora en tren son 30 minutos para leer, trabajar, escuchar un podcast o descansar la mente. En un viaje diario al trabajo, eso suma varias horas a la semana que puedes usar en otra cosa.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -1995,49 +2005,49 @@ Camina hacia atrás para dejar espacio. Si vas de pie, agárrate de un tubo o de
     'es',
     'Tu primer viaje en un carril para bici',
     'Protegido, pintado, con flechas de carril compartido o con pintura verde: qué quiere decir cada tipo de carril para bici y cómo usarlo sin complicarte.',
-    $guidebody$En Boston, los carriles para bici van desde líneas pintadas en la calle hasta senderos totalmente separados, con sus propios semáforos. Esto es lo que necesitas saber la primera vez que uses uno.
+    $guidebody$En Boston, Cambridge y Somerville, los carriles para bici van desde líneas pintadas en la calle hasta senderos totalmente separados, con sus propios semáforos. Esto es lo que necesitas saber la primera vez que uses uno.
 
 ### Carriles protegidos
 
-También se llaman carriles separados o ciclovías. Tienen una barrera física entre tú y los autos, casi siempre autos estacionados, postes o un bordillo. Son los carriles más cómodos de la ciudad. Mantente a la derecha, pasa a otros por la izquierda y fíjate en los peatones que entran al carril en los cruces.
+También se llaman carriles para bici separados o ciclovías. Tienen una barrera física entre tú y los autos, casi siempre autos estacionados, postes o un bordillo. Son los carriles más cómodos de la zona. Mantente a la derecha, pasa a otros por la izquierda y fíjate en las personas que entran al carril en los cruces y en las paradas de autobús.
 
 ### Carriles pintados
 
-Están marcados con líneas blancas y dibujos de bicicleta en el pavimento. Los autos no deberían entrar en ellos, pero las puertas de los autos estacionados se pueden abrir de golpe. Ve hacia el lado izquierdo del carril, lo bastante lejos de los autos estacionados para que una puerta abierta no te alcance. Los ciclistas le dicen a esto la "zona de puertas", y evitarla se vuelve costumbre muy rápido.
+Están marcados con líneas blancas y dibujos de bicicleta en el pavimento. Muchos van justo al lado de autos estacionados, y esa franja junto a ellos es la "zona de puertas": si alguien abre la puerta de un auto, puede golpear a una persona que va en bici. Ve por el borde izquierdo del carril para bici, fuera del alcance de una puerta que se abre. Si los autos te pasan más cerca de lo que te gusta, puedes tomar el carril: ve por el centro del carril de circulación, así los conductores se cambian de carril para pasarte.
 
 ### Pintura verde
 
-Marca los lugares donde es probable que bicis y autos se crucen: intersecciones, lugares donde dos carriles se juntan y entradas de garaje. Es un aviso, no un peligro. Sigue derecho en tu línea y, cuando puedas, mira a los ojos a los conductores que van a girar.
+Marca los lugares donde es probable que bicis y autos se crucen: intersecciones, lugares donde dos carriles se juntan y entradas de garaje. Es un aviso para todos. Sigue derecho en tu línea y, cuando puedas, mira a los ojos a los conductores que van a girar.
 
 ### Flechas de carril compartido
 
-Son las marcas en el pavimento con una bici y flechas en forma de V (en inglés se llaman sharrows). Quieren decir que compartes el carril con los autos. Tienes derecho a usar todo el carril: ve por el centro, así los autos te pasan cambiándose de carril, en vez de pasar apretados a tu lado.
+Son las marcas en el pavimento con una bici y flechas en forma de V (en inglés se llaman sharrows). Quieren decir que compartes el carril con los autos. La ley de Massachusetts te permite usar todo el carril: ve por el centro, así los autos te pasan cambiándose de carril, en vez de pasar apretados a tu lado.
 
 ### El hábito más importante
 
 Mira hacia atrás antes de cambiar tu posición en el carril. Echa un vistazo rápido por encima del hombro antes de moverte a la izquierda para pasar o esquivar algo. Es como mirar el espejo cuando manejas.$guidebody$,
-    $guidebody$En Boston, los carriles para bici van desde líneas pintadas en la calle hasta senderos totalmente separados, con sus propios semáforos. Esto es lo que necesitas saber la primera vez que uses uno.
+    $guidebody$En Boston, Cambridge y Somerville, los carriles para bici van desde líneas pintadas en la calle hasta senderos totalmente separados, con sus propios semáforos. Esto es lo que necesitas saber la primera vez que uses uno.
 
 ### Carriles protegidos
 
-También se llaman carriles separados o ciclovías. Tienen una barrera física entre tú y los autos, casi siempre autos estacionados, postes o un bordillo. Son los carriles más cómodos de la ciudad. Mantente a la derecha, pasa a otros por la izquierda y fíjate en los peatones que entran al carril en los cruces.
+También se llaman carriles para bici separados o ciclovías. Tienen una barrera física entre tú y los autos, casi siempre autos estacionados, postes o un bordillo. Son los carriles más cómodos de la zona. Mantente a la derecha, pasa a otros por la izquierda y fíjate en las personas que entran al carril en los cruces y en las paradas de autobús.
 
 ### Carriles pintados
 
-Están marcados con líneas blancas y dibujos de bicicleta en el pavimento. Los autos no deberían entrar en ellos, pero las puertas de los autos estacionados se pueden abrir de golpe. Ve hacia el lado izquierdo del carril, lo bastante lejos de los autos estacionados para que una puerta abierta no te alcance. Los ciclistas le dicen a esto la "zona de puertas", y evitarla se vuelve costumbre muy rápido.
+Están marcados con líneas blancas y dibujos de bicicleta en el pavimento. Muchos van justo al lado de autos estacionados, y esa franja junto a ellos es la "zona de puertas": si alguien abre la puerta de un auto, puede golpear a una persona que va en bici. Ve por el borde izquierdo del carril para bici, fuera del alcance de una puerta que se abre. Si los autos te pasan más cerca de lo que te gusta, puedes tomar el carril: ve por el centro del carril de circulación, así los conductores se cambian de carril para pasarte.
 
 ### Pintura verde
 
-Marca los lugares donde es probable que bicis y autos se crucen: intersecciones, lugares donde dos carriles se juntan y entradas de garaje. Es un aviso, no un peligro. Sigue derecho en tu línea y, cuando puedas, mira a los ojos a los conductores que van a girar.
+Marca los lugares donde es probable que bicis y autos se crucen: intersecciones, lugares donde dos carriles se juntan y entradas de garaje. Es un aviso para todos. Sigue derecho en tu línea y, cuando puedas, mira a los ojos a los conductores que van a girar.
 
 ### Flechas de carril compartido
 
-Son las marcas en el pavimento con una bici y flechas en forma de V (en inglés se llaman sharrows). Quieren decir que compartes el carril con los autos. Tienes derecho a usar todo el carril: ve por el centro, así los autos te pasan cambiándose de carril, en vez de pasar apretados a tu lado.
+Son las marcas en el pavimento con una bici y flechas en forma de V (en inglés se llaman sharrows). Quieren decir que compartes el carril con los autos. La ley de Massachusetts te permite usar todo el carril: ve por el centro, así los autos te pasan cambiándose de carril, en vez de pasar apretados a tu lado.
 
 ### El hábito más importante
 
 Mira hacia atrás antes de cambiar tu posición en el carril. Echa un vistazo rápido por encima del hombro antes de moverte a la izquierda para pasar o esquivar algo. Es como mirar el espejo cuando manejas.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -2205,12 +2215,12 @@ Se você for comprar só duas coisas, que sejam luzes e um cadeado em U. O resto
     'mg_bike_sweat',
     'pt-BR',
     'Como ir de bicicleta ao trabalho sem chegar suado',
-    'Ritmo, rota, roupa e o kit para deixar no trabalho que tornam a umidade de agosto suportável na bicicleta.',
+    'Ritmo, rota, roupa e o kit para deixar no trabalho que mantêm você fresco na bicicleta, da umidade de agosto às pedaladas de inverno bem agasalhado.',
     $guidebody$O medo de chegar suado impede muita gente de ir de bicicleta ao trabalho. Existem várias formas de resolver isso, e a mais eficaz não exige nenhum equipamento extra.
 
 ### 1. O jeito mais simples: suar menos desde o começo.
 
-Uma bicicleta elétrica faz a maior parte do trabalho por você: você chega a um lugar a 5 milhas (8 km) de distância se sentindo mais ou menos como depois de caminhar 1 milha (1.6 km). A Bluebikes, o sistema de bicicletas compartilhadas da região de Boston, tem cada vez mais bicicletas elétricas. Com o plano mensal ou anual, o preço cai para $0.10 por minuto, além do valor do plano. É um preço que cabe no bolso para ir ao trabalho todo dia.
+Uma bicicleta elétrica faz a maior parte do trabalho por você: você chega a um lugar a 5 milhas (8 km) de distância se sentindo mais ou menos como depois de caminhar 1 milha (1.6 km). Na Bluebikes, o sistema de bicicletas compartilhadas da região de Boston, a bicicleta elétrica custa $0.10 por minuto, além do valor do plano mensal ou anual ($0.33 por minuto sem plano). É um preço que cabe no bolso para ir ao trabalho todo dia.
 
 ### 2. Na bicicleta comum, controle o ritmo.
 
@@ -2218,7 +2228,7 @@ Quem decide o ritmo é você. Pedalar no "ritmo de conversa", devagar o bastante
 
 ### 3. Escolha uma rota mais plana.
 
-Uma subida de 200 pés (60 m) já faz muita diferença no suor. A camada de bicicleta do Google Maps mostra a altitude. Uma rota meia milha (800 m) mais longa muitas vezes deixa você bem mais fresco, se ela evitar uma ladeira.
+Uma subida de 200 pés (60 m) já faz muita diferença no suor. As rotas de bicicleta do Google Maps mostram as subidas de cada caminho. Uma rota meia milha (800 m) mais longa muitas vezes deixa você bem mais fresco, se ela evitar uma ladeira.
 
 ### 4. Use a roupa certa para pedalar.
 
@@ -2226,7 +2236,7 @@ Você não precisa de roupa de ciclista, mas algumas escolhas ajudam:
 
 - **Tecidos sintéticos ou de lã afastam o suor da pele melhor que o algodão.** O algodão segura a umidade e fica pesado.
 - **Em viagens mais longas, vá com roupa de academia e troque quando chegar.** Separe a roupa de trabalho na noite anterior, ou deixe algumas mudas de roupa no escritório.
-- **Uma camada leve, que deixa a pele respirar, é melhor que um casaco pesado, mesmo no frio.** Você esquenta rápido na bicicleta.
+- **No frio, saia sentindo um pouco de frio.** Uma camada leve, que deixa a pele respirar, é melhor que um casaco pesado. Você esquenta em poucos minutos, e se agasalhar demais é o motivo mais comum para chegar suado no inverno.
 
 ### 5. Monte um kit para quando você chegar.
 
@@ -2239,7 +2249,7 @@ A umidade de agosto é forte. Nos poucos dias piores, pegue o T, o transporte p�
 
 ### 1. O jeito mais simples: suar menos desde o começo.
 
-Uma bicicleta elétrica faz a maior parte do trabalho por você: você chega a um lugar a 5 milhas (8 km) de distância se sentindo mais ou menos como depois de caminhar 1 milha (1.6 km). A Bluebikes, o sistema de bicicletas compartilhadas da região de Boston, tem cada vez mais bicicletas elétricas. Com o plano mensal ou anual, o preço cai para {{price:bluebikes.ebikePerMinMember}} por minuto, além do valor do plano. É um preço que cabe no bolso para ir ao trabalho todo dia.
+Uma bicicleta elétrica faz a maior parte do trabalho por você: você chega a um lugar a 5 milhas (8 km) de distância se sentindo mais ou menos como depois de caminhar 1 milha (1.6 km). Na Bluebikes, o sistema de bicicletas compartilhadas da região de Boston, a bicicleta elétrica custa {{price:bluebikes.ebikePerMinMember}} por minuto, além do valor do plano mensal ou anual ({{price:bluebikes.ebikePerMinNonMember}} por minuto sem plano). É um preço que cabe no bolso para ir ao trabalho todo dia.
 
 ### 2. Na bicicleta comum, controle o ritmo.
 
@@ -2247,7 +2257,7 @@ Quem decide o ritmo é você. Pedalar no "ritmo de conversa", devagar o bastante
 
 ### 3. Escolha uma rota mais plana.
 
-Uma subida de 200 pés (60 m) já faz muita diferença no suor. A camada de bicicleta do Google Maps mostra a altitude. Uma rota meia milha (800 m) mais longa muitas vezes deixa você bem mais fresco, se ela evitar uma ladeira.
+Uma subida de 200 pés (60 m) já faz muita diferença no suor. As rotas de bicicleta do Google Maps mostram as subidas de cada caminho. Uma rota meia milha (800 m) mais longa muitas vezes deixa você bem mais fresco, se ela evitar uma ladeira.
 
 ### 4. Use a roupa certa para pedalar.
 
@@ -2255,7 +2265,7 @@ Você não precisa de roupa de ciclista, mas algumas escolhas ajudam:
 
 - **Tecidos sintéticos ou de lã afastam o suor da pele melhor que o algodão.** O algodão segura a umidade e fica pesado.
 - **Em viagens mais longas, vá com roupa de academia e troque quando chegar.** Separe a roupa de trabalho na noite anterior, ou deixe algumas mudas de roupa no escritório.
-- **Uma camada leve, que deixa a pele respirar, é melhor que um casaco pesado, mesmo no frio.** Você esquenta rápido na bicicleta.
+- **No frio, saia sentindo um pouco de frio.** Uma camada leve, que deixa a pele respirar, é melhor que um casaco pesado. Você esquenta em poucos minutos, e se agasalhar demais é o motivo mais comum para chegar suado no inverno.
 
 ### 5. Monte um kit para quando você chegar.
 
@@ -2264,7 +2274,7 @@ Deixe estas coisas na sua mesa e o problema quase some: desodorante, lenços ume
 ### 6. Planeje-se para os piores dias.
 
 A umidade de agosto é forte. Nos poucos dias piores, pegue o T, o transporte público da região, ou trabalhe de casa. Manter a sua sequência nos outros dias importa mais do que ser perfeito.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -2575,7 +2585,7 @@ Os trens também podem atrasar, então confira os [T-Alerts](https://alerts.mbta
 
 ### Experimente primeiro
 
-Escolha um dia da semana que vem para fazer o seu trajeto de sempre de outro jeito: [estacione numa estação do T](https://www.gogreenstreets.org/pt-BR/guides/boston-traffic#station-parking) e siga de T, ou [planeje a viagem de trem](https://www.gogreenstreets.org/nearby?plan=1&lang=pt-BR). Marque o tempo de porta a porta e compare com um dia normal.$guidebody$,
+Escolha um dia da semana que vem para fazer o seu trajeto de sempre de outro jeito: [estacione numa estação do T](https://www.gogreenstreets.org/pt-BR/guides/boston-traffic#station-parking) e siga de T, ou [planeje a viagem de trem](https://www.gogreenstreets.org/trip?lang=pt-BR). Marque o tempo de porta a porta e compare com um dia normal.$guidebody$,
     $guidebody$O trânsito de Boston está entre os piores do país. Em 2025, quem dirige aqui perdeu em média 83 horas no trânsito, o quinto pior número entre as cidades dos EUA ([INRIX](https://inrix.com/press-releases/2025-global-traffic-scorecard-us/)). Muitos dos empregos do estado ficam na região de Boston, e para chegar lá existem poucas pontes, túneis e rodovias. Essas vias vivem tão cheias que um único acidente ou uma tempestade trava tudo. Você não pode resolver o trânsito, mas em muitas viagens dá para fugir dele.
 
 ### Por que é tão ruim?
@@ -2605,7 +2615,7 @@ Os trens também podem atrasar, então confira os [T-Alerts](https://alerts.mbta
 
 ### Experimente primeiro
 
-Escolha um dia da semana que vem para fazer o seu trajeto de sempre de outro jeito: [estacione numa estação do T](https://www.gogreenstreets.org/pt-BR/guides/boston-traffic#station-parking) e siga de T, ou [planeje a viagem de trem](https://www.gogreenstreets.org/nearby?plan=1&lang=pt-BR). Marque o tempo de porta a porta e compare com um dia normal.$guidebody$,
+Escolha um dia da semana que vem para fazer o seu trajeto de sempre de outro jeito: [estacione numa estação do T](https://www.gogreenstreets.org/pt-BR/guides/boston-traffic#station-parking) e siga de T, ou [planeje a viagem de trem](https://www.gogreenstreets.org/trip?lang=pt-BR). Marque o tempo de porta a porta e compare com um dia normal.$guidebody$,
     timezone('America/New_York', '2026-10-17 12:00'::timestamp),
     'ai',
     NULL
@@ -3288,48 +3298,20 @@ Escolha o lugar aonde você mais vai e compare a rota mais tranquila com a mais 
     'pt-BR',
     'Como planejar uma viagem de transporte público: os aplicativos fazem quase tudo',
     'Os aplicativos em tempo real fazem o trabalho que antes era dos horários impressos. Cinco regras para tirar o máximo deles.',
-    $guidebody$Antes, planejar uma viagem de transporte público era ler horários impressos e torcer para o ônibus aparecer. Hoje, os aplicativos fazem tudo isso. Veja como usá-los bem.
+    $guidebody$Antes, planejar uma viagem de transporte público era ler horários impressos e torcer para o ônibus aparecer. Hoje, os aplicativos fazem quase tudo isso. Veja como usá-los bem.
 
-### 1. Use o aplicativo Transit ou o Google Maps.
+### 1. Escolha um aplicativo que mostre as chegadas ao vivo.
 
-Os dois usam os dados ao vivo da MBTA: onde estão os ônibus e trens agora, a previsão de chegada e todas as opções de caminho.
+Todos estes usam os dados ao vivo da MBTA: onde estão os ônibus e trens agora, a previsão de chegada e todas as opções de caminho.
 
-- **Transit (o aplicativo):** O melhor para quem usa só transporte público. Mais rápido e mais simples, com contagem regressiva para as paradas perto de você assim que você abre.
-- **Google Maps:** O melhor para comparar transporte público com caminhada ou bicicleta. A aba "Transporte público" mostra várias opções, da mais rápida para a mais lenta no tempo total.
-- **O aplicativo da própria MBTA e mbta.com/trip-planner (em inglês):** Úteis para avisos sobre o serviço e informações de acessibilidade.
+- **Transit (o aplicativo):** O melhor para o dia a dia. Mostra a contagem regressiva para as paradas perto de você assim que você abre.
+- **Google Maps:** Bom para ver o caminho de porta a porta. A aba "Transporte público" mostra várias opções, da mais rápida para a mais lenta no tempo total.
+- **MBTA Go (o aplicativo da própria MBTA) e mbta.com/trip-planner (em inglês):** Os melhores para avisos sobre o serviço, ônibus de substituição durante fechamentos e informações de acessibilidade, como quais elevadores estão funcionando.
+- **[Planeje uma viagem](https://www.gogreenstreets.org/trip?lang=pt-BR) no nosso site:** Compara o trem, a caminhada e um caminho de bicicleta mais tranquilo, lado a lado, com quanto cada um custa.
 
-### 2. Confie na previsão de chegada.
+### 2. Confie mais na previsão ao vivo do que no horário impresso.
 
-A previsão em tempo real costuma errar por no máximo um ou dois minutos. Não planeje o seu dia pelo horário impresso. Ele mostra o pior caso, e não o que acontece normalmente.
-
-### 3. Deixe um tempo a mais para as baldeações, mas só na primeira vez.
-
-Baldeação é quando você troca de um ônibus ou trem para outro. Os aplicativos já contam um tempo normal para isso. Na primeira vez que você fizer uma baldeação que não conhece, reserve 5 minutos a mais para achar a plataforma ou o ponto seguinte. Quando já conhecer o lugar, você vai levar o tempo que o aplicativo calcula.
-
-### 4. Tenha um plano B para os atrasos.
-
-Se o seu ônibus ou trem atrasar, o mesmo aplicativo mostra o próximo. Às vezes a resposta é esperar. Às vezes é trocar de linha ou pegar uma Bluebike (uma bicicleta compartilhada) para o resto do trecho.
-
-### 5. Salve as viagens que você faz sempre.
-
-O Transit e o Google Maps deixam você salvar ou fixar os lugares aonde vai com frequência. Depois de uma semana fazendo isso, a sua rotina da manhã fica assim: abrir o aplicativo e ver a hora de sair.
-
-### Uma última coisa
-
-Nas primeiras viagens com mais de um trecho, tire um print das instruções, caso o sinal do celular caia na plataforma.$guidebody$,
-    $guidebody$Antes, planejar uma viagem de transporte público era ler horários impressos e torcer para o ônibus aparecer. Hoje, os aplicativos fazem tudo isso. Veja como usá-los bem.
-
-### 1. Use o aplicativo Transit ou o Google Maps.
-
-Os dois usam os dados ao vivo da MBTA: onde estão os ônibus e trens agora, a previsão de chegada e todas as opções de caminho.
-
-- **Transit (o aplicativo):** O melhor para quem usa só transporte público. Mais rápido e mais simples, com contagem regressiva para as paradas perto de você assim que você abre.
-- **Google Maps:** O melhor para comparar transporte público com caminhada ou bicicleta. A aba "Transporte público" mostra várias opções, da mais rápida para a mais lenta no tempo total.
-- **O aplicativo da própria MBTA e mbta.com/trip-planner (em inglês):** Úteis para avisos sobre o serviço e informações de acessibilidade.
-
-### 2. Confie na previsão de chegada.
-
-A previsão em tempo real costuma errar por no máximo um ou dois minutos. Não planeje o seu dia pelo horário impresso. Ele mostra o pior caso, e não o que acontece normalmente.
+A previsão ao vivo do metrô costuma ser bem certa. A previsão do ônibus fica mais certa conforme ele se aproxima, então confira de novo alguns minutos antes de sair. Se o aplicativo mostrar só o horário programado de um ônibus, é porque ele ainda não está sendo acompanhado ao vivo. Nesse caso, saia com um pouco de folga.
 
 ### 3. Deixe um tempo a mais para as baldeações, mas só na primeira vez.
 
@@ -3337,7 +3319,7 @@ Baldeação é quando você troca de um ônibus ou trem para outro. Os aplicativ
 
 ### 4. Tenha um plano B para os atrasos.
 
-Se o seu ônibus ou trem atrasar, o mesmo aplicativo mostra o próximo. Às vezes a resposta é esperar. Às vezes é trocar de linha ou pegar uma Bluebike (uma bicicleta compartilhada) para o resto do trecho.
+Se o seu ônibus ou trem atrasar, o mesmo aplicativo mostra o próximo. Às vezes a resposta é esperar. Às vezes é trocar de linha ou pegar uma Bluebike (uma bicicleta compartilhada) para o resto do trecho. Antes de viajar no fim de semana, confira o MBTA Go ou mbta.com/alerts (em inglês), porque é quando as linhas são substituídas por ônibus com mais frequência. O guia [Plano B para quando o T atrasa ou está fechado](https://www.gogreenstreets.org/pt-BR/guides/backup-plans-for-the-t) tem a lista completa.
 
 ### 5. Salve as viagens que você faz sempre.
 
@@ -3345,8 +3327,38 @@ O Transit e o Google Maps deixam você salvar ou fixar os lugares aonde vai com 
 
 ### Uma última coisa
 
-Nas primeiras viagens com mais de um trecho, tire um print das instruções, caso o sinal do celular caia na plataforma.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+Nas primeiras viagens com mais de um trecho, tire um print das instruções, caso o sinal do celular caia no caminho.$guidebody$,
+    $guidebody$Antes, planejar uma viagem de transporte público era ler horários impressos e torcer para o ônibus aparecer. Hoje, os aplicativos fazem quase tudo isso. Veja como usá-los bem.
+
+### 1. Escolha um aplicativo que mostre as chegadas ao vivo.
+
+Todos estes usam os dados ao vivo da MBTA: onde estão os ônibus e trens agora, a previsão de chegada e todas as opções de caminho.
+
+- **Transit (o aplicativo):** O melhor para o dia a dia. Mostra a contagem regressiva para as paradas perto de você assim que você abre.
+- **Google Maps:** Bom para ver o caminho de porta a porta. A aba "Transporte público" mostra várias opções, da mais rápida para a mais lenta no tempo total.
+- **MBTA Go (o aplicativo da própria MBTA) e mbta.com/trip-planner (em inglês):** Os melhores para avisos sobre o serviço, ônibus de substituição durante fechamentos e informações de acessibilidade, como quais elevadores estão funcionando.
+- **[Planeje uma viagem](https://www.gogreenstreets.org/trip?lang=pt-BR) no nosso site:** Compara o trem, a caminhada e um caminho de bicicleta mais tranquilo, lado a lado, com quanto cada um custa.
+
+### 2. Confie mais na previsão ao vivo do que no horário impresso.
+
+A previsão ao vivo do metrô costuma ser bem certa. A previsão do ônibus fica mais certa conforme ele se aproxima, então confira de novo alguns minutos antes de sair. Se o aplicativo mostrar só o horário programado de um ônibus, é porque ele ainda não está sendo acompanhado ao vivo. Nesse caso, saia com um pouco de folga.
+
+### 3. Deixe um tempo a mais para as baldeações, mas só na primeira vez.
+
+Baldeação é quando você troca de um ônibus ou trem para outro. Os aplicativos já contam um tempo normal para isso. Na primeira vez que você fizer uma baldeação que não conhece, reserve 5 minutos a mais para achar a plataforma ou o ponto seguinte. Quando já conhecer o lugar, você vai levar o tempo que o aplicativo calcula.
+
+### 4. Tenha um plano B para os atrasos.
+
+Se o seu ônibus ou trem atrasar, o mesmo aplicativo mostra o próximo. Às vezes a resposta é esperar. Às vezes é trocar de linha ou pegar uma Bluebike (uma bicicleta compartilhada) para o resto do trecho. Antes de viajar no fim de semana, confira o MBTA Go ou mbta.com/alerts (em inglês), porque é quando as linhas são substituídas por ônibus com mais frequência. O guia [Plano B para quando o T atrasa ou está fechado](https://www.gogreenstreets.org/pt-BR/guides/backup-plans-for-the-t) tem a lista completa.
+
+### 5. Salve as viagens que você faz sempre.
+
+O Transit e o Google Maps deixam você salvar ou fixar os lugares aonde vai com frequência. Depois de uma semana fazendo isso, a sua rotina da manhã fica assim: abrir o aplicativo e ver a hora de sair.
+
+### Uma última coisa
+
+Nas primeiras viagens com mais de um trecho, tire um print das instruções, caso o sinal do celular caia no caminho.$guidebody$,
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -3464,7 +3476,7 @@ Mais ou menos 35 minutos, {{price:mbta.subwaySingle}}, e 18 minutos de caminhada
     'mg_walking_weather',
     'pt-BR',
     'Caminhar faça chuva ou faça sol',
-    'Quase sempre dá para caminhar melhor do que parece olhando pela janela, do lado de dentro. Os sapatos, as camadas de roupa e o plano B que ajudam você a sair de casa.',
+    'Quase sempre dá para caminhar melhor do que parece olhando pela janela, do lado de dentro. Os sapatos, as camadas de roupa, as dicas para o gelo e o plano B que ajudam você a sair de casa.',
     $guidebody$O tempo é o que mais faz as pessoas desistirem de caminhar. Mas quase sempre dá para caminhar melhor do que parece olhando pela janela, do lado de dentro. Veja o que você precisa saber.
 
 ### 1. Os sapatos certos são o primeiro passo.
@@ -3473,17 +3485,21 @@ Com sapatos impermeáveis (qualquer par razoável, não precisa de equipamento e
 
 ### 2. No frio, o segredo são as camadas de roupa, mais do que a temperatura.
 
-Uma jaqueta leve por cima da sua roupa normal deixa você confortável num frio muito maior. A regra dos ciclistas, "vista-se como se estivesse 15°F mais quente (uns 8 °C)", também vale aqui: você esquenta em poucos quarteirões. Cubra as orelhas e as mãos. O resto se resolve sozinho.
+Uma jaqueta leve por cima da sua roupa normal deixa você confortável num frio muito maior. Você esquenta em poucos quarteirões, então vista-se um pouco mais leve do que parece certo quando você está parado na porta. Cubra as orelhas e as mãos. O resto se resolve sozinho.
 
-### 3. Chuva fraca não é problema.
+### 3. O gelo é o que pede planejamento.
+
+Depois de uma tempestade, as calçadas, as rampas nas esquinas e os cantos das faixas de pedestres podem continuar com gelo por vários dias. Garras antiderrapantes de calçar (cerca de $20 a $30 em lojas de ferragens e de artigos para atividades ao ar livre) se encaixam por cima de qualquer bota e fazem os quarteirões com gelo parecerem normais. Sem elas, dê passos curtos, com o pé inteiro no chão, deixe as mãos livres e trate as manchas escuras e brilhantes como gelo.
+
+### 4. Chuva fraca não é problema.
 
 Uma jaqueta impermeável com capuz dá conta da garoa comum que faz as pessoas deixarem de caminhar. O guarda-chuva funciona para uma chuva contínua num dia sem vento. Com vento, é melhor uma jaqueta com capuz.
 
-### 4. No calor, o que importa é o ritmo e beber água.
+### 5. No calor, o que importa é o ritmo e beber água.
 
 Em dias de 90°F (32 °C), caminhe mais devagar, leve uma garrafa de água, vá pelo lado da rua com mais sombra e pense em usar um chapéu ou boné. Antes das 9 da manhã e depois das 7 da noite, em geral dá para caminhar bem, mesmo no verão.
 
-### 5. Tenha um plano B.
+### 6. Tenha um plano B.
 
 O tempo ruim de verdade (chuva com gelo, raios, calor perigoso) é a hora de pegar o T (o metrô e os ônibus da região de Boston), chamar um carro de aplicativo ou ficar em casa. Caminhar deve ser a sua opção de sempre, sem virar obrigação. Saber o plano B com antecedência deixa você mais disposto a sair.
 
@@ -3498,24 +3514,28 @@ Com sapatos impermeáveis (qualquer par razoável, não precisa de equipamento e
 
 ### 2. No frio, o segredo são as camadas de roupa, mais do que a temperatura.
 
-Uma jaqueta leve por cima da sua roupa normal deixa você confortável num frio muito maior. A regra dos ciclistas, "vista-se como se estivesse 15°F mais quente (uns 8 °C)", também vale aqui: você esquenta em poucos quarteirões. Cubra as orelhas e as mãos. O resto se resolve sozinho.
+Uma jaqueta leve por cima da sua roupa normal deixa você confortável num frio muito maior. Você esquenta em poucos quarteirões, então vista-se um pouco mais leve do que parece certo quando você está parado na porta. Cubra as orelhas e as mãos. O resto se resolve sozinho.
 
-### 3. Chuva fraca não é problema.
+### 3. O gelo é o que pede planejamento.
+
+Depois de uma tempestade, as calçadas, as rampas nas esquinas e os cantos das faixas de pedestres podem continuar com gelo por vários dias. Garras antiderrapantes de calçar (cerca de $20 a $30 em lojas de ferragens e de artigos para atividades ao ar livre) se encaixam por cima de qualquer bota e fazem os quarteirões com gelo parecerem normais. Sem elas, dê passos curtos, com o pé inteiro no chão, deixe as mãos livres e trate as manchas escuras e brilhantes como gelo.
+
+### 4. Chuva fraca não é problema.
 
 Uma jaqueta impermeável com capuz dá conta da garoa comum que faz as pessoas deixarem de caminhar. O guarda-chuva funciona para uma chuva contínua num dia sem vento. Com vento, é melhor uma jaqueta com capuz.
 
-### 4. No calor, o que importa é o ritmo e beber água.
+### 5. No calor, o que importa é o ritmo e beber água.
 
 Em dias de 90°F (32 °C), caminhe mais devagar, leve uma garrafa de água, vá pelo lado da rua com mais sombra e pense em usar um chapéu ou boné. Antes das 9 da manhã e depois das 7 da noite, em geral dá para caminhar bem, mesmo no verão.
 
-### 5. Tenha um plano B.
+### 6. Tenha um plano B.
 
 O tempo ruim de verdade (chuva com gelo, raios, calor perigoso) é a hora de pegar o T (o metrô e os ônibus da região de Boston), chamar um carro de aplicativo ou ficar em casa. Caminhar deve ser a sua opção de sempre, sem virar obrigação. Saber o plano B com antecedência deixa você mais disposto a sair.
 
 ### Uma última coisa
 
 Quase sempre, quem decide que "o tempo está ruim" está dentro de casa, vestido para ficar dentro de casa. Antes de decidir que não é dia de caminhar, dê uma volta de 5 minutos até a esquina e volte. Muitas vezes a resposta é diferente do que você esperava.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -3524,11 +3544,11 @@ Quase sempre, quem decide que "o tempo está ruim" está dentro de casa, vestido
     'pt-BR',
     'Caminhar carregando coisas: como levar o que você precisa',
     'Um carrinho de feira, uma boa mochila e uma entrega em casa por semana dão conta de quase tudo que as pessoas costumam levar de carro.',
-    $guidebody$Carregar coisas é o obstáculo para caminhar que mais se exagera. Quase tudo que as pessoas acham que precisa de carro dá para levar a pé, com o equipamento certo. E para o resto, ainda há boas opções. Veja o que funciona.
+    $guidebody$Carregar coisas a pé é mais fácil do que a maioria das pessoas imagina. Com o equipamento certo, uma caminhada dá conta da maior parte das cargas do dia a dia, e para o resto há boas opções. Veja o que funciona.
 
 ### 1. O carrinho de feira é o herói esquecido.
 
-Um carrinho dobrável com rodinhas, o famoso carrinho de feira, aguenta mais de 50 libras (23 kg) de compras, é fácil de puxar na calçada e fica dobrado em casa. Custa de $30 a $60 e facilitou muito a vida de várias famílias que fazem as compras a pé. A Ikea, a Amazon e a maioria das lojas de ferragens vendem.
+Um carrinho dobrável com rodinhas, o famoso carrinho de feira, aguenta uma compra grande de mercado, é fácil de puxar na calçada e fica dobrado em casa. Custa mais ou menos de $30 a $60 em lojas de ferragens e na internet, e muitas famílias que vivem sem carro não abrem mão do seu.
 
 ### 2. Uma mochila e algumas sacolas dobráveis dão conta de quase tudo do dia a dia.
 
@@ -3536,7 +3556,7 @@ A mochila deixa as mãos livres e divide o peso. Com sacolas dobráveis guardada
 
 ### 3. Para cargas grandes demais para levar a pé, uma bicicleta de carga elétrica resolve.
 
-Uma bicicleta de carga elétrica (uma bicicleta com motor e espaço para levar muita carga) dá conta de uma compra grande na Costco, de tudo para um dia de praia ou de uma ida à madeireira: quase tudo que as pessoas acham que precisa de carro. Você não precisa comprar uma para descobrir. Leia o nosso guia "O que dá para fazer com uma bicicleta de carga elétrica" para ver as opções de aluguel e de empréstimo em bibliotecas que deixam você testar uma por um fim de semana.
+Uma bicicleta de carga elétrica (uma bicicleta com motor e espaço para levar muita carga) dá conta de uma compra grande na Costco, de tudo para um dia de praia ou de uma ida à loja de ferragens: quase tudo que as pessoas acham que precisa de carro. Você não precisa comprar uma para descobrir: a [CargoB](https://www.ridecargob.com/) (em inglês) aluga bicicletas de carga por minuto, e a [Community Pedal Power](https://communitypedalpower.org/) (em inglês) empresta de graça por até uma semana (a biblioteca fecha no inverno: os últimos empréstimos são em 15 de dezembro, e ela volta em março). O guia [O que dá para fazer com uma bicicleta elétrica de carga](https://www.gogreenstreets.org/pt-BR/guides/what-you-can-do-with-an-e-cargo-bike) tem mais informações.
 
 ### 4. Para o que é muito volumoso, use a entrega em casa.
 
@@ -3548,12 +3568,12 @@ Duas compras pequenas a pé por semana muitas vezes funcionam melhor do que uma 
 
 ### Juntando tudo
 
-Um carrinho de feira, uma bicicleta de carga elétrica e um serviço de entrega em casa dão conta de quase qualquer carga que as pessoas costumam levar de carro.$guidebody$,
-    $guidebody$Carregar coisas é o obstáculo para caminhar que mais se exagera. Quase tudo que as pessoas acham que precisa de carro dá para levar a pé, com o equipamento certo. E para o resto, ainda há boas opções. Veja o que funciona.
+Um carrinho de feira, uma mochila, uma bicicleta de carga elétrica quando você precisar e uma entrega em casa de vez em quando dão conta de quase qualquer carga.$guidebody$,
+    $guidebody$Carregar coisas a pé é mais fácil do que a maioria das pessoas imagina. Com o equipamento certo, uma caminhada dá conta da maior parte das cargas do dia a dia, e para o resto há boas opções. Veja o que funciona.
 
 ### 1. O carrinho de feira é o herói esquecido.
 
-Um carrinho dobrável com rodinhas, o famoso carrinho de feira, aguenta mais de 50 libras (23 kg) de compras, é fácil de puxar na calçada e fica dobrado em casa. Custa de $30 a $60 e facilitou muito a vida de várias famílias que fazem as compras a pé. A Ikea, a Amazon e a maioria das lojas de ferragens vendem.
+Um carrinho dobrável com rodinhas, o famoso carrinho de feira, aguenta uma compra grande de mercado, é fácil de puxar na calçada e fica dobrado em casa. Custa mais ou menos de $30 a $60 em lojas de ferragens e na internet, e muitas famílias que vivem sem carro não abrem mão do seu.
 
 ### 2. Uma mochila e algumas sacolas dobráveis dão conta de quase tudo do dia a dia.
 
@@ -3561,7 +3581,7 @@ A mochila deixa as mãos livres e divide o peso. Com sacolas dobráveis guardada
 
 ### 3. Para cargas grandes demais para levar a pé, uma bicicleta de carga elétrica resolve.
 
-Uma bicicleta de carga elétrica (uma bicicleta com motor e espaço para levar muita carga) dá conta de uma compra grande na Costco, de tudo para um dia de praia ou de uma ida à madeireira: quase tudo que as pessoas acham que precisa de carro. Você não precisa comprar uma para descobrir. Leia o nosso guia "O que dá para fazer com uma bicicleta de carga elétrica" para ver as opções de aluguel e de empréstimo em bibliotecas que deixam você testar uma por um fim de semana.
+Uma bicicleta de carga elétrica (uma bicicleta com motor e espaço para levar muita carga) dá conta de uma compra grande na Costco, de tudo para um dia de praia ou de uma ida à loja de ferragens: quase tudo que as pessoas acham que precisa de carro. Você não precisa comprar uma para descobrir: a [CargoB](https://www.ridecargob.com/) (em inglês) aluga bicicletas de carga por minuto, e a [Community Pedal Power](https://communitypedalpower.org/) (em inglês) empresta de graça por até uma semana (a biblioteca fecha no inverno: os últimos empréstimos são em 15 de dezembro, e ela volta em março). O guia [O que dá para fazer com uma bicicleta elétrica de carga](https://www.gogreenstreets.org/pt-BR/guides/what-you-can-do-with-an-e-cargo-bike) tem mais informações.
 
 ### 4. Para o que é muito volumoso, use a entrega em casa.
 
@@ -3573,8 +3593,8 @@ Duas compras pequenas a pé por semana muitas vezes funcionam melhor do que uma 
 
 ### Juntando tudo
 
-Um carrinho de feira, uma bicicleta de carga elétrica e um serviço de entrega em casa dão conta de quase qualquer carga que as pessoas costumam levar de carro.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+Um carrinho de feira, uma mochila, uma bicicleta de carga elétrica quando você precisar e uma entrega em casa de vez em quando dão conta de quase qualquer carga.$guidebody$,
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -3809,50 +3829,50 @@ Uma bicicleta elétrica de carga tem um quadro mais comprido atrás ou uma caixa
     'mg_transit_time',
     'pt-BR',
     'Quando o transporte público é mesmo a opção mais rápida',
-    'Na maioria das viagens para o centro ou atravessando o centro, o transporte público ganha do carro de porta a porta, quando você conta o tempo para achar onde estacionar.',
-    $guidebody$O transporte público pode parecer mais lento do que dirigir. Mas na maioria das viagens para o centro de Boston, ou atravessando o centro, ele não é. Isso quando você conta o tempo total de porta a porta e o que dirigir custa em estresse e estacionamento. Veja quando o transporte público ganha.
+    'Na maioria das viagens para o centro ou atravessando o centro, o transporte público é tão rápido quanto o carro, ou mais, de porta a porta, quando você conta o tempo para achar onde estacionar.',
+    $guidebody$O transporte público pode parecer mais lento do que dirigir. Mas em muitas viagens para o centro de Boston, ou atravessando o centro, ele não é. Isso quando você conta o tempo total de porta a porta, incluindo o estacionamento. Veja quando o transporte público ganha.
 
 ### 1. Qualquer lugar no centro, na ida ou na volta.
 
-Dirigir até Back Bay, Downtown Crossing, o Seaport ou qualquer lugar ao longo da Linha Vermelha quer dizer andar devagar no trânsito e depois procurar onde estacionar. O metrô não depende dos semáforos: ele anda na mesma velocidade às 8 da manhã e às 11 da manhã. Na maioria das viagens até o centro, saindo das cidades vizinhas mais próximas, a Linha Vermelha, Laranja ou Verde costuma ser a opção mais rápida de porta a porta.
+Dirigir até Back Bay, Downtown Crossing, o Seaport ou Kendall na hora do rush quer dizer trânsito lento e depois procurar onde estacionar. O metrô anda nos próprios trilhos, então não fica preso nesse trânsito: uma viagem na hora do rush leva mais ou menos o mesmo tempo que uma no meio do dia. Na maioria das viagens até o centro, saindo das cidades vizinhas mais próximas, a Linha Vermelha, Laranja, Azul ou Verde é a opção mais rápida de porta a porta.
 
-### 2. O trem metropolitano até Boston, de qualquer lugar que tenha estação.
+### 2. O trem metropolitano até Boston, na hora do rush.
 
-De Worcester, Lowell, Beverly ou qualquer cidade com trem metropolitano (Commuter Rail), é difícil o carro ganhar do trem. Ele anda sempre numa velocidade parecida com a da estrada, deixa você na South Station ou na North Station, e você não precisa se preocupar com estacionamento. Para quem faz um trajeto longo até o trabalho, essa costuma ser a opção mais rápida, e pronto.
+De Worcester, Lowell, Beverly ou qualquer cidade com trem metropolitano (Commuter Rail), o trem mantém o mesmo tempo de viagem quando as estradas ficam congestionadas, deixa você na South Station, na North Station ou em Back Bay, e você não precisa se preocupar com estacionamento. Nas linhas que têm trens expressos, eles são os mais rápidos: veja no horário um que sirva para você. Para um trajeto longo na hora do rush, muitas vezes é o jeito mais rápido de chegar.
 
-### 3. Do outro lado do rio, a qualquer hora.
+### 3. Do outro lado do rio.
 
-Ir de Cambridge para Boston (ou o contrário) de carro é questão de sorte, dependendo do trânsito na ponte. A Linha Vermelha leva sempre de 10 a 15 minutos no mesmo trecho, na hora do rush ou à meia-noite.
+Ir de Cambridge para Boston (ou o contrário) de carro depende do trânsito na ponte. A Linha Vermelha de Kendall, Central ou Harvard até Park Street ou Downtown Crossing leva de 5 a 15 minutos, mais ou menos, na hora do rush ou à noite.
 
 ### 4. A vantagem de saber quando você vai chegar.
 
-Mesmo quando o transporte público não é o mais rápido num certo dia, ele é o mais previsível. Uma viagem de 25 minutos de transporte público leva 25 minutos quase todos os dias. Uma viagem de 25 minutos de carro pode levar 25, 35 ou 50, dependendo do trânsito. Saber quanto tempo você vai levar também é um jeito de ganhar tempo: você não precisa sair 15 minutos antes "só por garantia".
+Mesmo quando o transporte público não é o mais rápido num certo dia, uma viagem de metrô costuma levar o mesmo tempo todos os dias. Uma viagem de carro de 25 minutos na hora do rush pode levar 25, 35 ou 50, dependendo do trânsito. Saber quanto tempo você vai levar também é um jeito de ganhar tempo: você não precisa sair 15 minutos antes "só por garantia". Quando o T tem um dia ruim, o aplicativo mostra isso antes de você sair, e o guia [Plano B para quando o T atrasa ou está fechado](https://www.gogreenstreets.org/pt-BR/guides/backup-plans-for-the-t) mostra as suas outras opções.
 
 ### 5. O que você faz com esse tempo.
 
 Meia hora dirigindo são 30 minutos de direção. Meia hora no trem são 30 minutos para ler, trabalhar, ouvir um podcast ou descansar a cabeça. Para quem vai e volta do trabalho todo dia, isso soma várias horas por semana que você pode usar para outra coisa.$guidebody$,
-    $guidebody$O transporte público pode parecer mais lento do que dirigir. Mas na maioria das viagens para o centro de Boston, ou atravessando o centro, ele não é. Isso quando você conta o tempo total de porta a porta e o que dirigir custa em estresse e estacionamento. Veja quando o transporte público ganha.
+    $guidebody$O transporte público pode parecer mais lento do que dirigir. Mas em muitas viagens para o centro de Boston, ou atravessando o centro, ele não é. Isso quando você conta o tempo total de porta a porta, incluindo o estacionamento. Veja quando o transporte público ganha.
 
 ### 1. Qualquer lugar no centro, na ida ou na volta.
 
-Dirigir até Back Bay, Downtown Crossing, o Seaport ou qualquer lugar ao longo da Linha Vermelha quer dizer andar devagar no trânsito e depois procurar onde estacionar. O metrô não depende dos semáforos: ele anda na mesma velocidade às 8 da manhã e às 11 da manhã. Na maioria das viagens até o centro, saindo das cidades vizinhas mais próximas, a Linha Vermelha, Laranja ou Verde costuma ser a opção mais rápida de porta a porta.
+Dirigir até Back Bay, Downtown Crossing, o Seaport ou Kendall na hora do rush quer dizer trânsito lento e depois procurar onde estacionar. O metrô anda nos próprios trilhos, então não fica preso nesse trânsito: uma viagem na hora do rush leva mais ou menos o mesmo tempo que uma no meio do dia. Na maioria das viagens até o centro, saindo das cidades vizinhas mais próximas, a Linha Vermelha, Laranja, Azul ou Verde é a opção mais rápida de porta a porta.
 
-### 2. O trem metropolitano até Boston, de qualquer lugar que tenha estação.
+### 2. O trem metropolitano até Boston, na hora do rush.
 
-De Worcester, Lowell, Beverly ou qualquer cidade com trem metropolitano (Commuter Rail), é difícil o carro ganhar do trem. Ele anda sempre numa velocidade parecida com a da estrada, deixa você na South Station ou na North Station, e você não precisa se preocupar com estacionamento. Para quem faz um trajeto longo até o trabalho, essa costuma ser a opção mais rápida, e pronto.
+De Worcester, Lowell, Beverly ou qualquer cidade com trem metropolitano (Commuter Rail), o trem mantém o mesmo tempo de viagem quando as estradas ficam congestionadas, deixa você na South Station, na North Station ou em Back Bay, e você não precisa se preocupar com estacionamento. Nas linhas que têm trens expressos, eles são os mais rápidos: veja no horário um que sirva para você. Para um trajeto longo na hora do rush, muitas vezes é o jeito mais rápido de chegar.
 
-### 3. Do outro lado do rio, a qualquer hora.
+### 3. Do outro lado do rio.
 
-Ir de Cambridge para Boston (ou o contrário) de carro é questão de sorte, dependendo do trânsito na ponte. A Linha Vermelha leva sempre de 10 a 15 minutos no mesmo trecho, na hora do rush ou à meia-noite.
+Ir de Cambridge para Boston (ou o contrário) de carro depende do trânsito na ponte. A Linha Vermelha de Kendall, Central ou Harvard até Park Street ou Downtown Crossing leva de 5 a 15 minutos, mais ou menos, na hora do rush ou à noite.
 
 ### 4. A vantagem de saber quando você vai chegar.
 
-Mesmo quando o transporte público não é o mais rápido num certo dia, ele é o mais previsível. Uma viagem de 25 minutos de transporte público leva 25 minutos quase todos os dias. Uma viagem de 25 minutos de carro pode levar 25, 35 ou 50, dependendo do trânsito. Saber quanto tempo você vai levar também é um jeito de ganhar tempo: você não precisa sair 15 minutos antes "só por garantia".
+Mesmo quando o transporte público não é o mais rápido num certo dia, uma viagem de metrô costuma levar o mesmo tempo todos os dias. Uma viagem de carro de 25 minutos na hora do rush pode levar 25, 35 ou 50, dependendo do trânsito. Saber quanto tempo você vai levar também é um jeito de ganhar tempo: você não precisa sair 15 minutos antes "só por garantia". Quando o T tem um dia ruim, o aplicativo mostra isso antes de você sair, e o guia [Plano B para quando o T atrasa ou está fechado](https://www.gogreenstreets.org/pt-BR/guides/backup-plans-for-the-t) mostra as suas outras opções.
 
 ### 5. O que você faz com esse tempo.
 
 Meia hora dirigindo são 30 minutos de direção. Meia hora no trem são 30 minutos para ler, trabalhar, ouvir um podcast ou descansar a cabeça. Para quem vai e volta do trabalho todo dia, isso soma várias horas por semana que você pode usar para outra coisa.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -4030,49 +4050,49 @@ Vá para o fundo para abrir espaço. Se estiver em pé, segure numa barra ou al�
     'pt-BR',
     'Sua primeira vez numa ciclofaixa',
     'Protegida, pintada, sharrows, pintura verde: o que cada tipo de ciclofaixa quer dizer e como pedalar nela sem complicar.',
-    $guidebody$As ciclofaixas de Boston vão de linhas pintadas no chão até caminhos totalmente separados, com semáforos próprios. Veja o que saber na sua primeira vez numa delas.
+    $guidebody$As ciclofaixas de Boston, Cambridge e Somerville vão de linhas pintadas no chão até caminhos totalmente separados, com semáforos próprios. Veja o que saber na sua primeira vez numa delas.
 
 ### Ciclofaixas protegidas
 
-Também são chamadas de ciclofaixas separadas ou "cycle tracks". Elas têm uma barreira física entre você e os carros, normalmente carros estacionados, balizadores ou um meio-fio. São as ciclofaixas mais confortáveis da cidade. Fique à direita, ultrapasse pela esquerda e preste atenção nos pedestres que entram na ciclofaixa nos cruzamentos.
+Também são chamadas de ciclofaixas separadas ou "cycle tracks". Elas têm uma barreira física entre você e os carros, normalmente carros estacionados, balizadores ou um meio-fio. São as ciclofaixas mais confortáveis da região. Fique à direita, ultrapasse pela esquerda e preste atenção nas pessoas que entram na ciclofaixa nos cruzamentos e nos pontos de ônibus.
 
 ### Ciclofaixas pintadas
 
-São marcadas com linhas brancas e desenhos de bicicleta no chão. Os carros não deveriam entrar nelas, mas as portas dos carros estacionados podem se abrir. Pedale mais para o lado esquerdo da ciclofaixa, longe o bastante dos carros estacionados para que uma porta aberta não alcance você. Os ciclistas chamam essa área de "zona da porta" (door zone), e evitar essa zona logo vira hábito.
+São marcadas com linhas brancas e desenhos de bicicleta no chão. Muitas ficam bem ao lado de carros estacionados, e essa faixa ao lado deles é a "zona da porta" (door zone): quando alguém abre a porta do carro, ela pode atingir quem está passando de bicicleta. Pedale na beirada esquerda da ciclofaixa, fora do alcance de uma porta que se abre. Se os carros estiverem passando mais perto do que você gostaria, você pode ocupar a faixa: pedale no meio da faixa de trânsito, para que os motoristas mudem de faixa para passar por você.
 
 ### Pintura verde
 
-Marca os lugares onde bicicletas e carros têm mais chance de se cruzar: cruzamentos, trechos onde as faixas se juntam e entradas de garagem. É um aviso para prestar atenção, não um perigo. Continue no seu caminho, sem desviar, e, quando puder, olhe nos olhos dos motoristas que estão virando.
+Marca os lugares onde bicicletas e carros têm mais chance de se cruzar: cruzamentos, trechos onde as faixas se juntam e entradas de garagem. É um aviso para todo mundo prestar atenção. Continue no seu caminho, sem desviar, e, quando puder, olhe nos olhos dos motoristas que estão virando.
 
 ### Sharrows
 
-São setas de faixa compartilhada, aquelas pintadas no chão com setas em forma de V. Elas querem dizer que você divide a faixa com os carros. Você tem o direito de ocupar a faixa inteira: pedale no meio dela, para que os carros mudem de faixa para passar por você com segurança, em vez de passar espremidos ao seu lado.
+São setas de faixa compartilhada, aquelas pintadas no chão com setas em forma de V. Elas querem dizer que você divide a faixa com os carros. A lei de Massachusetts permite que você use a faixa inteira: pedale no meio dela, para que os carros mudem de faixa para passar por você com segurança, em vez de passar espremidos ao seu lado.
 
 ### O hábito que mais importa
 
 Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por cima do ombro antes de ir para a esquerda para ultrapassar ou desviar de algo. Na bicicleta, é o mesmo que olhar o retrovisor no carro.$guidebody$,
-    $guidebody$As ciclofaixas de Boston vão de linhas pintadas no chão até caminhos totalmente separados, com semáforos próprios. Veja o que saber na sua primeira vez numa delas.
+    $guidebody$As ciclofaixas de Boston, Cambridge e Somerville vão de linhas pintadas no chão até caminhos totalmente separados, com semáforos próprios. Veja o que saber na sua primeira vez numa delas.
 
 ### Ciclofaixas protegidas
 
-Também são chamadas de ciclofaixas separadas ou "cycle tracks". Elas têm uma barreira física entre você e os carros, normalmente carros estacionados, balizadores ou um meio-fio. São as ciclofaixas mais confortáveis da cidade. Fique à direita, ultrapasse pela esquerda e preste atenção nos pedestres que entram na ciclofaixa nos cruzamentos.
+Também são chamadas de ciclofaixas separadas ou "cycle tracks". Elas têm uma barreira física entre você e os carros, normalmente carros estacionados, balizadores ou um meio-fio. São as ciclofaixas mais confortáveis da região. Fique à direita, ultrapasse pela esquerda e preste atenção nas pessoas que entram na ciclofaixa nos cruzamentos e nos pontos de ônibus.
 
 ### Ciclofaixas pintadas
 
-São marcadas com linhas brancas e desenhos de bicicleta no chão. Os carros não deveriam entrar nelas, mas as portas dos carros estacionados podem se abrir. Pedale mais para o lado esquerdo da ciclofaixa, longe o bastante dos carros estacionados para que uma porta aberta não alcance você. Os ciclistas chamam essa área de "zona da porta" (door zone), e evitar essa zona logo vira hábito.
+São marcadas com linhas brancas e desenhos de bicicleta no chão. Muitas ficam bem ao lado de carros estacionados, e essa faixa ao lado deles é a "zona da porta" (door zone): quando alguém abre a porta do carro, ela pode atingir quem está passando de bicicleta. Pedale na beirada esquerda da ciclofaixa, fora do alcance de uma porta que se abre. Se os carros estiverem passando mais perto do que você gostaria, você pode ocupar a faixa: pedale no meio da faixa de trânsito, para que os motoristas mudem de faixa para passar por você.
 
 ### Pintura verde
 
-Marca os lugares onde bicicletas e carros têm mais chance de se cruzar: cruzamentos, trechos onde as faixas se juntam e entradas de garagem. É um aviso para prestar atenção, não um perigo. Continue no seu caminho, sem desviar, e, quando puder, olhe nos olhos dos motoristas que estão virando.
+Marca os lugares onde bicicletas e carros têm mais chance de se cruzar: cruzamentos, trechos onde as faixas se juntam e entradas de garagem. É um aviso para todo mundo prestar atenção. Continue no seu caminho, sem desviar, e, quando puder, olhe nos olhos dos motoristas que estão virando.
 
 ### Sharrows
 
-São setas de faixa compartilhada, aquelas pintadas no chão com setas em forma de V. Elas querem dizer que você divide a faixa com os carros. Você tem o direito de ocupar a faixa inteira: pedale no meio dela, para que os carros mudem de faixa para passar por você com segurança, em vez de passar espremidos ao seu lado.
+São setas de faixa compartilhada, aquelas pintadas no chão com setas em forma de V. Elas querem dizer que você divide a faixa com os carros. A lei de Massachusetts permite que você use a faixa inteira: pedale no meio dela, para que os carros mudem de faixa para passar por você com segurança, em vez de passar espremidos ao seu lado.
 
 ### O hábito que mais importa
 
 Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por cima do ombro antes de ir para a esquerda para ultrapassar ou desviar de algo. Na bicicleta, é o mesmo que olhar o retrovisor no carro.$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -4240,12 +4260,12 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
     'mg_bike_sweat',
     'zh-Hans',
     '骑车上班，怎么才能不出一身汗',
-    '骑车的速度、路线、穿着，还有放在办公桌旁的一套小用品，让你在八月的闷热天气里也能骑车。',
+    '骑车的速度、路线、穿着，还有放在办公桌旁的一套小用品，让你从八月的闷热天，到穿得严严实实的冬天，骑车到了都清清爽爽。',
     $guidebody$很多人不骑车上班，是担心到了以后一身汗。解决的办法有好几层，而最有效的一个，根本不需要额外的装备。
 
 ### 1. 最简单的办法：一开始就少出汗。
 
-电动自行车（踩踏板时有电机帮你出力）会帮你出大部分的力。骑到 5 英里（8 公里）外的地方，感觉和走了 1 英里（1.6 公里）路差不多。Bluebikes（波士顿一带的共享单车）的电动自行车越来越多。如果你买了月度或年度会员（Monthly 或 Annual membership），除了会员费，电动自行车每分钟只要 $0.10，每天通勤也负担得起。
+电动自行车（踩踏板时有电机帮你出力）会帮你出大部分的力。骑到 5 英里（8 公里）外的地方，感觉和走了 1 英里（1.6 公里）路差不多。骑 Bluebikes（波士顿一带的共享单车）的电动自行车，如果你有月度或年度会员（Monthly 或 Annual membership），除了会员费，每分钟 $0.10（没有会员的话，每分钟 $0.33），每天通勤也负担得起。
 
 ### 2. 骑普通自行车，控制好速度。
 
@@ -4253,7 +4273,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 ### 3. 选一条比较平的路线。
 
-爬一段 200 英尺（60 米）的坡，出汗会多很多。Google Maps 的骑行图层会显示地势高低。一条多出半英里（800 米）的路线，如果能绕开一个坡，常常会凉快得多。
+爬一段 200 英尺（60 米）的坡，出汗会多很多。Google Maps 的骑行路线会显示每条路线上要爬的坡。一条多出半英里（800 米）的路线，如果能绕开一个坡，常常会凉快得多。
 
 ### 4. 骑车时穿对衣服。
 
@@ -4261,7 +4281,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 - **化纤或羊毛衣服比棉质衣服排汗好。** 棉会吸住汗水，一直又湿又重。
 - **骑得比较远的话，穿运动服骑，到了再换衣服。** 前一天晚上把上班的衣服装好，或者在办公室放几天的衣服。
-- **就算天冷，一件透气的外层也比厚外套好。** 一骑起来，身体很快就热了。
+- **天冷时，出门时稍微有点凉就对了。** 一件透气的外层比厚外套好；骑上几分钟，身体就热了。冬天到了目的地一身汗，最常见的原因就是穿得太多。
 
 ### 5. 准备一套“到达用品”。
 
@@ -4274,7 +4294,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 ### 1. 最简单的办法：一开始就少出汗。
 
-电动自行车（踩踏板时有电机帮你出力）会帮你出大部分的力。骑到 5 英里（8 公里）外的地方，感觉和走了 1 英里（1.6 公里）路差不多。Bluebikes（波士顿一带的共享单车）的电动自行车越来越多。如果你买了月度或年度会员（Monthly 或 Annual membership），除了会员费，电动自行车每分钟只要 {{price:bluebikes.ebikePerMinMember}}，每天通勤也负担得起。
+电动自行车（踩踏板时有电机帮你出力）会帮你出大部分的力。骑到 5 英里（8 公里）外的地方，感觉和走了 1 英里（1.6 公里）路差不多。骑 Bluebikes（波士顿一带的共享单车）的电动自行车，如果你有月度或年度会员（Monthly 或 Annual membership），除了会员费，每分钟 {{price:bluebikes.ebikePerMinMember}}（没有会员的话，每分钟 {{price:bluebikes.ebikePerMinNonMember}}），每天通勤也负担得起。
 
 ### 2. 骑普通自行车，控制好速度。
 
@@ -4282,7 +4302,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 ### 3. 选一条比较平的路线。
 
-爬一段 200 英尺（60 米）的坡，出汗会多很多。Google Maps 的骑行图层会显示地势高低。一条多出半英里（800 米）的路线，如果能绕开一个坡，常常会凉快得多。
+爬一段 200 英尺（60 米）的坡，出汗会多很多。Google Maps 的骑行路线会显示每条路线上要爬的坡。一条多出半英里（800 米）的路线，如果能绕开一个坡，常常会凉快得多。
 
 ### 4. 骑车时穿对衣服。
 
@@ -4290,7 +4310,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 - **化纤或羊毛衣服比棉质衣服排汗好。** 棉会吸住汗水，一直又湿又重。
 - **骑得比较远的话，穿运动服骑，到了再换衣服。** 前一天晚上把上班的衣服装好，或者在办公室放几天的衣服。
-- **就算天冷，一件透气的外层也比厚外套好。** 一骑起来，身体很快就热了。
+- **天冷时，出门时稍微有点凉就对了。** 一件透气的外层比厚外套好；骑上几分钟，身体就热了。冬天到了目的地一身汗，最常见的原因就是穿得太多。
 
 ### 5. 准备一套“到达用品”。
 
@@ -4299,7 +4319,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 ### 6. 最难熬的几天，提前做好安排。
 
 八月的闷热不是开玩笑的。最难熬的那几天，就坐 T（波士顿的地铁和公交系统），或者在家上班。其他日子都坚持骑下去，比追求一天都不落更重要。$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -4610,7 +4630,7 @@ Bluebikes 也是试试冬天骑车的简单办法，不用一开始就让自己�
 
 ### 先试试这个
 
-下周挑一天，换一种方式走你平常的路线：[把车停在 T 站](https://www.gogreenstreets.org/zh-Hans/guides/boston-traffic#station-parking)（T 是波士顿的地铁和公交系统），再坐车进城，或者[规划一条坐火车的路线](https://www.gogreenstreets.org/nearby?plan=1&lang=zh-Hans)。记下从家门口到目的地一共花了多久，再和平常的一天比一比。$guidebody$,
+下周挑一天，换一种方式走你平常的路线：[把车停在 T 站](https://www.gogreenstreets.org/zh-Hans/guides/boston-traffic#station-parking)（T 是波士顿的地铁和公交系统），再坐车进城，或者[规划一条坐火车的路线](https://www.gogreenstreets.org/trip?lang=zh-Hans)。记下从家门口到目的地一共花了多久，再和平常的一天比一比。$guidebody$,
     $guidebody$波士顿的堵车是全美最严重的之一。2025年，这里的司机平均有 83 小时耗在堵车上，在美国各城市中排第五（[INRIX](https://inrix.com/press-releases/2025-global-traffic-scorecard-us/)）。麻省（马萨诸塞州）很多工作都在波士顿地区，而进出这里只靠几座桥、几条隧道和几条高速公路。这些路太满了，一起车祸或一场暴风雨就能让所有车都堵住。堵车你改变不了，但很多行程你可以绕开它。
 
 ### 为什么堵得这么厉害？
@@ -4640,7 +4660,7 @@ Bluebikes 也是试试冬天骑车的简单办法，不用一开始就让自己�
 
 ### 先试试这个
 
-下周挑一天，换一种方式走你平常的路线：[把车停在 T 站](https://www.gogreenstreets.org/zh-Hans/guides/boston-traffic#station-parking)（T 是波士顿的地铁和公交系统），再坐车进城，或者[规划一条坐火车的路线](https://www.gogreenstreets.org/nearby?plan=1&lang=zh-Hans)。记下从家门口到目的地一共花了多久，再和平常的一天比一比。$guidebody$,
+下周挑一天，换一种方式走你平常的路线：[把车停在 T 站](https://www.gogreenstreets.org/zh-Hans/guides/boston-traffic#station-parking)（T 是波士顿的地铁和公交系统），再坐车进城，或者[规划一条坐火车的路线](https://www.gogreenstreets.org/trip?lang=zh-Hans)。记下从家门口到目的地一共花了多久，再和平常的一天比一比。$guidebody$,
     timezone('America/New_York', '2026-10-17 12:00'::timestamp),
     'ai',
     NULL
@@ -5323,48 +5343,20 @@ AAA（美国汽车协会）算过，一辆新车每年开 15,000 英里（24,000
     'zh-Hans',
     '规划公共交通行程：大部分事情应用都帮你做了',
     '以前要看纸质时刻表，现在实时更新的应用都帮你做了。用好它们的五条建议。',
-    $guidebody$以前规划公共交通行程，要看纸质时刻表，然后盼着公交车准时来。现在这些事应用都能帮你做。下面教你怎么用好它们。
+    $guidebody$以前规划公共交通行程，要看纸质时刻表，然后盼着公交车准时来。现在这些事大部分都由应用帮你做。下面教你怎么用好它们。
 
-### 1. 用 Transit 应用或 Google Maps。
+### 1. 选一个能显示实时到站时间的应用。
 
-两个应用都用 MBTA（波士顿地区的公共交通机构）的实时数据：公交车和列车现在在哪里、预计什么时候到，还有完整的路线选择。
+这些应用都用 MBTA（波士顿地区的公共交通机构）的实时数据：公交车和列车现在在哪里、预计什么时候到，还有完整的路线选择。
 
-- **Transit（应用名）：** 最适合专门查公共交通。速度快、界面清楚，一打开就能看到附近车站的倒计时。
-- **Google Maps：** 最适合把公共交通和步行、骑行放在一起比较。“公共交通”（英文界面叫“Transit”）选项卡会按总时间列出好几个选项。
-- **MBTA 自己的应用和 mbta.com/trip-planner（英文）：** 适合查服务通知和无障碍信息。
+- **Transit（应用名）：** 最适合日常使用。一打开就能看到附近车站的倒计时。
+- **Google Maps：** 适合查从家门口到目的地的完整路线。“公共交通”（英文界面叫“Transit”）选项卡会按总时间列出好几个选项。
+- **MBTA Go（MBTA 自己的应用）和 mbta.com/trip-planner（英文）：** 最适合查服务通知、停运期间的替代接驳巴士，以及无障碍信息，比如哪些电梯能用。
+- **我们网站上的[规划行程](https://www.gogreenstreets.org/trip?lang=zh-Hans)：** 把坐火车、走路和一条更安静的自行车路线放在一起比较，还会显示每种方式要花多少钱。
 
-### 2. 相信预计到站时间。
+### 2. 相信实时预测，而不是纸质时刻表。
 
-实时预测通常只差一两分钟。不要按纸质时刻表给自己留很多时间。纸质时刻表写的是最坏的情况，平常没有那么糟。
-
-### 3. 换乘要多留时间，但只在第一次。
-
-应用会自动算上一般的换乘时间。第一次走一个不熟悉的换乘时，多留 5 分钟，用来找要换乘的站台或车站。熟悉了以后，你的时间就会和应用估计的一样。
-
-### 4. 为晚点准备备用方案。
-
-如果你的公交车或列车晚了，同一个应用会显示下一班。有时候等一等就好；有时候可以换一条线路，或者骑一辆 Bluebikes（共享单车）走完这一段。
-
-### 5. 保存常走的路线。
-
-Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一个星期以后，你早上出门只需要“打开应用，看什么时候出发”。
-
-### 最后一件事
-
-第一次走需要换乘好几次的路线时，先把路线截图保存，以防站台上没有信号。$guidebody$,
-    $guidebody$以前规划公共交通行程，要看纸质时刻表，然后盼着公交车准时来。现在这些事应用都能帮你做。下面教你怎么用好它们。
-
-### 1. 用 Transit 应用或 Google Maps。
-
-两个应用都用 MBTA（波士顿地区的公共交通机构）的实时数据：公交车和列车现在在哪里、预计什么时候到，还有完整的路线选择。
-
-- **Transit（应用名）：** 最适合专门查公共交通。速度快、界面清楚，一打开就能看到附近车站的倒计时。
-- **Google Maps：** 最适合把公共交通和步行、骑行放在一起比较。“公共交通”（英文界面叫“Transit”）选项卡会按总时间列出好几个选项。
-- **MBTA 自己的应用和 mbta.com/trip-planner（英文）：** 适合查服务通知和无障碍信息。
-
-### 2. 相信预计到站时间。
-
-实时预测通常只差一两分钟。不要按纸质时刻表给自己留很多时间。纸质时刻表写的是最坏的情况，平常没有那么糟。
+地铁的实时预测通常很准。公交车离车站越近，预测就越准，所以出门前几分钟再看一次。如果应用里某班公交车只显示时刻表上的时间，说明这班车还没有被实时追踪，要多留一点时间。
 
 ### 3. 换乘要多留时间，但只在第一次。
 
@@ -5372,7 +5364,7 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 4. 为晚点准备备用方案。
 
-如果你的公交车或列车晚了，同一个应用会显示下一班。有时候等一等就好；有时候可以换一条线路，或者骑一辆 Bluebikes（共享单车）走完这一段。
+如果你的公交车或列车晚了，同一个应用会显示下一班。有时候等一等就好；有时候可以换一条线路，或者骑一辆 Bluebikes（共享单车）走完这一段。周末出门前，先看看 MBTA Go 或 mbta.com/alerts（英文），因为周末更常有线路停运、改用替代接驳巴士。[T 晚点或停运时的备用方案](https://www.gogreenstreets.org/zh-Hans/guides/backup-plans-for-the-t)里有完整的清单。
 
 ### 5. 保存常走的路线。
 
@@ -5380,8 +5372,38 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 最后一件事
 
-第一次走需要换乘好几次的路线时，先把路线截图保存，以防站台上没有信号。$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+第一次走需要换乘好几次的路线时，先把路线截图保存，以防路上没有信号。$guidebody$,
+    $guidebody$以前规划公共交通行程，要看纸质时刻表，然后盼着公交车准时来。现在这些事大部分都由应用帮你做。下面教你怎么用好它们。
+
+### 1. 选一个能显示实时到站时间的应用。
+
+这些应用都用 MBTA（波士顿地区的公共交通机构）的实时数据：公交车和列车现在在哪里、预计什么时候到，还有完整的路线选择。
+
+- **Transit（应用名）：** 最适合日常使用。一打开就能看到附近车站的倒计时。
+- **Google Maps：** 适合查从家门口到目的地的完整路线。“公共交通”（英文界面叫“Transit”）选项卡会按总时间列出好几个选项。
+- **MBTA Go（MBTA 自己的应用）和 mbta.com/trip-planner（英文）：** 最适合查服务通知、停运期间的替代接驳巴士，以及无障碍信息，比如哪些电梯能用。
+- **我们网站上的[规划行程](https://www.gogreenstreets.org/trip?lang=zh-Hans)：** 把坐火车、走路和一条更安静的自行车路线放在一起比较，还会显示每种方式要花多少钱。
+
+### 2. 相信实时预测，而不是纸质时刻表。
+
+地铁的实时预测通常很准。公交车离车站越近，预测就越准，所以出门前几分钟再看一次。如果应用里某班公交车只显示时刻表上的时间，说明这班车还没有被实时追踪，要多留一点时间。
+
+### 3. 换乘要多留时间，但只在第一次。
+
+应用会自动算上一般的换乘时间。第一次走一个不熟悉的换乘时，多留 5 分钟，用来找要换乘的站台或车站。熟悉了以后，你的时间就会和应用估计的一样。
+
+### 4. 为晚点准备备用方案。
+
+如果你的公交车或列车晚了，同一个应用会显示下一班。有时候等一等就好；有时候可以换一条线路，或者骑一辆 Bluebikes（共享单车）走完这一段。周末出门前，先看看 MBTA Go 或 mbta.com/alerts（英文），因为周末更常有线路停运、改用替代接驳巴士。[T 晚点或停运时的备用方案](https://www.gogreenstreets.org/zh-Hans/guides/backup-plans-for-the-t)里有完整的清单。
+
+### 5. 保存常走的路线。
+
+Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一个星期以后，你早上出门只需要“打开应用，看什么时候出发”。
+
+### 最后一件事
+
+第一次走需要换乘好几次的路线时，先把路线截图保存，以防路上没有信号。$guidebody$,
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -5499,7 +5521,7 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
     'mg_walking_weather',
     'zh-Hans',
     '各种天气里怎么走路',
-    '从温暖的屋里隔着窗户看，天气常常比实际更糟。大多数天气其实都能走路。这里讲怎么选鞋、怎么穿衣服，以及天气太差时的备用办法，帮你走出家门。',
+    '从温暖的屋里隔着窗户看，天气常常比实际更糟。大多数天气其实都能走路。这里讲怎么选鞋、怎么穿衣服、结冰时怎么走，以及天气太差时的备用办法，帮你走出家门。',
     $guidebody$天气是大多数人不想走路的最大原因。但从温暖的屋里隔着窗户看，天气常常显得比实际更糟。大多数天气其实都能走路。下面是你需要知道的。
 
 ### 1. 第一步是穿对鞋。
@@ -5508,17 +5530,21 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 2. 天冷时，关键是一层一层地穿衣服。
 
-在平常的衣服外面加一件轻薄的防风外套，就能让你在冷得多的天气里也觉得舒服。骑车的人常说“穿得像比实际温度高 15°F（约 8°C）那样”，这条规则走路也适用：走过几个路口，你就会暖和起来。把耳朵和手护好，其他的就不用太担心了。
+在平常的衣服外面加一件轻薄的防风外套，就能让你在冷得多的天气里也觉得舒服。走过几个路口，你就会暖和起来，所以站在门口准备出发时，穿得比你觉得合适的稍微少一点。把耳朵和手护好，其他的就不用太担心了。
 
-### 3. 小雨没关系。
+### 3. 结冰是最需要提前准备的。
+
+下过暴风雪以后，人行道、路缘坡道和人行横道路口的拐角，可能好几天都结着冰。防滑冰爪（traction cleats，在五金店和户外用品店大约 $20 到 $30）可以套在任何靴子外面，走在结冰的路段也跟平常差不多。没有冰爪的话，就小步走，整个脚掌平着落地，空出双手，看到发亮的深色路面，就当它是冰。
+
+### 4. 小雨没关系。
 
 一件带兜帽的防水外套，就能应付那种常让人不想出门走路的毛毛雨。没有风的时候下持续的雨，打伞就行；有风的时候，带兜帽的防风外套更好用。
 
-### 4. 天热时，关键是放慢速度、多喝水。
+### 5. 天热时，关键是放慢速度、多喝水。
 
 在 90°F（32°C）的日子里，走慢一点，带上水瓶，走街道有树荫的那一边，也可以戴顶帽子。即使在夏天，早上9点以前和晚上7点以后，通常也很适合走路。
 
-### 5. 想好天气太差时的备用办法。
+### 6. 想好天气太差时的备用办法。
 
 真正的坏天气，比如冻雨、打雷闪电、热到危险的时候，就该坐 T（波士顿的地铁和公交系统）、叫网约车，或者待在家里。走路是你平常的首选，天气太差时不必勉强。提前知道有什么备用办法，你会更愿意出门。
 
@@ -5533,24 +5559,28 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 2. 天冷时，关键是一层一层地穿衣服。
 
-在平常的衣服外面加一件轻薄的防风外套，就能让你在冷得多的天气里也觉得舒服。骑车的人常说“穿得像比实际温度高 15°F（约 8°C）那样”，这条规则走路也适用：走过几个路口，你就会暖和起来。把耳朵和手护好，其他的就不用太担心了。
+在平常的衣服外面加一件轻薄的防风外套，就能让你在冷得多的天气里也觉得舒服。走过几个路口，你就会暖和起来，所以站在门口准备出发时，穿得比你觉得合适的稍微少一点。把耳朵和手护好，其他的就不用太担心了。
 
-### 3. 小雨没关系。
+### 3. 结冰是最需要提前准备的。
+
+下过暴风雪以后，人行道、路缘坡道和人行横道路口的拐角，可能好几天都结着冰。防滑冰爪（traction cleats，在五金店和户外用品店大约 $20 到 $30）可以套在任何靴子外面，走在结冰的路段也跟平常差不多。没有冰爪的话，就小步走，整个脚掌平着落地，空出双手，看到发亮的深色路面，就当它是冰。
+
+### 4. 小雨没关系。
 
 一件带兜帽的防水外套，就能应付那种常让人不想出门走路的毛毛雨。没有风的时候下持续的雨，打伞就行；有风的时候，带兜帽的防风外套更好用。
 
-### 4. 天热时，关键是放慢速度、多喝水。
+### 5. 天热时，关键是放慢速度、多喝水。
 
 在 90°F（32°C）的日子里，走慢一点，带上水瓶，走街道有树荫的那一边，也可以戴顶帽子。即使在夏天，早上9点以前和晚上7点以后，通常也很适合走路。
 
-### 5. 想好天气太差时的备用办法。
+### 6. 想好天气太差时的备用办法。
 
 真正的坏天气，比如冻雨、打雷闪电、热到危险的时候，就该坐 T（波士顿的地铁和公交系统）、叫网约车，或者待在家里。走路是你平常的首选，天气太差时不必勉强。提前知道有什么备用办法，你会更愿意出门。
 
 ### 最后一件事
 
 大多数“天气太差了”的结论，都是人站在屋里、穿着家里的衣服时得出的。在决定今天不出门之前，先走 5 分钟到路口再回来。结果常常跟你想的不一样。$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -5559,11 +5589,11 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
     'zh-Hans',
     '走路时怎么带东西',
     '一辆买菜小推车、一个好背包，再加上每周一次送货上门，几乎能搞定所有人们平常开车去运的东西。',
-    $guidebody$在不想走路的理由里，“东西太多带不了”是最被夸大的一个。很多人以为必须开车才能运的东西，只要准备好合适的工具，大多数都能走路带回来。剩下的也有好办法。下面是有用的方法。
+    $guidebody$走路带东西，比大多数人想的容易。准备好合适的工具，大多数日常要带的东西走路就能搞定，剩下的也有好办法。下面是有用的方法。
 
 ### 1. 带轮子的小推车，是被低估的好帮手。
 
-折叠式购物小推车（很多人叫它“买菜车”）能装 50 磅（23 公斤）以上的东西，在人行道上拉起来很轻松，回家后还能折平收好。价格在 $30 到 $60 之间，已经帮很多走路买东西的家庭解决了大问题。Ikea、Amazon 和大多数五金店都有卖。
+折叠式购物小推车（很多人叫它“买菜车”）能装下一大次采购的东西，在人行道上拉起来很轻松，回家后还能折平收好。在五金店和网上都能买到，价格大约 $30 到 $60，很多没有车的家庭都说它特别好用。
 
 ### 2. 一个背包和几个折叠袋，就能装下大部分日常物品。
 
@@ -5571,7 +5601,7 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 3. 走路带不动的东西，可以用电动载货自行车。
 
-电动载货自行车（带电机、能装很多东西的自行车）可以去 Costco 大采购，可以装下去海滩玩一天要带的所有东西，也可以去木材场拉木料。人们以为必须开车才能做的事，它大多都能做。你不用先买一辆来试。看看我们的指南“电动载货自行车能做什么”，里面有租车和从图书馆借车的办法，可以让你借一辆试一个周末。
+电动载货自行车（带电机、能装很多东西的自行车）可以去 Costco 大采购，可以装下去海滩玩一天要带的所有东西，也可以去五金店买东西。人们以为必须开车才能做的事，它大多都能做。你不用先买一辆来试：[CargoB](https://www.ridecargob.com/)（英文）按分钟出租载货自行车，[Community Pedal Power](https://communitypedalpower.org/)（英文）免费出借载货自行车，最长一周（冬季暂停借车：最后借车日为 12 月 15 日，3 月重新开放）。[电动载货自行车能做什么](https://www.gogreenstreets.org/zh-Hans/guides/what-you-can-do-with-an-e-cargo-bike)里有更多介绍。
 
 ### 4. 特别占地方的东西，就叫送货上门。
 
@@ -5583,12 +5613,12 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 合起来看
 
-一辆买菜小推车、一辆电动载货自行车，再加上订一个送货服务，几乎能搞定所有人们平常开车去运的东西。$guidebody$,
-    $guidebody$在不想走路的理由里，“东西太多带不了”是最被夸大的一个。很多人以为必须开车才能运的东西，只要准备好合适的工具，大多数都能走路带回来。剩下的也有好办法。下面是有用的方法。
+一辆买菜小推车、一个背包，需要时用一辆电动载货自行车，偶尔叫一次送货，几乎什么东西都能搞定。$guidebody$,
+    $guidebody$走路带东西，比大多数人想的容易。准备好合适的工具，大多数日常要带的东西走路就能搞定，剩下的也有好办法。下面是有用的方法。
 
 ### 1. 带轮子的小推车，是被低估的好帮手。
 
-折叠式购物小推车（很多人叫它“买菜车”）能装 50 磅（23 公斤）以上的东西，在人行道上拉起来很轻松，回家后还能折平收好。价格在 $30 到 $60 之间，已经帮很多走路买东西的家庭解决了大问题。Ikea、Amazon 和大多数五金店都有卖。
+折叠式购物小推车（很多人叫它“买菜车”）能装下一大次采购的东西，在人行道上拉起来很轻松，回家后还能折平收好。在五金店和网上都能买到，价格大约 $30 到 $60，很多没有车的家庭都说它特别好用。
 
 ### 2. 一个背包和几个折叠袋，就能装下大部分日常物品。
 
@@ -5596,7 +5626,7 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 3. 走路带不动的东西，可以用电动载货自行车。
 
-电动载货自行车（带电机、能装很多东西的自行车）可以去 Costco 大采购，可以装下去海滩玩一天要带的所有东西，也可以去木材场拉木料。人们以为必须开车才能做的事，它大多都能做。你不用先买一辆来试。看看我们的指南“电动载货自行车能做什么”，里面有租车和从图书馆借车的办法，可以让你借一辆试一个周末。
+电动载货自行车（带电机、能装很多东西的自行车）可以去 Costco 大采购，可以装下去海滩玩一天要带的所有东西，也可以去五金店买东西。人们以为必须开车才能做的事，它大多都能做。你不用先买一辆来试：[CargoB](https://www.ridecargob.com/)（英文）按分钟出租载货自行车，[Community Pedal Power](https://communitypedalpower.org/)（英文）免费出借载货自行车，最长一周（冬季暂停借车：最后借车日为 12 月 15 日，3 月重新开放）。[电动载货自行车能做什么](https://www.gogreenstreets.org/zh-Hans/guides/what-you-can-do-with-an-e-cargo-bike)里有更多介绍。
 
 ### 4. 特别占地方的东西，就叫送货上门。
 
@@ -5608,8 +5638,8 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
 
 ### 合起来看
 
-一辆买菜小推车、一辆电动载货自行车，再加上订一个送货服务，几乎能搞定所有人们平常开车去运的东西。$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+一辆买菜小推车、一个背包，需要时用一辆电动载货自行车，偶尔叫一次送货，几乎什么东西都能搞定。$guidebody$,
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -5844,50 +5874,50 @@ Transit 和 Google Maps 都可以收藏或固定常去的地方。这样用一�
     'mg_transit_time',
     'zh-Hans',
     '什么时候坐公共交通其实更快',
-    '去市中心或穿过市中心的大部分行程，把找停车位的时间算进去，坐公共交通从门到门比开车更快。',
-    $guidebody$坐公共交通可能感觉比开车慢。但去波士顿市中心或穿过市中心的大部分行程，其实并不慢。前提是你把从家门到目的地的全部时间都算进去，也算上开车带来的压力和停车的麻烦。下面是坐公共交通更快的几种情况。
+    '去市中心或穿过市中心的大部分行程，把找停车位的时间算进去，坐公共交通从门到门和开车一样快，甚至更快。',
+    $guidebody$坐公共交通可能感觉比开车慢。但去波士顿市中心或穿过市中心的很多行程，其实并不慢。前提是你把从家门到目的地的全部时间都算进去，包括停车的时间。下面是坐公共交通更快的几种情况。
 
 ### 1. 进出市中心的任何地方。
 
-开车去 Back Bay、Downtown Crossing、Seaport，或者红线沿线的任何地方，都要在车流里慢慢挪，还要找停车位。地铁不受红绿灯影响，早上8点和上午11点跑得一样快。从波士顿周边比较近的郊区去市中心，大多数行程坐红线、橙线或绿线，从门到门通常更快。
+高峰时间开车去 Back Bay、Downtown Crossing、Seaport 或 Kendall，路上车走得慢，还要找停车位。地铁在自己的轨道上跑，不会被堵在车流里，所以高峰时间的行程和中午差不多一样久。从波士顿周边比较近的郊区去市中心，大多数行程坐红线、橙线、蓝线或绿线，从门到门更快。
 
-### 2. 从任何有车站的地方坐通勤铁路进波士顿。
+### 2. 高峰时间坐通勤铁路进波士顿。
 
-从 Worcester、Lowell、Beverly，或者任何有通勤铁路的城镇出发，开车很难比火车快。火车一直保持着和高速公路差不多的速度，把你送到 South Station 或 North Station，你也完全不用操心停车。通勤路程比较长的话，这通常就是最快的方式。
+从 Worcester、Lowell、Beverly，或者任何有通勤铁路的城镇出发，高速公路堵起来时，火车的时间照样稳定。它把你送到 South Station、North Station 或 Back Bay，你也不用操心停车。有快车（express）的线路，快车最快；看看时刻表，找一班合适的。高峰时间通勤路程比较长的话，这常常是进城最快的方式。
 
-### 3. 过河，任何时候都一样。
+### 3. 过河。
 
-开车从 Cambridge 到波士顿（或者反过来），过桥要多久全凭运气。坐红线走同样这一段，不管是高峰时间还是半夜，一直都是 10 到 15 分钟。
+开车从 Cambridge 到波士顿（或者反过来），要多久得看桥上堵不堵。从 Kendall、Central 或 Harvard 坐红线到 Park Street 或 Downtown Crossing，不管是高峰时间还是晚上，大约都是 5 到 15 分钟。
 
 ### 4. “到达时间可以预测”的好处。
 
-就算某一天公共交通不是最快的，它也是最能预测的。坐公共交通 25 分钟的行程，大多数时候就是 25 分钟。开车 25 分钟的路，按路况可能要 25、35 或 50 分钟。能预测，本身就是一种快：你不用为了“以防万一”提前 15 分钟出门。
+就算某一天公共交通不是最快的，坐地铁的时间通常每天都差不多。高峰时间开车 25 分钟的路，按路况可能要 25、35 或 50 分钟。能预测，本身就是一种快：你不用为了“以防万一”提前 15 分钟出门。T 真的遇到不顺的日子时，出门前应用就会显示出来，[T 晚点或停运时的备用方案](https://www.gogreenstreets.org/zh-Hans/guides/backup-plans-for-the-t)里有你的其他选择。
 
 ### 5. 路上的时间可以做什么。
 
 开车 30 分钟，就是开 30 分钟的车。坐 30 分钟火车，可以看书、工作、听播客，或者发发呆。如果每天通勤，一个星期加起来就是好几个小时，可以花在别的事情上。$guidebody$,
-    $guidebody$坐公共交通可能感觉比开车慢。但去波士顿市中心或穿过市中心的大部分行程，其实并不慢。前提是你把从家门到目的地的全部时间都算进去，也算上开车带来的压力和停车的麻烦。下面是坐公共交通更快的几种情况。
+    $guidebody$坐公共交通可能感觉比开车慢。但去波士顿市中心或穿过市中心的很多行程，其实并不慢。前提是你把从家门到目的地的全部时间都算进去，包括停车的时间。下面是坐公共交通更快的几种情况。
 
 ### 1. 进出市中心的任何地方。
 
-开车去 Back Bay、Downtown Crossing、Seaport，或者红线沿线的任何地方，都要在车流里慢慢挪，还要找停车位。地铁不受红绿灯影响，早上8点和上午11点跑得一样快。从波士顿周边比较近的郊区去市中心，大多数行程坐红线、橙线或绿线，从门到门通常更快。
+高峰时间开车去 Back Bay、Downtown Crossing、Seaport 或 Kendall，路上车走得慢，还要找停车位。地铁在自己的轨道上跑，不会被堵在车流里，所以高峰时间的行程和中午差不多一样久。从波士顿周边比较近的郊区去市中心，大多数行程坐红线、橙线、蓝线或绿线，从门到门更快。
 
-### 2. 从任何有车站的地方坐通勤铁路进波士顿。
+### 2. 高峰时间坐通勤铁路进波士顿。
 
-从 Worcester、Lowell、Beverly，或者任何有通勤铁路的城镇出发，开车很难比火车快。火车一直保持着和高速公路差不多的速度，把你送到 South Station 或 North Station，你也完全不用操心停车。通勤路程比较长的话，这通常就是最快的方式。
+从 Worcester、Lowell、Beverly，或者任何有通勤铁路的城镇出发，高速公路堵起来时，火车的时间照样稳定。它把你送到 South Station、North Station 或 Back Bay，你也不用操心停车。有快车（express）的线路，快车最快；看看时刻表，找一班合适的。高峰时间通勤路程比较长的话，这常常是进城最快的方式。
 
-### 3. 过河，任何时候都一样。
+### 3. 过河。
 
-开车从 Cambridge 到波士顿（或者反过来），过桥要多久全凭运气。坐红线走同样这一段，不管是高峰时间还是半夜，一直都是 10 到 15 分钟。
+开车从 Cambridge 到波士顿（或者反过来），要多久得看桥上堵不堵。从 Kendall、Central 或 Harvard 坐红线到 Park Street 或 Downtown Crossing，不管是高峰时间还是晚上，大约都是 5 到 15 分钟。
 
 ### 4. “到达时间可以预测”的好处。
 
-就算某一天公共交通不是最快的，它也是最能预测的。坐公共交通 25 分钟的行程，大多数时候就是 25 分钟。开车 25 分钟的路，按路况可能要 25、35 或 50 分钟。能预测，本身就是一种快：你不用为了“以防万一”提前 15 分钟出门。
+就算某一天公共交通不是最快的，坐地铁的时间通常每天都差不多。高峰时间开车 25 分钟的路，按路况可能要 25、35 或 50 分钟。能预测，本身就是一种快：你不用为了“以防万一”提前 15 分钟出门。T 真的遇到不顺的日子时，出门前应用就会显示出来，[T 晚点或停运时的备用方案](https://www.gogreenstreets.org/zh-Hans/guides/backup-plans-for-the-t)里有你的其他选择。
 
 ### 5. 路上的时间可以做什么。
 
 开车 30 分钟，就是开 30 分钟的车。坐 30 分钟火车，可以看书、工作、听播客，或者发发呆。如果每天通勤，一个星期加起来就是好几个小时，可以花在别的事情上。$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -6065,49 +6095,49 @@ U 形锁里面的空隙越大，越容易被撬开。把锁紧紧贴住停车架
     'zh-Hans',
     '第一次在自行车道上骑车',
     '有保护的车道、画线车道、共用车道标志、绿色路面：每种自行车道是什么意思，怎么骑，不用想太多。',
-    $guidebody$波士顿的自行车道有很多种。有的只是路面上画的线，有的是完全隔开、有自己信号灯的车道。第一次在自行车道上骑车，你需要知道这些。
+    $guidebody$波士顿、Cambridge 和 Somerville 的自行车道有很多种。有的只是路面上画的线，有的是完全隔开、有自己信号灯的车道。第一次在自行车道上骑车，你需要知道这些。
 
 ### 有保护的自行车道
 
-也叫隔离式自行车道（英文是 separated lanes 或 cycle tracks）。这种车道和汽车之间有实物隔开，通常是停着的汽车、柱子或者路缘石。这是城里骑着最舒服的车道。靠右骑，从左边超车。在路口要留意走进车道的行人。
+也叫隔离式自行车道（英文是 separated bike lanes 或 cycle tracks）。这种车道和汽车之间有实物隔开，通常是停着的汽车、柱子或者路缘石。这是这一带骑着最舒服的车道。靠右骑，从左边超车。在路口和公交车站，要留意走进车道的人。
 
 ### 画线自行车道
 
-路面上用白线和自行车图案标出来。汽车不应该开进来，但停在路边的汽车可能会突然开门。靠车道的左侧骑，跟停着的汽车保持足够的距离，让突然打开的车门碰不到你。骑车的人把这一段叫做“开门区”（door zone）。避开它，很快就会变成习惯。
+路面上用白线和自行车图案标出来。很多画线车道紧挨着路边停着的汽车，旁边的这一条就是“开门区”（door zone）：有人打开车门时，可能会撞到骑自行车的人。骑在自行车道的左边缘，让打开的车门碰不到你。如果汽车从你身边开过时离得太近，让你不舒服，你可以占用整条车道：骑在行车道的中间，这样司机会换到旁边的车道再超过你。
 
 ### 绿色路面
 
-绿色标出的是自行车和汽车容易交叉的地方，比如路口、并道的地方和车辆进出口。它是提醒你注意，不代表危险。保持你的路线，能的话，跟要转弯的司机对视一下。
+绿色标出的是自行车和汽车容易交叉的地方，比如路口、并道的地方和车辆进出口。它是在提醒每一个人注意。保持你的路线，能的话，跟要转弯的司机对视一下。
 
 ### 共用车道标志
 
-共用车道标志（英文叫 sharrows）就是路面上画着自行车和尖角箭头的那种。它的意思是你和汽车共用这条车道。你可以占用整条车道：骑在车道中间，这样汽车要超过你时，会换到旁边的车道，安全地超过去，而不是从你身边硬挤过去。
+共用车道标志（英文叫 sharrows）就是路面上画着自行车和尖角箭头的那种。它的意思是你和汽车共用这条车道。麻省（马萨诸塞州）的法律允许你使用整条车道：骑在车道中间，这样汽车要超过你时，会换到旁边的车道，安全地超过去，而不是从你身边硬挤过去。
 
 ### 最重要的一个习惯
 
 在车道里改变位置之前，先回头看一眼。往左移去超车或者躲开什么东西之前，快速回头看一下肩膀后面。这就像开车时看后视镜一样。$guidebody$,
-    $guidebody$波士顿的自行车道有很多种。有的只是路面上画的线，有的是完全隔开、有自己信号灯的车道。第一次在自行车道上骑车，你需要知道这些。
+    $guidebody$波士顿、Cambridge 和 Somerville 的自行车道有很多种。有的只是路面上画的线，有的是完全隔开、有自己信号灯的车道。第一次在自行车道上骑车，你需要知道这些。
 
 ### 有保护的自行车道
 
-也叫隔离式自行车道（英文是 separated lanes 或 cycle tracks）。这种车道和汽车之间有实物隔开，通常是停着的汽车、柱子或者路缘石。这是城里骑着最舒服的车道。靠右骑，从左边超车。在路口要留意走进车道的行人。
+也叫隔离式自行车道（英文是 separated bike lanes 或 cycle tracks）。这种车道和汽车之间有实物隔开，通常是停着的汽车、柱子或者路缘石。这是这一带骑着最舒服的车道。靠右骑，从左边超车。在路口和公交车站，要留意走进车道的人。
 
 ### 画线自行车道
 
-路面上用白线和自行车图案标出来。汽车不应该开进来，但停在路边的汽车可能会突然开门。靠车道的左侧骑，跟停着的汽车保持足够的距离，让突然打开的车门碰不到你。骑车的人把这一段叫做“开门区”（door zone）。避开它，很快就会变成习惯。
+路面上用白线和自行车图案标出来。很多画线车道紧挨着路边停着的汽车，旁边的这一条就是“开门区”（door zone）：有人打开车门时，可能会撞到骑自行车的人。骑在自行车道的左边缘，让打开的车门碰不到你。如果汽车从你身边开过时离得太近，让你不舒服，你可以占用整条车道：骑在行车道的中间，这样司机会换到旁边的车道再超过你。
 
 ### 绿色路面
 
-绿色标出的是自行车和汽车容易交叉的地方，比如路口、并道的地方和车辆进出口。它是提醒你注意，不代表危险。保持你的路线，能的话，跟要转弯的司机对视一下。
+绿色标出的是自行车和汽车容易交叉的地方，比如路口、并道的地方和车辆进出口。它是在提醒每一个人注意。保持你的路线，能的话，跟要转弯的司机对视一下。
 
 ### 共用车道标志
 
-共用车道标志（英文叫 sharrows）就是路面上画着自行车和尖角箭头的那种。它的意思是你和汽车共用这条车道。你可以占用整条车道：骑在车道中间，这样汽车要超过你时，会换到旁边的车道，安全地超过去，而不是从你身边硬挤过去。
+共用车道标志（英文叫 sharrows）就是路面上画着自行车和尖角箭头的那种。它的意思是你和汽车共用这条车道。麻省（马萨诸塞州）的法律允许你使用整条车道：骑在车道中间，这样汽车要超过你时，会换到旁边的车道，安全地超过去，而不是从你身边硬挤过去。
 
 ### 最重要的一个习惯
 
 在车道里改变位置之前，先回头看一眼。往左移去超车或者躲开什么东西之前，快速回头看一下肩膀后面。这就像开车时看后视镜一样。$guidebody$,
-    timezone('America/New_York', '2026-05-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-01 12:00'::timestamp),
     'ai',
     NULL
   )

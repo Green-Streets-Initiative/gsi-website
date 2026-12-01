@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_first_bike_lane
-reviewed: 2026-05-08
+reviewed: 2026-12-01
 title: "Tu primer viaje en un carril para bici"
 summary: "Protegido, pintado, con flechas de carril compartido o con pintura verde: qué quiere decir cada tipo de carril para bici y cómo usarlo sin complicarte."
 slug: your-first-ride-in-a-bike-lane
@@ -16,23 +16,23 @@ topics: [safety, getting-started, infrastructure]
 related: [mg_low_stress_routes, mg_bike_commute_gear]
 ```
 
-En Boston, los carriles para bici van desde líneas pintadas en la calle hasta senderos totalmente separados, con sus propios semáforos. Esto es lo que necesitas saber la primera vez que uses uno.
+En Boston, Cambridge y Somerville, los carriles para bici van desde líneas pintadas en la calle hasta senderos totalmente separados, con sus propios semáforos. Esto es lo que necesitas saber la primera vez que uses uno.
 
 ### Carriles protegidos
 
-También se llaman carriles separados o ciclovías. Tienen una barrera física entre tú y los autos, casi siempre autos estacionados, postes o un bordillo. Son los carriles más cómodos de la ciudad. Mantente a la derecha, pasa a otros por la izquierda y fíjate en los peatones que entran al carril en los cruces.
+También se llaman carriles para bici separados o ciclovías. Tienen una barrera física entre tú y los autos, casi siempre autos estacionados, postes o un bordillo. Son los carriles más cómodos de la zona. Mantente a la derecha, pasa a otros por la izquierda y fíjate en las personas que entran al carril en los cruces y en las paradas de autobús.
 
 ### Carriles pintados
 
-Están marcados con líneas blancas y dibujos de bicicleta en el pavimento. Los autos no deberían entrar en ellos, pero las puertas de los autos estacionados se pueden abrir de golpe. Ve hacia el lado izquierdo del carril, lo bastante lejos de los autos estacionados para que una puerta abierta no te alcance. Los ciclistas le dicen a esto la "zona de puertas", y evitarla se vuelve costumbre muy rápido.
+Están marcados con líneas blancas y dibujos de bicicleta en el pavimento. Muchos van justo al lado de autos estacionados, y esa franja junto a ellos es la "zona de puertas": si alguien abre la puerta de un auto, puede golpear a una persona que va en bici. Ve por el borde izquierdo del carril para bici, fuera del alcance de una puerta que se abre. Si los autos te pasan más cerca de lo que te gusta, puedes tomar el carril: ve por el centro del carril de circulación, así los conductores se cambian de carril para pasarte.
 
 ### Pintura verde
 
-Marca los lugares donde es probable que bicis y autos se crucen: intersecciones, lugares donde dos carriles se juntan y entradas de garaje. Es un aviso, no un peligro. Sigue derecho en tu línea y, cuando puedas, mira a los ojos a los conductores que van a girar.
+Marca los lugares donde es probable que bicis y autos se crucen: intersecciones, lugares donde dos carriles se juntan y entradas de garaje. Es un aviso para todos. Sigue derecho en tu línea y, cuando puedas, mira a los ojos a los conductores que van a girar.
 
 ### Flechas de carril compartido
 
-Son las marcas en el pavimento con una bici y flechas en forma de V (en inglés se llaman sharrows). Quieren decir que compartes el carril con los autos. Tienes derecho a usar todo el carril: ve por el centro, así los autos te pasan cambiándose de carril, en vez de pasar apretados a tu lado.
+Son las marcas en el pavimento con una bici y flechas en forma de V (en inglés se llaman sharrows). Quieren decir que compartes el carril con los autos. La ley de Massachusetts te permite usar todo el carril: ve por el centro, así los autos te pasan cambiándose de carril, en vez de pasar apretados a tu lado.
 
 ### El hábito más importante
 
