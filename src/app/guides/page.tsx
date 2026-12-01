@@ -6,6 +6,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
 import GuideLibrary, { type GuideCard } from '@/components/guides/GuideLibrary'
+import LessonBand from '@/components/guides/LessonBand'
 import { siteLocale } from '@/lib/site-locale'
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { localePrefix } from '@/lib/guides/i18n'
@@ -120,6 +121,13 @@ export default async function GuidesLibraryPage({ searchParams }: { searchParams
             {someEnglish && (
               <p className="mt-3 max-w-[620px] text-[0.9375rem] leading-[1.6] text-ink-soft">{t('guidesidx.english_note')}</p>
             )}
+          </div>
+        </section>
+
+        {/* The free street lesson, ahead of the library (Keith 2026-12-01). */}
+        <section className="px-6 pb-6 pt-2 lg:px-8">
+          <div className="mx-auto max-w-[1120px]">
+            <LessonBand locale={locale} />
           </div>
         </section>
 

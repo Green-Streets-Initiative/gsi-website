@@ -205,6 +205,11 @@ export default function Footer({ variant = 'dark', locale }: { variant?: Variant
             </h4>
             <ul className="flex flex-col gap-2.5">
               <li>
+                <Link href={href('/bike-lessons')} className={`text-sm transition-colors ${t.link}`}>
+                  {tr('footer.bike_lessons')}
+                </Link>
+              </li>
+              <li>
                 <Link href={href('/programs/walk-ride-days')} className={`text-sm transition-colors ${t.link}`}>
                   {tr('footer.wrd')}
                 </Link>

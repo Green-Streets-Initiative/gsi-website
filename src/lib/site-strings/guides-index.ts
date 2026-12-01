@@ -50,6 +50,10 @@ export const guidesIndexStrings = defineStrings(
     'guidesidx.empty': 'No guides match this combination yet. Try widening the filters.',
     'guidesidx.starter': 'Starter',
     'guidesidx.minutes': '{n} min',
+    'guidesidx.lesson_title': 'Nervous on busy streets? Take a free bike lesson.',
+    'guidesidx.lesson_body': 'A local instructor rides your own streets with you. We pay for it.',
+    'guidesidx.lesson_free': 'Free',
+    'guidesidx.lesson_one': 'One-on-one',
   },
   {
     es: {
@@ -94,6 +98,10 @@ export const guidesIndexStrings = defineStrings(
       'guidesidx.empty': 'Todavía no hay guías con esta combinación. Prueba con filtros más amplios.',
       'guidesidx.starter': 'Para empezar',
       'guidesidx.minutes': '{n} min',
+      'guidesidx.lesson_title': '¿Te ponen nervioso las calles con mucho tráfico? Toma una clase de bici gratis.',
+      'guidesidx.lesson_body': 'Un instructor de tu zona recorre tus calles contigo. Nosotros la pagamos.',
+      'guidesidx.lesson_free': 'Gratis',
+      'guidesidx.lesson_one': 'Individual',
     },
     'pt-BR': {
       'guidesidx.meta_title': 'Guias — Green Streets Initiative',
@@ -137,6 +145,10 @@ export const guidesIndexStrings = defineStrings(
       'guidesidx.empty': 'Ainda não há guias com essa combinação. Tente filtros mais amplos.',
       'guidesidx.starter': 'Para começar',
       'guidesidx.minutes': '{n} min',
+      'guidesidx.lesson_title': 'Fica nervoso em ruas movimentadas? Faça uma aula de bike grátis.',
+      'guidesidx.lesson_body': 'Um instrutor da sua região pedala pelas suas ruas com você. Nós pagamos.',
+      'guidesidx.lesson_free': 'Grátis',
+      'guidesidx.lesson_one': 'Individual',
     },
     'zh-Hans': {
       'guidesidx.meta_title': '指南 — Green Streets Initiative',
@@ -179,6 +191,10 @@ export const guidesIndexStrings = defineStrings(
       'guidesidx.empty': '暂时没有符合这些条件的指南。试试放宽筛选条件。',
       'guidesidx.starter': '入门',
       'guidesidx.minutes': '{n} 分钟',
+      'guidesidx.lesson_title': '在车多的街道上骑车会紧张？来上一节免费自行车课。',
+      'guidesidx.lesson_body': '本地教练陪你骑你自己常走的街道，费用由我们承担。',
+      'guidesidx.lesson_free': '免费',
+      'guidesidx.lesson_one': '一对一',
     },
   },
 )

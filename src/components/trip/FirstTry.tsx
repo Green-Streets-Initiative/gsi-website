@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import posthog from 'posthog-js'
-import { ArrowRight, BookOpenText, Bicycle, Star, UsersThree } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, BookOpenText, Bicycle, ChalkboardTeacher, Star, UsersThree } from '@phosphor-icons/react/dist/ssr'
 import type { Icon } from '@phosphor-icons/react'
 import type { Novelty } from './useMyWays'
 
@@ -16,9 +16,12 @@ import type { Novelty } from './useMyWays'
  *            an easy group ride or a first-ride guide, and the Try something
  *            new offer when their workplace runs one.
  *   unknown  signed out, or too few trips to tell: one quiet line, for the
- *            person who knows it's their first time.
+ *            person who knows it's their first time (by bike, a second one
+ *            for the free street lesson).
  *   known    nothing.
  */
+const LESSON = '/bike-lessons?utm_source=trip#street-lesson'
+
 export default function FirstTry({ way, novelty, tryNew, hasBus, tt }: {
   way: 'bike' | 'transit'
   novelty: Novelty
@@ -31,17 +34,28 @@ export default function FirstTry({ way, novelty, tryNew, hasBus, tt }: {
 
   if (novelty === 'unknown') {
     return (
-      <p className="mt-4 text-[15px]">
-        <Link href="/together" onClick={() => track('together')} className="font-semibold text-(--nb-accent) hover:opacity-80">
-          {tt('trip.first_maybe')} →
-        </Link>
-      </p>
+      <div className="mt-4 space-y-2 text-[15px]">
+        <p>
+          <Link href="/together" onClick={() => track('together')} className="font-semibold text-(--nb-accent) hover:opacity-80">
+            {tt('trip.first_maybe')} →
+          </Link>
+        </p>
+        {way === 'bike' && (
+          <p>
+            <Link href={LESSON} onClick={() => track('lesson')} className="font-semibold text-(--nb-accent) hover:opacity-80">
+              {tt('trip.first_lesson_maybe')} →
+            </Link>
+          </p>
+        )}
+      </div>
     )
   }
 
   const rows: { key: string; href: string; icon: Icon; label: string }[] = way === 'bike'
     ? [
         { key: 'together', href: '/together', icon: UsersThree, label: tt('trip.first_together_bike') },
+        // The free 1:1 street lesson (Keith 2026-12-01: /bike-lessons needed more ways in).
+        { key: 'lesson', href: LESSON, icon: ChalkboardTeacher, label: tt('trip.first_lesson_bike') },
         { key: 'group_ride', href: '/events?level=easy', icon: Bicycle, label: tt('trip.first_group_ride') },
         { key: 'guide', href: '/guides/your-first-ride-in-a-bike-lane', icon: BookOpenText, label: tt('trip.first_guide_bike') },
       ]
