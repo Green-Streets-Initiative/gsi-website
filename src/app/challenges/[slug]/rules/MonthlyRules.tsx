@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { callKind, fullDay, type ChallengeView } from '../_lib/api'
+import { callKind, fullDay, teenOpen, type ChallengeView } from '../_lib/api'
 import { siteTime, translator, type SiteLocale } from '@/lib/site-i18n'
 import { creativeRulesStrings, rich } from '@/lib/site-strings/challenges'
 import { callRulesStrings } from '@/lib/site-strings/creative-calls'
@@ -11,7 +11,8 @@ const ET = 'America/New_York'
  * the contest rules' eligibility, privacy and liability, with what differs
  * for an open call: a staff pick each month, the CC BY-NC 4.0 license plus
  * GSI's own license, photo, art
- * and people requirements, and three picks per person a year.
+ * and people requirements, and three picks per person a year. From 9:55 AM
+ * ET on Mar 1, 2027 (teenOpen) they also cover 13 to 17 with a parent's OK.
  */
 export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: SiteLocale }) {
   const t = translator(callRulesStrings, locale)
@@ -22,11 +23,15 @@ export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: 
     : translator(creativeRulesStrings, locale)('at', { time: siteTime(locale, iso, { hour: 'numeric', minute: '2-digit', timeZone: ET }), date: fullDay(iso, locale) })
   const end = new Date(new Date(c.entries_close_at).getTime() - 60_000).toISOString()
   const amount = c.prizes[0]?.amount ?? '$50'
+  const teen = teenOpen()
 
   return (
     <>
       <S n={1} title={t('s1.title')}><P>{t('s1.p1', { title: c.title })}</P></S>
-      <S n={2} title={t('s2.title')}><P>{t('s2.p1')}</P></S>
+      <S n={2} title={t('s2.title')}>
+        <P>{t(teen ? 's2.p1_open' : 's2.p1')}</P>
+        {teen && <P>{t('s2.teen')}</P>}
+      </S>
       <S n={3} title={t('s3.title')}><P>{t('s3.p1', { open: at(c.opens_at), close: at(end) })}</P></S>
       <S n={4} title={t('s4.title')}>
         <Ul items={[
@@ -52,6 +57,7 @@ export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: 
       <S n={7} title={t('s7.title')}>
         <P>{t('s7.p1', { amount })}</P>
         <P>{t('s7.p2')}</P>
+        {teen && <P>{t('s7.teen')}</P>}
       </S>
       <S n={8} title={t('s8.title')}>
         <P>{t('s8.p1')}</P>
@@ -59,6 +65,7 @@ export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: 
       </S>
       <S n={9} title={t('s9.title')}>
         <P>{rich(t('s9.p1'), { link: <Link href="/privacy" className="font-bold text-forest underline underline-offset-4">{t('s9.link')}</Link> })}</P>
+        {teen && <P>{t('s9.teen')}</P>}
       </S>
       <S n={10} title={t('s10.title')}><P>{t('s10.p1')}</P></S>
       <S n={11} title={t('s11.title')}>

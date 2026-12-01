@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { byKind, callKind, fetchEntry, LICENSE, monthLabel, readPerson, withPreview, type EntryResponse } from '../../_lib/api'
+import { byKind, callKind, fetchEntry, LICENSE, longDay, monthLabel, readPerson, withPreview, type EntryResponse } from '../../_lib/api'
 import { PRIMARY } from '../../_components/EmailGate'
 import ShareButton from '../../_components/ShareButton'
 import { callCategory } from '../../enter/ImageEnterFlow'
@@ -60,7 +60,11 @@ export default function ImageEntry({ initial, preview, locale = 'en' }: { initia
         </figure>
       )}
 
-      {e.mine && e.status === 'pending' && (
+      {e.mine && e.waiting_parent ? (
+        <p className="mt-5 rounded-[14px] bg-white px-4 py-3 text-[15px] text-navy">
+          {t('entry.waiting_parent', { email: e.parent_email, date: e.parent_deadline ? longDay(e.parent_deadline, locale) : '' })}
+        </p>
+      ) : e.mine && e.status === 'pending' && (
         <p className="mt-5 rounded-[14px] bg-white px-4 py-3 text-[15px] text-navy">{t('entry.pending_only')}</p>
       )}
 

@@ -229,7 +229,7 @@ export default function MonthlyPage({ initial, preview, locale = 'en' }: { initi
                   )}
                   <div className="p-3">
                     <p className="truncate font-bold text-navy">{e.title}</p>
-                    <p className="mt-0.5 text-[14px] text-ink-soft">{e.status === 'pending' ? t('mine.pending') : t('mine.in_gallery')}</p>
+                    <p className="mt-0.5 text-[14px] text-ink-soft">{e.waiting_parent ? t('mine.waiting') : e.status === 'pending' ? t('mine.pending') : t('mine.in_gallery')}</p>
                   </div>
                 </Link>
               </li>

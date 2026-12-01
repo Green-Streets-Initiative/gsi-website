@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
-  ApiError, byKind, callKind, categoryLabel, errorText, LICENSE, joinNewsletter, longDay, monthLabel, post, readPerson, withPreview, writePerson,
+  ApiError, byKind, callKind, categoryLabel, errorText, LICENSE, joinNewsletter, longDay, monthLabel, post, readPerson, teenOpen, withPreview, writePerson,
   type CallKind, type ChallengeView, type EntryView, type Person,
 } from '../_lib/api'
 import EmailGate, { INPUT, LABEL, PRIMARY } from '../_components/EmailGate'
@@ -20,6 +20,10 @@ import { callStrings } from '@/lib/site-strings/creative-calls'
  * only), choose the image, four short fields and four boxes. The browser
  * reads the image's size and makes the gallery copy; the original goes
  * straight to storage.
+ *
+ * From Mar 1, 2027 (teenOpen): "18 or older" or "13 to 17" in place of the
+ * 18+ box; a teen adds a parent's email, is credited by first name and last
+ * initial, and their entry waits for the parent's OK (Keith 2026-11-30).
  */
 export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: ChallengeView; preview: string; locale?: SiteLocale }) {
   const t = translator(callStrings, locale)
@@ -51,6 +55,31 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
       <Panel title={t('enter.not_yet')}>
         <p className="text-[16px] text-navy">{t('enter.come_back', { date: longDay(c.opens_at, locale) })}</p>
         <Link href={back} className={`${PRIMARY} mt-5`}>{t('enter.back', { title: c.title })}</Link>
+      </Panel>
+    )
+  }
+
+  if (done?.entry.waiting_parent) {
+    return (
+      <Panel title={t('done.title_teen')}>
+        {done.entry.image_url && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={done.entry.image_url} alt={done.entry.says} className="mb-5 max-h-[360px] w-auto rounded-[16px] bg-white" />
+        )}
+        <p className="text-[16px] leading-relaxed text-navy">
+          {rich(t('done.teen', { date: done.entry.parent_deadline ? longDay(done.entry.parent_deadline, locale) : '' }), {
+            email: <span className="font-bold">{done.entry.parent_email}</span>,
+            title: <span className="font-bold">{done.entry.title}</span>,
+          })}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-x-6 border-t-2 border-navy/[0.1] pt-5">
+          <Link href={link(`/challenges/${c.slug}/e/${done.entry.id}`)} className="inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline">
+            {t('done.see_page')}
+          </Link>
+          <button type="button" onClick={() => setDone(null)} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">
+            {t('mine.another')}
+          </button>
+        </div>
       </Panel>
     )
   }
@@ -124,6 +153,9 @@ function callError(err: unknown, locale: SiteLocale, c: ChallengeView, fallback:
     case 'duplicate': return t('api.duplicate')
     case 'bad_type': return t('api.bad_type')
     case 'too_big': return t('api.too_big', { mb: IMAGE_MAX_MB })
+    case 'age': return t('api.age')
+    case 'parent_email': return t('api.parent_email')
+    case 'parent_same': return t('api.parent_same')
     default: return errorText(err, locale, fallback, { action: 'enter' })
   }
 }
@@ -150,6 +182,10 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   const [lastName, setLastName] = useState(person.last_name ?? '')
   const [credit, setCredit] = useState('')
   const [adult, setAdult] = useState(false)
+  // Read once, so the form can't change under someone at 9:55 on Mar 1.
+  const [teenTrack] = useState(() => teenOpen())
+  const [age, setAge] = useState<'' | 'adult' | 'teen'>('')
+  const [parentEmail, setParentEmail] = useState('')
   const [made, setMade] = useState(false)
   const [people, setPeople] = useState(false)
   const [license, setLicense] = useState(false)
@@ -159,7 +195,9 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   const [error, setError] = useState<string | null>(null)
 
   const defaultCredit = `${person.first_name}${lastName.trim() ? ` ${lastName.trim()[0].toUpperCase()}.` : ''}`
-  const allTicked = adult && made && people && license && rules
+  const teen = teenTrack && age === 'teen'
+  const ageDone = teenTrack ? age === 'adult' || (teen && parentEmail.trim().length > 0) : adult
+  const allTicked = ageDone && made && people && license && rules
 
   useEffect(() => () => { if (read) URL.revokeObjectURL(read.preview) }, [read])
 
@@ -205,8 +243,9 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
       const r = await post<{ entry: EntryView; share_url: string }>({
         action: 'enter', slug: c.slug, preview, title, says, category,
         image: { path: start.path, width: read.width, height: read.height, display: read.display },
-        last_name: lastName, credit_name: credit.trim() || defaultCredit,
-        confirm: { adult, rights: made, people, license, rules },
+        last_name: lastName, credit_name: teen ? defaultCredit : credit.trim() || defaultCredit,
+        confirm: teenTrack ? { age, rights: made, people, license, rules } : { adult, rights: made, people, license, rules },
+        ...(teen ? { parent_email: parentEmail.trim() } : {}),
         locale,
       }, person.token)
       writePerson({ ...person, last_name: lastName.trim() })
@@ -285,21 +324,48 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
           placeholder={t(byKind(kind, { photo: 'form.says_ph_photo', meme: 'form.says_ph_meme', art: 'form.says_ph_art' }))} className={INPUT} />
       </label>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      {teenTrack && (
+        <fieldset>
+          <legend className={LABEL}>{t('age.legend')}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(['adult', 'teen'] as const).map((a) => (
+              <label key={a} className={`inline-flex min-h-[46px] cursor-pointer items-center rounded-full border-2 px-5 text-[16px] font-bold ${age === a ? 'border-forest bg-forest text-white' : 'border-navy/[0.16] bg-white text-navy hover:border-navy/40'}`}>
+                <input type="radio" name="age" value={a} checked={age === a} onChange={() => setAge(a)} required className="sr-only" />
+                {t(a === 'adult' ? 'age.adult' : 'age.teen')}
+              </label>
+            ))}
+          </div>
+          <p className="mt-2 text-[14px] text-ink-soft">{t('age.hint')}</p>
+        </fieldset>
+      )}
+
+      <div className={teen ? '' : 'grid gap-6 sm:grid-cols-2'}>
         <label className="block">
           <span className={LABEL}>{t('form.last')}</span>
           <input required value={lastName} onChange={(e) => setLastName(e.target.value)} maxLength={40} autoComplete="family-name" className={INPUT} />
           <span className="mt-1.5 block text-[14px] text-ink-soft">{t('form.last_hint')}</span>
         </label>
-        <label className="block">
-          <span className={LABEL}>{t('form.credit')}</span>
-          <input value={credit} onChange={(e) => setCredit(e.target.value)} maxLength={80} placeholder={defaultCredit} className={INPUT} />
-          <span className="mt-1.5 block text-[14px] text-ink-soft">{t('form.credit_hint')}</span>
-        </label>
+        {!teen && (
+          <label className="block">
+            <span className={LABEL}>{t('form.credit')}</span>
+            <input value={credit} onChange={(e) => setCredit(e.target.value)} maxLength={80} placeholder={defaultCredit} className={INPUT} />
+            <span className="mt-1.5 block text-[14px] text-ink-soft">{t('form.credit_hint')}</span>
+          </label>
+        )}
       </div>
 
+      {teen && (
+        <label className="block">
+          <span className={LABEL}>{t('parent.label')}</span>
+          <input required type="email" value={parentEmail} onChange={(e) => setParentEmail(e.target.value)} maxLength={200} autoComplete="off" inputMode="email" className={INPUT} />
+          <span className="mt-1.5 block text-[14px] text-ink-soft">
+            {t('parent.hint', { what: t(byKind(kind, { photo: 'what.photo', meme: 'what.meme', art: 'what.art' })), name: defaultCredit })}
+          </span>
+        </label>
+      )}
+
       <div className="space-y-3 rounded-[16px] bg-white p-4">
-        <Check checked={adult} onChange={setAdult}>{t('confirm.adult')}</Check>
+        {!teenTrack && <Check checked={adult} onChange={setAdult}>{t('confirm.adult')}</Check>}
         <Check checked={made} onChange={setMade}>{t('confirm.made')}</Check>
         <Check checked={people} onChange={setPeople}>{t('confirm.people')}</Check>
         <Check checked={license} onChange={setLicense}>
