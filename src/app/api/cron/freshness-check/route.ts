@@ -163,12 +163,12 @@ function summarize(reports: SourceReport[], stale: StaleGuide[]) {
   const needsReview = reports.filter((r) => r.autoUnmatched.length > 0).length
   const erroredSources = reports.filter((r) => r.error).length
 
+  // A page diff that touches none of our tracked prices (new fines, promos)
+  // is not news: every price we quote is still there. It shows in the body
+  // as "No change to our prices" and stays out of the subject line.
   const flags: string[] = []
   if (autoUpdated > 0) flags.push(`${autoUpdated} auto-updated`)
   if (needsReview > 0) flags.push(`${needsReview} need${needsReview === 1 ? 's' : ''} review`)
-  if (changedSources > 0 && autoUpdated === 0 && needsReview === 0) {
-    flags.push(`${changedSources} source${changedSources === 1 ? '' : 's'} changed`)
-  }
   if (stale.length > 0) flags.push(`${stale.length} guide${stale.length === 1 ? '' : 's'} stale`)
   if (erroredSources > 0) flags.push(`${erroredSources} fetch error${erroredSources === 1 ? '' : 's'}`)
 
@@ -202,6 +202,15 @@ function renderEmail(reports: SourceReport[], stale: StaleGuide[]): string {
       )
     } else if (r.diff.added.length === 0 && r.diff.removed.length === 0) {
       lines.push(`<div style="color:#0a8;font-size:13px">No change (${r.fetched.length} prices on page).</div>`)
+    } else if (r.autoChanges.length === 0 && r.autoUnmatched.length === 0) {
+      // The page changed, but not any price we quote.
+      const other: string[] = []
+      if (r.diff.added.length > 0) other.push(`added ${r.diff.added.map(esc).join(', ')}`)
+      if (r.diff.removed.length > 0) other.push(`removed ${r.diff.removed.map(esc).join(', ')}`)
+      lines.push(`<div style="color:#0a8;font-size:13px">No change to our prices.</div>`)
+      lines.push(
+        `<div style="color:#888;font-size:12px;margin-top:2px">Other amounts on the page changed (${other.join('; ')}). None of them are prices we quote.</div>`,
+      )
     } else {
       // Show the raw diff
       lines.push(`<div style="font-size:13px">`)
