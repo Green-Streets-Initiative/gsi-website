@@ -79,14 +79,17 @@ export type LoganTrip = {
   flight_label: string | null
   flight_expected_at: string | null
   flight_status: string | null
+  /** Matched only with students at their own school (Shift 01925). */
+  same_school_only?: boolean
   matches: LoganMatch[]
 }
 
-export async function myTrips(): Promise<{ terms: boolean; trips: LoganTrip[] }> {
+/** `school`: the short name ("BU") when their school group or school email puts them at a school (Shift 01925). */
+export async function myTrips(): Promise<{ terms: boolean; trips: LoganTrip[]; school: string | null }> {
   const { data, error } = await supabase.rpc('get_my_airport_trips')
   if (error) throw new Error(error.message)
-  const d = (data ?? {}) as { terms?: boolean; trips?: LoganTrip[] }
-  return { terms: !!d.terms, trips: d.trips ?? [] }
+  const d = (data ?? {}) as { terms?: boolean; trips?: LoganTrip[]; school?: string | null }
+  return { terms: !!d.terms, trips: d.trips ?? [], school: d.school ?? null }
 }
 
 export type TripInput = {
@@ -103,6 +106,8 @@ export type TripInput = {
   /** "B6 1234", or null when they gave a time instead. */
   flight: string | null
   flightLabel: string | null
+  /** "Only match me with other BU students"; null leaves it as it was (Shift 01925). */
+  sameSchool?: boolean | null
 }
 
 const REASON: Record<string, string> = {
@@ -129,6 +134,7 @@ export async function saveTrip(t: TripInput): Promise<{ ok: true; matches: numbe
     p_label: t.label,
     p_flight: t.flight,
     p_flight_label: t.flight ? t.flightLabel : null,
+    p_same_school: t.sameSchool ?? null,
   })
   if (error) return { ok: false, reason: "We couldn't save that. Try again in a minute.", code: 'error' }
   const r = data as { ok: boolean; reason?: string; matches?: number }

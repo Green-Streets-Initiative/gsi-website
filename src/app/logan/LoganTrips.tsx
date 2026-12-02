@@ -67,6 +67,8 @@ export default function LoganTrips() {
   const { t, tt, locale } = useWords()
   const [trips, setTrips] = useState<LoganTrip[] | null>(null)
   const [terms, setTerms] = useState(false)
+  // Their school, when we know it: the form offers "Only match me with other BU students" (Shift 01925).
+  const [school, setSchool] = useState<string | null>(null)
   const [editing, setEditing] = useState<TripKind | 'new' | null>(null)
   const [flash, setFlash] = useState<number | null>(null)
   const [err, setErr] = useState<string | null>(null)
@@ -77,6 +79,7 @@ export default function LoganTrips() {
       const r = await myTrips()
       setTrips(r.trips)
       setTerms(r.terms)
+      setSchool(r.school)
     } catch {
       setErr(loadFailed)
     }
@@ -84,7 +87,7 @@ export default function LoganTrips() {
   useEffect(() => {
     let live = true
     myTrips()
-      .then((r) => { if (live) { setTrips(r.trips); setTerms(r.terms) } })
+      .then((r) => { if (live) { setTrips(r.trips); setTerms(r.terms); setSchool(r.school) } })
       .catch(() => { if (live) setErr(loadFailed) })
     track('together_logan_viewed')
     return () => { live = false }
@@ -103,6 +106,7 @@ export default function LoganTrips() {
         trips={trips}
         only={editing && editing !== 'new' ? editing : null}
         termsDone={terms}
+        school={school}
         onCancel={trips.length ? () => setEditing(null) : null}
         onSaved={async (matches) => {
           setEditing(null)
@@ -125,12 +129,13 @@ export default function LoganTrips() {
             <span className="text-[16px]">
               {flash > 0
                 ? <><strong>{flash === 1 ? t('logan.found_one') : t('logan.found_many', { n: flash })}</strong>{sp}{t('logan.found_rest')}</>
-                : <><strong>{t('logan.signed_up')}</strong>{sp}{t('logan.email_soon')}</>}
+                // The card below already says we'll email them (it said so twice).
+                : <strong>{t('logan.signed_up')}</strong>}
             </span>
           </span>
         </Notice>
       ) : null}
-      {trips.map((tr) => <TripCard key={tr.id} trip={tr} onChange={load} onEdit={() => setEditing(tr.kind)} />)}
+      {trips.map((tr) => <TripCard key={tr.id} trip={tr} school={school} onChange={load} onEdit={() => setEditing(tr.kind)} />)}
       {!has('airport_out') || !has('airport_back') ? (
         <div>
           <Button onClick={() => setEditing('new')}>
@@ -144,11 +149,12 @@ export default function LoganTrips() {
 
 /* ---------------------------------------------------------------- the form */
 
-function TripForm({ userId, trips, only, termsDone, onCancel, onSaved }: {
+function TripForm({ userId, trips, only, termsDone, school, onCancel, onSaved }: {
   userId: string
   trips: LoganTrip[]
   only: TripKind | null
   termsDone: boolean
+  school: string | null
   onCancel: (() => void) | null
   onSaved: (matches: number) => void
 }) {
@@ -166,6 +172,8 @@ function TripForm({ userId, trips, only, termsDone, onCancel, onSaved }: {
   const [way, setWay] = useState<TripWay>(first?.way ?? 'either')
   const [party, setParty] = useState(first?.party_size ?? 1)
   const [bags, setBags] = useState(first?.big_bags ?? 1)
+  // Off unless they tick it: the pool is small, and most students are glad of any match (Shift 01925).
+  const [sameSchool, setSameSchool] = useState(first?.same_school_only ?? false)
   const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -221,6 +229,7 @@ function TripForm({ userId, trips, only, termsDone, onCancel, onSaved }: {
         const r = await saveTrip({
           kind, tripAt: f.at, international: f.international, terminal: f.terminal, way, party, bags,
           lat: place.lat, lng: place.lng, label: place.address, flight: f.flight, flightLabel: f.label,
+          sameSchool: school ? sameSchool : null,
         })
         if (!r.ok) {
           setErr(locale === 'en' ? r.reason : t(REASON_KEY[r.code] ?? 'logan.err_save'))
@@ -229,7 +238,7 @@ function TripForm({ userId, trips, only, termsDone, onCancel, onSaved }: {
         }
         matches += r.matches
       }
-      track('together_logan_saved', { which, way, party, matches, by_number: !!(outR && !('error' in outR) && outR.flight) || !!(backR && !('error' in backR) && backR.flight) })
+      track('together_logan_saved', { which, way, party, matches, same_school: !!school && sameSchool, by_number: !!(outR && !('error' in outR) && outR.flight) || !!(backR && !('error' in backR) && backR.flight) })
       onSaved(matches)
     } catch {
       setErr(t('logan.err_save'))
@@ -284,6 +293,16 @@ function TripForm({ userId, trips, only, termsDone, onCancel, onSaved }: {
           <Stepper label={t('logan.party')} fewer={t('logan.party_fewer')} more={t('logan.party_more')} value={party} min={1} max={6} onChange={setParty} />
           {way !== 'transit' ? <Stepper label={t('logan.bags')} fewer={t('logan.bags_fewer')} more={t('logan.bags_more')} value={bags} min={0} max={8} onChange={setBags} /> : null}
         </div>
+
+        {school ? (
+          <label className="flex items-start gap-3 text-[16px] leading-snug">
+            <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={sameSchool} onChange={(e) => setSameSchool(e.target.checked)} />
+            <span>
+              <span className="font-semibold">{t('logan.same_school', { school })}</span>
+              <span className="mt-1 block text-[15px] text-(--ev-ink-80)">{t('logan.same_school_hint')}</span>
+            </span>
+          </label>
+        ) : null}
 
         {needName ? (
           <Field label={t('logan.name_q')} hint={t('logan.name_hint')} htmlFor="logan-first-name">
@@ -507,7 +526,7 @@ function Stepper({ label, fewer, more, value, min, max, onChange }: {
 
 /* -------------------------------------------------------------- a trip card */
 
-function TripCard({ trip, onChange, onEdit }: { trip: LoganTrip; onChange: () => Promise<void>; onEdit: () => void }) {
+function TripCard({ trip, school, onChange, onEdit }: { trip: LoganTrip; school: string | null; onChange: () => Promise<void>; onEdit: () => void }) {
   const { t, tt, locale } = useWords()
   const outbound = trip.kind === 'airport_out'
   const set = trip.matches.find((m) => m.status !== 'proposed')
@@ -558,7 +577,7 @@ function TripCard({ trip, onChange, onEdit }: { trip: LoganTrip; onChange: () =>
             <p className="text-[17px] font-bold">{offers.length === 1 ? t('logan.offers_one') : t('logan.offers_many', { n: offers.length })}</p>
             {offers.map((m) => <Offer key={m.id} trip={trip} m={m} onChange={onChange} />)}
           </div>
-        ) : <Looking />}
+        ) : <Looking school={trip.same_school_only ? school : null} />}
 
       {set && !goneMine ? null : (
         <div className="flex flex-wrap gap-2 border-t border-(--ev-line) pt-3">
@@ -974,7 +993,7 @@ function phoneText(p: string): string {
   return us ? `(${us[1]}) ${us[2]}-${us[3]}` : p
 }
 
-function Looking() {
+function Looking({ school }: { school: string | null }) {
   const { t, locale } = useWords()
   const [copied, setCopied] = useState(false)
   const sp = locale === 'zh-Hans' ? '' : ' '
@@ -984,6 +1003,7 @@ function Looking() {
         <Search className="mt-0.5 h-5 w-5 shrink-0 text-(--ev-accent)" aria-hidden />
         <span><strong>{t('logan.looking')}</strong>{sp}{t('logan.email_soon')}</span>
       </p>
+      {school ? <p className="text-[15px] leading-snug text-(--ev-ink-85)">{t('logan.same_school_on', { school })}</p> : null}
       <p className="text-[15px] leading-snug text-(--ev-ink-85)">
         {t('logan.know_someone')}{sp}
         <button

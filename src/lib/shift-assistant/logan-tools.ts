@@ -93,6 +93,7 @@ export const LOGAN_TOOLS: Anthropic.Tool[] = [
         party: { type: ['number', 'null'], description: 'People in their group, 1 to 6. Empty means 1.' },
         bags: { type: ['number', 'null'], description: 'Big bags, 0 to 8, for a shared car. Empty means 1.' },
         place: { type: ['object', 'null'], properties: { name: { type: 'string' }, lat: { type: 'number' }, lng: { type: 'number' } }, description: 'Where they leave from or go home to, from find_place, when it is not their Home. Their match sees only the town.' },
+        same_school_only: { type: ['boolean', 'null'], description: 'true only when they ask to be matched only with students at their own school, false when they ask to drop that. Empty keeps what they had (off for a new sign-up). Works only for someone get_my_logan_trips shows a school for; fewer people to match with, so a match can take longer.' },
       },
       required: ['kind', 'date'],
     },
@@ -108,11 +109,11 @@ export const LOGAN_TOOLS: Anthropic.Tool[] = [
   },
 ]
 
-async function myTrips(ctx: Ctx): Promise<{ terms: boolean; trips: LoganTrip[] } | null> {
+async function myTrips(ctx: Ctx): Promise<{ terms: boolean; trips: LoganTrip[]; school: string | null } | null> {
   const { data, error } = await ctx.user.rpc('get_my_airport_trips')
   if (error) return null
-  const d = (data ?? {}) as { terms?: boolean; trips?: LoganTrip[] }
-  return { terms: !!d.terms, trips: d.trips ?? [] }
+  const d = (data ?? {}) as { terms?: boolean; trips?: LoganTrip[]; school?: string | null }
+  return { terms: !!d.terms, trips: d.trips ?? [], school: d.school ?? null }
 }
 
 /** The flight look-up /logan makes (logan-flights, as the person). */
@@ -292,6 +293,10 @@ export async function loganCard(ctx: Ctx, name: string, input: Record<string, un
   const accepted = !!current?.terms || (!!version && ((ackQ.data ?? []) as { version: string }[]).some((a) => a.version === version))
   const existing = current?.trips.find((t) => t.kind === kind && t.status !== 'closed')
   if (existing?.matches.some((m) => m.status === 'connected')) return { result: fail(REASON.has_match) }
+  // "Only match me with other BU students" (Shift 01925): only for someone at a school.
+  const school = current?.school ?? null
+  const sameSchool = school && typeof input.same_school_only === 'boolean' ? input.same_school_only : null
+  const sameOn = school ? sameSchool ?? existing?.same_school_only ?? false : false
 
   return {
     card: {
@@ -302,6 +307,7 @@ export async function loganCard(ctx: Ctx, name: string, input: Record<string, un
         `${kind === 'airport_out' ? 'From' : 'To'} ${place.name} (your match sees only the town)`,
         WAY_WORDS[way],
         `${party === 1 ? '1 person' : `${party} people`}${way === 'transit' ? '' : `, ${bags === 1 ? '1 big bag' : `${bags} big bags`}`}`,
+        ...(sameOn ? [`Only match me with other ${school} students`] : []),
         "Shift finds someone near you at Logan when you are and works out where and when to meet. You both say yes before either of you sees the other's email",
         ...(flight ? ['Shift keeps an eye on the flight and moves the meeting if it runs late'] : []),
         ...(accepted ? [] : [`By signing up you agree: ${TERMS}`]),
@@ -312,6 +318,7 @@ export async function loganCard(ctx: Ctx, name: string, input: Record<string, un
       kind, trip_at: at, international, terminal, way, party, bags,
       lat: place.lat, lng: place.lng, label: place.name,
       flight, flight_label: flight ? label : null,
+      same_school_only: sameSchool,
       accept_version: accepted ? null : version,
     },
   }
@@ -349,6 +356,7 @@ export async function runApprovedLogan(ctx: Ctx, name: string, input: Record<str
     p_label: input.label,
     p_flight: input.flight ?? null,
     p_flight_label: input.flight ? input.flight_label ?? null : null,
+    p_same_school: typeof input.same_school_only === 'boolean' ? input.same_school_only : null,
   })
   const r = (data ?? null) as { ok?: boolean; reason?: string; matches?: number } | null
   if (error || !r) return fail(sorry)
