@@ -30,16 +30,26 @@ export function SignTop({ strong, children }: { strong?: ReactNode; children?: R
 
 /** The page's hero: a forest-green sign holding the top line, the headline
  *  and the lede; `after` sits under the sign on the page background. */
-export function SignHero({ top, title, lede, after }: { top?: ReactNode; title: ReactNode; lede?: ReactNode; after?: ReactNode }) {
+export function SignHero({ top, title, lede, after, aside }: {
+  top?: ReactNode
+  title: ReactNode
+  lede?: ReactNode
+  after?: ReactNode
+  /** A picture beside the headline on wide screens (the caller hides it on phones if it should). */
+  aside?: ReactNode
+}) {
   return (
     <section className="bg-cream pt-[60px]">
       <div className={`${CONTAINER} pb-8 pt-6 md:pt-10 lg:pb-10`}>
-        <div className="rounded-[20px] bg-forest px-5 pb-8 pt-7 text-white sm:px-10 sm:pb-11 sm:pt-9 md:rounded-[24px]">
-          {top}
-          <h1 className={`${top ? 'mt-4 md:mt-5' : ''} ${HEADLINE} text-[clamp(2rem,5.2vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.01em] text-white`}>
-            {title}
-          </h1>
-          {lede && <div className="mt-5 max-w-[600px] text-[1.0625rem] leading-[1.55] text-white md:text-[1.1875rem]">{lede}</div>}
+        <div className={`rounded-[20px] bg-forest px-5 pb-8 pt-7 text-white sm:px-10 sm:pb-11 sm:pt-9 md:rounded-[24px] ${aside ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-center lg:gap-10' : ''}`}>
+          <div className="min-w-0">
+            {top}
+            <h1 className={`${top ? 'mt-4 md:mt-5' : ''} ${HEADLINE} text-[clamp(2rem,5.2vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.01em] text-white`}>
+              {title}
+            </h1>
+            {lede && <div className="mt-5 max-w-[600px] text-[1.0625rem] leading-[1.55] text-white md:text-[1.1875rem]">{lede}</div>}
+          </div>
+          {aside}
         </div>
         {after}
       </div>

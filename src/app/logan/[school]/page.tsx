@@ -7,7 +7,10 @@ import { CONTAINER, GSI_FONT, SignHero } from '@/app/move-in/sign'
 import { PHOTOS } from '@/components/together/photos'
 import { SITE_URL } from '@/lib/seo'
 import { changeAt, dollars, startsAtEveryTerminal, type LoganRoute } from '@/lib/logan-campus'
-import { loganSchool, loganSchools, planFromLogan } from '@/lib/server/logan-campus'
+import { lastTripsFor, loganSchool, loganSchools, planFromLogan } from '@/lib/server/logan-campus'
+import { campusPhoto } from '@/lib/logan-campus-photos'
+import Image from 'next/image'
+import PhotoCredit from '@/components/PhotoCredit'
 import { siteLocale } from '@/lib/site-locale'
 import { translator, withLang, type T } from '@/lib/site-i18n'
 import { loganCampusStrings, type LoganCampusKey } from '@/lib/site-strings/logan-campus'
@@ -71,7 +74,12 @@ export default async function LoganCampusPage({ params, searchParams }: Props) {
   if (!school) notFound()
   const locale = await siteLocale((await searchParams).lang)
   const t = translator(loganCampusStrings, locale)
-  const [route, schools] = await Promise.all([planFromLogan(school), loganSchools()])
+  const [route, schools, last] = await Promise.all([
+    planFromLogan(school),
+    loganSchools(),
+    lastTripsFor(school).catch(() => null),
+  ])
+  const photo = campusPhoto(school.slug)
   const others = schools.filter((s) => s.slug !== school.slug)
 
   const jsonLd = {
@@ -92,10 +100,24 @@ export default async function LoganCampusPage({ params, searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
-      <SignHero title={<span className="block text-balance">{t('lc.title', { school: school.shortName })}</span>} lede={<p>{lede(route, t)}</p>} />
+      <SignHero
+        title={<span className="block text-balance">{t('lc.title', { school: school.shortName })}</span>}
+        lede={<p>{lede(route, t)}</p>}
+        aside={photo && (
+          // Wide screens only: on a phone the landing-time box stays on the first screen, and the photo sits at the last step.
+          <figure className="m-0 hidden lg:block">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px]">
+              <Image src={photo.src} alt={t('lc.campus_alt', { school: school.shortName })} fill priority sizes="400px" className="object-cover" />
+            </div>
+            <figcaption className="mt-2 text-[13px] leading-snug text-white/85">
+              <PhotoCredit text={t('lc.photo_by', { who: photo.credit })} url={photo.url} />
+            </figcaption>
+          </figure>
+        )}
+      />
 
       <div className={`${CONTAINER} pb-12 lg:pb-16`}>
-        <CampusRoute initial={route} locale={locale} checked={FARES_CHECKED} sharePhoto={PHOTOS.loganCurb} />
+        <CampusRoute initial={route} locale={locale} checked={FARES_CHECKED} sharePhoto={PHOTOS.loganCurb} campusPhoto={photo} lastTrips={last} />
 
         <section aria-labelledby="others-title" className="mt-12">
           <h2 id="others-title" className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[1.375rem] font-extrabold leading-[1.15] text-navy">

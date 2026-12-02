@@ -40,6 +40,10 @@ export type LoganRoute = {
   noService: boolean
 }
 
+/** When the last bus from the terminal that still gets you to campus leaves
+ *  (ISO), on a weeknight and on a Sunday night; null when we couldn't tell. */
+export type LastTrips = { weeknight: string | null; sunday: string | null }
+
 export type LoganFare = {
   /** Dollars on a card or phone; 0 when every leg is free. */
   amount: number
@@ -50,6 +54,8 @@ export type LoganFare = {
 /** Where every route starts: Terminal C, mid-airport (the same point the
  *  matcher's tests used). The SL1, the Massport shuttle and Logan Express
  *  stop at every terminal, so the page says "your terminal". */
+export const BOSTON = 'America/New_York'
+
 export const LOGAN_FROM = { lat: 42.3656, lng: -71.0096 }
 
 /** Rides from the airport that cost nothing (mbta.com/destinations/logan-airport,
@@ -103,6 +109,21 @@ export function changeAt(steps: ReachStep[]): string | null {
  *  2026-12-02), and the bus itself says Massport. */
 export function lineName(label: string): string {
   return label.trim().replace(/^Airport shuttle\s+(\d+)/i, 'Massport bus $1')
+}
+
+/** A Boston wall-clock time ("2027-01-18", "23:40") as an ISO instant. */
+export function easternToIso(date: string, time: string): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
+  const h = /^(\d{1,2}):(\d{2})$/.exec(time)
+  if (!m || !h) return null
+  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +h[1], +h[2])
+  // The zone's offset at that moment: format the guess in Boston and compare.
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: BOSTON, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+  }).formatToParts(new Date(guess))
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value)
+  const asIfUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'))
+  return new Date(guess + (guess - asIfUtc)).toISOString()
 }
 
 /** "$2.40", "$0". */

@@ -10,7 +10,8 @@ import type { ReachStep } from '@/components/nearby/types'
 import { decodePolyline } from '@/lib/geo/polyline'
 import type { PrintLine } from '@/lib/nearby/static-map'
 import { gaEvent } from '@/lib/ga'
-import { changeAt, dollars, isFreeFromLogan, lineName, startsAtEveryTerminal, stopName, LOGAN_FROM, type LoganRoute } from '@/lib/logan-campus'
+import { busPhoto, type LoganPhoto } from '@/lib/logan-campus-photos'
+import { changeAt, dollars, easternToIso, isFreeFromLogan, lineName, startsAtEveryTerminal, stopName, LOGAN_FROM, type LastTrips, type LoganRoute } from '@/lib/logan-campus'
 import { siteDate, siteTime, translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { loganCampusStrings } from '@/lib/site-strings/logan-campus'
 
@@ -32,21 +33,6 @@ const INPUT = 'min-h-[48px] w-full min-w-0 appearance-none rounded-[12px] border
 
 export type SharePhoto = { src: string; width: number; height: number; credit: string; url: string }
 
-/** A Boston wall-clock time ("2027-01-18", "23:40") as an ISO instant. */
-function easternToIso(date: string, time: string): string | null {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
-  const h = /^(\d{1,2}):(\d{2})$/.exec(time)
-  if (!m || !h) return null
-  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +h[1], +h[2])
-  // The zone's offset at that moment: format the guess in Boston and compare.
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: ZONE, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
-  }).formatToParts(new Date(guess))
-  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value)
-  const asIfUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'))
-  return new Date(guess + (guess - asIfUtc)).toISOString()
-}
-
 /** Today in Boston, YYYY-MM-DD. */
 const todayEastern = () => new Date().toLocaleDateString('en-CA', { timeZone: ZONE })
 
@@ -61,12 +47,18 @@ export default function CampusRoute({
   locale,
   checked,
   sharePhoto,
+  campusPhoto,
+  lastTrips,
 }: {
   initial: LoganRoute
   locale: SiteLocale
   /** When the fares were last read (YYYY-MM-DD). */
   checked: string
   sharePhoto: SharePhoto
+  /** The campus near where the route ends; shown at the last step below wide screens (the hero has it there). */
+  campusPhoto: LoganPhoto | null
+  /** The last trip from the airport tonight-ish, so a late landing knows before typing a time. */
+  lastTrips: LastTrips | null
 }) {
   const t = translator(loganCampusStrings, locale)
   const [route, setRoute] = useState(initial)
@@ -127,6 +119,14 @@ export default function CampusRoute({
     : null
   const firstLine = route.steps[0] ? lineName(route.steps[0].label) : undefined
   const noServiceLine = firstAt && firstLine ? t('lc.no_service', { line: firstLine, time: firstAt }) : t('lc.no_service_plain')
+  const bus = busPhoto(route.steps[0])
+  // Keep "12:33 AM" on one line.
+  const clock = (iso: string) => siteTime(locale, iso, { timeZone: ZONE, hour: 'numeric', minute: '2-digit' }).replace(/\s(?=[AaPp]\.?\s?[Mm])/, '\u00a0')
+  const lastLine = lastTrips?.weeknight && lastTrips.sunday
+    ? t('lc.last_both', { weeknight: clock(lastTrips.weeknight), sunday: clock(lastTrips.sunday) })
+    : lastTrips?.weeknight ? t('lc.last_weeknight', { time: clock(lastTrips.weeknight) })
+    : lastTrips?.sunday ? t('lc.last_sunday', { time: clock(lastTrips.sunday) })
+    : null
   const shareClick = () => {
     const params = { school: s.slug, no_service: route.noService }
     posthog.capture('logan_campus_share_click', params)
@@ -139,6 +139,7 @@ export default function CampusRoute({
         <h2 id="share-title" className={H2}>{route.noService ? t('lc.share_title_night') : t('lc.share_title')}</h2>
         {route.noService && <p className="mt-3 text-[1.0625rem] font-bold leading-snug text-navy">{noServiceLine}</p>}
         <p className="mt-3 text-[1.0625rem] leading-[1.6] text-navy">{t('lc.share_body', { school: s.shortName })}</p>
+        <p className="mt-2 text-[1rem] leading-[1.55] text-navy/80">{t('lc.share_ask')}</p>
         <p className="mt-2 text-[1rem] leading-[1.55] text-navy/80">{t('lc.share_school', { school: s.shortName })}</p>
         <a href={shareHref} onClick={shareClick} className={`${BUTTON} mt-5`}>{t('lc.share_cta')}</a>
       </div>
@@ -160,6 +161,7 @@ export default function CampusRoute({
       <section id="route" aria-labelledby="route-title" className="scroll-mt-[128px]">
         <form onSubmit={check} className="max-w-[640px] rounded-[16px] border-2 border-navy/15 bg-white p-4 sm:p-5">
               <p className="text-[1.125rem] font-bold text-navy">{t('lc.when_label')}</p>
+              {lastLine && <p className="mt-1 text-[1.0625rem] font-bold leading-snug text-navy">{lastLine}</p>}
               <p className="mt-1 text-[1rem] leading-snug text-navy/80">
                 {when ? t('lc.planned_for', { when }) : t('lc.weekday')}
               </p>
@@ -224,6 +226,19 @@ export default function CampusRoute({
                           {st.numStops ? <span className="font-normal text-navy/80"> · {st.numStops === 1 ? t('lc.stop_one') : t('lc.stops', { n: st.numStops })}</span> : null}
                         </p>
                       )}
+                      {i === 0 && bus && (
+                        <figure className="m-0 mt-3 flex items-center gap-3">
+                          <div className="relative h-[84px] w-[128px] shrink-0 overflow-hidden rounded-[10px]">
+                            <Image src={bus.src} alt={t('lc.bus_alt', { line: lineName(st.label) })} fill sizes="128px" className="object-cover" />
+                          </div>
+                          <figcaption className="min-w-0">
+                            <span className="block text-[1rem] font-bold leading-snug text-navy">{t('lc.look_for')}</span>
+                            <span className="mt-1 block text-[13px] leading-snug text-navy/80">
+                              <PhotoCredit text={t('lc.photo_by', { who: bus.credit })} url={bus.url} />
+                            </span>
+                          </figcaption>
+                        </figure>
+                      )}
                     </div>
                   </li>
                 )
@@ -233,6 +248,16 @@ export default function CampusRoute({
                 <span>
                   <b>{t('lc.walk_to', { place })}</b>
                   {lastWalk?.minutes ? <span className="text-navy/80"> · {t('lc.walk_min', { n: lastWalk.minutes })}</span> : null}
+                  {campusPhoto && (
+                    <figure className="m-0 mt-3 lg:hidden">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px]">
+                        <Image src={campusPhoto.src} alt={t('lc.campus_alt', { school: s.shortName })} fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover" />
+                      </div>
+                      <figcaption className="mt-1 text-[13px] leading-snug text-navy/80">
+                        <PhotoCredit text={t('lc.photo_by', { who: campusPhoto.credit })} url={campusPhoto.url} />
+                      </figcaption>
+                    </figure>
+                  )}
                 </span>
               </li>
             </ol>
