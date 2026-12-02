@@ -650,7 +650,7 @@ export interface PlannedRoute {
 }
 
 /** Shift's comfort-scored route planner, the same one the app's "Plan route" uses. */
-export async function planRoute(pins: { lat: number; lng: number; label?: string }[], pace: string | null, activity: 'bike' | 'walk' = 'bike'): Promise<PlannedRoute> {
+export async function planRoute(pins: { lat: number; lng: number; label?: string; placeId?: string }[], pace: string | null, activity: 'bike' | 'walk' = 'bike'): Promise<PlannedRoute> {
   // The planner checks every street between two stops, one leg after
   // another; a three-stop loop took 109 s in one call (2026-10-23). Asking
   // for each leg on its own runs them side by side, and each leg caches

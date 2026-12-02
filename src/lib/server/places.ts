@@ -104,6 +104,8 @@ export type FoundPlace = {
   lng: number
   /** Google's OPERATIONAL / CLOSED_TEMPORARILY / CLOSED_PERMANENTLY, when known. */
   businessStatus: string | null
+  /** Google's place id: the ride planner routes to the place itself with it. */
+  placeId: string | null
 }
 
 /**
@@ -122,7 +124,7 @@ export async function searchPlaces(
     headers: {
       'Content-Type': 'application/json',
       'X-Goog-Api-Key': key,
-      'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.location,places.businessStatus',
+      'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.location,places.businessStatus',
     },
     body: JSON.stringify({
       textQuery: q,
@@ -133,7 +135,7 @@ export async function searchPlaces(
   })
   if (!res.ok) throw new Error(`places ${res.status}`)
   const json = (await res.json()) as {
-    places?: { displayName?: { text?: string }; formattedAddress?: string; location?: { latitude: number; longitude: number }; businessStatus?: string }[]
+    places?: { id?: string; displayName?: { text?: string }; formattedAddress?: string; location?: { latitude: number; longitude: number }; businessStatus?: string }[]
   }
   return (json.places ?? [])
     .filter((p) => p.location)
@@ -143,5 +145,6 @@ export async function searchPlaces(
       lat: p.location!.latitude,
       lng: p.location!.longitude,
       businessStatus: p.businessStatus ?? null,
+      placeId: p.id ?? null,
     }))
 }

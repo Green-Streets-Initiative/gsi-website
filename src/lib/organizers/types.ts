@@ -175,7 +175,8 @@ export type HelperJob = 'front' | 'sweep' | 'corner'
 export type HelperJobs = Record<HelperJob, number>
 
 /** A route pin. Pins after the first (the meeting point) marked `join` are places people can join (Shift 01744). */
-export type RoutePin = LatLng & { label?: string; join?: boolean; id?: string; wait_min?: number }
+/** placeId: the Google place a named stop was picked from, so the planner routes to the place itself (its door on the right street) rather than its centre point. */
+export type RoutePin = LatLng & { label?: string; join?: boolean; id?: string; wait_min?: number; placeId?: string }
 
 /** organizer_date_helpers_stops (Shift 01744): one date's helpers and who joins where. */
 export interface DateHelpersStops {

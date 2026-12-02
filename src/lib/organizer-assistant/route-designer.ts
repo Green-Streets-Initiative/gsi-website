@@ -37,7 +37,8 @@ import { NEW_FACILITY_MONTHS } from '@/lib/nearby/corridors'
  * the planner, so it re-opens at once) and saves it there.
  */
 
-type Pt = LatLng & { name?: string }
+/** placeId: the Google place a stop was found as, so the planner routes to its door. */
+type Pt = LatLng & { name?: string; placeId?: string }
 type Kind = 'start' | 'place' | 'showcase' | 'turnaround' | 'end'
 type Stop = Pt & { kind: Kind; note?: string }
 
@@ -107,9 +108,9 @@ const placeSearch = unstable_cache(
     const found = await searchPlaces(query, { near: { lat: lat3, lng: lng3 }, radiusM, max: 5 })
     return found
       .filter((p) => p.businessStatus !== 'CLOSED_PERMANENTLY')
-      .map((p) => ({ lat: p.lat, lng: p.lng, name: p.name ?? query }))
+      .map((p) => ({ lat: p.lat, lng: p.lng, name: p.name ?? query, ...(p.placeId ? { placeId: p.placeId } : {}) }))
   },
-  ['designer-places-v1'],
+  ['designer-places-v2'],
   { revalidate: 24 * 60 * 60 },
 )
 
@@ -440,7 +441,7 @@ function snapToLane(p: LatLng, lanes: Lane[]): LatLng {
 
 // ── Planning ────────────────────────────────────────────────────────────
 
-async function planLegs(token: string, pins: LatLng[], pace: string | null, activity: 'bike' | 'walk'): Promise<PlannedRoute> {
+async function planLegs(token: string, pins: (LatLng & { placeId?: string })[], pace: string | null, activity: 'bike' | 'walk'): Promise<PlannedRoute> {
   const pairs = pins.slice(1).map((to, i) => [pins[i], to])
   const legs = await Promise.all(pairs.map(async ([a, b]) => {
     const res = await fetch(`${FUNCTIONS}/plan-ride-route`, {
@@ -597,7 +598,7 @@ export async function designRoute(token: string, input: DesignInput): Promise<De
     const ok = pool.filter((p) => Math.abs(predicted(p) - target!) <= target! * 0.3 && angle(p) <= 75).sort((x, y) => fit(x) - fit(y))
     // Asked-for businesses win whenever one fits the loop at all.
     const best = ok.find((p) => p.preferred) ?? ok[0]
-    return best ? { lat: best.lat, lng: best.lng, name: best.name, kind: 'place' } : null
+    return best ? { lat: best.lat, lng: best.lng, name: best.name, ...(best.placeId ? { placeId: best.placeId } : {}), kind: 'place' } : null
   }
 
   const buildPinsAt = (radius: number | null): Stop[] => {

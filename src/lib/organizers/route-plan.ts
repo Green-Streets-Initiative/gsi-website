@@ -74,7 +74,7 @@ function combineElevation(legs: (RouteElevation | null | undefined)[], legMiles:
 }
 
 /** The route from each leg's chosen option, as the ride stores it. */
-export function routeFromPlan(plan: PlannedRoute, chosen: number[], pins: (LatLng & { label?: string })[]): RouteDraft {
+export function routeFromPlan(plan: PlannedRoute, chosen: number[], pins: (LatLng & { label?: string; placeId?: string })[]): RouteDraft {
   const opts: (PlannedLegOption | null)[] = plan.legs.map((leg, i) => leg.options[chosen[i] ?? 0] ?? null)
   const waypoints: LatLng[] = []
   const segments: ComfortSegment[] = []
@@ -99,7 +99,8 @@ export function routeFromPlan(plan: PlannedRoute, chosen: number[], pins: (LatLn
     : null
   return {
     waypoints,
-    pins: pins.map((p) => ({ lat: p.lat, lng: p.lng, ...(p.label ? { label: p.label } : {}) })),
+    // The place id stays with a named stop, so a re-plan routes to its door again.
+    pins: pins.map((p) => ({ lat: p.lat, lng: p.lng, ...(p.label ? { label: p.label } : {}), ...(p.placeId ? { placeId: p.placeId } : {}) })),
     flags,
     comfortSegments: segments.length ? segments : null,
     comfortRating,
@@ -128,9 +129,29 @@ export function calmer(a: PlannedLegOption, b: PlannedLegOption): boolean {
   return a.distanceMiles < b.distanceMiles
 }
 
-/** The calmest way between two stops: what a fresh plan starts on, as the app's planner does. */
+/**
+ * How much longer a way may take than the quickest and still start a fresh
+ * plan for being calmer: the limit Around You puts on its comfort pick
+ * (src/lib/server/reach.ts COMFORT_EXTRA_MIN / COMFORT_EXTRA_RATIO). Without
+ * it a loop that touched more bike lane won over the direct street (Zachary
+ * Yaro, 2026-12-02).
+ */
+export const CALM_EXTRA_MIN = 5
+export const CALM_EXTRA_RATIO = 1.25
+
+/** Ways within the time limit of the quickest one, as indices. */
+export function waysWithinTime(options: PlannedLegOption[]): number[] {
+  if (options.length === 0) return []
+  const fastest = Math.min(...options.map((o) => o.durationMinutes))
+  const limit = Math.max(fastest + CALM_EXTRA_MIN, fastest * CALM_EXTRA_RATIO)
+  return options.map((_, i) => i).filter((i) => options[i].durationMinutes <= limit)
+}
+
+/** The calmest way between two stops that isn't much slower than the quickest: what a fresh plan starts on. */
 export function calmestWay(options: PlannedLegOption[]): number {
-  let best = 0
-  for (let i = 1; i < options.length; i++) if (calmer(options[i], options[best])) best = i
+  const pool = waysWithinTime(options)
+  if (pool.length === 0) return 0
+  let best = pool[0]
+  for (const i of pool) if (calmer(options[i], options[best])) best = i
   return best
 }
