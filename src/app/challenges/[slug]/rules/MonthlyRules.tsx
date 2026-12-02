@@ -23,7 +23,7 @@ export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: 
     : translator(creativeRulesStrings, locale)('at', { time: siteTime(locale, iso, { hour: 'numeric', minute: '2-digit', timeZone: ET }), date: fullDay(iso, locale) })
   const end = new Date(new Date(c.entries_close_at).getTime() - 60_000).toISOString()
   const amount = c.prizes[0]?.amount ?? '$50'
-  const teen = teenOpen()
+  const teen = teenOpen(c.slug)
 
   return (
     <>

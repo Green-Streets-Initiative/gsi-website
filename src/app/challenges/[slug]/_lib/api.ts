@@ -69,14 +69,24 @@ export const callKind = (slug: string): CallKind => slug.startsWith('meme') ? 'm
 export const byKind = <T extends string>(kind: CallKind, o: Record<CallKind, T>): T => o[kind]
 
 /**
- * The teen track (Keith 2026-11-30): from 9:55 AM Eastern on Mon Mar 1, 2027,
- * Photo, Art and Meme of the Month ask "18 or older" or "13 to 17", and a
- * teen adds a parent's email. Until then the form is exactly as before. Same
- * moment as the function's gate (Shift creative-challenges/teen.ts); keep them
- * in step. NEXT_PUBLIC_CREATIVE_TEEN_OPENS_AT moves it for a local test only.
+ * The teen track: someone 13 to 17 enters with a parent's or guardian's OK by
+ * email. Each contest switches on at its own moment, the same as the
+ * function's (Shift creative-challenges/teen.ts); keep them in step:
+ * - Commercial Break: 9:55 AM Eastern on Tue Dec 8, 2026, five minutes before
+ *   entries open (Keith 2026-12-02: "Yes, open it to teens").
+ * - Photo, Art and Meme of the Month (and any other): 9:55 AM Eastern on Mon
+ *   Mar 1, 2027 (Keith 2026-11-30).
+ * Until then a contest's form, FAQ and rules are exactly as before. The
+ * NEXT_PUBLIC_ variables move a date for a local test only.
  */
 export const TEEN_OPENS_AT = process.env.NEXT_PUBLIC_CREATIVE_TEEN_OPENS_AT || '2027-03-01T14:55:00Z'
-export const teenOpen = (now: Date = new Date()) => now.getTime() >= Date.parse(TEEN_OPENS_AT)
+export const CB_TEEN_OPENS_AT = process.env.NEXT_PUBLIC_CREATIVE_CB_TEEN_OPENS_AT || '2026-12-08T14:55:00Z'
+const TEEN_OPENS_BY_SLUG: Record<string, string> = { 'commercial-break': CB_TEEN_OPENS_AT }
+export const teenOpensAt = (slug: string) => TEEN_OPENS_BY_SLUG[slug] ?? TEEN_OPENS_AT
+export const teenOpen = (slug: string, now: Date = new Date()) => now.getTime() >= Date.parse(teenOpensAt(slug))
+/** Has any contest switched on yet? (The parent's OK page exists from then.) */
+export const anyTeenOpen = (now: Date = new Date()) =>
+  [TEEN_OPENS_AT, ...Object.values(TEEN_OPENS_BY_SLUG)].some((d) => now.getTime() >= Date.parse(d))
 
 /** The license monthly entries are shared under (Keith 2026-11-30: non-commercial). */
 export const LICENSE = { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' }
@@ -123,12 +133,17 @@ export interface EntryView {
 
 /** What a parent's OK page shows (POST parent_read / parent_ok). */
 export interface ParentView {
-  challenge: { slug: string; title: string }
+  challenge: { slug: string; title: string; entries_close_at?: string }
   entry: {
     id: string; title: string; says: string; credit_name: string
     image_url: string | null; image_width: number | null; image_height: number | null
     round: string | null; share_url: string
+    // An ad (Commercial Break): what the player needs.
+    platform?: EntryView['platform']; link_url?: string | null; embed_url?: string | null
+    video_url?: string | null; video_codec?: string | null; thumbnail_url?: string | null; duration_s?: number | null
   }
+  /** Commercial Break: an ad the parent watches before saying OK. */
+  video?: boolean
   first_name: string
   state: 'waiting' | 'ok' | 'removed'
   deadline: string
@@ -363,6 +378,9 @@ export function errorText(
     case 'sign_in': return t(vote ? 'api.sign_in_vote' : 'api.sign_in_enter')
     case 'closed': return t(vote ? 'api.closed_vote' : 'api.closed_enter')
     case 'confirm': return t('api.confirm')
+    case 'age': return t('api.age')
+    case 'parent_email': return t('api.parent_email')
+    case 'parent_same': return t('api.parent_same')
     case 'bad_link': return t('api.bad_link')
     case 'title': return t('api.title')
     case 'says': return t('api.says')

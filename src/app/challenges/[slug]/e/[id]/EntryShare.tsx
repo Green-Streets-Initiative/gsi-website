@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
-  categoryLabel, errorText, fetchEntry, joinNewsletter, lastDay, post, prizeFor, readPerson, withPreview,
+  categoryLabel, errorText, fetchEntry, joinNewsletter, lastDay, longDay, post, prizeFor, readPerson, withPreview,
   type EntryResponse, type Person,
 } from '../../_lib/api'
 import { Player } from '../../_components/Video'
@@ -72,7 +72,11 @@ export default function EntryShare({ initial, preview, locale = 'en' }: { initia
       <div className="mt-6"><Player entry={e} locale={locale} /></div>
       <p className="mt-5 text-[1.125rem] leading-relaxed text-navy">&ldquo;{e.says}&rdquo;</p>
 
-      {e.mine && e.status === 'pending' && (
+      {e.mine && e.waiting_parent ? (
+        <p className="mt-5 rounded-[14px] bg-white px-4 py-3 text-[15px] text-navy">
+          {t('entry.waiting_parent', { email: e.parent_email ?? '', date: e.parent_deadline ? longDay(e.parent_deadline, locale) : '' })}
+        </p>
+      ) : e.mine && e.status === 'pending' && (
         <p className="mt-5 rounded-[14px] bg-white px-4 py-3 text-[15px] text-navy">{t('entry.pending_only')}</p>
       )}
 
@@ -117,7 +121,7 @@ export default function EntryShare({ initial, preview, locale = 'en' }: { initia
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <ShareButton url={e.share_url} title={e.title} locale={locale} />
+        {!e.waiting_parent && <ShareButton url={e.share_url} title={e.title} locale={locale} />}
         {e.link_url && (
           <a href={e.link_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">
             {t('entry.watch_on', { platform: e.platform === 'youtube' ? 'YouTube' : e.platform === 'vimeo' ? 'Vimeo' : 'TikTok' })}

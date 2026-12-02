@@ -6,7 +6,7 @@ import HtmlLang from '@/components/HtmlLang'
 import { translator } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { callStrings } from '@/lib/site-strings/creative-calls'
-import { teenOpen } from '../_lib/api'
+import { anyTeenOpen } from '../_lib/api'
 import ParentOk from './ParentOk'
 
 /**
@@ -26,7 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 }
 
 export default async function Page({ searchParams }: { searchParams: Search }) {
-  if (!teenOpen()) notFound()
+  if (!anyTeenOpen()) notFound()
   const locale = await siteLocale((await searchParams).lang)
   return (
     <div className="street">

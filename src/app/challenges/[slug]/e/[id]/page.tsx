@@ -4,6 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import EntryShare from './EntryShare'
 import ImageEntry from './ImageEntry'
+import OwnEntry from './OwnEntry'
 import { fetchEntry, isMonthly } from '../../_lib/api'
 import HtmlLang from '@/components/HtmlLang'
 import { translator } from '@/lib/site-i18n'
@@ -65,7 +66,18 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const preview = previewOf(sp.preview)
   const locale = await siteLocale(sp.lang)
   const data = await fetchEntry(id, preview).catch(() => null)
-  if (!data || data.challenge.slug !== slug) notFound()
+  if (data && data.challenge.slug !== slug) notFound()
+  if (!data) {
+    // Not public (yet): its own entrant may still see it, signed in here.
+    return (
+      <div className="street">
+        <HtmlLang locale={locale} />
+        <Nav variant="light" street locale={locale} />
+        <OwnEntry slug={slug} id={id} preview={preview} locale={locale} />
+        <Footer variant="light" locale={locale} />
+      </div>
+    )
+  }
   return (
     <div className="street">
       <HtmlLang locale={locale} />

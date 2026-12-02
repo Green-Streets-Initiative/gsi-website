@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
-import { categoryList, fetchChallenge, fullDay, isMonthly, withPreview } from '../_lib/api'
+import { categoryList, fetchChallenge, fullDay, isMonthly, teenOpen, withPreview } from '../_lib/api'
 import MonthlyRules from './MonthlyRules'
 import { siteTime, translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
@@ -54,6 +54,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const entriesEnd = lastMinute(c.entries_close_at)
   const votingEnd = lastMinute(c.voting_close_at)
   const catList = categoryList(c, locale)
+  const teen = teenOpen(c.slug)
   const here = withPreview(`/challenges/${c.slug}/rules`, preview)
   const english = `${here}${here.includes('?') ? '&' : '?'}lang=en`
 
@@ -86,7 +87,9 @@ export default async function Page({ params, searchParams }: { params: Params; s
           </S>
 
           <S n={2} title={t('s2.title')}>
-            <P>{t('s2.p1')}</P>
+            {/* 13 to 17 with a parent's OK from 9:55 AM ET Dec 8, 2026 (teenOpen; Keith 2026-12-02). */}
+            <P>{t(teen ? 's2.p1_teen' : 's2.p1')}</P>
+            {teen && <P>{t('s2.teen')}</P>}
             <P>{t('s2.p2')}</P>
           </S>
 
@@ -133,6 +136,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
             </ul>
             <P>{t('s7.p1', { total: c.total_prizes })}</P>
             <P>{t('s7.p2')}</P>
+            {teen && <P>{t('s7.teen')}</P>}
           </S>
 
           <S n={8} title={t('s8.title')}>
@@ -147,6 +151,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
 
           <S n={10} title={t('s10.title')}>
             <P>{rich(t('s10.p1'), { link: <Link href="/privacy" className="font-bold text-forest underline underline-offset-4">{t('s10.link')}</Link> })}</P>
+            {teen && <P>{t('s10.teen')}</P>}
           </S>
 
           <S n={11} title={t('s11.title')}>

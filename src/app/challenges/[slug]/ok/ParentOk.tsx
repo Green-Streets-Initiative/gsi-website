@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ApiError, errorText, LICENSE, longDay, post, type ParentView } from '../_lib/api'
+import { ApiError, errorText, LICENSE, longDay, post, type EntryView, type ParentView } from '../_lib/api'
+import { Player } from '../_components/Video'
 import { PRIMARY } from '../_components/EmailGate'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { rich } from '@/lib/site-strings/challenges'
@@ -10,7 +11,8 @@ import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
  * The parent's page: the piece, what saying OK means, one button. Reads
- * #e=<entry>&k=<key> from the link in the parent's email.
+ * #e=<entry>&k=<key> from the link in the parent's email. A Commercial Break
+ * ad (view.video) plays here, so the parent watches it before saying OK.
  */
 export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
   const t = translator(callStrings, locale)
@@ -55,7 +57,15 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
 
   const e = view.entry
   const first = view.first_name
-  const piece = e.image_url && (
+  const ad = view.video && view.entry.platform ? (
+    <figure className="mb-6 rounded-[16px] bg-white p-3">
+      <Player entry={{ ...e, category: '', created_at: '', finalist_rank: null, award: null, vote_count: null } as unknown as EntryView} locale={locale} />
+      <figcaption className="mt-3 px-1 text-[16px] leading-snug text-navy">
+        <span className="font-bold">{e.title}</span> · {e.says}
+      </figcaption>
+    </figure>
+  ) : null
+  const piece = ad ?? (e.image_url && (
     <figure className="mb-6 rounded-[16px] bg-white p-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={e.image_url} alt={e.says} width={e.image_width ?? undefined} height={e.image_height ?? undefined}
@@ -64,7 +74,7 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
         <span className="font-bold">{e.title}</span> · {e.says}
       </figcaption>
     </figure>
-  )
+  ))
 
   if (view.state === 'removed') {
     return (
@@ -97,13 +107,18 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
       <p className="text-[16px] leading-relaxed text-navy">{t('ok.lede', { first })}</p>
       <p className="mt-5 text-[16px] font-bold text-navy">{t('ok.when')}</p>
       <ul className="mt-2 space-y-2">
-        {[
+        {(view.video ? [
+          rich(t('ok.gallery_ad', { first, challenge: view.challenge.title }), { credit: <span className="font-bold">{e.credit_name}</span> }),
+          t('ok.license_ad', { first, close: view.challenge.entries_close_at ? longDay(view.challenge.entries_close_at, locale) : '' }),
+          t('ok.people_ad', { first }),
+          t('ok.prize_ad'),
+        ] : [
           rich(t('ok.gallery', { first }), { credit: <span className="font-bold">{e.credit_name}</span> }),
           rich(t('ok.license', { first }), {
             link: <a href={LICENSE.url} target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">{LICENSE.name}</a>,
           }),
           t('ok.prize'),
-        ].map((item, i) => (
+        ]).map((item, i) => (
           <li key={i} className="flex gap-3 text-[16px] leading-[1.6] text-navy">
             <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-forest" />
             <span>{item}</span>
@@ -115,7 +130,7 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
         {busy ? t('ok.saving') : t('ok.button')}
       </button>
       <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-        {rich(t('ok.agree'), { link: rules })} {t('ok.deadline', { date: longDay(view.deadline, locale) })}
+        {rich(t('ok.agree'), { link: rules })} {t(view.video ? 'ok.no_ad' : 'ok.deadline', { date: longDay(view.deadline, locale) })}
       </p>
     </Panel>
   )

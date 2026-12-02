@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { SignHero, StreetHeading, StreetSection, StepSign, H3 } from './street'
 import {
   categoryLabel, errorText, fetchChallenge, joinNewsletter, lastDay as lastDayEn, longDay as longDayEn, post, prizeFor,
-  readPerson, shortDay as shortDayEn, withPreview, writePerson, type ChallengeResponse, type EntryView, type Person,
+  readPerson, shortDay as shortDayEn, teenOpen, withPreview, writePerson, type ChallengeResponse, type EntryView, type Person,
 } from '../_lib/api'
 import { EntryCard, PlayerDialog } from './Video'
 import EmailGate, { PRIMARY } from './EmailGate'
@@ -167,13 +167,13 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
               <li key={e.id} className="rounded-[16px] border-2 border-navy/[0.12] bg-cream p-4">
                 <p className="font-headline text-[1.125rem] font-extrabold text-navy">{e.title}</p>
                 <p className="mt-1 text-[15px] text-ink-soft">
-                  {e.status === 'pending' ? t('mine.pending') : t('mine.in_gallery', { category: categoryLabel(c, e.category, locale) })}
+                  {e.waiting_parent ? t('mine.waiting') : e.status === 'pending' ? t('mine.pending') : t('mine.in_gallery', { category: categoryLabel(c, e.category, locale) })}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-4">
                   <Link href={link(`/challenges/${c.slug}/e/${e.id}`)} className="inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline">
                     {t('mine.its_page')}
                   </Link>
-                  <ShareButton url={e.share_url} title={e.title} compact locale={locale} />
+                  {!e.waiting_parent && <ShareButton url={e.share_url} title={e.title} compact locale={locale} />}
                 </div>
               </li>
             ))}
@@ -242,7 +242,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
                 ))}
               </ul>
               <p className="mt-6 text-[16px] leading-relaxed text-ink-soft">
-                {t('make.how', { n: c.max_entries_per_person })}
+                {t(teenOpen(c.slug) ? 'make.how_teen' : 'make.how', { n: c.max_entries_per_person })}
               </p>
             </div>
             <div>
@@ -283,7 +283,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
       <Faq tone={showEntries ? 'cream' : 'white'} title={t('faq.title')} items={[
         { q: t('faq.who_q'), a: t('faq.who_a') },
         { q: t('faq.rights_q'), a: t('faq.rights_a') },
-        { q: t('faq.enter_q'), a: t('faq.enter_a') },
+        { q: t('faq.enter_q'), a: t(teenOpen(c.slug) ? 'faq.enter_a_teen' : 'faq.enter_a') },
         { q: t('faq.gear_q'), a: t('faq.gear_a') },
         { q: t('faq.music_q'), a: t('faq.music_a') },
         { q: t('faq.win_q'), a: t('faq.win_a', { n: c.finalist_count, total: c.total_prizes }) },

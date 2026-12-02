@@ -97,9 +97,11 @@ export default function ImageEntry({ initial, preview, locale = 'en' }: { initia
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <ShareButton url={e.share_url} title={e.title} locale={locale} />
-      </div>
+      {!e.waiting_parent && (
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <ShareButton url={e.share_url} title={e.title} locale={locale} />
+        </div>
+      )}
     </div>
   )
 }

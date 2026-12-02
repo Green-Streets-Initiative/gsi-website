@@ -183,7 +183,7 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   const [credit, setCredit] = useState('')
   const [adult, setAdult] = useState(false)
   // Read once, so the form can't change under someone at 9:55 on Mar 1.
-  const [teenTrack] = useState(() => teenOpen())
+  const [teenTrack] = useState(() => teenOpen(c.slug))
   const [age, setAge] = useState<'' | 'adult' | 'teen'>('')
   const [parentEmail, setParentEmail] = useState('')
   const [made, setMade] = useState(false)
@@ -359,7 +359,7 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
           <span className={LABEL}>{t('parent.label')}</span>
           <input required type="email" value={parentEmail} onChange={(e) => setParentEmail(e.target.value)} maxLength={200} autoComplete="off" inputMode="email" className={INPUT} />
           <span className="mt-1.5 block text-[14px] text-ink-soft">
-            {t('parent.hint', { what: t(byKind(kind, { photo: 'what.photo', meme: 'what.meme', art: 'what.art' })), name: defaultCredit })}
+            {t('parent.hint', { what: t(byKind(kind, { photo: 'what.photo', meme: 'what.meme', art: 'what.art' })), name: defaultCredit.replace(' ', '\u00a0') })}
           </span>
         </label>
       )}

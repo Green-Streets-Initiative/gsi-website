@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
-  ApiError, categoryLabel, errorText, joinNewsletter, lastDay, post, readPerson, withPreview, writePerson,
+  ApiError, categoryLabel, errorText, joinNewsletter, lastDay, longDay, post, readPerson, teenOpen, withPreview, writePerson,
   type ChallengeView, type EntryView, type Person,
 } from '../_lib/api'
 import EmailGate, { INPUT, LABEL, PRIMARY } from '../_components/EmailGate'
@@ -18,6 +18,11 @@ import { creativeStrings, rich } from '@/lib/site-strings/challenges'
  * ad's own page to share. Asks only what judging and a prize need; the rest is
  * read from the video itself: an uploaded file (the browser reads its length
  * and stills) or a YouTube, Vimeo or TikTok link (the platform tells us).
+ *
+ * From 9:55 AM ET Tue Dec 8, 2026 (teenOpen), Commercial Break asks "18 or
+ * older" or "13 to 17" in place of the 18+ box; a teen adds a parent's email,
+ * is credited by first name and last initial, and their ad waits for the
+ * parent's OK (Keith 2026-12-02), as on the monthly calls.
  */
 export default function EnterFlow({ c, preview, locale = 'en' }: { c: ChallengeView; preview: string; locale?: SiteLocale }) {
   const t = translator(creativeStrings, locale)
@@ -40,6 +45,27 @@ export default function EnterFlow({ c, preview, locale = 'en' }: { c: ChallengeV
           {c.phase === 'soon' ? t('enter.come_back') : t('enter.thanks')}
         </p>
         <Link href={back} className={`${PRIMARY} mt-5`}>{t('enter.back', { title: c.title })}</Link>
+      </Panel>
+    )
+  }
+
+  if (done?.entry.waiting_parent) {
+    return (
+      <Panel title={t('done.title_teen')}>
+        <p className="text-[16px] leading-relaxed text-navy">
+          {rich(t('done.teen', { date: done.entry.parent_deadline ? longDay(done.entry.parent_deadline, locale) : '' }), {
+            email: <span className="font-bold">{done.entry.parent_email}</span>,
+            title: <span className="font-bold">{done.entry.title}</span>,
+          })}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-x-6 border-t-2 border-navy/[0.1] pt-5">
+          <Link href={link(`/challenges/${c.slug}/e/${done.entry.id}`)} className="inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline">
+            {t('done.see_page')}
+          </Link>
+          <button type="button" onClick={() => setDone(null)} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">
+            {t('mine.another')}
+          </button>
+        </div>
       </Panel>
     )
   }
@@ -118,6 +144,10 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
   const [town, setTown] = useState(person.town ?? '')
   const [credit, setCredit] = useState('')
   const [eligible, setEligible] = useState(false)
+  // Read once, so the form can't change under someone at 9:55 on Dec 8.
+  const [teenTrack] = useState(() => teenOpen(c.slug))
+  const [age, setAge] = useState<'' | 'adult' | 'teen'>('')
+  const [parentEmail, setParentEmail] = useState('')
   const [rights, setRights] = useState(false)
   const [rules, setRules] = useState(false)
   const [newsletter, setNewsletter] = useState(false)
@@ -125,6 +155,8 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
   const [error, setError] = useState<string | null>(null)
 
   const defaultCredit = `${person.first_name}${lastName.trim() ? ` ${lastName.trim()[0].toUpperCase()}.` : ''}`
+  const teen = teenTrack && age === 'teen'
+  const ageDone = !teenTrack || age === 'adult' || (teen && parentEmail.trim().length > 0)
 
   const minS = c.min_seconds ?? 30
   const maxS = c.max_seconds ?? 60
@@ -172,13 +204,16 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
       }
       const r = await post<{ entry: EntryView; share_url: string }>({
         action: 'enter', slug: c.slug, preview, ...(upload ? { upload } : { link: link.trim() }), title, says, category,
-        last_name: lastName, town, credit_name: credit.trim() || defaultCredit,
-        confirm: { adult: eligible, resident: eligible, rights, people: rights, rules },
+        last_name: lastName, town, credit_name: teen ? defaultCredit : credit.trim() || defaultCredit,
+        confirm: teenTrack
+          ? { age, resident: eligible, rights, people: rights, rules }
+          : { adult: eligible, resident: eligible, rights, people: rights, rules },
+        ...(teen ? { parent_email: parentEmail.trim() } : {}),
         locale,
       }, person.token)
       writePerson({ ...person, last_name: lastName.trim(), town: town.trim() })
       if (newsletter) joinNewsletter(person.email, person.first_name)
-      track('creative_entry_submitted', { slug: c.slug, category, platform: r.entry.platform, newsletter })
+      track('creative_entry_submitted', { slug: c.slug, category, platform: r.entry.platform, newsletter, ...(teenTrack ? { age } : {}) })
       onDone(r)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
@@ -200,7 +235,7 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
         <button type="button" onClick={onSignOut} className="font-bold text-forest underline-offset-4 hover:underline">{t('form.not_you')}</button>
       </p>
 
-      <fieldset>
+      <fieldset className="min-w-0">
         <legend className={LABEL}>{t('form.video')}</legend>
         <div className="mt-2 flex flex-wrap gap-2" role="radiogroup">
           {([['upload', t('form.upload')], ['link', t('form.link')]] as const).map(([k, label]) => (
@@ -268,6 +303,21 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
         </div>
       </fieldset>
 
+      {teenTrack && (
+        <fieldset>
+          <legend className={LABEL}>{t('age.legend')}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(['adult', 'teen'] as const).map((a) => (
+              <label key={a} className={`inline-flex min-h-[46px] cursor-pointer items-center rounded-full border-2 px-5 text-[16px] font-bold ${age === a ? 'border-forest bg-forest text-white' : 'border-navy/[0.16] bg-white text-navy hover:border-navy/40'}`}>
+                <input type="radio" name="age" value={a} checked={age === a} onChange={() => setAge(a)} required className="sr-only" />
+                {t(a === 'adult' ? 'age.adult' : 'age.teen')}
+              </label>
+            ))}
+          </div>
+          <p className="mt-2 text-[14px] text-ink-soft">{t('age.hint')}</p>
+        </fieldset>
+      )}
+
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">
           <span className={LABEL}>{t('form.last')}</span>
@@ -280,14 +330,22 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
         </label>
       </div>
 
-      <label className="block">
-        <span className={LABEL}>{t('form.credit')}</span>
-        <input value={credit} onChange={(e) => setCredit(e.target.value)} maxLength={80} placeholder={defaultCredit} className={INPUT} />
-        <span className="mt-1.5 block text-[14px] text-ink-soft">{t('form.credit_hint')}</span>
-      </label>
+      {teen ? (
+        <label className="block">
+          <span className={LABEL}>{t('parent.label')}</span>
+          <input required type="email" value={parentEmail} onChange={(e) => setParentEmail(e.target.value)} maxLength={200} autoComplete="off" inputMode="email" className={INPUT} />
+          <span className="mt-1.5 block text-[14px] text-ink-soft">{t('parent.hint', { name: defaultCredit.replace(' ', '\u00a0') })}</span>
+        </label>
+      ) : (
+        <label className="block">
+          <span className={LABEL}>{t('form.credit')}</span>
+          <input value={credit} onChange={(e) => setCredit(e.target.value)} maxLength={80} placeholder={defaultCredit} className={INPUT} />
+          <span className="mt-1.5 block text-[14px] text-ink-soft">{t('form.credit_hint')}</span>
+        </label>
+      )}
 
       <div className="space-y-3 rounded-[16px] bg-white p-4">
-        <Check checked={eligible} onChange={setEligible}>{t('form.eligible')}</Check>
+        <Check checked={eligible} onChange={setEligible}>{t(teenTrack ? 'form.eligible_teen' : 'form.eligible')}</Check>
         <Check checked={rights} onChange={setRights}>{t('form.rights')}</Check>
         <Check checked={rules} onChange={setRules}>
           {rich(t('form.agree'), {
@@ -303,7 +361,7 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
 
       {error && <p role="alert" className="text-[15px] font-semibold text-ep-danger">{error}</p>}
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={busy || !eligible || !rights || !rules} className={PRIMARY}>
+        <button type="submit" disabled={busy || !ageDone || !eligible || !rights || !rules} className={PRIMARY}>
           {progress != null ? t('form.uploading', { pct: Math.round(progress * 100) }) : busy ? t('form.checking') : t('form.submit')}
         </button>
         <span className="text-[15px] text-ink-soft">{t('form.closes', { date: lastDay(c.entries_close_at, locale) })}</span>
