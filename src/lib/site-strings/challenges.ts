@@ -317,7 +317,7 @@ export const creativeStrings = defineStrings(
     'faq.who_q': 'Who is behind this?',
     'faq.who_a': 'Green Streets Initiative, a nonprofit in Somerville that helps people across Massachusetts walk, bike and ride the T and buses. We make the free Shift app, how-to guides and group rides.',
     'faq.rights_q': 'Who owns my ad?',
-    'faq.rights_a': 'You do. Entering lets Green Streets show your ad, share it and run it as an ad for walking, biking and transit, with your name on it. You can still use it however you like.',
+    'faq.rights_a': 'You do. Entering lets Green Streets show and share your ad, with your name on it. Only the winners and finalists run as paid ads. You can still use your ad however you like.',
     'faq.enter_q': 'Who can enter?',
     'faq.enter_a': 'Anyone 18 or older who lives in Massachusetts. Teams can enter together, and it’s free.',
     'faq.gear_q': 'Do I need a camera or editing skills?',
@@ -561,7 +561,7 @@ export const creativeStrings = defineStrings(
       'faq.who_q': '¿Quién está detrás de esto?',
       'faq.who_a': 'Green Streets Initiative, una organización sin fines de lucro de Somerville que ayuda a la gente de todo Massachusetts a caminar, ir en bici y viajar en el T y el autobús. Hacemos la app gratuita Shift, guías prácticas y paseos en grupo.',
       'faq.rights_q': '¿De quién es mi anuncio?',
-      'faq.rights_a': 'Tuyo. Al participar, permites que Green Streets muestre tu anuncio, lo comparta y lo publique como anuncio para caminar, ir en bici y el transporte público, con tu nombre. Tú puedes seguir usándolo como quieras.',
+      'faq.rights_a': 'Tuyo. Al participar, permites que Green Streets muestre y comparta tu anuncio, con tu nombre. Solo los anuncios ganadores y finalistas se usan en anuncios pagados. Tú puedes seguir usándolo como quieras.',
       'faq.enter_q': '¿Quién puede participar?',
       'faq.enter_a': 'Cualquier persona de 18 años o más que viva en Massachusetts. Se puede participar en equipo, y es gratis.',
       'faq.gear_q': '¿Necesito una cámara o saber editar?',
@@ -811,7 +811,7 @@ export const creativeStrings = defineStrings(
       'faq.who_q': 'Quem está por trás disso?',
       'faq.who_a': 'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville que ajuda as pessoas em todo Massachusetts a caminhar, pedalar e andar de T e ônibus. Fazemos o app gratuito Shift, guias práticos e passeios em grupo.',
       'faq.rights_q': 'De quem é o meu anúncio?',
-      'faq.rights_a': 'Seu. Ao participar, você permite que a Green Streets mostre seu anúncio, compartilhe e veicule como anúncio de caminhada, bicicleta e transporte público, com o seu nome. Você continua podendo usá-lo como quiser.',
+      'faq.rights_a': 'Seu. Ao participar, você permite que a Green Streets mostre e compartilhe seu anúncio, com o seu nome. Só os anúncios vencedores e finalistas são veiculados em anúncios pagos. Você continua podendo usá-lo como quiser.',
       'faq.enter_q': 'Quem pode participar?',
       'faq.enter_a': 'Qualquer pessoa com 18 anos ou mais que more em Massachusetts. Dá para participar em equipe, e é grátis.',
       'faq.gear_q': 'Preciso de câmera ou saber editar?',
@@ -1061,7 +1061,7 @@ export const creativeStrings = defineStrings(
       'faq.who_q': '这是谁发起的？',
       'faq.who_a': 'Green Streets Initiative，萨默维尔的一家非营利组织，帮助马萨诸塞州各地的人步行、骑车和乘坐地铁、公交。我们制作免费的 Shift 应用、实用指南，并组织集体骑行。',
       'faq.rights_q': '我的广告归谁所有？',
-      'faq.rights_a': '归你。参赛即表示你允许 Green Streets 展示、分享你的广告，并把它作为步行、骑车和公共交通的广告投放，署上你的名字。你自己仍可以随意使用。',
+      'faq.rights_a': '归你。参赛即表示你允许 Green Streets 展示和分享你的广告，并署上你的名字。只有获奖和入围决赛的广告才会用于付费广告。你自己仍可以随意使用。',
       'faq.enter_q': '谁可以参加？',
       'faq.enter_a': '年满 18 岁、住在马萨诸塞州的任何人。可以组队参加，免费。',
       'faq.gear_q': '需要相机或剪辑技术吗？',
@@ -1323,9 +1323,9 @@ export const creativeRulesStrings = defineStrings(
       'Every entry goes through an automatic check before it shows in the public gallery. You can take your entry out while entries are open.',
     's5.title': 'Your ad, and what GSI may do with it',
     's5.p1':
-      'You keep the copyright in your ad. By entering, you give GSI a free, worldwide, non-exclusive and permanent license to show, share and publish it; to shorten it, caption it, subtitle it or translate it; and to run it as an advertisement, on any platform, to promote walking, biking, transit and GSI’s programs. GSI credits you by the name you enter where it practically can.',
+      'You keep the copyright in your ad. By entering, you give GSI a free, worldwide, non-exclusive and permanent license to show, share and publish it, including in its gallery and on its social media, and to shorten, caption, subtitle or translate it. GSI credits you by the name you enter where it practically can.',
     's5.p2':
-      'Winners are asked for the original video file so GSI can run the ad well. GSI may also share any entry in its gallery and on social media, with credit.',
+      'GSI runs only the winners and the finalists as paid ads, including boosted posts. For those ads, your license also lets GSI run them as advertisements, on any platform, to promote walking, biking, transit and GSI’s programs. GSI may ask winners and finalists for the original video file so it can run the ad well.',
     's6.title': 'Judging and People’s Choice',
     's6.p1':
       'Judges chosen by GSI score each entry from 1 to 5 on four things: how well it gets its point across, how fresh the idea is, how much it makes you want to walk, bike or ride, and how well it’s made for what it set out to do. An entry’s score is the average of its judges’ totals. If half or more of the judges who scored it say it breaks a rule in section 4, it can’t place.',
@@ -1411,9 +1411,9 @@ export const creativeRulesStrings = defineStrings(
         'Cada anuncio pasa por una revisión automática antes de aparecer en la galería pública. Puedes retirar tu anuncio mientras las inscripciones estén abiertas.',
       's5.title': 'Tu anuncio y lo que GSI puede hacer con él',
       's5.p1':
-        'Conservas los derechos de autor de tu anuncio. Al participar, le das a GSI una licencia gratuita, mundial, no exclusiva y permanente para mostrarlo, compartirlo y publicarlo; para acortarlo, ponerle leyendas o subtítulos, o traducirlo; y para difundirlo como publicidad, en cualquier plataforma, para promover caminar, andar en bici, el transporte público y los programas de GSI. GSI te da crédito con el nombre que inscribas siempre que sea posible.',
+        'Conservas los derechos de autor de tu anuncio. Al participar, le das a GSI una licencia gratuita, mundial, no exclusiva y permanente para mostrarlo, compartirlo y publicarlo, también en su galería y en sus redes sociales, y para acortarlo, ponerle leyendas o subtítulos, o traducirlo. GSI te da crédito con el nombre que inscribas siempre que sea posible.',
       's5.p2':
-        'A quienes ganen se les pide el archivo de video original para que GSI pueda difundir bien el anuncio. GSI también puede compartir cualquier anuncio en su galería y en redes sociales, con crédito.',
+        'GSI usa en anuncios pagados, incluidas las publicaciones promocionadas, solo los anuncios ganadores y finalistas. Para esos anuncios, tu licencia también permite a GSI difundirlos como publicidad, en cualquier plataforma, para promover caminar, andar en bici, el transporte público y los programas de GSI. GSI puede pedir a quienes ganen y a los finalistas el archivo de video original para difundir bien el anuncio.',
       's6.title': 'Evaluación y Premio del Público',
       's6.p1':
         'Un jurado elegido por GSI califica cada anuncio del 1 al 5 en cuatro aspectos: qué tan bien transmite su mensaje, qué tan original es la idea, cuántas ganas da de caminar, andar en bici o tomar el transporte público, y qué tan bien está hecho para lo que se propuso. La puntuación de un anuncio es el promedio de los totales de quienes lo calificaron. Si la mitad o más de quienes lo calificaron dicen que incumple una regla de la sección 4, no puede quedar entre los ganadores.',
@@ -1498,9 +1498,9 @@ export const creativeRulesStrings = defineStrings(
         'Cada anúncio passa por uma verificação automática antes de aparecer na galeria pública. Você pode retirar seu anúncio enquanto as inscrições estiverem abertas.',
       's5.title': 'Seu anúncio e o que a GSI pode fazer com ele',
       's5.p1':
-        'Você mantém os direitos autorais do seu anúncio. Ao participar, você dá à GSI uma licença gratuita, mundial, não exclusiva e permanente para exibir, compartilhar e publicar o anúncio; para encurtá-lo, colocar legendas ou traduzi-lo; e para veiculá-lo como publicidade, em qualquer plataforma, para promover a caminhada, a bike, o transporte público e os programas da GSI. A GSI dá crédito a você pelo nome inscrito sempre que for possível.',
+        'Você mantém os direitos autorais do seu anúncio. Ao participar, você dá à GSI uma licença gratuita, mundial, não exclusiva e permanente para exibir, compartilhar e publicar o anúncio, inclusive na galeria e nas redes sociais dela, e para encurtá-lo, colocar legendas ou traduzi-lo. A GSI dá crédito a você pelo nome inscrito sempre que for possível.',
       's5.p2':
-        'Os vencedores precisam enviar o arquivo de vídeo original para que a GSI possa veicular bem o anúncio. A GSI também pode compartilhar qualquer anúncio na galeria e nas redes sociais, com crédito.',
+        'A GSI veicula em anúncios pagos, inclusive posts impulsionados, só os anúncios vencedores e finalistas. Para esses anúncios, sua licença também permite que a GSI os veicule como publicidade, em qualquer plataforma, para promover a caminhada, a bike, o transporte público e os programas da GSI. A GSI pode pedir aos vencedores e finalistas o arquivo de vídeo original para veicular bem o anúncio.',
       's6.title': 'Avaliação e Escolha do Público',
       's6.p1':
         'Jurados escolhidos pela GSI dão a cada anúncio uma nota de 1 a 5 em quatro pontos: quão bem passa a mensagem, quão original é a ideia, quanta vontade dá de caminhar, pedalar ou andar de transporte público, e quão bem é feito para o que se propôs. A nota de um anúncio é a média dos totais dos jurados. Se metade ou mais dos jurados que o avaliaram disserem que ele descumpre uma regra da seção 4, ele não pode ser premiado.',
@@ -1581,8 +1581,8 @@ export const creativeRulesStrings = defineStrings(
       's4.check': '每个作品在公开展示前都会经过自动审核。征集期间你可以撤回作品。',
       's5.title': '你的广告，以及 GSI 可以如何使用',
       's5.p1':
-        '你保留广告的著作权。参赛即表示你授予 GSI 一项免费、全球范围、非独占且永久的许可，可以展示、分享和发布你的广告；可以剪短、加字幕或翻译；并可以在任何平台上作为广告投放，用于宣传步行、骑车、公共交通和 GSI 的项目。GSI 会在可行的情况下以你报名时填写的名字为你署名。',
-      's5.p2': '获奖者需提供原始视频文件，以便 GSI 更好地投放广告。GSI 也可以在作品展示区和社交媒体上署名分享任何作品。',
+        '你保留广告的著作权。参赛即表示你授予 GSI 一项免费、全球范围、非独占且永久的许可，可以展示、分享和发布你的广告（包括在作品展示区和社交媒体上），并可以剪短、加字幕或翻译。GSI 会在可行的情况下以你报名时填写的名字为你署名。',
+      's5.p2': 'GSI 只会把获奖和入围决赛的广告用于付费广告（包括付费推广的帖子）。对于这些广告，你的许可也允许 GSI 在任何平台上将其作为广告投放，用于宣传步行、骑车、公共交通和 GSI 的项目。GSI 可能会请获奖者和决赛入围者提供原始视频文件，以便更好地投放广告。',
       's6.title': '评审与人气奖',
       's6.p1':
         '由 GSI 选出的评委从四个方面给每个作品打 1 到 5 分：表达是否清楚、创意是否新颖、是否让人想步行、骑车或乘坐公共交通，以及就其目标而言制作得如何。作品得分为各评委总分的平均值。如果打分的评委中有一半或以上认为它违反了第 4 条的规定，该作品不能获奖。',
