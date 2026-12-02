@@ -91,7 +91,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
             <P>{t(teen ? 's2.p1_teen' : 's2.p1')}</P>
             {teen && <P>{t('s2.teen')}</P>}
             {teen && <P>{t('s2.team')}</P>}
-            <P>{t('s2.p2')}</P>
+            <P>{t(teen ? 's2.p2_teen' : 's2.p2')}</P>
           </S>
 
           <S n={3} title={t('s3.title')}>

@@ -284,6 +284,8 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
         { q: t('faq.who_q'), a: t('faq.who_a') },
         { q: t('faq.rights_q'), a: t('faq.rights_a') },
         { q: t('faq.enter_q'), a: t(teenOpen(c.slug) ? 'faq.enter_a_teen' : 'faq.enter_a') },
+        // Students at Massachusetts colleges, wherever they're from (Keith 2026-12-02).
+        ...(teenOpen(c.slug) ? [{ q: t('faq.college_q'), a: t('faq.college_a') }] : []),
         { q: t('faq.gear_q'), a: t('faq.gear_a') },
         { q: t('faq.music_q'), a: t('faq.music_a') },
         { q: t('faq.win_q'), a: t('faq.win_a', { n: c.finalist_count, total: c.total_prizes }) },
