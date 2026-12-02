@@ -48,12 +48,12 @@ const schoolFaqItems = [
   {
     question: 'How much time does it take for teachers?',
     answer:
-      'Under 5 minutes per week. Post the chart on Monday, take a quick show of hands to tally how students got to school (under 2 minutes), and photograph the chart on Friday. Shift handles data entry, leaderboards, reports, and parent communications.',
+      'About a minute each morning and two minutes on Friday. Put the chart up on Monday. Each morning, ask the class how they got to school and write down the number of hands. On Friday, take a photo of the chart, check the numbers our software reads from it, and press Confirm. Green Streets adds up the week and emails your principal a report each month.',
   },
   {
     question: 'What does the school get?',
     answer:
-      'Weekly classroom, grade, and school leaderboards. Auto-generated impact reports for PTAs, newsletters, and school boards. Curriculum-aligned worksheets for K–2, 3–5, and 6–8. A weekly parent email with classroom results and leaderboard links. All materials provided by GSI at no cost.',
+      'Weekly class standings. A monthly report for the principal with every classroom’s walking and biking numbers, next to its own last month. Curriculum-aligned worksheets for K–2, 3–5 and 6–8. GSI provides all materials at no cost.',
   },
   {
     question: 'Is there a cost for schools?',
@@ -63,7 +63,7 @@ const schoolFaqItems = [
   {
     question: 'How are parents involved?',
     answer:
-      'Parents receive a weekly email with their child\'s classroom results and a link to the leaderboard. Parents can also join the Shift app to track their own family\'s active trips alongside the school program.',
+      'Parents don’t need to do anything: the count happens in class. You can share the monthly report in your school newsletter.',
   },
   {
     question: 'What grade levels does it cover?',
@@ -190,17 +190,17 @@ export default function ShiftSchoolsPage() {
                 {
                   day: 'Daily',
                   title: 'Quick show of hands',
-                  body: 'Teacher asks "Who walked? Biked? Took the bus? Got driven?" and tallies the results on the chart. Takes under 2 minutes.',
+                  body: 'Teacher asks "Who walked? Biked? Took the bus? Got driven?" and writes down the number of hands on the chart. About a minute.',
                 },
                 {
                   day: 'Friday',
                   title: 'Photograph the chart',
-                  body: 'Teacher takes one photo of the completed chart and uploads it. Five minutes, done for the week.',
+                  body: 'Teacher takes a photo of the chart. Our software reads the numbers, then the teacher checks them and presses Confirm. About two minutes.',
                 },
                 {
-                  day: 'Saturday',
-                  title: 'Shift does the rest',
-                  body: 'Shift calculates results, generates leaderboards, and sends the parent email — all automatically.',
+                  day: 'Each month',
+                  title: 'Green Streets does the rest',
+                  body: 'We add up every class’s week, update the class standings, and email the principal a monthly report.',
                 },
               ].map((step) => (
                 <div
@@ -275,8 +275,10 @@ export default function ShiftSchoolsPage() {
                   body: 'Age-appropriate materials for K–2, 3–5, and 6–8 that connect active transportation to health, math, and community studies.',
                 },
                 {
-                  title: 'Parent bridge',
-                  body: 'A weekly email connecting families to classroom results and the school leaderboard. Parents see what their kids are doing — and can join Shift themselves.',
+                  title: 'A monthly report for the principal',
+                  body: 'Every classroom’s walking and biking numbers, listed by grade and set next to its own last month. Ready to share with your PTA, newsletter or wellness committee.',
+                  href: '/downloads/schools/sample-monthly-report.pdf',
+                  linkLabel: 'See a sample report',
                 },
                 {
                   title: 'Safe route planning',
@@ -290,7 +292,7 @@ export default function ShiftSchoolsPage() {
                   title: 'All materials provided free',
                   body: 'Charts, worksheets, training, and ongoing support — all provided by GSI at no cost to the school.',
                 },
-              ].map((card) => (
+              ].map((card: { title: string; body: string; href?: string; linkLabel?: string }) => (
                 <div
                   key={card.title}
                   className="rounded-[14px] border border-navy/10 bg-white p-8"
@@ -301,6 +303,16 @@ export default function ShiftSchoolsPage() {
                   <p className="text-[0.9375rem] leading-[1.6] text-ink-soft">
                     {card.body}
                   </p>
+                  {card.href && (
+                    <a
+                      href={card.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-block text-[0.9375rem] font-semibold text-forest underline-offset-4 hover:underline"
+                    >
+                      {`${card.linkLabel} (PDF) →`}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
@@ -320,7 +332,7 @@ export default function ShiftSchoolsPage() {
                 {[
                   { label: 'Grade bands', value: 'K–8 (K–2, 3–5, 6–8)' },
                   { label: 'Competition cycle', value: 'Monthly' },
-                  { label: 'Modes tracked', value: 'Walk, bike, bus, car' },
+                  { label: 'Modes tracked', value: 'Walk, bike or scooter, bus, car' },
                   { label: 'Pilot', value: 'Massachusetts schools, 2026' },
                 ].map((row) => (
                   <div key={row.label}>
@@ -335,9 +347,9 @@ export default function ShiftSchoolsPage() {
               </div>
               <div className="flex flex-col gap-6">
                 {[
-                  { label: 'Teacher time', value: 'Under 5 minutes per week' },
+                  { label: 'Teacher time', value: 'About 1 minute a day, 2 on Friday' },
                   { label: 'Student interaction', value: 'Show of hands + wall chart tally' },
-                  { label: 'Parent involvement', value: 'Optional weekly email + Shift app' },
+                  { label: 'Parent involvement', value: 'None needed' },
                   { label: 'Cost to school', value: 'Free' },
                 ].map((row) => (
                   <div key={row.label}>
@@ -382,7 +394,7 @@ export default function ShiftSchoolsPage() {
 
             <div className="mb-8 grid gap-5 md:grid-cols-2">
               <a
-                href={`${ASSET_BASE}/program/shift-program-overview.pdf`}
+                href="/downloads/schools/program-overview.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-[14px] border border-navy/10 bg-cream p-7 transition-colors hover:border-navy/30"
@@ -399,7 +411,7 @@ export default function ShiftSchoolsPage() {
                 </p>
               </a>
               <a
-                href={`${ASSET_BASE}/program/shift-captain-quickstart.pdf`}
+                href="/downloads/schools/teacher-quick-start.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-[14px] border border-navy/10 bg-cream p-7 transition-colors hover:border-navy/30"
@@ -411,8 +423,39 @@ export default function ShiftSchoolsPage() {
                   Classroom quick-start card (PDF)
                 </div>
                 <p className="mt-1 text-sm leading-[1.6] text-ink-soft">
-                  The Monday-to-Friday routine on a single card — under 5 minutes a
-                  week.
+                  The Monday-to-Friday routine on one card.
+                </p>
+              </a>
+              <a
+                href="/downloads/schools/sample-wall-chart.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-[14px] border border-navy/10 bg-cream p-7 transition-colors hover:border-navy/30"
+              >
+                <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
+                  For teachers
+                </div>
+                <div className="font-serif text-[1.375rem] leading-tight text-navy">
+                  Sample wall chart (PDF)
+                </div>
+                <p className="mt-1 text-sm leading-[1.6] text-ink-soft">
+                  The chart a class puts up each week, ready to print.
+                </p>
+              </a>
+              <a
+                href="/downloads/schools/sample-monthly-report.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-[14px] border border-navy/10 bg-cream p-7 transition-colors hover:border-navy/30"
+              >
+                <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
+                  For principals & wellness committees
+                </div>
+                <div className="font-serif text-[1.375rem] leading-tight text-navy">
+                  Sample monthly report (PDF)
+                </div>
+                <p className="mt-1 text-sm leading-[1.6] text-ink-soft">
+                  What the principal gets each month, with made-up numbers.
                 </p>
               </a>
             </div>
