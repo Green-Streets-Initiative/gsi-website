@@ -93,7 +93,7 @@ export const LOGAN_TOOLS: Anthropic.Tool[] = [
         party: { type: ['number', 'null'], description: 'People in their group, 1 to 6. Empty means 1.' },
         bags: { type: ['number', 'null'], description: 'Big bags, 0 to 8, for a shared car. Empty means 1.' },
         place: { type: ['object', 'null'], properties: { name: { type: 'string' }, lat: { type: 'number' }, lng: { type: 'number' } }, description: 'Where they leave from or go home to, from find_place, when it is not their Home. Their match sees only the town.' },
-        same_school_only: { type: ['boolean', 'null'], description: 'true only when they ask to be matched only with students at their own school, false when they ask to drop that. Empty keeps what they had (off for a new sign-up). Works only for someone get_my_logan_trips shows a school for; fewer people to match with, so a match can take longer.' },
+        same_school_only: { type: ['boolean', 'null'], description: 'true only when they ask to be matched only with students at their own school, false when they ask to drop that. Empty keeps what they had (on for a new sign-up when they have a school; say so on the card and that they can turn it off). Works only for someone get_my_logan_trips shows a school for; fewer people to match with, so a match can take longer.' },
       },
       required: ['kind', 'date'],
     },
@@ -295,7 +295,12 @@ export async function loganCard(ctx: Ctx, name: string, input: Record<string, un
   if (existing?.matches.some((m) => m.status === 'connected')) return { result: fail(REASON.has_match) }
   // "Only match me with other BU students" (Shift 01925): only for someone at a school.
   const school = current?.school ?? null
-  const sameSchool = school && typeof input.same_school_only === 'boolean' ? input.same_school_only : null
+  // On by default for a new trip, as on the page: their other trip's choice if they have one, else on.
+  // A saved trip keeps what they chose unless they ask to change it.
+  const other = current?.trips.find((t) => t.kind !== kind && t.status !== 'closed')
+  const sameSchool = !school ? null
+    : typeof input.same_school_only === 'boolean' ? input.same_school_only
+    : existing ? null : other?.same_school_only ?? true
   const sameOn = school ? sameSchool ?? existing?.same_school_only ?? false : false
 
   return {

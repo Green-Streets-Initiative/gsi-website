@@ -172,8 +172,9 @@ function TripForm({ userId, trips, only, termsDone, school, onCancel, onSaved }:
   const [way, setWay] = useState<TripWay>(first?.way ?? 'either')
   const [party, setParty] = useState(first?.party_size ?? 1)
   const [bags, setBags] = useState(first?.big_bags ?? 1)
-  // Off unless they tick it: the pool is small, and most students are glad of any match (Shift 01925).
-  const [sameSchool, setSameSchool] = useState(first?.same_school_only ?? false)
+  // On for a new trip when we know their school: college staff and students all asked for that
+  // first (reader tests 2026-12-02). A saved trip keeps what they chose. The hint names the cost.
+  const [sameSchool, setSameSchool] = useState(first ? first.same_school_only ?? false : !!school)
   const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
