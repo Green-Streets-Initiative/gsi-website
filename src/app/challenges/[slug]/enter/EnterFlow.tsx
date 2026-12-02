@@ -148,6 +148,8 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
   const [teenTrack] = useState(() => teenOpen(c.slug))
   const [age, setAge] = useState<'' | 'adult' | 'teen'>('')
   const [parentEmail, setParentEmail] = useState('')
+  // Staff entering for a youth team can name the program; a gift card goes out in its name.
+  const [orgName, setOrgName] = useState('')
   const [rights, setRights] = useState(false)
   const [rules, setRules] = useState(false)
   const [newsletter, setNewsletter] = useState(false)
@@ -209,6 +211,7 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
           ? { age, resident: eligible, rights, people: rights, rules }
           : { adult: eligible, resident: eligible, rights, people: rights, rules },
         ...(teen ? { parent_email: parentEmail.trim() } : {}),
+        ...(teenTrack && age === 'adult' && orgName.trim() ? { org_name: orgName.trim() } : {}),
         locale,
       }, person.token)
       writePerson({ ...person, last_name: lastName.trim(), town: town.trim() })
@@ -344,9 +347,17 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
         </label>
       )}
 
+      {teenTrack && age === 'adult' && (
+        <label className="block">
+          <span className={LABEL}>{t('program.label')}</span>
+          <input value={orgName} onChange={(e) => setOrgName(e.target.value)} maxLength={120} autoComplete="organization" className={INPUT} />
+          <span className="mt-1.5 block text-[14px] text-ink-soft">{t('program.hint')}</span>
+        </label>
+      )}
+
       <div className="space-y-3 rounded-[16px] bg-white p-4">
         <Check checked={eligible} onChange={setEligible}>{t(teenTrack ? 'form.eligible_teen' : 'form.eligible')}</Check>
-        <Check checked={rights} onChange={setRights}>{t('form.rights')}</Check>
+        <Check checked={rights} onChange={setRights}>{t(teenTrack ? 'form.rights_teen' : 'form.rights')}</Check>
         <Check checked={rules} onChange={setRules}>
           {rich(t('form.agree'), {
             link: (

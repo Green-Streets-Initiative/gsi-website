@@ -90,6 +90,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
             {/* 13 to 17 with a parent's OK from 9:55 AM ET Dec 8, 2026 (teenOpen; Keith 2026-12-02). */}
             <P>{t(teen ? 's2.p1_teen' : 's2.p1')}</P>
             {teen && <P>{t('s2.teen')}</P>}
+            {teen && <P>{t('s2.team')}</P>}
             <P>{t('s2.p2')}</P>
           </S>
 
@@ -107,7 +108,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
               t('s4.make', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60, cats: catList }),
               t('s4.upload'),
               t('s4.enter', { n: c.max_entries_per_person }),
-              t('s4.original'),
+              t(teen ? 's4.original_teen' : 's4.original'),
               t('s4.positive'),
               t('s4.ai'),
             ]} />
@@ -121,6 +122,8 @@ export default async function Page({ params, searchParams }: { params: Params; s
 
           <S n={6} title={t('s6.title')}>
             <P>{t('s6.p1')}</P>
+            {teen && <P>{t('s6.same')}</P>}
+            {teen && <P>{t('s6.own')}</P>}
             <P>{t('s6.p2', { cats: catList, n: c.finalist_count })}</P>
             <P>{t('s6.p3')}</P>
           </S>

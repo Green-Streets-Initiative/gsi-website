@@ -533,6 +533,9 @@ export const creativeStrings = defineStrings(
     'api.age': 'Choose how old you are.',
     'api.parent_email': 'Add your parent’s or guardian’s email.',
     'api.parent_same': 'Use your parent’s or guardian’s email. This one is yours.',
+    'form.rights_teen': 'I made this, I have the rights to its music and images, and everyone in it agreed to be in it. For anyone under 18, a parent or guardian agreed.',
+    'program.label': 'School or youth program (optional)',
+    'program.hint': 'If you’re staff entering for a youth team, name the program. A gift card the ad wins is made out to the program, not to you, and emailed to you.',
   },
   {
     es: {
@@ -779,6 +782,9 @@ export const creativeStrings = defineStrings(
       'api.age': 'Elige cuántos años tienes.',
       'api.parent_email': 'Agrega el correo de tu padre, madre o tutor.',
       'api.parent_same': 'Usa el correo de tu padre, madre o tutor. Este es el tuyo.',
+      'form.rights_teen': 'Yo lo hice, tengo los derechos de su música e imágenes, y todas las personas que aparecen aceptaron salir. Para cualquier menor de 18 años, su padre, madre o tutor dio su permiso.',
+      'program.label': 'Escuela o programa juvenil (opcional)',
+      'program.hint': 'Si eres del personal y participas por un equipo juvenil, escribe el nombre del programa. Una tarjeta de regalo que gane el anuncio sale a nombre del programa, no al tuyo, y te llega por correo.',
     },
     'pt-BR': {
       'meta.title': '{title}: concurso de anúncios em vídeo com {prizes} em prêmios | Green Streets Initiative',
@@ -1024,6 +1030,9 @@ export const creativeStrings = defineStrings(
       'api.age': 'Escolha quantos anos você tem.',
       'api.parent_email': 'Coloque o e-mail do seu pai, mãe ou responsável.',
       'api.parent_same': 'Use o e-mail do seu pai, mãe ou responsável. Este é o seu.',
+      'form.rights_teen': 'Eu fiz isto, tenho os direitos da música e das imagens, e todas as pessoas que aparecem concordaram em aparecer. Para quem tem menos de 18 anos, o pai, mãe ou responsável deu autorização.',
+      'program.label': 'Escola ou programa para jovens (opcional)',
+      'program.hint': 'Se você é da equipe de um programa e está inscrevendo um time de jovens, informe o nome do programa. Um vale-presente que o anúncio ganhar sai em nome do programa, não no seu, e chega no seu e-mail.',
     },
     'zh-Hans': {
       'meta.title': '{title}：总奖金 {prizes} 的视频广告比赛 | Green Streets Initiative',
@@ -1257,6 +1266,9 @@ export const creativeStrings = defineStrings(
       'api.age': '请选择你的年龄。',
       'api.parent_email': '请填写家长或监护人的邮箱。',
       'api.parent_same': '请填写家长或监护人的邮箱，这个是你自己的。',
+      'form.rights_teen': '这是我做的，我拥有其中音乐和画面的权利，片中每个人都同意出镜。未满 18 岁的人，其家长或监护人已同意。',
+      'program.label': '学校或青少年项目（选填）',
+      'program.hint': '如果你是代表青少年团队参赛的工作人员，请填写项目名称。广告赢得的礼品卡以项目名义开出，而不是你个人，并发送到你的邮箱。',
     },
   },
 )
@@ -1339,6 +1351,10 @@ export const creativeRulesStrings = defineStrings(
     's2.teen': 'If you’re 13 to 17, a parent or guardian must say OK by email before your ad is shown or judged. By saying OK, they agree to these rules, give the license in section 5 for you, and confirm that everyone who can be recognized in the ad agreed to be in it. If they don’t say OK within 7 days, the ad is deleted. You’re credited by your first name and last initial, and if you win, the gift card goes to the parent or guardian who said OK.',
     's7.teen': 'For a winner who is 13 to 17, the gift card goes to the email of the parent or guardian who said OK, and GSI tells them too.',
     's10.teen': 'For someone 13 to 17, GSI also keeps their parent’s or guardian’s email, and uses it only to ask for their OK and to send a prize.',
+    's2.team': 'A team picks one person to enter for it; teammates don’t enter separately. That can be a team member who is 13 to 17, with their parent’s or guardian’s OK by email as above, or an adult 18 or older, such as a teacher or program staff member, entering for a youth team; the adult needs no parent’s OK to enter. Any prize goes to the person who entered (for someone 13 to 17, to the parent or guardian who said OK), and the team decides how to share it. An adult entering for a school or youth program can name the program on the entry form; the gift card is then made out to the program, not to them, and sent to the email they entered with.',
+    's4.original_teen': 'Your ad must be your own (or your team’s) original work. You must have the rights to everything in it, including music, footage and images, and everyone who can be recognized in it must have agreed to be in it. Anyone under 18 who can be recognized in it must also have a parent’s or guardian’s OK to be in it; a media release your school or program already uses counts. You confirm this when you enter, and you keep those OKs: GSI doesn’t collect them.',
+    's6.same': 'Teens and adults compete for the same prizes; there’s no separate youth category. Judges score each ad on what it set out to do, not on how much it cost to make.',
+    's6.own': 'A judge doesn’t score an ad from their own school, program or employer. That ad’s score is the average of the other judges’ totals.',
     's11.title': 'Liability and disputes',
     's11.p1':
       'By entering, you release GSI, its directors, officers, employees, volunteers and judges from liability for loss or harm arising from the contest or a prize, and you agree that you, not GSI, are responsible for any claim that your ad uses someone else’s work or likeness without permission. GSI isn’t responsible for entries or votes lost to technical problems beyond its reasonable control, including a video platform being unavailable.',
@@ -1422,6 +1438,10 @@ export const creativeRulesStrings = defineStrings(
       's2.teen': 'Si tienes de 13 a 17 años, tu padre, madre o tutor debe dar su permiso por correo antes de que tu anuncio se muestre o se califique. Al dar su permiso, acepta estas reglas, otorga la licencia de la sección 5 en tu nombre y confirma que todas las personas que se pueden reconocer en el anuncio aceptaron salir en él. Si no da su permiso en 7 días, el anuncio se borra. Se te da crédito con tu nombre y la inicial de tu apellido, y si ganas, la tarjeta de regalo va a la persona que dio el permiso.',
       's7.teen': 'Si la persona ganadora tiene de 13 a 17 años, la tarjeta de regalo va al correo del padre, madre o tutor que dio el permiso, y GSI también le avisa.',
       's10.teen': 'Para alguien de 13 a 17 años, GSI también guarda el correo de su padre, madre o tutor, y lo usa solo para pedir su permiso y enviar un premio.',
+      's2.team': 'Cada equipo elige a una persona para participar en su nombre; los demás miembros no participan por separado. Puede ser un miembro del equipo de 13 a 17 años, con el permiso por correo de su padre, madre o tutor como se indica arriba, o una persona adulta de 18 años o más, como un maestro o alguien del personal de un programa, que participa por un equipo juvenil; la persona adulta no necesita permiso de un padre, madre o tutor para participar. Cualquier premio es para la persona que participó (si tiene de 13 a 17 años, para el padre, madre o tutor que dio su permiso), y el equipo decide cómo compartirlo. Una persona adulta que participa por una escuela o un programa juvenil puede escribir el nombre del programa en el formulario; la tarjeta de regalo sale entonces a nombre del programa, no al suyo, y se envía al correo con el que participó.',
+      's4.original_teen': 'Tu anuncio debe ser un trabajo original tuyo (o de tu equipo). Debes tener los derechos de todo lo que contiene, incluida la música, las tomas y las imágenes, y todas las personas que se puedan reconocer deben haber aceptado aparecer. Además, cualquier menor de 18 años que se pueda reconocer en el anuncio debe tener el permiso de su padre, madre o tutor para aparecer; sirve una autorización de imagen que tu escuela o programa ya use. Lo confirmas al participar, y tú guardas esos permisos: GSI no los recopila.',
+      's6.same': 'Adolescentes y adultos compiten por los mismos premios; no hay una categoría juvenil aparte. Los jueces califican cada anuncio según lo que se propuso lograr, no según cuánto costó hacerlo.',
+      's6.own': 'Un juez no califica un anuncio de su propia escuela, programa o empleador. La puntuación de ese anuncio es el promedio de los totales de los demás jueces.',
       's11.title': 'Responsabilidad y disputas',
       's11.p1':
         'Al participar, eximes a GSI, a sus directores, funcionarios, empleados, voluntarios y miembros del jurado de responsabilidad por pérdidas o daños derivados del concurso o de un premio, y aceptas que tú, y no GSI, eres responsable de cualquier reclamo de que tu anuncio usa el trabajo o la imagen de otra persona sin permiso. GSI no es responsable de anuncios o votos perdidos por problemas técnicos fuera de su control razonable, incluida la falta de disponibilidad de una plataforma de video.',
@@ -1504,6 +1524,10 @@ export const creativeRulesStrings = defineStrings(
       's2.teen': 'Se você tem de 13 a 17 anos, seu pai, mãe ou responsável precisa autorizar por e-mail antes que seu anúncio apareça ou seja avaliado. Ao autorizar, essa pessoa concorda com este regulamento, concede a licença da seção 5 por você e confirma que todas as pessoas que dá para reconhecer no anúncio concordaram em aparecer nele. Se não houver autorização em 7 dias, o anúncio é apagado. O crédito usa seu primeiro nome e a inicial do sobrenome e, se você ganhar, o vale-presente vai para quem autorizou.',
       's7.teen': 'Se a pessoa vencedora tiver de 13 a 17 anos, o vale-presente vai para o e-mail do pai, mãe ou responsável que autorizou, e a GSI também avisa essa pessoa.',
       's10.teen': 'Para alguém de 13 a 17 anos, a GSI também guarda o e-mail do pai, mãe ou responsável, e usa esse e-mail só para pedir a autorização e enviar um prêmio.',
+      's2.team': 'Cada time escolhe uma pessoa para inscrever o anúncio; os outros integrantes não se inscrevem separadamente. Pode ser um integrante de 13 a 17 anos, com a autorização por e-mail do pai, mãe ou responsável, como acima, ou um adulto de 18 anos ou mais, como um professor ou alguém da equipe de um programa, inscrevendo um time de jovens; o adulto não precisa de autorização de pai, mãe ou responsável para se inscrever. Qualquer prêmio vai para quem inscreveu (para alguém de 13 a 17 anos, para o pai, mãe ou responsável que deu a autorização), e o time decide como dividi-lo. Um adulto que inscreve o anúncio por uma escola ou programa para jovens pode informar o nome do programa no formulário; o vale-presente sai então em nome do programa, não no dele, e é enviado para o e-mail usado na inscrição.',
+      's4.original_teen': 'Seu anúncio precisa ser um trabalho original seu (ou da sua equipe). Você precisa ter os direitos de tudo o que há nele, inclusive músicas, filmagens e imagens, e todas as pessoas que possam ser reconhecidas precisam ter concordado em aparecer. Além disso, qualquer pessoa com menos de 18 anos que possa ser reconhecida no anúncio precisa da autorização do pai, mãe ou responsável para aparecer; vale uma autorização de uso de imagem que sua escola ou programa já use. Você confirma isso ao se inscrever e guarda essas autorizações: a GSI não as recolhe.',
+      's6.same': 'Adolescentes e adultos concorrem aos mesmos prêmios; não há categoria separada para jovens. Os jurados avaliam cada anúncio pelo que ele se propôs a fazer, não por quanto custou para ser feito.',
+      's6.own': 'Um jurado não avalia anúncios da própria escola, programa ou empregador. A nota desse anúncio é a média dos totais dos outros jurados.',
       's11.title': 'Responsabilidade e disputas',
       's11.p1':
         'Ao participar, você isenta a GSI, seus diretores, executivos, funcionários, voluntários e jurados de responsabilidade por perdas ou danos decorrentes do concurso ou de um prêmio, e concorda que você, e não a GSI, é responsável por qualquer reclamação de que seu anúncio usa o trabalho ou a imagem de outra pessoa sem permissão. A GSI não é responsável por anúncios ou votos perdidos por problemas técnicos fora do seu controle razoável, inclusive a indisponibilidade de uma plataforma de vídeo.',
@@ -1579,6 +1603,10 @@ export const creativeRulesStrings = defineStrings(
       's2.teen': '如果你 13 到 17 岁，你的家长或监护人必须先通过邮件同意，你的广告才会展示或评分。家长或监护人同意，即表示其接受本规则、代你授予第 5 条中的许可，并确认广告中能被认出的每个人都同意出镜。如果 7 天内没有得到同意，广告将被删除。你的署名为名字和姓氏首字母；如果获奖，礼品卡会发给表示同意的家长或监护人。',
       's7.teen': '如果获奖者 13 到 17 岁，礼品卡会发到表示同意的家长或监护人的邮箱，GSI 也会通知对方。',
       's10.teen': '对于 13 到 17 岁的参赛者，GSI 还会保存其家长或监护人的邮箱，只用于请求同意和发送奖品。',
+      's2.team': '每个团队选一人代表团队参赛；其他成员不另行参赛。这个人可以是 13 到 17 岁的团队成员（须按上文由家长或监护人通过邮件同意），也可以是代表青少年团队参赛的 18 岁或以上成年人，例如老师或项目工作人员；成年人参赛无需家长同意。奖品归参赛者（13 到 17 岁的参赛者，奖品给予表示同意的家长或监护人），由团队决定如何分享。代表学校或青少年项目参赛的成年人可在参赛表中填写项目名称；礼品卡将以项目名义开出，而不是其个人，并发送到其参赛时使用的邮箱。',
+      's4.original_teen': '你的广告必须是你（或你的团队）的原创作品。你必须拥有其中所有内容的权利，包括音乐、影像和图片，且片中任何可被认出的人都必须同意出镜。此外，广告中可被认出的未满 18 岁者，还须得到其家长或监护人的同意才能出镜；你的学校或项目已在使用的肖像授权书也可以。你在参赛时确认这一点，并自行保存这些同意书：GSI 不收集。',
+      's6.same': '青少年和成年人争夺同样的奖项，不另设青少年组别。评委按每支广告想要达到的目标打分，而不看制作花了多少钱。',
+      's6.own': '评委不为来自自己学校、项目或雇主的广告打分。该广告的分数为其他评委总分的平均值。',
       's11.title': '责任与争议',
       's11.p1':
         '参赛即表示你免除 GSI 及其董事、高级职员、员工、志愿者和评委对比赛或奖品引起的任何损失或伤害的责任，并同意对于你的广告未经许可使用他人作品或肖像的任何索赔，由你而非 GSI 承担责任。对于因超出其合理控制范围的技术问题（包括视频平台无法使用）而丢失的作品或选票，GSI 不承担责任。',
