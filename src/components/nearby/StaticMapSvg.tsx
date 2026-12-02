@@ -142,8 +142,9 @@ export default function StaticMapSvg({
         </filter>
       )}
       <g filter={quiet ? 'url(#quiet-tiles)' : undefined}>
+        {/* Rounded to a tenth: server and browser trig differ in the last digits, which broke hydration. */}
         {tiles.map(t => (
-          <image key={t.key} href={t.url} x={t.x} y={t.y} width={TILE} height={TILE} />
+          <image key={t.key} href={t.url} x={t.x.toFixed(1)} y={t.y.toFixed(1)} width={TILE} height={TILE} />
         ))}
       </g>
 

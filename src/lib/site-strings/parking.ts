@@ -57,6 +57,7 @@ export const parkingStrings = defineStrings(
     'parking.fares_from': 'Fares from',
     'parking.plan': 'Plan your route to {name}',
     'parking.logan_title': 'Flying out for the holidays?',
+    'parking.logan_campus': 'Coming back to college? The T from Logan to your campus:',
 
     // Bikes and rideshare.
     'parking.docks_nearby': 'Bluebikes docks nearby',
@@ -145,6 +146,7 @@ export const parkingStrings = defineStrings(
       'parking.fares_from': 'Tarifas de',
       'parking.plan': 'Planea tu ruta a {name}',
       'parking.logan_title': '¿Viajas en avión para las fiestas?',
+      'parking.logan_campus': '¿Vuelves a la universidad? El T de Logan a tu campus:',
 
       'parking.docks_nearby': 'Estaciones de Bluebikes cercanas',
       'parking.uber': 'Uber y Lyft',
@@ -228,6 +230,7 @@ export const parkingStrings = defineStrings(
       'parking.fares_from': 'Tarifas de',
       'parking.plan': 'Planeje sua rota até o {name}',
       'parking.logan_title': 'Vai viajar de avião nas festas?',
+      'parking.logan_campus': 'Voltando para a faculdade? O T de Logan até o seu campus:',
 
       'parking.docks_nearby': 'Estações da Bluebikes por perto',
       'parking.uber': 'Uber e Lyft',
@@ -311,6 +314,7 @@ export const parkingStrings = defineStrings(
       'parking.fares_from': '票价来自',
       'parking.plan': '规划去 {name} 的路线',
       'parking.logan_title': '假期要坐飞机出行？',
+      'parking.logan_campus': '返校？从 Logan 坐 T 到你的校园：',
 
       'parking.docks_nearby': '附近的 Bluebikes 站点',
       'parking.uber': 'Uber 和 Lyft',

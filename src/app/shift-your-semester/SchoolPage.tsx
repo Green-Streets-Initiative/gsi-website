@@ -104,6 +104,12 @@ export default function SchoolPage({ d, capture = true }: { d: SchoolData; captu
           {loganTogetherOpen() && (
             <LoganTogetherLine title="Flying home for the holidays?" placement="semester" page={school.slug} />
           )}
+          <p className="mt-5 text-[1.0625rem] leading-[1.6] text-navy">
+            <a href={`/logan/${school.slug}`} className="font-bold text-forest underline underline-offset-4 hover:opacity-80">
+              The T from Logan Airport to {school.shortName}
+            </a>
+            : which bus and train, how long it takes and what it costs.
+          </p>
         </Section>
 
         <OfferLedger />

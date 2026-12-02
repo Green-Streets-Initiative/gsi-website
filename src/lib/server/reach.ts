@@ -171,6 +171,9 @@ export interface ReachRow {
   transit_walk_minutes: number | null
   /** Transit fare for the trip, when the agency publishes one. */
   transit_fare: { currency: string; amount: number } | null
+  /** When the first bus or train of the trip leaves (ISO). Optional: rows
+   *  cached before 2026-12-02 don't have it. */
+  transit_departs_at?: string | null
   steps: ReachStep[]
   /** The transit trip as drawable colored polyline segments */
   transit_segments: ReachSegment[]
@@ -304,7 +307,7 @@ interface GoogleStep {
   travelMode?: string
   transitDetails?: {
     transitLine?: GoogleTransitLine
-    stopDetails?: { departureStop?: { name?: string }; arrivalStop?: { name?: string } }
+    stopDetails?: { departureStop?: { name?: string }; arrivalStop?: { name?: string }; departureTime?: string }
     headsign?: string
     stopCount?: number
   }
@@ -321,6 +324,9 @@ async function queryTransit(
   /** Total minutes on foot across the whole trip. */
   walkMinutes: number | null
   fare: { currency: string; amount: number } | null
+  /** When the first bus or train leaves (ISO), so a late-night ask can tell
+   *  "the next one is at 5 AM" from "leave now". */
+  departsAt: string | null
 } | null> {
   if (!GOOGLE_ROUTES_KEY) return null
   try {
@@ -344,6 +350,7 @@ async function queryTransit(
           'routes.legs.steps.transitDetails.transitLine',
           'routes.legs.steps.transitDetails.stopDetails.departureStop',
           'routes.legs.steps.transitDetails.stopDetails.arrivalStop',
+          'routes.legs.steps.transitDetails.stopDetails.departureTime',
           'routes.legs.steps.transitDetails.headsign',
           'routes.legs.steps.transitDetails.stopCount',
           'routes.legs.steps.polyline.encodedPolyline',
@@ -380,6 +387,7 @@ async function queryTransit(
       let walkBuf: [number, number][] = []
       let walkSecs = 0
       let totalWalkSecs = 0
+      let departsAt: string | null = null
       const secs = (d?: string) => parseInt(d?.replace('s', '') ?? '0') || 0
       const flushWalk = () => {
         if (walkBuf.length >= 2) {
@@ -398,6 +406,7 @@ async function queryTransit(
         if (s.transitDetails) {
           const td = s.transitDetails
           fareLines.push(td.transitLine ?? {})
+          departsAt ??= td.stopDetails?.departureTime ?? null
           const chip: ReachStep = {
             ...toStep(td.transitLine ?? {}),
             boardStop: td.stopDetails?.departureStop?.name,
@@ -460,6 +469,7 @@ async function queryTransit(
         walkMinutes: totalWalkSecs > 0 ? Math.max(1, Math.round(totalWalkSecs / 60)) : null,
         fare,
         fareLines,
+        departsAt,
       }
     }
 
@@ -481,7 +491,7 @@ async function queryTransit(
     }
     const pick = chooseTransitRoute(candidates, shortlist, worstHeadway)
     const c = parsed[pick === -1 ? 0 : pick]
-    return { minutes: c.minutes, steps: c.steps, segments: c.segments, walkMinutes: c.walkMinutes, fare: c.fare }
+    return { minutes: c.minutes, steps: c.steps, segments: c.segments, walkMinutes: c.walkMinutes, fare: c.fare, departsAt: c.departsAt }
   } catch {
     return null
   }
@@ -1448,6 +1458,7 @@ export async function buildReachRow(
     transit_minutes: transit?.minutes ?? null,
     transit_walk_minutes: transit?.walkMinutes ?? null,
     transit_fare: transit?.fare ?? null,
+    transit_departs_at: transit?.departsAt ?? null,
     steps: transit?.steps ?? [],
     transit_segments: transit?.segments ?? [],
     bike_minutes: bike?.minutes ?? Math.max(5, Math.round((dest.distance_miles * BIKE_ROUTE_FACTOR / BIKE_MPH) * 60)),

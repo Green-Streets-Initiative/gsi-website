@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react'
 import { Bike, Briefcase, Car, Clock, Eye, Handshake, House, LogOut, MailCheck, MapPinned, Plane, School, ShieldCheck, Sprout, UsersRound, type LucideIcon } from 'lucide-react'
 import { toneClass } from '@/components/events/EventsTone'
 import { Button, Card, Field, Input, Notice, Spinner, cx } from '@/components/organizers/ui'
@@ -325,6 +325,8 @@ export function takeKindParam(): KindParam | null {
   return k && (KINDS as readonly string[]).includes(k) ? (k as KindParam) : null
 }
 
+const noSubscribe = () => () => {}
+
 function SignIn() {
   const { notice, variant, audience, locale, t } = useTogether()
   const logan = variant === 'logan'
@@ -335,6 +337,13 @@ function SignIn() {
   // Arrived from a match or plan email: just the sign-in, in the email's words.
   const path = usePathname()
   const forMatch = !logan && (path.startsWith('/together/matches') || path.startsWith('/together/plan'))
+  // From a /logan/<school> page (the T back from Logan): the headline is about the trip back.
+  // Read from the URL after hydration (the server render says false).
+  const fromCampus = useSyncExternalStore(
+    noSubscribe,
+    () => logan && (new URLSearchParams(window.location.search).get('from') ?? '').startsWith('campus-'),
+    () => false,
+  )
   const tl = translator(loganStrings, locale)
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState<string | null>(null)
@@ -441,7 +450,7 @@ function SignIn() {
         <div className="md:col-start-1 md:row-start-1">
           {/* No line above the heading (no eyebrows: enrich pass 2026-11-09; Logan too, Design Lead 2026-11-20). */}
           <h1 className="font-display text-[clamp(30px,4.2vw,44px)] font-extrabold leading-[1.05] text-balance">
-            {logan ? tl('logan.signin_title') : walk ? tw('walk.title') : t(guide ? 'guide.title' : 'signin.title')}
+            {logan ? tl(fromCampus ? 'logan.signin_title_back' : 'logan.signin_title') : walk ? tw('walk.title') : t(guide ? 'guide.title' : 'signin.title')}
           </h1>
           <p className="mt-3 text-[clamp(18px,2vw,21px)] font-semibold leading-snug text-(--ev-ink-85)">{logan ? tl('logan.lead') : walk ? tw('walk.intro') : t(guide ? 'guide.lead' : 'signin.lead')}</p>
         </div>

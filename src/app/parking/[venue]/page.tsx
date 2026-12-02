@@ -15,6 +15,7 @@ import VenueMap from './VenueMap'
 import TrackedLink from './TrackedLink'
 import LoganTogetherLine from '@/components/together/LoganTogetherLine'
 import { loganTogetherOpen } from '@/lib/logan-together'
+import { loganSchools } from '@/lib/server/logan-campus'
 import { CalendarDots, Prohibit } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 import { unstable_cache } from 'next/cache'
@@ -192,6 +193,8 @@ export default async function VenueParkingPage({ params, searchParams }: Props) 
   const compareIsPrimary = !official?.book
   // Go Together (Shift 01691): the next game or concert here, one line, never an empty list.
   const [next] = await nextEvents(v.slug)
+  // The airport page links each campus's T route (/logan/<school>).
+  const campuses = v.airport ? await loganSchools().catch(() => []) : []
 
   return (
     <div className="street min-h-screen bg-cream text-navy" style={{ fontFamily: GSI_FONT }}>
@@ -412,6 +415,18 @@ export default async function VenueParkingPage({ params, searchParams }: Props) 
                 </TrackedLink>
                 {v.airport && loganTogetherOpen() && (
                   <LoganTogetherLine title={t('parking.logan_title')} placement="parking" page={v.slug} locale={locale} />
+                )}
+                {campuses.length > 0 && (
+                  <div className="mt-6">
+                    <p className="text-[1.0625rem] font-bold leading-snug text-navy">{t('parking.logan_campus')}</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {campuses.map((c) => (
+                        <li key={c.slug}>
+                          <a href={withLang(`/logan/${c.slug}`, locale)} className={GHOST}>{c.shortName}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
               </div>
             </div>

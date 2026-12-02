@@ -5,6 +5,7 @@ import { getActiveRoams } from '@/lib/roams/queries'
 import { getTrails } from '@/lib/trails/queries'
 import { getTourTrails } from '@/lib/trails/tours'
 import { SCHOOLS } from '@/lib/semester/schools'
+import { loganSchools } from '@/lib/server/logan-campus'
 import { loadEventsForSearch } from '@/app/events/_lib/load'
 import { listQualifiedHosts, hostPath } from '@/lib/hosts'
 import { SITE_URL } from '@/lib/seo'
@@ -44,6 +45,7 @@ const STATIC_PAGES: { path: string; changeFrequency: ChangeFreq; priority: numbe
   { path: '/parking/gillette-stadium', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/parking/white-stadium', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/parking/logan-airport', changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/move-in', changeFrequency: 'monthly', priority: 0.5 },
   // Programs
   { path: '/programs', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/programs/walk-ride-days', changeFrequency: 'weekly', priority: 0.7 },
@@ -197,6 +199,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
+  // The T from Logan to each campus (/logan/<school>, 2026-12-02).
+  const loganEntries: MetadataRoute.Sitemap = (await loganSchools().catch(() => [])).map((s) => ({
+    url: `${SITE_URL}/logan/${s.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
   // Individual event pages. Only /events and /events/shift-your-summer were
   // listed here, yet Search Console shows 33 event URLs earning impressions at
   // positions 3.6-7.7 — Google found them through internal links and share
@@ -260,6 +269,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...trailEntries,
     ...guideEntries,
     ...schoolEntries,
+    ...loganEntries,
     ...eventEntries,
     ...hostEntries,
     ...streetEntries,
