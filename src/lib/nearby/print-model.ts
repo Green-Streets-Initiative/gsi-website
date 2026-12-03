@@ -59,12 +59,12 @@ function groupTopology(
     const key = stop.name.toLowerCase()
     let g = groups.get(key)
     if (!g) {
-      g = { name: stop.name, lat: stop.lat, lng: stop.lng, walkMin: walkTimeMinutes(stop.dist), isRail, lines: [], dist: stop.dist }
+      g = { name: stop.name, lat: stop.lat, lng: stop.lng, walkMin: Math.max(1, walkTimeMinutes(stop.dist)), isRail, lines: [], dist: stop.dist }
       groups.set(key, g)
     }
     if (stop.dist < g.dist) {
       g.dist = stop.dist
-      g.walkMin = walkTimeMinutes(stop.dist)
+      g.walkMin = Math.max(1, walkTimeMinutes(stop.dist))
       g.lat = stop.lat
       g.lng = stop.lng
     }

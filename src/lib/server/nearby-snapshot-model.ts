@@ -14,6 +14,7 @@ import {
 import { decodePolyline } from '@/lib/geo/polyline'
 import { buildPrintStations, buildPrintShuttles, shortFrequencyLabel, type PrintStation } from '@/lib/nearby/print-model'
 import { LANE_TIER_COLOR, type PrintLine, type PrintMarker } from '@/lib/nearby/static-map'
+import { regionalBusStops, regionalFrequencies, regionalRouteNumber, type RegionalStops } from '@/lib/server/rta-nearby'
 
 /**
  * The static neighborhood snapshot as data: everything the /nearby page
@@ -44,7 +45,9 @@ export interface NearbySnapshotOptions {
 
 export interface NearbySnapshotModel {
   stations: PrintStation[]
-  /** Some listed station sits beyond the normal radius (nothing closer). */
+  /** Every listed station sits beyond the normal radius: nothing is a
+   *  short walk away. (A far train station listed beside a bus stop two
+   *  minutes off is not that — its walk time speaks for itself.) */
   anyFar: boolean
   hasRail: boolean
   hasBus: boolean
@@ -58,12 +61,16 @@ export interface NearbySnapshotModel {
   drawnTiers: Set<string>
 }
 
+/** Past this, a station is a trip of its own rather than "near you". */
+const LONG_WALK_MIN = 25
+const isLongWalk = (s: PrintStation) => !!s.farther || s.walkMin > LONG_WALK_MIN
+
 export async function buildNearbySnapshotModel(
   lat: number,
   lng: number,
   opts: NearbySnapshotOptions,
 ): Promise<NearbySnapshotModel> {
-  const [busTopo, railTopo, reach, shuttleTopo, docks, network] = await Promise.all([
+  const [busTopo, railTopo, reach, shuttleTopo, docks, network, regional] = await Promise.all([
     getStopTopology(lat, lng, { routeTypes: '3', radiusDeg: 0.01, nameStyle: 'short', maxStops: SNAPSHOT_MAX_STOPS }).catch(() => []),
     getStopTopology(lat, lng, { routeTypes: SNAPSHOT_RAIL_TYPES, radiusDeg: 0.02, nameStyle: 'long', maxStops: SNAPSHOT_RAIL_MAX_STATIONS, perStation: true }).catch(() => []),
     getReach(lat, lng).catch(() => ({ destinations: [] as ReachRow[] })),
@@ -75,6 +82,10 @@ export async function buildNearbySnapshotModel(
     // The static lists must agree with where the live page ENDS UP, or a
     // school page names a route the live page then can't find.
     getBikeNetwork(lat, lng, opts.bikeRadiusMiles ?? 3).catch(() => null),
+    // Regional authorities' buses (MeVa, BAT, MWRTA…): MBTA's API has none
+    // of them, so without this a Methuen sheet said "no stops nearby"
+    // while the live page listed MeVa two minutes away.
+    regionalBusStops(lat, lng).catch((): RegionalStops => ({ near: [], far: [], agencyByRoute: new Map(), longNameByRoute: new Map() })),
   ])
 
   // Shapes + weekday frequency per transit corridor; failures degrade to
@@ -84,9 +95,12 @@ export async function buildNearbySnapshotModel(
   // lines' shapes (no rail on the printed map) and their frequencies.
   // Nothing in reach for a family → its nearest option beyond the radius,
   // same rule as the interactive page (server key + cache, so cost is moot)
-  const [railFar, busFar] = await Promise.all([
+  // Regional buses: nearest far stop only when no bus of either kind is near
+  const regionalFar = busTopo.length > 0 || regional.near.length > 0 ? [] : regional.far
+  const [railFar, busFar, regionalFreq] = await Promise.all([
     railTopo.length > 0 ? [] : getStopTopology(lat, lng, { routeTypes: SNAPSHOT_RAIL_TYPES, radiusDeg: 0.05, nameStyle: 'long', maxStops: 1, perStation: true }).catch(() => []),
-    busTopo.length > 0 ? [] : getStopTopology(lat, lng, { routeTypes: '3', radiusDeg: 0.03, nameStyle: 'short', maxStops: 2 }).catch(() => []),
+    busTopo.length > 0 || regional.near.length > 0 ? [] : getStopTopology(lat, lng, { routeTypes: '3', radiusDeg: 0.03, nameStyle: 'short', maxStops: 2 }).catch(() => []),
+    regionalFrequencies([...regional.near, ...regionalFar]).catch(() => new Map<string, null>()),
   ])
   const allCorridors = corridorsFromTopology([...railTopo, ...railFar], [...busTopo, ...busFar])
   const corridors = [
@@ -100,12 +114,37 @@ export async function buildNearbySnapshotModel(
 
   const freqByRoute = new Map<string, string | null>()
   for (const [routeId, meta] of metaByRoute) freqByRoute.set(routeId, shortFrequencyLabel(meta.frequency))
+  for (const [routeId, f] of regionalFreq) freqByRoute.set(routeId, shortFrequencyLabel(f))
 
   const stations = [
-    ...buildPrintStations(railTopo, busTopo, freqByRoute, undefined, { rail: railFar, bus: busFar }),
+    ...buildPrintStations(railTopo, [...busTopo, ...regional.near], freqByRoute, undefined, {
+      rail: railFar,
+      // Whichever is closer when neither family has a stop in reach
+      bus: [...busFar, ...regionalFar].sort((a, b) => a.dist - b.dist),
+    }).map(s => s.isRail ? s : {
+      ...s,
+      // A regional route says whose bus it is ("MeVa 10") and where it
+      // goes, from the authority's own route name
+      lines: s.lines.map(l => {
+        const agency = regional.agencyByRoute.get(l.routeId)
+        if (!agency) return l
+        return {
+          ...l,
+          label: `${agency} ${regionalRouteNumber(l.label.replace(/^Route /, ''))}`,
+          color: '#FFC72C',
+          textColor: '#191A2E',
+          endpoints: regional.longNameByRoute.get(l.routeId) ?? null,
+        }
+      }),
+    }),
     ...buildPrintShuttles(shuttleTopo),
   ]
-  const anyFar = stations.some(s => s.farther)
+    // A station well past a short walk goes below the ones that are close:
+    // a Methuen sheet led with a 52-minute walk to Lawrence (inside MBTA's
+    // search box all the same) above a MeVa stop two minutes off. Stable,
+    // so rail-then-bus order holds within each half.
+    .sort((a, b) => Number(isLongWalk(a)) - Number(isLongWalk(b)))
+  const anyFar = stations.length > 0 && stations.every(s => s.farther)
 
   const bikeBuild = network ? buildBikeCorridors(network.geojson, lat, lng) : { corridors: [] as BikeCorridor[] }
   // Same order the live page shelves them: car-free paths, then the
