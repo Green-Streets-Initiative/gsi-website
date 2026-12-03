@@ -69,7 +69,7 @@ export default function PinMap({ pins, line, width = 480, height = 300, title, c
     <figure className={className ?? 'm-0'}>
       <div className={boxClassName}>
       <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={title}
-        className="block h-full w-full rounded-2xl border border-(--ev-line)" style={{ background: '#EDECE6' }}>
+        className="block h-full w-full rounded-2xl border border-(--ev-line)" style={{ background: '#EEF2E7' }}>
         <title>{title}</title>
         {quiet ? (
           <filter id="together-quiet-tiles">

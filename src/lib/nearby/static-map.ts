@@ -4,6 +4,8 @@
  * pages draw the same lines and markers, so the types, glyphs, and colors
  * live here rather than in either page.
  */
+import { DRAWN_MAP_ATTRIBUTION, LIGHT } from '@/lib/maps/drawn/palette'
+import { SITE_URL } from '@/lib/seo'
 
 export interface PrintLine {
   /** [lng, lat] coordinates. */
@@ -47,26 +49,31 @@ export function glyphPath(kind: GlyphKind): string {
 export const LANE_TIER_COLOR: Record<string, string> = { path: '#BAF14D', protected: '#2DD4BF', painted: '#7FB5FF' }
 
 /**
- * Raster basemap tiles for every server-drawn map (print sheet, campus
- * snapshot, roam social cards). CARTO's raster tiles began watermarking
- * "API KEY REQUIRED" without a key in September 2026 — a free key covers 5M
- * tiles a month and rides along as ?key=. Until one is configured, the
- * standard OpenStreetMap tiles keep the maps legible (busier style, no
- * retina tiles). Attribution follows the source: the free CARTO tier is in
- * exchange for the CARTO credit staying on the map.
+ * Basemap tiles for every map picture the site lays out tile by tile (print
+ * sheet, campus snapshot, pin maps, trip plans, roam social cards): our own
+ * drawn tiles in the Green Streets look (Keith 2026-12-03: "use our drawn
+ * maps everywhere"), served as SVG by /api/map-tiles and drawn from
+ * OpenStreetMap vector data in src/lib/maps/drawn. They replaced CARTO and
+ * OpenStreetMap raster tiles.
+ *
+ * The style argument is kept for the callers that still name one; every
+ * style now draws the same look. `absolute` gives a full URL for HTML that
+ * renders off-site (the social card renderer).
  */
-const CARTO_KEY = process.env.NEXT_PUBLIC_CARTO_BASEMAP_KEY
-
 export type RasterStyle = 'light' | 'voyager'
 
-export function rasterTileUrl(style: RasterStyle, z: number, x: number, y: number): string {
-  if (CARTO_KEY) {
-    const path = style === 'light' ? 'light_all' : 'voyager'
-    return `https://basemaps.cartocdn.com/rastertiles/${path}/${z}/${x}/${y}@2x.png?key=${encodeURIComponent(CARTO_KEY)}`
-  }
-  return `https://tile.openstreetmap.org/${z}/${x}/${y}.png`
+export function rasterTileUrl(
+  _style: RasterStyle,
+  z: number,
+  x: number,
+  y: number,
+  opts: { dark?: boolean; labels?: boolean; absolute?: boolean } = {},
+): string {
+  const q = [opts.dark ? 'dark=1' : '', opts.labels === false ? 'labels=0' : ''].filter(Boolean).join('&')
+  return `${opts.absolute ? SITE_URL : ''}/api/map-tiles/${z}/${x}/${y}.svg${q ? `?${q}` : ''}`
 }
 
-export const RASTER_TILE_ATTRIBUTION = CARTO_KEY
-  ? 'Map © OpenStreetMap contributors, © CARTO'
-  : 'Map © OpenStreetMap contributors'
+export const RASTER_TILE_ATTRIBUTION = DRAWN_MAP_ATTRIBUTION
+
+/** The drawn map's ground, for the box behind the tiles while they load. */
+export const MAP_GROUND = LIGHT.ground

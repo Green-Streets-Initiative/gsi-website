@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from 'react'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 /**
  * A small map for a path closure: the closed stretch in red with a dashed
- * casing, the signed detour in solid blue, and start/finish dots. Same CARTO
+ * casing, the signed detour in solid blue, and start/finish dots. Same Green Streets
  * basemap as RoamMap. Rendered only when the notice's detour is opened.
  */
 export default function DetourMap({
@@ -30,7 +31,7 @@ export default function DetourMap({
       const lats = pts.map((p) => p[1])
       map = new maplibregl.Map({
         container: ref.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         bounds: [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
         fitBoundsOptions: { padding: 28 },
         attributionControl: false,

@@ -7,6 +7,7 @@ import { splitLayer } from './heatmap-geometry'
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { townsStrings } from '@/lib/site-strings/towns'
 import { rich } from './rich'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 let maplibrePromise: Promise<typeof import('maplibre-gl')> | null = null
 function loadMaplibre() {
@@ -114,7 +115,7 @@ export default function TownHeatmap({
 
       const map = new maplibregl.Map({
         container: containerRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         bounds,
         fitBoundsOptions: FIT_OPTS,
         attributionControl: false,

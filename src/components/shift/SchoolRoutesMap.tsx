@@ -8,6 +8,7 @@ import {
   routeLetter,
   type PublishedRouteCard,
 } from '@/lib/shift/routeDisplay'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 /** The subset of a route card the map needs — also satisfied by unpublished
  *  corridors (the volunteer shortlist workspace). */
@@ -59,7 +60,7 @@ export default function SchoolRoutesMap({ routes, schoolName, selectedId, onSele
 
       const map = new maplibregl.Map({
         container: containerRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         bounds: [[minLng, minLat], [maxLng, maxLat]],
         fitBoundsOptions: { padding: 48 },
         attributionControl: false,

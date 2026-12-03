@@ -24,7 +24,7 @@ export default function KitOrderMap({ map, width = 560, height = 300 }: { map: K
     }
   }
   return (
-    <div className="relative w-full overflow-hidden rounded-[16px] border border-navy/10" style={{ aspectRatio: `${width} / ${height}`, background: '#EDECE6' }}>
+    <div className="relative w-full overflow-hidden rounded-[16px] border border-navy/10" style={{ aspectRatio: `${width} / ${height}`, background: '#EEF2E7' }}>
       <div className="absolute left-0 top-0 origin-top-left" style={{ width, height }}>
         {tiles.map((t) => (
           // eslint-disable-next-line @next/next/no-img-element

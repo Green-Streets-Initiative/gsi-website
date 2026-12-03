@@ -7,13 +7,18 @@ import { parseTileCoords } from './tile-coords.ts'
 
 describe('parseTileCoords', () => {
   it('accepts a Boston tile at z14, with or without .png', () => {
-    assert.deepEqual(parseTileCoords('14', '4958', '6060'), { z: 14, x: 4958, y: 6060 })
-    assert.deepEqual(parseTileCoords('14', '4958', '6060.png'), { z: 14, x: 4958, y: 6060 })
+    assert.deepEqual(parseTileCoords('14', '4958', '6060'), { z: 14, x: 4958, y: 6060, format: 'png' })
+    assert.deepEqual(parseTileCoords('14', '4958', '6060.png'), { z: 14, x: 4958, y: 6060, format: 'png' })
+  })
+
+  it('reads .svg as a request for the drawn SVG tile', () => {
+    assert.deepEqual(parseTileCoords('15', '9916', '12120.svg'), { z: 15, x: 9916, y: 12120, format: 'svg' })
+    assert.equal(parseTileCoords('15', '9916', '12120.svg.svg'), null)
   })
 
   it('accepts the zoom bounds and the edge tiles for each', () => {
-    assert.deepEqual(parseTileCoords('3', '0', '7'), { z: 3, x: 0, y: 7 })
-    assert.deepEqual(parseTileCoords('17', '131071', '131071'), { z: 17, x: 131071, y: 131071 })
+    assert.deepEqual(parseTileCoords('3', '0', '7'), { z: 3, x: 0, y: 7, format: 'png' })
+    assert.deepEqual(parseTileCoords('17', '131071', '131071'), { z: 17, x: 131071, y: 131071, format: 'png' })
   })
 
   it('rejects zooms outside 3..17', () => {

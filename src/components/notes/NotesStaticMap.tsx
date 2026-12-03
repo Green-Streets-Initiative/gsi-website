@@ -55,7 +55,7 @@ export default function NotesStaticMap({
         role="img"
         aria-label={title}
         className="block h-[220px] w-full rounded-[14px] border border-navy/10 sm:h-[280px]"
-        style={{ background: '#EDECE6' }}
+        style={{ background: '#EEF2E7' }}
       >
         <title>{title}</title>
         {tiles.map((t) => (

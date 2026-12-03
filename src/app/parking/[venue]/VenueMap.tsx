@@ -5,10 +5,11 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { parkingStrings } from '@/lib/site-strings/parking'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 /*
  * The garages around the venue on a map, numbered like the list beside it,
- * with the venue and its station. CARTO Voyager basemap (no key), not
+ * with the venue and its station. our Green Streets basemap (src/lib/maps/drawn), not
  * interactive; loads once it scrolls near view (the CampusMap pattern).
  */
 
@@ -61,7 +62,7 @@ export default function VenueMap({ pins, name, label, locale = 'en' }: { pins: P
       try {
         map = new maplibregl.Map({
           container: mapEl.current,
-          style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+          style: gsiMapStyle(),
           bounds: [
             [Math.min(...lngs), Math.min(...lats)],
             [Math.max(...lngs), Math.max(...lats)],

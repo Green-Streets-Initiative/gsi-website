@@ -4,6 +4,7 @@ import { useRef, useEffect } from 'react'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { PIN, useEventsTone } from './EventsTone'
 import { escapeHtml } from '@/lib/html'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 let maplibrePromise: Promise<typeof import('maplibre-gl')> | null = null
 function loadMaplibre() {
@@ -33,7 +34,7 @@ export default function EventMap({ lat, lng, label }: Props) {
 
       const map = new maplibregl.Map({
         container: containerRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         center: [lng, lat],
         zoom: 14.5,
         attributionControl: false,

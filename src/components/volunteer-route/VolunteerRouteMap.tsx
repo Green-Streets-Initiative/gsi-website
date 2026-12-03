@@ -5,6 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import type { ProblemPin } from './formModel'
 import { escapeHtml } from '@/lib/html'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 interface Props {
   /** GeoJSON-order [lng, lat] coordinates for the route line */
@@ -60,7 +61,7 @@ export default function VolunteerRouteMap({
 
       const map = new maplibregl.Map({
         container: containerRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         attributionControl: false,
         cooperativeGestures: !onMapClick,
         ...(hasRoute

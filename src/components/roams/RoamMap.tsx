@@ -5,6 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { escapeHtml } from '@/lib/html'
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { roamStrings } from '@/lib/site-strings/roams'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 let maplibrePromise: Promise<typeof import('maplibre-gl')> | null = null
 function loadMaplibre() {
@@ -58,7 +59,7 @@ export default function RoamMap({ routeCoordinates, checkpoints, locale = 'en' }
 
       const map = new maplibregl.Map({
         container: containerRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         bounds: [[minLng, minLat], [maxLng, maxLat]],
         fitBoundsOptions: { padding: 48 },
         attributionControl: false,

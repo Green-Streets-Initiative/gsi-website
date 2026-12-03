@@ -15,6 +15,7 @@ import {
   NOTE_MAX, NOT_FOR_TOWN, SPOT_DETAILS, SPOT_KINDS, copiedText, filesHere, isSpotKind,
   type SpotChoice, type SpotDestination, type SpotFiled, type SpotHeld, type SpotSurface,
 } from './spotCopy'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 /*
  * "Report a spot" (version 1) on gogreenstreets.org. One sheet, top to
@@ -103,7 +104,7 @@ function SpotPinMap({ start, onSettle }: { start: Spot; onSettle: (p: Spot) => v
       if (cancelled || !boxRef.current) return
       map = new maplibregl.Map({
         container: boxRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         center: [start.lng, start.lat],
         zoom: 17,
         maxZoom: 19,

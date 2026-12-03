@@ -14,6 +14,7 @@ import { notesStrings, type NotesKey } from '@/lib/site-strings/notes'
 import { copyText, detailsOf, forTown, kindRow, safeUrl, sheetChoices, useReportKinds } from '@/lib/street-reports'
 import { mapsLink } from '@/components/spot/spotCopy'
 import { defaultTrack, type Track } from './NoteDetail'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 /*
  * "Add a note" (route notes, Shift 01763; sketch screen 3).
@@ -89,7 +90,7 @@ function NotePinMap({ start, line, onSettle }: { start: Spot; line: Spot[]; onSe
       if (cancelled || !boxRef.current) return
       map = new maplibregl.Map({
         container: boxRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+        style: gsiMapStyle(),
         center: [start.lng, start.lat],
         zoom: 17,
         maxZoom: 19,

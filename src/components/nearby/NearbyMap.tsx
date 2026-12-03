@@ -7,6 +7,7 @@ import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import { haversineMeters } from '@/lib/geo/measure'
 import { bearingDegrees } from '@/lib/geo/polyline'
 import { BASEMAP_STYLE, CORRIDOR_CASING, useNearbyTone } from './NearbyTone'
+import { GSI_SOURCE } from '@/lib/maps/drawn/style'
 import { useNearbyT } from './NearbyI18n'
 
 export interface NearbyMarker {
@@ -982,7 +983,7 @@ function nearestRoadName(
 ): string | null {
   let feats: GeoJSON.Feature[]
   try {
-    feats = map.querySourceFeatures('carto', { sourceLayer: 'transportation_name' })
+    feats = map.querySourceFeatures(GSI_SOURCE, { sourceLayer: 'transportation_name' })
   } catch {
     return null
   }
@@ -1134,7 +1135,7 @@ function trafficTileUrl(): string {
  *  when they exist, otherwise under the basemap's label block — so it
  *  always sits above the roads and never over a street name. The label
  *  block is the first symbol layer AFTER the last drawn (fill/line)
- *  basemap layer: the CARTO styles put `waterway_label` early, below
+ *  basemap layer: the old CARTO styles put `waterway_label` early, below
  *  every road and building layer, and inserting there left the traffic
  *  painted over by the road fills (invisible on the Commute Advisor map,
  *  2026-10-05). */

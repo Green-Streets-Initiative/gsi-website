@@ -1,18 +1,18 @@
 import 'server-only'
 import sharp from 'sharp'
-import { RASTER_TILE_ATTRIBUTION, rasterTileUrl } from '@/lib/nearby/static-map'
+import { RASTER_TILE_ATTRIBUTION } from '@/lib/nearby/static-map'
+import { drawTileSvg } from '@/lib/maps/drawn/draw-tile'
 
 /**
  * A route drawn on real streets, as one JPEG, for images built on the server
- * (a ride's share card): the same basemap tiles the app's monthly share
- * picture lays under its lines (/api/map-tiles, CARTO light or OSM), stitched
- * here with sharp because Satori can't place map tiles itself. The line is
+ * (a ride's share card): our drawn map tiles (the same ones /api/map-tiles
+ * serves), rasterized and stitched here with sharp because Satori can't
+ * place map tiles itself. The line is
  * the organizer's color over a white casing, with a dot where the ride meets.
  * Null when a tile won't load, so the caller can draw its card without a map.
  */
 
 const TILE = 256
-const UA = 'GreenStreetsInitiative-Website/1.0 (+https://www.gogreenstreets.org; info@gogreenstreets.org)'
 
 function project(lat: number, lng: number, z: number): [number, number] {
   const scale = TILE * 2 ** z
@@ -51,9 +51,8 @@ export async function routeMapImage({ points, width, height, color, pad = 56 }: 
   }
   try {
     const layers = await Promise.all(tiles.map(async (t) => {
-      const res = await fetch(rasterTileUrl('light', z, t.x, t.y), { headers: { 'User-Agent': UA, Accept: 'image/png' }, signal: AbortSignal.timeout(8000) })
-      if (!res.ok) throw new Error(`tile ${res.status}`)
-      const input = await sharp(Buffer.from(await res.arrayBuffer())).resize(TILE, TILE).png().toBuffer()
+      const svg = await drawTileSvg(z, t.x, t.y)
+      const input = await sharp(Buffer.from(svg)).resize(TILE, TILE).png().toBuffer()
       return { input, left: Math.round(t.x * TILE - left), top: Math.round(t.y * TILE - top) }
     }))
     // sharp places a layer only inside the canvas, so tiles hanging off an
@@ -74,14 +73,14 @@ export async function routeMapImage({ points, width, height, color, pad = 56 }: 
       `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="13" fill="${color}" stroke="#ffffff" stroke-width="5"/>` +
       `</svg>`,
     )
-    // The streets go quiet (near-gray, a touch lighter) so the organizer's
-    // color is the only strong one on the map.
-    const base = await sharp({ create: { width, height, channels: 3, background: '#f2f0ea' } })
+    // The map's greens and blues go a little quieter so the organizer's
+    // color is the strongest one on it.
+    const base = await sharp({ create: { width, height, channels: 3, background: '#EEF2E7' } })
       .composite(inside.filter((l): l is NonNullable<typeof l> => !!l))
       .png()
       .toBuffer()
     const out = await sharp(base)
-      .modulate({ saturation: 0.12, brightness: 1.06 })
+      .modulate({ saturation: 0.6 })
       .composite([{ input: line, left: 0, top: 0 }])
       .jpeg({ quality: 84 })
       .toBuffer()

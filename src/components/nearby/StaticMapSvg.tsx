@@ -133,7 +133,7 @@ export default function StaticMapSvg({
       className={className}
       role="img"
       aria-label={title}
-      style={{ background: '#EDECE6' }}
+      style={{ background: '#EEF2E7' }}
     >
       <title>{title}</title>
       {quiet && (

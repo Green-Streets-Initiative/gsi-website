@@ -4,8 +4,8 @@ import { rasterTileUrl } from '@/lib/nearby/static-map';
  *
  * The card renders in headless Chromium (Playwright). Rather than run a
  * live WebGL map there (unreliable under @sparticuz/chromium), we build a
- * plain static map: a mosaic of Carto raster basemap tiles (free, no API
- * key — the same "voyager" style the website map uses) as absolutely
+ * plain static map: a mosaic of our drawn map tiles (/api/map-tiles, the
+ * Green Streets look every site map uses) as absolutely
  * positioned <img>s, with the route drawn as an SVG polyline and the
  * checkpoints as HTML markers on top. Because the tiles are ordinary
  * <img> elements, the render pipeline's existing image-load wait covers
@@ -91,7 +91,7 @@ export function renderRoamMapLayer(opts: {
   // 2. Pick the highest zoom at which the framed span fits with padding.
   const padFactor = 0.92; // tight framing → more map detail, less dead margin
   let zoom = 3;
-  for (let z = 18; z >= 3; z--) {
+  for (let z = 17; z >= 3; z--) {
     const a = project(maxLat, minLng, z);
     const b = project(minLat, maxLng, z);
     if (Math.abs(b.x - a.x) <= width * padFactor && Math.abs(b.y - a.y) <= height * padFactor) {
@@ -117,7 +117,7 @@ export function renderRoamMapLayer(opts: {
       if (tx < 0 || ty < 0 || tx > maxTile || ty > maxTile) continue;
       const left = tx * TILE - originX;
       const top = ty * TILE - originY;
-      const url = rasterTileUrl('voyager', zoom, tx, ty);
+      const url = rasterTileUrl('voyager', zoom, tx, ty, { absolute: true });
       tiles.push(
         `<img src="${url}" width="${TILE}" height="${TILE}" style="position:absolute;left:${left}px;top:${top}px" crossorigin="anonymous" />`,
       );
@@ -184,7 +184,7 @@ export function renderRoamMapLayer(opts: {
   }
 
   return (
-    `<div style="position:absolute;inset:0;width:${width}px;height:${height}px;overflow:hidden;background:#EDECE6">` +
+    `<div style="position:absolute;inset:0;width:${width}px;height:${height}px;overflow:hidden;background:#EEF2E7">` +
     tiles.join('') +
     routeSvg +
     markers.join('') +

@@ -5,6 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import type { WayfindingEvent, WayfindingBusiness, BusDetourConfig, LayerKey, SelectedFeature, BluebikeStationLive, MBTAStopLive, BikeParkingSpot } from '@/lib/wayfinding/types'
 import { CATEGORY_TO_LAYER } from '@/lib/wayfinding/layers'
 import { fetchBluebikes, fetchMBTAStops, fetchTrainStops, fetchBikeParking } from '@/lib/nearby/live-data'
+import { LABEL_FONT_BOLD, gsiMapStyle } from '@/lib/maps/drawn/style'
 
 let maplibrePromise: Promise<typeof import('maplibre-gl')> | null = null
 function loadMaplibre() {
@@ -58,7 +59,7 @@ export default function EventMap({
 
       const map = new maplibregl.Map({
         container: containerRef.current,
-        style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+        style: gsiMapStyle(),
         center: [event.center_lng, event.center_lat],
         zoom: event.default_zoom,
         attributionControl: false,
@@ -131,7 +132,7 @@ export default function EventMap({
             layout: {
               'text-field': `${event.eyebrow ? event.eyebrow + ' ' : ''}${event.name}`,
               'text-size': 12,
-              'text-font': ['Open Sans Semibold'],
+              'text-font': LABEL_FONT_BOLD,
               'symbol-placement': 'line-center',
               'text-allow-overlap': true,
               'text-letter-spacing': 0.1,
@@ -228,7 +229,7 @@ export default function EventMap({
             layout: {
               'text-field': event.venue_name ? `${event.name} @ ${event.venue_name}` : event.name,
               'text-size': 13,
-              'text-font': ['Open Sans Semibold'],
+              'text-font': LABEL_FONT_BOLD,
               'text-allow-overlap': true,
               'text-letter-spacing': 0.05,
             },

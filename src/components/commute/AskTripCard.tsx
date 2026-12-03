@@ -240,7 +240,7 @@ function TripMap({ from, to, lines, title }: { from: { lat: number; lng: number 
 
   return (
     <figure className="m-0">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={title} className="block h-[180px] w-full sm:h-[220px]" style={{ background: '#EDECE6' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={title} className="block h-[180px] w-full sm:h-[220px]" style={{ background: '#EEF2E7' }}>
         <title>{title}</title>
         {tiles.map((tile) => <image key={tile.key} href={tile.url} x={tile.x} y={tile.y} width={TILE} height={TILE} />)}
         {lines.map((l, i) => l.pts.length > 1 && (

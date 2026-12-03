@@ -3,8 +3,8 @@ import { SHUTTLE_COLOR } from '@/lib/nearby/shuttle-agencies'
 import { BUS_BG, DOCK_BG, RAIL_FALLBACK_BG, glyphPath, rasterTileUrl, type PrintLine, type PrintMarker } from '@/lib/nearby/static-map'
 
 /**
- * Server-rendered static map for the print snapshot: a mosaic of CARTO
- * positron raster tiles (light, toner-friendly, keyless) as plain <img>s
+ * Server-rendered static map for the print snapshot: a mosaic of our drawn
+ * map tiles (/api/map-tiles SVG, the Green Streets look; crisp on paper) as plain <img>s
  * with the corridors drawn in one SVG overlay and HTML markers on top —
  * the roam social-card recipe (roam-map.ts) generalized. Tiles load in the
  * visitor's browser; nothing here needs hydration or WebGL, so the browser
@@ -132,7 +132,7 @@ export default function PrintMap({ center, lines, markers, width, height }: {
   }
 
   return (
-    <div style={{ position: 'relative', width, height, overflow: 'hidden', background: '#EDECE6' }}>
+    <div style={{ position: 'relative', width, height, overflow: 'hidden', background: '#EEF2E7' }}>
       {tiles.map(t => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={t.key} src={t.url} alt="" width={TILE} height={TILE}
@@ -195,7 +195,7 @@ export default function PrintMap({ center, lines, markers, width, height }: {
       <div style={{
         position: 'absolute', right: 3, bottom: 2, fontSize: 7, color: '#191A2E',
         background: 'rgba(255,255,255,0.75)', padding: '0 3px', borderRadius: 2,
-      }}>© OpenStreetMap contributors © CARTO</div>
+      }}>© OpenStreetMap contributors</div>
     </div>
   )
 }

@@ -1,24 +1,29 @@
-import { rasterTileUrl } from '@/lib/nearby/static-map'
+import sharp from 'sharp'
 import { parseTileCoords } from '@/lib/map/tile-coords'
+import { drawTileSvg } from '@/lib/maps/drawn/draw-tile'
 
 /**
- * Cached raster basemap tiles for the Shift app's monthly share picture,
- * which lays its own 256px Web Mercator grid under a navy overlay and the
- * person's walking and biking lines. A distributed app may not call
- * tile.openstreetmap.org directly (OSM tile policy), so it calls here and
- * Vercel's edge serves repeats for a month.
+ * Map tiles in the Green Streets look, drawn here from OpenStreetMap vector
+ * data (src/lib/maps/drawn): pale ground, green parks, blue water, quiet
+ * white streets. Every map picture on the site lays these in a grid (the
+ * printed Nearby sheet, campus snapshots, trip plans, pin maps), and the
+ * Shift app's monthly share picture draws its own grid from them.
  *
- * Source follows rasterTileUrl(): CARTO light (512px @2x tiles) once
- * NEXT_PUBLIC_CARTO_BASEMAP_KEY is set, standard OSM (256px) until then.
- * Credit: GET /api/map-tiles/attribution.
+ *   /api/map-tiles/{z}/{x}/{y}.svg   for pages: crisp at any size and in
+ *                                    print, with place and street names
+ *   /api/map-tiles/{z}/{x}/{y}[.png] a 512px PNG (2x) without names, for the
+ *                                    app and for images made on the server
+ *   ?dark=1   the night version (Nearby's dark tone)
+ *   ?labels=0 no names (an SVG under a busy overlay)
+ *
+ * Vercel's edge serves repeats for a month. Credit:
+ * GET /api/map-tiles/attribution ("Map © OpenStreetMap contributors").
  */
-
-const TILE_UA = 'GreenStreetsInitiative-Website/1.0 (+https://www.gogreenstreets.org; info@gogreenstreets.org)'
 
 const CACHE_OK = 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400'
 
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ z: string; x: string; y: string }> },
 ) {
   const { z: zRaw, x: xRaw, y: yRaw } = await params
@@ -26,19 +31,23 @@ export async function GET(
   if (!coords) {
     return new Response('Bad tile coordinates', { status: 400, headers: { 'Cache-Control': 'no-store' } })
   }
+  const q = new URL(req.url).searchParams
+  const dark = q.get('dark') === '1'
+  const svgOut = coords.format === 'svg'
+  const labels = svgOut && q.get('labels') !== '0'
 
   try {
-    const upstream = await fetch(rasterTileUrl('light', coords.z, coords.x, coords.y), {
-      headers: { 'User-Agent': TILE_UA, Accept: 'image/png' },
-      cache: 'no-store',
-      signal: AbortSignal.timeout(8000),
-    })
-    const type = upstream.headers.get('content-type') ?? ''
-    if (!upstream.ok || !type.startsWith('image/')) throw new Error(`tile ${upstream.status} ${type}`)
-    const body = await upstream.arrayBuffer()
-    return new Response(body, {
+    const svg = await drawTileSvg(coords.z, coords.x, coords.y, { dark, labels })
+    if (svgOut) {
+      return new Response(svg, {
+        status: 200,
+        headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': CACHE_OK },
+      })
+    }
+    const png = await sharp(Buffer.from(svg), { density: 144 }).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer()
+    return new Response(new Uint8Array(png), {
       status: 200,
-      headers: { 'Content-Type': type, 'Cache-Control': CACHE_OK },
+      headers: { 'Content-Type': 'image/png', 'Cache-Control': CACHE_OK },
     })
   } catch (err) {
     console.error('[map-tiles]', coords, err instanceof Error ? err.message : err)
