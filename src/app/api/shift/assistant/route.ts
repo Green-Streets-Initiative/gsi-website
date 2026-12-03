@@ -7,7 +7,7 @@
 //
 // GET  ?thread_id=      the conversation so far (latest if no id); ?list=1 lists them
 // POST { thread_id?, message?, decision?: { tool_use_id, approve, confirm_text? }, new_thread?,
-//        carry_from?, rating?, screen?, match_id?, here?: { lat, lng }, attachments?: [{ path }] }
+//        carry_from?, rating?, screen?, match_id?, here?: { lat, lng }, location_off?, attachments?: [{ path }] }
 //      streams newline-delimited JSON events while the assistant works:
 //      {type:'thread', id} {type:'text', delta} {type:'tool', id, label}
 //      {type:'tool_done', id, ok, link?} {type:'choices', options}
@@ -17,6 +17,8 @@
 //      allowed location (Keith 2026-10-25). Used for that answer: it reaches the
 //      model as context and as the start of a trip they ask about; the server
 //      keeps nothing of it beyond the trips in their own conversation.
+//      location_off: they asked about "here" and location is off for Shift on
+//      the phone, so the assistant can say so once (2026-12-03).
 //      attachments: one picture the app uploaded to <user>/inbox/ in the private
 //      member-assistant-uploads bucket (lib/shift-assistant/uploads).
 //      link is { screen, params?, label }: the app maps screen to its own route.
@@ -329,6 +331,7 @@ export async function POST(request: Request) {
     screen?: string
     match_id?: string
     here?: { lat?: unknown; lng?: unknown }
+    location_off?: unknown
     /** Newer screens this app build can open (lib/assistant.ts NEWER_SCREENS). */
     screens?: unknown
     /** A picture the app uploaded first (one per question). */
@@ -569,7 +572,7 @@ export async function POST(request: Request) {
             output_config: { effort: 'medium' },
             system: [
               { type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
-              { type: 'text', text: contextBlock({ today, firstName, screen: planNote ?? screenLabel(body?.screen), here, reminders, memories, places }) },
+              { type: 'text', text: contextBlock({ today, firstName, screen: planNote ?? screenLabel(body?.screen), here, locationOff: !here && body?.location_off === true, reminders, memories, places }) },
             ],
             tools: tools as Anthropic.Beta.BetaToolUnion[],
             cache_control: { type: 'ephemeral' },
