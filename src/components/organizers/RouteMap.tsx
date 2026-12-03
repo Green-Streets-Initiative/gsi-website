@@ -5,14 +5,15 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import type { LatLng } from '@/lib/organizers/types'
 import { guardSignSvg } from '@/lib/rides/guard-sign'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 /**
  * The editor's map: the route line, the planner's stops (numbered), and the
  * meeting point (navy pin). In `pick` mode a click reports where it landed,
- * for adding a stop or placing the meeting point. CARTO Voyager tiles, as
- * the rest of the site uses; no key needed.
+ * for adding a stop or placing the meeting point. Our Green Streets map
+ * style, as the rest of the site uses; no key needed.
  */
-const STYLE = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json'
+const STYLE = gsiMapStyle()
 const BOSTON: [number, number] = [-71.0942, 42.3601]
 
 /** One coloured stretch of the route (calm-route comfortPieces). */

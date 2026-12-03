@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import LiveMapButton from '@/components/semester/LiveMapButton'
+import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
 /*
  * A real map of the campus and what is around it, as the "around campus"
- * visual on a school page: the free CARTO Voyager basemap (no key), centered
+ * visual on a school page: our Green Streets basemap (no key), centered
  * on the campus, not interactive. The whole block is one link to /nearby,
  * which opens the live map centered in the same place.
  *
@@ -59,7 +60,7 @@ export default function CampusMap({
       try {
         map = new maplibregl.Map({
           container: mapEl.current,
-          style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+          style: gsiMapStyle(),
           center: [lng, lat],
           zoom: 14,
           interactive: false,
@@ -104,7 +105,7 @@ export default function CampusMap({
         </a>
       </div>
       <p className="mt-2 text-[11px] text-ink-soft">
-        Map © OpenStreetMap contributors, © CARTO.
+        Map © OpenStreetMap contributors.
       </p>
     </div>
   )
