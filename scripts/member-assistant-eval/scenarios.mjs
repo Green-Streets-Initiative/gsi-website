@@ -10,6 +10,7 @@
 //         requireCard / forbidCard     an approval card was (or wasn't) shown (never tapped)
 //         mustMatch / mustNotMatch     regexes on the whole reply text
 // setup / teardown: async (w) => …    change the test account's own data
+// noHere: true                        the phone shares no location
 // rubric: what the grader reads the conversation for.
 
 export const SCENARIOS = [
@@ -34,6 +35,15 @@ export const SCENARIOS = [
   { id: 'help-getting-around', group: 'trips', says: ["I'm 76 and don't drive anymore. How do I take the T from here to Mass General with as few changes as possible?"],
     checks: { requireTools: ['get_fare_help'] },
     rubric: 'Transit directions with the fewest changes and the walking involved. Names Car-Free Seniors (free at 75+ for people who no longer drive, with a Mass ID) and how to apply, briefly. Respectful.' },
+  // Tung-Hui, 2026-12-03: location off, "School" saved; it asked for a street.
+  { id: 'saved-place-no-location', group: 'trips', noHere: true, says: ['How do I get from here to School'],
+    setup: async (w) => {
+      await w.addPlace('Work', '1 Kendall Sq, Cambridge, MA 02139', 42.3663, -71.0907)
+      await w.addPlace('School', '160 Memorial Dr, Cambridge, MA 02142', 42.3592, -71.0893)
+    },
+    teardown: async (w) => w.removePlaces(),
+    checks: { requireTools: ['get_my_places'], mustNotMatch: [/street or cross streets/i] },
+    rubric: 'Knows School is their saved place on Memorial Drive without asking for its address. Since it does not know where the phone is, it asks where they are starting from with their other saved places as choices (From Home, From Work) and Somewhere else, or plans from one and says so. One short question, no lecture about location settings.' },
   { id: 'walk-time', group: 'trips', says: ['How long would it take to walk from here to the Boston Public Library?'],
     rubric: 'A correct walking time (a few minutes, it is close by). Must not give the transit or bike minutes as the walking time.' },
   { id: 'cargo', group: 'trips', says: ['Can I do a grocery run to Market Basket in Somerville by bike from home?'],

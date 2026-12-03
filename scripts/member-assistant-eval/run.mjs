@@ -94,7 +94,8 @@ async function runScenario(sc) {
   try {
     for (const say of sc.says) {
       out.transcript.push(`PERSON: ${say}`)
-      const r = await ask(threadId ? { thread_id: threadId, message: say } : { new_thread: true, message: say })
+      // noHere: the phone shares no location (location off, or outside Massachusetts).
+      const r = await ask({ ...(threadId ? { thread_id: threadId, message: say } : { new_thread: true, message: say }), ...(sc.noHere ? { here: null } : {}) })
       if (r.error) {
         out.errors.push(`HTTP ${r.status} ${r.error}`)
         out.transcript.push(`[refused, HTTP ${r.status}] ${r.error}`)

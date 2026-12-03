@@ -530,14 +530,21 @@ export async function POST(request: Request) {
         const offered = toolsFor(ctx)
         const tools = offered.map((t, i) => (i === offered.length - 1 ? { ...t, cache_control: { type: 'ephemeral' as const } } : t))
         // Reminders they asked for (01465), so the assistant knows what's set and can cancel one.
-        const { data: plans } = await admin.from('member_assistant_plans').select('id, way, to_name, leave_at')
-          .eq('user_id', user.id).in('status', ['set', 'reminded']).gt('leave_at', new Date().toISOString()).order('leave_at').limit(5)
+        // Notes they asked it to keep (01466), oldest first.
+        // Their saved places' names, so "from here to School" is known to be
+        // their School without a lookup it may skip (Tung-Hui, 2026-12-03).
+        const [{ data: plans }, { data: kept }, { data: saved }] = await Promise.all([
+          admin.from('member_assistant_plans').select('id, way, to_name, leave_at')
+            .eq('user_id', user.id).in('status', ['set', 'reminded']).gt('leave_at', new Date().toISOString()).order('leave_at').limit(5),
+          admin.from('member_assistant_memories').select('id, note')
+            .eq('user_id', user.id).order('created_at').limit(30),
+          admin.from('saved_locations').select('label').eq('user_id', user.id).limit(20),
+        ])
         const reminders = ((plans ?? []) as { id: string; way: string; to_name: string; leave_at: string }[]).map((r) =>
           `${new Date(r.leave_at).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}, ${r.way} to ${r.to_name} (id ${r.id})`)
-        // Notes they asked it to keep (01466), oldest first.
-        const { data: kept } = await admin.from('member_assistant_memories').select('id, note')
-          .eq('user_id', user.id).order('created_at').limit(30)
         const memories = ((kept ?? []) as { id: string; note: string }[]).map((m) => `${m.note} (id ${m.id})`)
+        const places = [...new Set(((saved ?? []) as { label: string | null }[])
+          .map((p) => (p.label ?? '').trim().slice(0, 40)).filter(Boolean))]
         // Text from a later step starts a new paragraph, not the end of the last sentence.
         let wroteBefore = false
         let retriedEmpty = false
@@ -562,7 +569,7 @@ export async function POST(request: Request) {
             output_config: { effort: 'medium' },
             system: [
               { type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
-              { type: 'text', text: contextBlock({ today, firstName, screen: planNote ?? screenLabel(body?.screen), here, reminders, memories }) },
+              { type: 'text', text: contextBlock({ today, firstName, screen: planNote ?? screenLabel(body?.screen), here, reminders, memories, places }) },
             ],
             tools: tools as Anthropic.Beta.BetaToolUnion[],
             cache_control: { type: 'ephemeral' },
