@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import posthog from 'posthog-js'
 import { Bike, Calendar, Check, Cloud, CloudRain, CloudSnow, CloudSun, Sun, Download, ExternalLink, Footprints, MapPin, Megaphone, MessageCircle, Radio, Route as RouteIcon, Share2, Users } from 'lucide-react'
 import { comfortPieces, MAP_COMFORT_COLORS, type CalmOption, type CalmSegment } from '@/components/commute/calm-route'
@@ -18,6 +18,10 @@ import RideCoffee, { type RideCoffeeInfo } from '@/components/rides/RideCoffee'
 import RideNewInfra from '@/components/rides/RideNewInfra'
 import RidePhotos from '@/components/rides/RidePhotos'
 import RouteStreetList from '@/components/rides/RouteStreetList'
+import { RideStops, RideTurns, perkAt } from '@/components/rides/RideRouteStops'
+import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
+import { cueSheet, placeStops, type RouteStop } from '@/lib/rides/cue-sheet'
+import { travelMph } from '@/lib/organizers/ride-words'
 import type { AlbumResponse } from '@/app/events/[id]/photos/photo-api'
 import { hasNewInfra, newInfraKey, type NewInfraFor } from '@/lib/new-infra'
 import { perksAlong, type BikePerk } from '@/lib/bike-perks'
@@ -150,11 +154,13 @@ function downloadIcs(ev: Parameters<typeof buildIcs>[0], name: string, date: str
 const xmlText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 /** The route as drawn on the map, as a GPX track a bike computer or a ride app can load. */
-function downloadGpx(ride: PublicRide, line: { lat: number; lng: number }[], date: string | null) {
+function downloadGpx(ride: PublicRide, line: { lat: number; lng: number }[], date: string | null, stops: RouteStop[] = []) {
   const name = xmlText(ride.name)
   const pts = line.map((p) => `<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lng.toFixed(6)}"/>`).join('')
+  // The organizer's stops as named waypoints, so a bike computer or Ride with GPS shows them too.
+  const wpts = stops.map((s, i) => `<wpt lat="${s.lat.toFixed(6)}" lon="${s.lng.toFixed(6)}"><name>${xmlText(s.label ?? `Stop ${i + 1}`)}</name></wpt>`).join('')
   const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Shift by Green Streets Initiative" xmlns="http://www.topografix.com/GPX/1/1">`
-    + `<metadata><name>${name}</name><link href="${pageUrl(ride)}"/></metadata><trk><name>${name}</name><trkseg>${pts}</trkseg></trk></gpx>\n`
+    + `<metadata><name>${name}</name><link href="${pageUrl(ride)}"/></metadata>${wpts}<trk><name>${name}</name><trkseg>${pts}</trkseg></trk></gpx>\n`
   const blob = new Blob([gpx], { type: 'application/gpx+xml' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
@@ -207,8 +213,14 @@ function GuardSign({ guarded, size = 24 }: { guarded: boolean; size?: number }) 
   return <span className="inline-flex shrink-0" aria-hidden dangerouslySetInnerHTML={{ __html: guardSignSvg(guarded, size) }} />
 }
 
-export default function RidePage({ ride, host = null, hostPerson = null, organizer = null, ascentFt = null, hillShape = null, profile = null, comfort = null, initialDate = null, perks = [], newInfra = [], coffee = null, photos = null, faces = {}, locale = 'en' }: {
+export default function RidePage({ ride, host = null, hostPerson = null, organizer = null, ascentFt = null, hillShape = null, profile = null, comfort = null, initialDate = null, perks = [], newInfra = [], coffee = null, photos = null, faces = {}, routeStops = [], dateStops = {}, cohosts = [], locale = 'en' }: {
   ride: PublicRide; host?: RideHost | null; ascentFt?: number | null
+  /** The organizer's stops on the ride's own route, in order (rideExtras). */
+  routeStops?: RouteStop[]
+  /** A date with its own route: its stops, by date id. */
+  dateStops?: Record<string, RouteStop[]>
+  /** Other groups co-hosting, each once it said yes (Shift 01928). */
+  cohosts?: RideHost[]
   /** Feet down and the steepest grade of the ride's own route, for the hills word. */
   hillShape?: HillShape | null
   /** The person who organizes it, when their profile is public and no verified group hosts it (Shift 01752). */
@@ -491,13 +503,18 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
       : null)
   const hasMap = place?.meetup_lat != null && place?.meetup_lng != null
   // The ones within a block of this date's meeting spot or route.
+  // The organizer's stops on this date's route (its own route's, else the ride's).
+  const stopsHere = useMemo(() => (own ? (selected ? dateStops[selected.id] ?? [] : []) : routeStops), [own, selected, dateStops, routeStops])
+  const stopMiles = useMemo(() => placeStops(route, stopsHere), [route, stopsHere])
+  // A Bicycle Benefits member that is one of the stops shows its perk on the stop, not again in the perks list.
   const perkStops = perksAlong(perks, route, hasMap ? { lat: place!.meetup_lat!, lng: place!.meetup_lng! } : null)
+    .filter((p) => !stopsHere.some((s) => perkAt(s, [p])))
   // New this season on this date's route, else by its meeting spot.
   const newKey = newInfraKey(route, hasMap ? { lat: place!.meetup_lat!, lng: place!.meetup_lng! } : null)
   const newHere = newInfra.find((n) => n.key === newKey)?.info
 
   const updatesCount = updates.length
-  const alongAny = !!coffee?.shop || hasNewInfra(newHere) || (!walk && perkStops.length > 0) || route.length >= 2 || !!(routeLink && /^https?:\/\//.test(routeLink))
+  const alongAny = !!coffee?.shop || hasNewInfra(newHere) || (!walk && perkStops.length > 0) || route.length >= 2 || stopsHere.length > 0 || !!(routeLink && /^https?:\/\//.test(routeLink))
   const hostAny = !!hostName
   const aboutAny = !!about || !!flyer || !!ride.registration_url
   const TABS = ([
@@ -510,6 +527,8 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
   const [tab, setTab] = useState<TabId>(freshUpdate || !alongAny ? 'updates' : 'along')
   // The organizer's description, a few lines under the title, opened in place.
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [flyerOpen, setFlyerOpen] = useState(false)
+  const closeFlyer = useCallback(() => setFlyerOpen(false), [])
   // On phones the RSVP card sits after what the ride is like: a bar at the
   // bottom of the screen takes them there until it's in view or they've answered.
   const [rsvpSeen, setRsvpSeen] = useState(true)
@@ -535,6 +554,8 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
   const pieces = useMemo(() => rawPieces.length
     ? rawPieces.map((p) => ({ coords: p.coords, color: MAP_COMFORT_COLORS[p.rating] ?? MAP_COMFORT_COLORS.shared_road, index: p.index }))
     : undefined, [rawPieces])
+  // Turn by turn, with the organizer's stops in line (main route only; another route option has no street pieces).
+  const cues = useMemo(() => (stopsHere.length || rawPieces.length ? cueSheet(rawPieces, stopsHere, loop) : []), [rawPieces, stopsHere, loop])
   // The stretch someone tapped, on the map or in the street photos: lit on both.
   const [street, setStreet] = useState<number | null>(null)
   // More than one route from the same start (Shift 01868): the 5K and the 10K,
@@ -585,7 +606,7 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
               )}
               <div className={route.length >= 2 ? 'h-[230px] sm:h-[360px]' : 'h-56 sm:h-64'}>
                 {route.length >= 2 ? (
-                  <RouteMap key={routePick} line={mapLine} stops={routePick === 0 ? mapStops : []} meetup={{ lat: place.meetup_lat!, lng: place.meetup_lng! }} pieces={routePick === 0 ? pieces : undefined} pick={false}
+                  <RouteMap key={routePick} line={mapLine} stops={routePick === 0 ? [...mapStops, ...stopsHere.map((s) => ({ lat: s.lat, lng: s.lng, label: s.label ?? undefined }))] : []} meetup={{ lat: place.meetup_lat!, lng: place.meetup_lng! }} pieces={routePick === 0 ? pieces : undefined} pick={false}
                     focus={street != null && routePick === 0 ? { kind: 'piece', index: street } : null} onPieceClick={(i) => setStreet((cur) => (cur === i ? null : i))}
                     className="h-full w-full" label={t('route_map', { name: ride.name })} />
                 ) : (
@@ -619,15 +640,29 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
       <div className="mx-auto max-w-[1100px]">
         {/* ---- Header: who hosts it, with a face, then the name and when/where ---- */}
         <div className="flex items-center gap-3">
-          <HostFace name={hostName} logo={hostPhoto} photo={!host?.logo_url && !!person?.avatar_url} walk={walk} />
+          <span className="flex shrink-0 items-center">
+            <HostFace name={hostName} logo={hostPhoto} photo={!host?.logo_url && !!person?.avatar_url} walk={walk} />
+            {/* Co-hosts' logos tucked behind the lead's (Zachary Yaro 2026-12-02: more than one host). */}
+            {cohosts.map((c) => (
+              <span key={c.id} className="-ml-3 first:ml-0 rounded-full ring-2 ring-(--ev-bg)"><HostFace name={c.name} logo={c.logo_url} walk={walk} /></span>
+            ))}
+          </span>
           <p className="min-w-0 text-[15px] leading-snug text-(--ev-ink-80)">
             <span className="block font-semibold text-(--ev-accent)">{t(rideKindKey(ride))}</span>
             {hostName && (
               <span className="block">
                 {t('hosted_by')}{' '}
-                {hostHref
-                  ? <a href={hostHref} className="font-semibold text-(--ev-ink) hover:underline">{hostName}</a>
-                  : <span className="font-semibold text-(--ev-ink)">{hostName}</span>}
+                {joinList(locale, [
+                  hostHref
+                    ? <a key="lead" href={hostHref} className="font-semibold text-(--ev-ink) hover:underline">{hostName}</a>
+                    : <span key="lead" className="font-semibold text-(--ev-ink)">{hostName}</span>,
+                  ...cohosts.map((c) => {
+                    const href = c.href ?? (c.url && /^https?:\/\//.test(c.url) ? c.url : null)
+                    return href
+                      ? <a key={c.id} href={href} className="font-semibold text-(--ev-ink) hover:underline">{c.name}</a>
+                      : <span key={c.id} className="font-semibold text-(--ev-ink)">{c.name}</span>
+                  }),
+                ])}
               </span>
             )}
           </p>
@@ -672,7 +707,7 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
           {(aboutAny || miles != null || ride.pace) && (
             <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-4 lg:col-start-1 lg:row-start-2">
               {(about || flyer) && (
-                <div className="flex gap-4">
+                <div className="flex flex-col gap-4">
                   <div className="min-w-0 flex-1">
                     {about && (
                       <>
@@ -685,8 +720,15 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
                     )}
                   </div>
                   {flyer && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={flyer} alt={t('flyer_alt', { name: dateTitle ?? ride.name })} className="h-[120px] w-[96px] shrink-0 rounded-xl border border-(--ev-line) object-cover sm:h-[160px] sm:w-[128px]" />
+                    // The whole flyer, big enough to read, and a tap opens it full size (Zachary Yaro 2026-12-02: "too small to read").
+                    <button type="button" onClick={() => setFlyerOpen(true)} aria-label={t('flyer.open')}
+                      className="block w-full max-w-[440px] cursor-zoom-in overflow-hidden rounded-xl border border-(--ev-line) bg-(--ev-panel)">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={flyer} alt={t('flyer_alt', { name: dateTitle ?? ride.name })} className="block h-auto max-h-[640px] w-full object-contain" />
+                    </button>
+                  )}
+                  {flyer && flyerOpen && (
+                    <PhotoLightbox src={flyer} alt={t('flyer_alt', { name: dateTitle ?? ride.name })} onClose={closeFlyer} />
                   )}
                 </div>
               )}
@@ -1109,6 +1151,13 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
 
               {shownTab === 'along' && (
                 <div className="space-y-5">
+                  {/* The organizer's own stops first, then the turns (Zachary Yaro 2026-12-02), then what's nearby. */}
+                  {stopsHere.length > 0 && (
+                    <RideStops stops={stopsHere} miles={stopMiles} startTime={selected?.start_time ?? null} mph={travelMph(ride.pace, walk ? 'walk' : 'bike')} perks={walk ? [] : perks} locale={locale} />
+                  )}
+                  {cues.length > 0 && (
+                    <RideTurns cues={cues} start={place?.meetup_name || t('the_start')} stops={stopsHere} title={dateTitle ? `${dateTitle} · ${ride.name}` : ride.name} locale={locale} />
+                  )}
                   {((routeLink && /^https?:\/\//.test(routeLink)) || route.length >= 2) && (
                     <div className="flex flex-wrap gap-2">
                       {routeLink && /^https?:\/\//.test(routeLink) && (
@@ -1118,7 +1167,7 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
                         </a>
                       )}
                       {route.length >= 2 && (
-                        <button type="button" onClick={() => downloadGpx(ride, route, selected?.date ?? null)}
+                        <button type="button" onClick={() => downloadGpx(ride, route, selected?.date ?? null, stopsHere)}
                           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-(--ev-line-strong) bg-white px-4 text-[15px] font-semibold text-(--ev-ink) hover:bg-(--ev-panel)">
                           <Download size={16} /> {t(walk ? 'gpx.walk' : 'gpx.ride')}
                         </button>
@@ -1152,6 +1201,24 @@ export default function RidePage({ ride, host = null, hostPerson = null, organiz
                     <a href={hostHref} className="mt-4 inline-flex min-h-[44px] items-center rounded-[10px] bg-(--ev-accent-fill) px-4 text-[15px] font-semibold text-(--ev-on-accent-fill) hover:opacity-90">
                       {t(nk('more_from_them'))}
                     </a>
+                  )}
+                  {cohosts.length > 0 && (
+                    <div className="mt-5 border-t border-(--ev-line) pt-4">
+                      <p className="text-[15px] font-semibold text-(--ev-ink)">{t('cohosts.title')}</p>
+                      <ul className="mt-3 grid gap-3">
+                        {cohosts.map((c) => {
+                          const href = c.href ?? (c.url && /^https?:\/\//.test(c.url) ? c.url : null)
+                          return (
+                            <li key={c.id} className="flex items-center gap-3">
+                              <HostFace name={c.name} logo={c.logo_url} walk={walk} small />
+                              {href
+                                ? <a href={href} className="text-[15px] font-semibold text-(--ev-ink) hover:underline">{c.name}</a>
+                                : <span className="text-[15px] font-semibold text-(--ev-ink)">{c.name}</span>}
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
                   )}
                 </div>
               )}
@@ -1218,6 +1285,16 @@ export function OrganizerStats({ org, walk, locale, className = '' }: { org: Rid
  * organization's logo, else the organizer's initials ("Keith A." is KA) on
  * the brand's navy, else a bike or walker for a private profile.
  */
+/** "A, B and C" in the page's language, with each name its own element. */
+function joinList(locale: string, items: ReactNode[]): ReactNode[] {
+  if (items.length < 2) return items
+  const parts = new Intl.ListFormat(locale, { type: 'conjunction' }).formatToParts(items.map((_, i) => `\u0000${i}\u0000`))
+  return parts.map((p, i) => {
+    const m = /^\u0000(\d+)\u0000$/.exec(p.value)
+    return m ? items[Number(m[1])] : <span key={`sep${i}`}>{p.value}</span>
+  })
+}
+
 function HostFace({ name, logo, photo = false, walk, small = false, large = false }: { name: string | null; logo: string | null; photo?: boolean; walk: boolean; small?: boolean; large?: boolean }) {
   const box = small ? 'h-9 w-9 text-[13px]' : large ? 'h-16 w-16 text-[22px]' : 'h-14 w-14 text-[19px]'
   if (logo && photo) {

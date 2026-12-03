@@ -5,7 +5,7 @@ import { COMFORT_COLORS, COMFORT_COLORS_LIGHT } from '@/lib/comfort-colors'
 
 const SEGMENT_LABELS: Record<string, string> = {
   protected: 'Protected',
-  bike_lane: 'Bike lane',
+  bike_lane: 'Painted bike lane',
   shared_road: 'Shared road',
 }
 

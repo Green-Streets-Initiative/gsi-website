@@ -23,7 +23,7 @@ function tierWord(rating: string, walk: boolean, t: RT): string {
 const TIER_WORDS: Record<string, [string, string]> = {
   path: ['Path', 'Path'],
   protected: ['Protected lane', 'Street with a protected lane'],
-  bike_lane: ['Bike lane', 'Street with a bike lane'],
+  bike_lane: ['Painted bike lane', 'Street with a painted bike lane'],
   quiet_street: ['Quiet street', 'Quiet street'],
   shared_road: ['Shared road', 'Busier street'],
 }

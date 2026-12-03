@@ -9,7 +9,7 @@ import { COMFORT_TIERS, comfortColor } from '@/lib/comfort-colors'
 const WALK_LABELS: Record<string, string> = {
   path: 'Path',
   protected: 'Street with a protected lane',
-  bike_lane: 'Street with a bike lane',
+  bike_lane: 'Street with a painted bike lane',
   quiet_street: 'Quiet street',
   shared_road: 'Busier street',
 }

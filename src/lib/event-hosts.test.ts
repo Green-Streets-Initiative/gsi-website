@@ -50,6 +50,12 @@ describe('eventHosts', () => {
     )
     assert.deepEqual(names(hs), ['Somerville Bike Kitchen'])
   })
+  it('prefers known parts over a joined registry row', () => {
+    const joined = { id: 'joined', name: 'Boston Cyclists Union, Cambridge Bicycle Safety, JP Transportation Action Group' }
+    const parts = [{ id: 'jptag', name: 'JPTAG', aliases: ['JP Transportation Action Group'] }]
+    const all = [...ORGS, joined, ...parts]
+    assert.deepEqual(names(splitHosts(joined.name, hostIndex(all))), ['Boston Cyclists Union', 'Cambridge Bicycle Safety', 'JPTAG'])
+  })
   it('takes "hosted by" with one name', () => {
     const hs = eventHosts({ organizer_name: 'Seaport TMA', body: 'This ride is co-hosted by the Boston Cyclists Union.' }, ORGS[0], ORGS)
     assert.deepEqual(names(hs), ['Seaport TMA', 'Boston Cyclists Union'])

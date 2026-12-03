@@ -1,6 +1,7 @@
 import 'server-only'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { hostPath, hostQualifies } from '@/lib/hosts'
+import { routeStopsOf, type RouteStop } from '@/lib/rides/route-stops'
 
 /**
  * Who runs a Shift ride, for its public page, flyer and share card: the
@@ -37,12 +38,30 @@ export interface RideExtras {
   comfortSegments: { label: string; rating: string; distance_mi: number }[] | null
   /** Language codes the ride is led in (ride_series.languages, Shift 01697). */
   languages: string[]
+  /** The organizer's stops on the ride's own route, in order (route_pins after the start; drag points never reach route_pins, 01927). */
+  stops: RouteStop[]
+  /** A date with its own route: its stops, by date id. */
+  dateStops: Record<string, RouteStop[]>
+  /** Other groups co-hosting, each once someone verified for it said yes (Shift 01928). */
+  cohosts: RideHost[]
 }
 
 export async function rideExtras(rideId: string): Promise<RideExtras> {
   const db = createServerSupabaseClient()
-  const { data: s } = await db.from('ride_series').select('organizer_user_id, event_organizer_id, org_verification_status, route_elevation, comfort_segments, languages').eq('id', rideId).maybeSingle()
-  const row = s as { organizer_user_id: string | null; event_organizer_id: string | null; org_verification_status: string | null; route_elevation: { ascent_ft?: number; descent_ft?: number; max_grade_pct?: number; profile?: unknown } | null; comfort_segments: unknown; languages: string[] | null } | null
+  const since = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)
+  const [{ data: s }, { data: occ }, { data: co }] = await Promise.all([
+    db.from('ride_series').select('organizer_user_id, event_organizer_id, org_verification_status, route_elevation, comfort_segments, languages, route_pins').eq('id', rideId).maybeSingle(),
+    db.from('ride_occurrences').select('id, route_pins').eq('series_id', rideId).not('route_pins', 'is', null).gte('occurrence_date', since).order('occurrence_date').limit(60),
+    db.from('ride_series_hosts').select('organizer_id, sort').eq('series_id', rideId).eq('status', 'yes').order('sort').limit(4),
+  ])
+  const row = s as { organizer_user_id: string | null; event_organizer_id: string | null; org_verification_status: string | null; route_elevation: { ascent_ft?: number; descent_ft?: number; max_grade_pct?: number; profile?: unknown } | null; comfort_segments: unknown; languages: string[] | null; route_pins: unknown } | null
+  const stops = routeStopsOf(row?.route_pins)
+  const dateStops: Record<string, RouteStop[]> = {}
+  for (const o of (occ ?? []) as { id: string; route_pins: unknown }[]) {
+    const list = routeStopsOf(o.route_pins)
+    if (list.length) dateStops[o.id] = list
+  }
+  const cohosts = await coHosts(((co ?? []) as { organizer_id: string }[]).map((c) => c.organizer_id))
   const languages = row?.languages ?? []
   const ascent = typeof row?.route_elevation?.ascent_ft === 'number' ? Math.round(row.route_elevation.ascent_ft) : null
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
@@ -62,13 +81,13 @@ export async function rideExtras(rideId: string): Promise<RideExtras> {
   // on it is verified (Shift 01563: automatic when their email domain matches
   // its website). Before that anyone could post a ride as any group.
   const orgId = row?.org_verification_status === 'verified' ? row.event_organizer_id : null
-  if (!orgId) return { host: null, person, ascentFt: ascent, hillShape, profile: elev, comfortSegments, languages }
+  if (!orgId) return { host: null, person, ascentFt: ascent, hillShape, profile: elev, comfortSegments, languages, stops, dateStops, cohosts }
   const [{ data: o }, qualifies] = await Promise.all([
     db.from('event_organizers').select('id, name, url, logo_url, social_links, status').eq('id', orgId).maybeSingle(),
     hostQualifies(orgId).catch(() => false),
   ])
   const org = o as { id: string; name: string; url: string | null; logo_url: string | null; social_links: Record<string, string> | null; status: string | null } | null
-  if (!org) return { host: null, person, ascentFt: ascent, hillShape, profile: elev, comfortSegments, languages }
+  if (!org) return { host: null, person, ascentFt: ascent, hillShape, profile: elev, comfortSegments, languages, stops, dateStops, cohosts }
   const links = Object.fromEntries(Object.entries(org.social_links ?? {}).filter(([, u]) => typeof u === 'string' && /^https:\/\/\S+$/i.test(u)))
   // The host page only opens for an active organization (loadHostPage); an
   // organizer's own new one is still pending_review, so no link to a 404.
@@ -81,7 +100,27 @@ export async function rideExtras(rideId: string): Promise<RideExtras> {
     profile: elev,
     comfortSegments,
     languages,
+    stops,
+    dateStops,
+    cohosts,
   }
+}
+
+/** The co-host groups' names, logos and links, in the organizer's order. */
+async function coHosts(ids: string[]): Promise<RideHost[]> {
+  if (!ids.length) return []
+  const db = createServerSupabaseClient()
+  const [{ data }, linkable] = await Promise.all([
+    db.from('event_organizers').select('id, name, url, logo_url, social_links, status').in('id', ids),
+    Promise.all(ids.map((id) => hostQualifies(id).catch(() => false))),
+  ])
+  const rows = (data ?? []) as { id: string; name: string; url: string | null; logo_url: string | null; social_links: Record<string, string> | null; status: string | null }[]
+  return ids.flatMap((id, i) => {
+    const o = rows.find((r) => r.id === id)
+    if (!o) return []
+    const links = Object.fromEntries(Object.entries(o.social_links ?? {}).filter(([, u]) => typeof u === 'string' && /^https:\/\/\S+$/i.test(u)))
+    return [{ id: o.id, name: o.name, url: o.url, logo_url: o.logo_url, social_links: links, href: linkable[i] && o.status === 'active' ? hostPath(o.id) : null }]
+  })
 }
 
 /**

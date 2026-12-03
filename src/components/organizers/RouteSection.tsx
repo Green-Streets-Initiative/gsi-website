@@ -7,7 +7,7 @@ import { errorText, importRideWithGps, planRoute, scoreRoute, type PlannedRoute 
 import { comfortRatingOf, routeFromPlan } from '@/lib/organizers/route-plan'
 import { comfortableShare } from '@/components/commute/calm-route'
 import { elevationOf, haversineM, parseGpx, simplify, stopsAlong, toWaypoints } from '@/lib/organizers/route-geo'
-import type { LatLng, RouteDraft } from '@/lib/organizers/types'
+import type { LatLng, RouteDraft, RoutePin } from '@/lib/organizers/types'
 import RouteMap, { type MapFocus } from './RouteMap'
 import RouteChoices, { calmestWay, distinctWays } from './RouteChoices'
 import RouteReview, { readRoute } from './RouteReview'
@@ -17,16 +17,44 @@ import { MAX_AVOIDS_PER_LEG, avoidKey, avoidStreetsOn, findAvoidingOption, legRi
 
 type Mode = 'draw' | 'rwgps' | 'gpx'
 
-/** Everything Undo puts back after an avoid. */
-type AvoidSnapshot = { plan: PlannedRoute; chosen: number[]; avoided: Record<number, Avoided[]> }
+/** Everything Undo puts back after an avoid, a drag or a moved stop. */
+type AvoidSnapshot = { plan: PlannedRoute; planPins: Stop[]; chosen: number[]; avoided: Record<number, Avoided[]>; stops?: Stop[] }
 
-/** "Start to stop 1", "Stop 1 to stop 2", "Stop 3 to the end", "Stop 3 back to the start". */
-function legLabel(i: number, legs: number, pins: LatLng[]): string {
-  const from = i === 0 ? 'Start' : `Stop ${i}`
+/** A stop on the planner's list; `via` marks a point the route was dragged through (riders never see it). */
+type Stop = LatLng & { label?: string; placeId?: string; via?: boolean }
+
+const samePoint = (a: LatLng, b: LatLng) => Math.abs(a.lat - b.lat) < 1e-5 && Math.abs(a.lng - b.lng) < 1e-5
+
+/**
+ * "Start to stop 1", "Stop 1 to stop 2", "Stop 3 to the end", "Stop 3 back to the start".
+ * Stops are counted without the points the route was dragged through, which read as "the bend".
+ */
+function legLabel(i: number, legs: number, pins: Stop[]): string {
+  const name = (k: number) => {
+    if (k === 0) return 'start'
+    if (pins[k].via) return 'the bend'
+    return `stop ${pins.slice(1, k + 1).filter((p) => !p.via).length}`
+  }
   const last = pins[pins.length - 1]
-  const loop = i === legs - 1 && !!last && Math.abs(last.lat - pins[0].lat) < 1e-5 && Math.abs(last.lng - pins[0].lng) < 1e-5
-  return `${from} ${loop ? 'back to the start' : i === legs - 1 ? 'to the end' : `to stop ${i + 1}`}:`
+  const loop = i === legs - 1 && !!last && samePoint(last, pins[0])
+  const from = name(i)
+  return `${from.charAt(0).toUpperCase()}${from.slice(1)} ${loop ? 'back to the start' : i === legs - 1 && !pins[i + 1]?.via ? 'to the end' : `to ${name(i + 1)}`}:`
 }
+
+/** Which leg of the route on screen runs nearest a point: the one a drag grabbed. */
+function nearestLeg(plan: PlannedRoute, chosen: number[], p: LatLng): number {
+  let best = 0
+  let bestM = Infinity
+  plan.legs.forEach((leg, i) => {
+    for (const w of leg.options[chosen[i] ?? 0]?.waypoints ?? []) {
+      const m = haversineM(w, p)
+      if (m < bestM) { bestM = m; best = i }
+    }
+  })
+  return best
+}
+
+const legKey = (a: LatLng, b: LatLng) => `${a.lat.toFixed(6)},${a.lng.toFixed(6)}>${b.lat.toFixed(6)},${b.lng.toFixed(6)}`
 
 /** Calm share of a stretch or route, as a whole percent. */
 const calmPct = (segs: Parameters<typeof comfortableShare>[0]) => Math.round(comfortableShare(segs) * 100)
@@ -52,10 +80,14 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
   onMeetAtStart?: (p: LatLng) => void
 }) {
   const [mode, setMode] = useState<Mode>('draw')
-  const [stops, setStops] = useState<(LatLng & { label?: string })[]>([])
+  const [stops, setStops] = useState<Stop[]>([])
   const [stopQuery, setStopQuery] = useState('')
   const [focus, setFocus] = useState<MapFocus>(null)
   const [plan, setPlan] = useState<PlannedRoute | null>(null)
+  // The points the plan on screen was built from. Stops can be added, moved or
+  // taken out before anyone plans again, so the plan's legs are read against
+  // these, never against the list as it is now.
+  const [planPins, setPlanPins] = useState<Stop[]>([])
   const [chosen, setChosen] = useState<number[]>([])
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -119,7 +151,20 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
   const meetKey = meetup ? `${meetup.lat.toFixed(5)},${meetup.lng.toFixed(5)}` : ''
 
   // The planner's pins: the meeting point first, then the stops clicked in.
-  const pins = useMemo(() => [...(meetup ? [meetup] : []), ...stops], [meetup, stops])
+  const pins = useMemo<Stop[]>(() => [...(meetup ? [meetup] : []), ...stops], [meetup, stops])
+
+  // A saved route opens with its stops (and the points it was bent through) back on
+  // the list, so a fix is a drag away instead of planning it again from nothing.
+  const tookSaved = useRef(false)
+  useEffect(() => {
+    if (tookSaved.current || !meetup || !route || route.source !== 'saved') return
+    tookSaved.current = true
+    const saved = route.pins as RoutePin[]
+    if (saved.length >= 2 && haversineM(saved[0], meetup) < 60 && stops.length === 0) {
+      setStops(saved.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, ...(p.label ? { label: p.label } : {}), ...(p.placeId ? { placeId: p.placeId } : {}), ...(p.via ? { via: true } : {}) })))
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route, meetup])
 
   const reading = useMemo(() => readRoute(route, activity), [route, activity])
 
@@ -141,7 +186,7 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
   // An imported route that begins somewhere else than the meeting point.
   const startGapMi = route && route.waypoints.length && meetup ? haversineM(meetup, route.waypoints[0]) / 1609.344 : 0
 
-  async function findRoutes(over?: { pins: (LatLng & { label?: string })[]; chosen: number[] }) {
+  async function findRoutes(over?: { pins: Stop[]; chosen: number[]; stay?: boolean }) {
     const use = over?.pins ?? pins
     if (use.length < 2) return
     const gen = ++routeGen.current
@@ -154,13 +199,15 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
       // A way someone picked before (the assistant's plan) stays; otherwise each leg starts on its calmest way.
       const pick = p.legs.map((l, i) => Math.min(over?.chosen[i] ?? calmestWay(l.options), l.options.length - 1))
       setPlan(p)
+      setPlanPins(use)
       setChosen(pick)
       setAvoided({})
       setAvoidNote(null)
+      setShapeNote(null)
       setFocus(null)
       onRoute(routeFromPlan(p, pick, use))
       setFitKey((k) => k + 1)
-      if (over) setTimeout(() => boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
+      if (over && !over.stay) setTimeout(() => boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
     } catch (e) {
       setErr(errorText(e, "The route planner didn't answer. Try again in a minute."))
     } finally {
@@ -181,7 +228,7 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
     const legIdxs = legsOnStreet(label)
     if (legIdxs.length === 0) return
     if (avoidFull(label)) { setAvoidNote({ text: `You can avoid up to ${MAX_AVOIDS_PER_LEG} streets on this part of the route.` }); return }
-    const before: AvoidSnapshot = { plan, chosen, avoided }
+    const before: AvoidSnapshot = { plan, planPins, chosen, avoided }
     const shownBefore = plan.legs.reduce((a, l, i) => a + (l.options[chosen[i] ?? 0]?.durationMinutes ?? 0), 0)
     const gen = ++routeGen.current
     setAvoidBusy(avoidKey(label))
@@ -194,7 +241,7 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
       // Never past the limit: the button turns off at it, so an earlier
       // street is never quietly dropped to make room.
       const list = [...(avoided[i] ?? []), { key: avoidKey(label), label, polylines }]
-      const r = await findAvoidingOption(pins[i], pins[i + 1], list, pace)
+      const r = await findAvoidingOption(planPins[i], planPins[i + 1], list, pace)
       return r.status === 'ok' ? { i, status: 'ok' as const, option: r.option, list } : { i, status: r.status }
     }))
     setAvoidBusy(null)
@@ -222,7 +269,7 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
     setPlan(next)
     setAvoided(nextAvoided)
     setFocus(null)
-    onRoute(routeFromPlan(next, chosen, pins))
+    onRoute(routeFromPlan(next, chosen, planPins))
     const after = next.legs.reduce((a, l, i) => a + (l.options[chosen[i] ?? 0]?.durationMinutes ?? 0), 0)
     const delta = Math.round(after - shownBefore)
     setAvoidNote({
@@ -235,12 +282,136 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
   function undoAvoid(s: AvoidSnapshot) {
     routeGen.current++
     setPlan(s.plan)
+    setPlanPins(s.planPins)
     setChosen(s.chosen)
     setAvoided(s.avoided)
     setAvoidNote(null)
     setFocus(null)
-    onRoute(routeFromPlan(s.plan, s.chosen, pins))
+    onRoute(routeFromPlan(s.plan, s.chosen, s.planPins))
     track('organizer_route_avoid_undone', {})
+  }
+
+  // Drag the line, drag a stop, take a bend out: only the legs whose ends changed
+  // are planned again; every other leg keeps its way and the streets it avoids.
+  const [shapeBusy, setShapeBusy] = useState(false)
+  const [shapeNote, setShapeNote] = useState<{ text: string; undo: AvoidSnapshot } | null>(null)
+  const editable = mode === 'draw' && !!plan && route?.source === 'drawn' && !busy && !shapeBusy
+  // The line on screen runs through the stops on the list, so a grab on the line
+  // can be placed between the right two stops.
+  const lined = !!plan && planPins.length === pins.length && plan.legs.length === pins.length - 1 && planPins.every((p, i) => samePoint(p, pins[i]))
+
+  async function replanStops(next: Stop[], text: string) {
+    if (!plan || !meetup) return
+    const nextPins: Stop[] = [meetup, ...next]
+    if (nextPins.length < 2) return
+    const before: AvoidSnapshot = { plan, planPins, chosen, avoided, stops }
+    const old = new Map<string, { leg: PlannedRoute['legs'][number]; chosen: number; avoided?: Avoided[] }>()
+    planPins.slice(1).forEach((to, i) => {
+      const leg = plan.legs[i]
+      if (leg?.options?.length) old.set(legKey(planPins[i], to), { leg, chosen: Math.min(chosen[i] ?? 0, leg.options.length - 1), avoided: avoided[i] })
+    })
+    const pairs = nextPins.slice(1).map((to, i) => [nextPins[i], to] as const)
+    const gen = ++routeGen.current
+    setStops(next)
+    setShapeBusy(true)
+    setShapeNote(null)
+    setAvoidNote(null)
+    setErr(null)
+    try {
+      const legs = await Promise.all(pairs.map(async ([a, b]) => {
+        const kept = old.get(legKey(a, b))
+        if (kept) return kept
+        const p = await planRoute([a, b], pace, activity)
+        const leg = p.legs[0]
+        if (!leg?.options?.length) throw new Error('no way')
+        return { leg, chosen: calmestWay(leg.options), avoided: undefined }
+      }))
+      if (gen !== routeGen.current) return
+      const nextPlan: PlannedRoute = { legs: legs.map((l) => l.leg) }
+      const nextChosen = legs.map((l) => l.chosen)
+      const nextAvoided: Record<number, Avoided[]> = {}
+      legs.forEach((l, i) => { if (l.avoided?.length) nextAvoided[i] = l.avoided })
+      setPlan(nextPlan)
+      setPlanPins(nextPins)
+      setChosen(nextChosen)
+      setAvoided(nextAvoided)
+      setFocus(null)
+      onRoute(routeFromPlan(nextPlan, nextChosen, nextPins))
+      setShapeNote({ text, undo: before })
+    } catch {
+      if (gen !== routeGen.current) return
+      setStops(before.stops ?? stops)
+      setErr("We couldn't find a street through there. Try dropping it on a street or path.")
+    } finally {
+      if (gen === routeGen.current) setShapeBusy(false)
+    }
+  }
+
+  /** The line was grabbed at `from` and let go at `to`: the leg it was on now goes through `to`. */
+  function bendLine(from: LatLng, to: LatLng) {
+    if (!plan || !editable || !lined) return
+    const leg = nearestLeg(plan, chosen, from)
+    const next = [...stops]
+    next.splice(leg, 0, { lat: to.lat, lng: to.lng, via: true })
+    track('organizer_route_bent', { legs: plan.legs.length })
+    void replanStops(next, 'The route now goes through the point you dragged it to.')
+  }
+
+  /**
+   * The line of a saved route (no plan behind it yet) was grabbed: the bend goes
+   * in between the stops either side of the grab, and the route is planned again
+   * through it, the same as moving a stop (Zachary Yaro edits saved routes).
+   */
+  function bendSaved(from: LatLng, to: LatLng) {
+    if (plan || !meetup || busy || shapeBusy || route?.source !== 'saved' || !route.waypoints.length) return
+    const line = route.waypoints
+    const at = (p: LatLng) => { let bi = 0; let bm = Infinity; line.forEach((w, i) => { const m = haversineM(w, p); if (m < bm) { bm = m; bi = i } }); return bi }
+    const grab = at(from)
+    const k = stops.filter((st) => at(st) <= grab).length
+    const next = [...stops]
+    next.splice(k, 0, { lat: to.lat, lng: to.lng, via: true })
+    track('organizer_route_bent', { legs: 0, saved: true })
+    editStops(next, 'The route now goes through the point you dragged it to.')
+  }
+
+  /** A stop (or a bend) dragged to a new spot; a named stop keeps its name but routes to where it was dropped. */
+  function moveStop(i: number, to: LatLng) {
+    const st = stops[i]
+    if (!st) return
+    const moved: Stop = { lat: to.lat, lng: to.lng, ...(st.label ? { label: st.label } : {}), ...(st.via ? { via: true } : {}) }
+    const next = stops.map((s, j) => (j === i ? moved : s))
+    track('organizer_route_stop_moved', { via: !!st.via })
+    editStops(next, st.via ? 'The route now goes through the new spot.' : `${st.label ?? `Stop ${stops.slice(0, i + 1).filter((s) => !s.via).length}`} moved. The route goes to the new spot.`)
+  }
+
+  function removeBend(i: number) {
+    if (!stops[i]?.via) return
+    editStops(stops.filter((_, j) => j !== i), 'That bend is out. The route found its own way again.')
+  }
+
+  /** A change to the stops on the map: the route follows it. */
+  function editStops(next: Stop[], text: string) {
+    if (editable) { void replanStops(next, text); return }
+    setStops(next)
+    // A saved route opens without a plan behind it: the first change plans it
+    // again between the stops on the list, so the line follows the drag.
+    if (mode === 'draw' && meetup && !plan && route?.source === 'saved' && !busy && next.length) {
+      void findRoutes({ pins: [meetup, ...next], chosen: [], stay: true })
+    }
+  }
+
+  function undoShape(s: AvoidSnapshot) {
+    routeGen.current++
+    setPlan(s.plan)
+    setPlanPins(s.planPins)
+    setChosen(s.chosen)
+    setAvoided(s.avoided)
+    if (s.stops) setStops(s.stops)
+    setShapeNote(null)
+    setShapeBusy(false)
+    setFocus(null)
+    onRoute(routeFromPlan(s.plan, s.chosen, s.planPins))
+    track('organizer_route_shape_undone', {})
   }
 
   function choose(leg: number, opt: number) {
@@ -249,7 +420,7 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
     routeGen.current++
     setChosen(next)
     setFocus(null)
-    onRoute(routeFromPlan(plan, next, pins))
+    onRoute(routeFromPlan(plan, next, planPins))
   }
 
   /** An imported line gets the planner's comfort score and safety check too. */
@@ -259,6 +430,7 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
     importShownAt.current = ++routeGen.current
     onRoute(draft)
     setPlan(null)
+    setPlanPins([])
     setFitKey((k) => k + 1)
     setScoring('busy')
     try {
@@ -333,6 +505,7 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
     setMode(o.source === 'ridewithgps' ? 'rwgps' : 'gpx')
     setStops([])
     setPlan(null)
+    setPlanPins([])
     setFocus(null)
     onRoute(o)
     setFitKey((k) => k + 1)
@@ -342,19 +515,27 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
     routeGen.current++
     setAvoided({})
     setAvoidNote(null)
+    setShapeNote(null)
     original.current = null
     setScoring('idle')
     onRoute(null)
     setPlan(null)
+    setPlanPins([])
     setStops([])
     setFocus(null)
   }
 
   const pickOnMap = mode === 'draw' && !!meetup
   const drawnLine = route?.waypoints ?? []
+  const bends = stops.filter((s) => s.via).length
+  const realStops = stops.map((st, i) => ({ st, i })).filter(({ st }) => !st.via)
 
   return (
-    <div ref={boxRef} className="scroll-mt-24">
+    // Wide (the ride editor's route step on a laptop): the stops and the ways on
+    // the left, the map held in view on the right, so picking a way never means
+    // scrolling away from the map (Zachary Yaro 2026-12-02). Narrow: stops, map,
+    // then the ways, one under the other.
+    <div ref={boxRef} className="@container scroll-mt-24">
       <div role="tablist" aria-label="How to add the route" className="mb-4 flex flex-wrap gap-1.5">
         {MODES.map((m) => (
           <button
@@ -373,6 +554,8 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
         ))}
       </div>
 
+      <div className="grid grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)] @4xl:grid-rows-[auto_1fr] @4xl:gap-x-6">
+      <div className="min-w-0 @4xl:col-start-1 @4xl:row-start-1">
       {mode === 'draw' && (
         <div className="mb-3 space-y-3">
           {!meetup ? (
@@ -387,7 +570,8 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
                 value={stopQuery}
                 onChange={setStopQuery}
                 onPlaceSelected={(p) => {
-                  setStops((s) => [...s, { lat: p.lat, lng: p.lng, label: p.address.split(',')[0] }])
+                  // The place id goes with it, so the planner routes to the place's own door (organizer plan step 1).
+                  setStops((s) => [...s, { lat: p.lat, lng: p.lng, label: p.address.split(',')[0], ...(p.placeId ? { placeId: p.placeId } : {}) }])
                   setStopQuery('')
                 }}
                 label="Add a stop"
@@ -396,15 +580,15 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
                 near={pins[pins.length - 1] ?? meetup}
                 placeholder="Add a stop: Diesel Cafe, Mystic River path…"
               />
-              {stops.length > 0 && (
+              {realStops.length > 0 && (
                 <ol className="flex flex-wrap gap-1.5" aria-label="Stops in order">
-                  {stops.map((st, i) => {
-                    const home = i === stops.length - 1 && Math.abs(st.lat - meetup.lat) < 1e-5 && Math.abs(st.lng - meetup.lng) < 1e-5
+                  {realStops.map(({ st, i }, n) => {
+                    const home = i === stops.length - 1 && samePoint(st, meetup)
                     return (
                       <li key={i} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-(--ev-line-strong) bg-white pl-1.5 pr-1 text-[14px] font-semibold text-(--ev-ink)">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2966E5] text-[13px] text-white">{i + 1}</span>
-                        {home ? 'Back to the start' : st.label || `Stop ${i + 1}`}
-                        <button type="button" aria-label={`Remove stop ${i + 1}`} onClick={() => setStops((s) => s.filter((_, j) => j !== i))}
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2966E5] text-[13px] text-white">{n + 1}</span>
+                        {home ? 'Back to the start' : st.label || `Stop ${n + 1}`}
+                        <button type="button" aria-label={`Remove stop ${n + 1}`} onClick={() => setStops((s) => s.filter((_, j) => j !== i))}
                           className="flex h-7 w-7 items-center justify-center rounded-full text-(--ev-ink-75) hover:bg-(--ev-panel)">
                           <X className="h-4 w-4" aria-hidden />
                         </button>
@@ -413,8 +597,19 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
                   })}
                 </ol>
               )}
+              {bends > 0 && (
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-(--ev-ink-80)">
+                  <span className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-[#2966E5] bg-white" aria-hidden />
+                  <span>You moved the route by dragging it.</span>
+                  <button type="button" disabled={shapeBusy || busy}
+                    onClick={() => editStops(stops.filter((s) => !s.via), 'Back to the route we planned between your stops.')}
+                    className="font-semibold text-(--ev-accent) underline underline-offset-2 disabled:opacity-60">
+                    Put it back
+                  </button>
+                </div>
+              )}
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" onClick={() => setStops((s) => [...s, { lat: meetup.lat, lng: meetup.lng }])} disabled={stops.length === 0}>
+                <Button size="sm" onClick={() => setStops((s) => [...s, { lat: meetup.lat, lng: meetup.lng }])} disabled={realStops.length === 0}>
                   Finish back at the start
                 </Button>
                 <Button size="sm" onClick={() => setStops((s) => s.slice(0, -1))} disabled={stops.length === 0}>
@@ -458,7 +653,9 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
       )}
 
       {err && <div className="mb-3"><Notice tone="off">{err}</Notice></div>}
+      </div>
 
+      <div className="min-w-0 @4xl:sticky @4xl:top-[84px] @4xl:col-start-2 @4xl:row-span-2 @4xl:row-start-1 @4xl:self-start">
       {/* The key wraps under the label on a phone instead of squeezing it. */}
       <label className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-semibold text-(--ev-ink-85)">
         <span className="flex items-center gap-2">
@@ -471,24 +668,46 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
           <span className="ml-1 inline-block h-0 w-4 border-t-2 border-dashed border-[#2966E5] opacity-70" /> painted
         </span>
       </label>
-      <RouteMap
-        line={drawnLine}
-        lanes={showLanes ? lanes : null}
-        pieces={reading?.mapPieces}
-        spots={reading?.mapSpots}
-        focus={focus}
-        onPieceClick={(index) => setFocus({ kind: 'piece', index })}
-        onSpotClick={(n) => setFocus({ kind: 'spot', n })}
-        stops={mode === 'draw' ? stops : []}
-        meetup={meetup}
-        pick={pickOnMap}
-        onPick={(p) => setStops((s) => [...s, p])}
-        fitKey={`${fitKey}|${meetKey}|${stops.length}|${route?.source === 'saved' ? route.waypoints.length : ''}`}
-        label={pickOnMap ? 'Route map. Click to add a stop.' : 'Route map'}
-      />
+      <div className="relative">
+        <RouteMap
+          line={drawnLine}
+          lanes={showLanes ? lanes : null}
+          pieces={reading?.mapPieces}
+          spots={reading?.mapSpots}
+          focus={focus}
+          onPieceClick={(index) => setFocus({ kind: 'piece', index })}
+          onSpotClick={(n) => setFocus({ kind: 'spot', n })}
+          stops={mode === 'draw' ? stops : []}
+          onStopMove={mode === 'draw' && meetup && !busy && !shapeBusy ? moveStop : undefined}
+          onViaRemove={mode === 'draw' && !busy && !shapeBusy ? removeBend : undefined}
+          onLineDrag={editable && lined ? bendLine : mode === 'draw' && !plan && route?.source === 'saved' && meetup && !busy && !shapeBusy ? bendSaved : undefined}
+          meetup={meetup}
+          pick={pickOnMap}
+          onPick={(p) => setStops((s) => [...s, p])}
+          fitKey={`${fitKey}|${meetKey}|${realStops.length}|${route?.source === 'saved' ? route.waypoints.length : ''}`}
+          className="h-[380px] w-full overflow-hidden rounded-xl border border-(--ev-line-mid) @4xl:h-[min(620px,calc(100vh-200px))]"
+          label={pickOnMap ? 'Route map. Click to add a stop. Drag the line to change the route.' : 'Route map'}
+        />
+        {shapeBusy && (
+          <p role="status" className="absolute inset-x-3 top-3 rounded-lg bg-white/95 px-3 py-2 text-[14px] font-semibold text-(--ev-ink) shadow">
+            Finding a way through there…
+          </p>
+        )}
+      </div>
+      {editable && !shapeNote && (
+        <p className="mt-2 text-[14px] text-(--ev-ink-75)">Not the way you&rsquo;d go? Drag the line to the street it should take, or drag a stop to move it.</p>
+      )}
+      {shapeNote && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[14px] text-(--ev-ink-85)" role="status">
+          <span>{shapeNote.text}</span>
+          <Button size="sm" onClick={() => undoShape(shapeNote.undo)}><Undo2 className="h-4 w-4" aria-hidden />Undo</Button>
+        </div>
+      )}
+      </div>
 
+      <div className="min-w-0 @4xl:col-start-1 @4xl:row-start-2">
       {plan && plan.legs.some((l) => distinctWays(l.options, 0).length > 1) && (
-        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 @4xl:mt-1">
           {plan.legs.map((leg, i) => (
             <RouteChoices key={i} label={plan.legs.length > 1 ? legLabel(i, plan.legs.length, pins) : null}
               options={leg.options} chosen={chosen[i] ?? 0} onChoose={(j) => choose(i, j)} pace={pace} activity={activity} />
@@ -539,24 +758,28 @@ export default function RouteSection({ route, onRoute, meetup, pace, activity = 
           {scoring === 'failed' && route.source !== 'drawn' && (
             <p className="mt-2 text-[14px] text-(--ev-ink-75)">We couldn&rsquo;t score this route&rsquo;s streets just now. You can save it as it is.</p>
           )}
-          {reading && (
-            <RouteReview
-              route={route}
-              reading={reading}
-              pace={pace}
-              activity={activity}
-              focus={focus}
-              onFocus={setFocus}
-              avoid={avoidOn && activity === 'bike' && route.source === 'drawn' && plan ? {
-                busyKey: avoidBusy,
-                full: avoidFull,
-                onAvoid: (label) => void avoidStreet(label),
-                note: avoidNote ? { text: avoidNote.text, sub: avoidNote.sub, onUndo: avoidNote.undo ? () => undoAvoid(avoidNote.undo!) : undefined } : null,
-                avoiding: [...new Set(Object.values(avoided).flat().map((a) => streetOnly(a.label)))],
-              } : undefined}
-            />
-          )}
         </div>
+      )}
+      </div>
+      </div>
+
+      {/* The street-by-street review spans the full width under both columns. */}
+      {route && route.waypoints.length >= 2 && reading && (
+        <RouteReview
+          route={route}
+          reading={reading}
+          pace={pace}
+          activity={activity}
+          focus={focus}
+          onFocus={setFocus}
+          avoid={avoidOn && activity === 'bike' && route.source === 'drawn' && plan ? {
+            busyKey: avoidBusy,
+            full: avoidFull,
+            onAvoid: (label) => void avoidStreet(label),
+            note: avoidNote ? { text: avoidNote.text, sub: avoidNote.sub, onUndo: avoidNote.undo ? () => undoAvoid(avoidNote.undo!) : undefined } : null,
+            avoiding: [...new Set(Object.values(avoided).flat().map((a) => streetOnly(a.label)))],
+          } : undefined}
+        />
       )}
     </div>
   )

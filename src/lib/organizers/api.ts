@@ -519,9 +519,12 @@ export interface OrgMatch { id: string; name: string; url: string | null }
 export async function searchOrgs(text: string): Promise<OrgMatch[]> {
   const q = text.trim().replace(/[%_,()]/g, ' ')
   if (q.length < 2) return []
-  const { data, error } = await supabase.from('event_organizers').select('id, name, url').ilike('name', `%${q}%`).limit(6)
+  const { data, error } = await supabase.from('event_organizers').select('id, name, url').ilike('name', `%${q}%`).limit(40)
   if (error) throw new Error(error.message)
-  return (data ?? []) as OrgMatch[]
+  // The name they typed first: exact, then starts with it, then a word starting with it; shorter names win ties.
+  const k = q.toLowerCase()
+  const rank = (n: string) => { const s = n.toLowerCase(); return s === k ? 0 : s.startsWith(k) ? 1 : new RegExp(`\\b${k.replace(/[.*+?^${}|[\]\\]/g, '\\$&')}`).test(s) ? 2 : 3 }
+  return ((data ?? []) as OrgMatch[]).sort((a, b) => rank(a.name) - rank(b.name) || a.name.length - b.name.length).slice(0, 8)
 }
 
 /**
@@ -655,7 +658,9 @@ export async function planRoute(pins: { lat: number; lng: number; label?: string
   // another; a three-stop loop took 109 s in one call (2026-10-23). Asking
   // for each leg on its own runs them side by side, and each leg caches
   // separately, so moving one stop re-plans only the legs it touches.
-  const pairs = pins.slice(1).map((to, i) => [pins[i], to])
+  // Only what the planner reads: a drag point's mark and other editor fields stay here.
+  const sent = pins.map((p) => ({ lat: p.lat, lng: p.lng, ...(p.label ? { label: p.label } : {}), ...(p.placeId ? { placeId: p.placeId } : {}) }))
+  const pairs = sent.slice(1).map((to, i) => [sent[i], to])
   const legs = await Promise.all(pairs.map(async (pair) => {
     const p = await shiftFunction<PlannedRoute>('plan-ride-route', { pins: pair, mode: activity, pace: pace ?? undefined }, 90_000)
     return p.legs?.[0] ?? { options: [] }

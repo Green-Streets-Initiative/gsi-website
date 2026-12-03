@@ -118,6 +118,8 @@ export interface RideRow {
   meetup_lng: number | null
   route_waypoints: LatLng[]
   route_pins: RoutePin[] | null
+  /** The editor's full pin list, stops and drag points, when the route was bent by hand (Shift 01927). */
+  route_shape?: RoutePin[] | null
   route_flags: unknown[] | null
   route_google_maps_url: string | null
   days: number[]
@@ -176,7 +178,8 @@ export type HelperJobs = Record<HelperJob, number>
 
 /** A route pin. Pins after the first (the meeting point) marked `join` are places people can join (Shift 01744). */
 /** placeId: the Google place a named stop was picked from, so the planner routes to the place itself (its door on the right street) rather than its centre point. */
-export type RoutePin = LatLng & { label?: string; join?: boolean; id?: string; wait_min?: number; placeId?: string }
+/** via: a point the organizer dragged the route through (Shift 01927). The database keeps these in route_shape, never in route_pins, so riders never see them as stops. */
+export type RoutePin = LatLng & { label?: string; join?: boolean; id?: string; wait_min?: number; placeId?: string; via?: boolean }
 
 /** organizer_date_helpers_stops (Shift 01744): one date's helpers and who joins where. */
 export interface DateHelpersStops {
@@ -233,6 +236,7 @@ export interface DateRoute {
   route_waypoints: LatLng[]
   route_google_maps_url: string | null
   route_pins: RoutePin[] | null
+  route_shape?: RoutePin[] | null
   route_flags: unknown[] | null
   route_miles: number | null
   route_elevation: RouteElevation | null

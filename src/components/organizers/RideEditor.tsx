@@ -22,6 +22,8 @@ import EndShopCard from './EndShopCard'
 import GoingToEvent from './GoingToEvent'
 import { routeCrossings, type RouteCrossing } from '@/lib/organizers/crossings'
 import OrgPicker from './OrgPicker'
+import CohostPicker, { type CohostPick } from './CohostPicker'
+import { getRideCohosts, setRideCohosts, type Cohost } from '@/lib/organizers/cohosts'
 import { AddedDates } from './AddedDates'
 import RouteMap from './RouteMap'
 import RouteOptions, { optionsOf, optionsPayload, optionsProblem, type OptionDraft } from './RouteOptions'
@@ -466,6 +468,20 @@ export default function RideEditor({ ride, onSaved }: { ride: RideRow | null; on
   const [feedsTo, setFeedsToRaw] = useState<FeedTarget | null>(null)
   const feedsSaved = useRef<FeedTarget | null>(null)
   const setFeedsTo = (v: FeedTarget | null) => { setFeedsToRaw(v); setDirty(true) }
+  // Co-host groups (Shift 01928), saved with the ride.
+  const [cohosts, setCohostsRaw] = useState<CohostPick[]>([])
+  const [cohostsSaved, setCohostsSaved] = useState<Cohost[]>([])
+  const setCohosts = (v: CohostPick[]) => { setCohostsRaw(v); setDirty(true) }
+  useEffect(() => {
+    if (!ride?.id) return
+    let live = true
+    getRideCohosts(ride.id).then((list) => {
+      if (!live) return
+      setCohostsSaved(list)
+      setCohostsRaw(list.map((c) => ({ id: c.organizer_id, name: c.name })))
+    }).catch(() => {})
+    return () => { live = false }
+  }, [ride?.id])
   useEffect(() => {
     if (!ride) return
     let live = true
@@ -716,6 +732,17 @@ export default function RideEditor({ ride, onSaved }: { ride: RideRow | null; on
           }
         }
       }
+      // The lead group is never its own co-host.
+      const cohostIds = cohosts.map((c) => c.id).filter((id) => id !== f.event_organizer_id)
+      if (cohostIds.join() !== cohostsSaved.map((c) => c.organizer_id).join()) {
+        try { setCohostsSaved(await setRideCohosts(res.id, cohostIds)) } catch (e) {
+          if (ride) {
+            setErr(errorText(e, "The ride saved, but the co-hosts didn't. Try again."))
+            setSaving(false)
+            return
+          }
+        }
+      }
       try { localStorage.removeItem(draftKey) } catch { /* ignore */ }
       setDirty(false)
       await onSaved?.().catch(() => {})
@@ -863,7 +890,8 @@ export default function RideEditor({ ride, onSaved }: { ride: RideRow | null; on
         </div>
       </div>}
       <StepNav step={step} onStep={setStep} editing={!!ride} walk={walk} done={(s) => stepDone(s)} />
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
+      {/* The route step takes the full width for its map beside the stops (Zachary Yaro 2026-12-02); the preview steps aside there. */}
+      <div className={step === 'route' ? undefined : 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8'}>
       <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-5">
         {step === 'ride' && (
         <Card id="sec-ride">
@@ -913,6 +941,7 @@ export default function RideEditor({ ride, onSaved }: { ride: RideRow | null; on
               <Input id="ride-name" value={f.name} maxLength={120} onChange={(e) => set('name', e.target.value)} placeholder={f.kind === 'bike_bus' ? 'Prospect Hill Bike Bus' : f.kind === 'walk_bus' ? 'Lincoln School Walking Bus' : walk ? 'Saturday Morning Walk' : 'Saturday Coffee Ride'} />
             </Field>
             <OrgPicker value={f.event_organizer_id} onPick={pickOrg} />
+            <CohostPicker leadId={f.event_organizer_id} value={cohosts} saved={cohostsSaved} onChange={setCohosts} />
             <Field label="Description" htmlFor="ride-desc" optional hint="What it's like, where it goes, what to bring.">
               <Textarea id="ride-desc" value={f.description} maxLength={4000} onChange={(e) => set('description', e.target.value)} rows={5}
                 placeholder={walk
@@ -1258,7 +1287,7 @@ export default function RideEditor({ ride, onSaved }: { ride: RideRow | null; on
         </Card>
         )}
       </div>
-      <Preview f={f} route={f.route} hostName={hostPreview} logo={f.event_organizer_id ? (orgs.find((o) => o.id === f.event_organizer_id)?.logo_url ?? null) : null} />
+      {step !== 'route' && <Preview f={f} route={f.route} hostName={hostPreview} logo={f.event_organizer_id ? (orgs.find((o) => o.id === f.event_organizer_id)?.logo_url ?? null) : null} />}
       </div>
       </div>
 

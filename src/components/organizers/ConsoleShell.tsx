@@ -101,11 +101,15 @@ function TopBar() {
 
 function Gate({ children }: { children: ReactNode }) {
   const { phase, error, retry } = useConsole()
+  const path = usePathname()
   // The assistant's data note is for anyone, signed in or not.
-  if (usePathname() === '/organizers/assistant-data') return <>{children}</>
-  if (phase === 'checking') return <Spinner label="Opening your rides" />
-  if (phase === 'signed_out') return <SignIn />
-  if (phase === 'no_access') return <NoAccess />
+  if (path === '/organizers/assistant-data') return <>{children}</>
+  // A co-host ask link is for someone on another group's team, who may never
+  // have run a ride: signed in is enough, and signing in comes back to the link.
+  const ask = path?.startsWith('/organizers/cohost/')
+  if (phase === 'checking') return <Spinner label={ask ? 'Opening the request' : 'Opening your rides'} />
+  if (phase === 'signed_out') return <SignIn back={ask ? path : undefined} />
+  if (phase === 'no_access' && !ask) return <NoAccess />
   if (phase === 'error') {
     return (
       <Card className="mx-auto max-w-lg text-center">
@@ -117,7 +121,7 @@ function Gate({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
-function SignIn() {
+function SignIn({ back }: { back?: string }) {
   const { notice, clearNotice, linkToken } = useConsole()
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState<string | null>(null)
@@ -139,7 +143,7 @@ function SignIn() {
     track(`organizer_signin_${provider}`)
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
-      options: { redirectTo: `${window.location.origin}/organizers${linkToken ? `?link=${linkToken}` : ''}` },
+      options: { redirectTo: `${window.location.origin}${back ?? '/organizers'}${linkToken ? `?link=${linkToken}` : ''}` },
     })
     if (error) {
       setOauthBusy(null)
@@ -162,7 +166,7 @@ function SignIn() {
     const { error } = await supabase.auth.signInWithOtp({
       email: addr,
       // A personal link rides along, so opening the email on another device still lets them in.
-      options: { emailRedirectTo: `${window.location.origin}/organizers${linkToken ? `?link=${linkToken}` : ''}` },
+      options: { emailRedirectTo: `${window.location.origin}${back ?? '/organizers'}${linkToken ? `?link=${linkToken}` : ''}` },
     })
     setBusy(false)
     if (error) {

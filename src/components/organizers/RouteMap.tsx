@@ -34,7 +34,14 @@ interface Props {
   focus?: MapFocus
   onPieceClick?: (index: number) => void
   onSpotClick?: (n: number) => void
-  stops: (LatLng & { label?: string })[]
+  /** The planner's stops, numbered. A `via` point (one the route was dragged through) is a small ring instead, never numbered. */
+  stops: (LatLng & { label?: string; via?: boolean })[]
+  /** Stops can be dragged to a new spot (the route editor). */
+  onStopMove?: (i: number, p: LatLng) => void
+  /** A click on a drag point takes it out again. */
+  onViaRemove?: (i: number) => void
+  /** Dragging the route line bends it through where it's let go (the route editor). */
+  onLineDrag?: (from: LatLng, to: LatLng) => void
   /** Busy crossings where a crossing guard waits (Shift 01745): a stop paddle, solid once someone has it. */
   guards?: (LatLng & { label: string; guarded: boolean })[]
   meetup: LatLng | null
@@ -166,6 +173,19 @@ function meEl(label: string): HTMLElement {
   return el
 }
 
+/** A point the organizer bent the route through: a small white ring, so it never reads as a stop. */
+function viaEl(ghost = false): HTMLElement {
+  const el = document.createElement('div')
+  el.setAttribute('role', 'img')
+  el.setAttribute('aria-label', 'A point the route goes through. Drag to move it, click to take it out.')
+  el.title = ghost ? '' : 'Drag to move. Click to take this bend out.'
+  Object.assign(el.style, {
+    width: '16px', height: '16px', borderRadius: '999px', background: '#fff', border: '3px solid #2966E5',
+    boxShadow: '0 1px 4px rgba(0,0,0,.35)', boxSizing: 'border-box', cursor: ghost ? 'grabbing' : 'grab',
+  })
+  return el
+}
+
 function pinEl(kind: 'meetup' | 'stop', n?: number): HTMLElement {
   const el = document.createElement('div')
   if (kind === 'meetup') {
@@ -184,7 +204,7 @@ function pinEl(kind: 'meetup' | 'stop', n?: number): HTMLElement {
 }
 
 export default function RouteMap({
-  line, lanes = null, pieces, spots, spotNumbers = false, focus = null, onPieceClick, onSpotClick, stops, guards, meetup, meetupLabel, end = null, group = null, meet = null, me = null, pick, onPick, fitKey = 0, className, label = 'Route map',
+  line, lanes = null, pieces, spots, spotNumbers = false, focus = null, onPieceClick, onSpotClick, stops, onStopMove, onViaRemove, onLineDrag, guards, meetup, meetupLabel, end = null, group = null, meet = null, me = null, pick, onPick, fitKey = 0, className, label = 'Route map',
 }: Props) {
   const groupMarker = useRef<import('maplibre-gl').Marker | null>(null)
   // Until the first tiles and the route are drawn, the route's outline shows in
@@ -199,6 +219,13 @@ export default function RouteMap({
   const onPickRef = useRef(onPick)
   const onPieceRef = useRef(onPieceClick)
   const onSpotRef = useRef(onSpotClick)
+  const onStopMoveRef = useRef(onStopMove)
+  const onViaRemoveRef = useRef(onViaRemove)
+  const onLineDragRef = useRef(onLineDrag)
+  onStopMoveRef.current = onStopMove
+  onViaRemoveRef.current = onViaRemove
+  onLineDragRef.current = onLineDrag
+  const movable = !!onStopMove
   pickRef.current = pick
   onPickRef.current = onPick
   onPieceRef.current = onPieceClick
@@ -245,7 +272,8 @@ export default function RouteMap({
           paint: { 'line-color': ['match', ['get', 'quality'], 'path', '#2E8B57', '#0E9F8E'], 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 1.5, 15, 3.5], 'line-opacity': 0.5 },
           layout: { 'line-cap': 'round', 'line-join': 'round' } })
         map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
-        map.addLayer({ id: 'route-casing', type: 'line', source: 'route', paint: { 'line-color': '#2966E5', 'line-width': 9, 'line-opacity': 0.22 }, layout: { 'line-join': 'round', 'line-cap': 'round' } })
+        // A white edge keeps the route readable over the bike-lane layer, which uses the same colors (polish 2026-12-03).
+        map.addLayer({ id: 'route-casing', type: 'line', source: 'route', paint: { 'line-color': '#FFFFFF', 'line-width': 9 }, layout: { 'line-join': 'round', 'line-cap': 'round' } })
         map.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': ['coalesce', ['get', 'color'], '#2966E5'], 'line-width': 5 }, layout: { 'line-join': 'round', 'line-cap': 'round' } })
         // The stretch being looked at: a dark outline under its colour.
         // The path the group took (live), drawn over the route.
@@ -258,8 +286,52 @@ export default function RouteMap({
           const i = e.features?.[0]?.properties?.index
           if (!pickRef.current && typeof i === 'number' && onPieceRef.current) onPieceRef.current(i)
         })
-        map.on('mouseenter', 'route-hit', () => { if (!pickRef.current && onPieceRef.current) map.getCanvas().style.cursor = 'pointer' })
-        map.on('mouseleave', 'route-hit', () => { if (!pickRef.current) map.getCanvas().style.cursor = '' })
+        map.on('mouseenter', 'route-hit', () => {
+          if (onLineDragRef.current) map.getCanvas().style.cursor = 'grab'
+          else if (!pickRef.current && onPieceRef.current) map.getCanvas().style.cursor = 'pointer'
+        })
+        map.on('mouseleave', 'route-hit', () => { if (!drag) map.getCanvas().style.cursor = pickRef.current ? 'crosshair' : '' })
+
+        // Drag the line to bend the route (Zachary Yaro 2026-12-02: "doesn't let me
+        // correct weird routing by dragging the line"). Pressing on the line holds
+        // the map still; a ring follows the pointer; letting go past a few pixels
+        // reports where the line was grabbed and where it was dropped. A press
+        // without a move stays a click.
+        let drag: { from: LatLng; start: { x: number; y: number }; last: LatLng; ring: import('maplibre-gl').Marker | null } | null = null
+        const begin = (e: import('maplibre-gl').MapMouseEvent | import('maplibre-gl').MapTouchEvent) => {
+          if (!onLineDragRef.current) return
+          if ('points' in e && e.points.length !== 1) return
+          e.preventDefault()
+          const at = { lat: e.lngLat.lat, lng: e.lngLat.lng }
+          drag = { from: at, start: { x: e.point.x, y: e.point.y }, last: at, ring: null }
+          map.getCanvas().style.cursor = 'grabbing'
+        }
+        const follow = (e: import('maplibre-gl').MapMouseEvent | import('maplibre-gl').MapTouchEvent) => {
+          if (!drag) return
+          // Let go outside the map: the next move over it has no button held, so it ends there.
+          if (e.originalEvent instanceof MouseEvent && e.originalEvent.buttons === 0) { finish(); return }
+          drag.last = { lat: e.lngLat.lat, lng: e.lngLat.lng }
+          if (!drag.ring) {
+            if (Math.hypot(e.point.x - drag.start.x, e.point.y - drag.start.y) < 6) return
+            drag.ring = new ml.Marker({ element: viaEl(true) }).setLngLat(e.lngLat).addTo(map)
+          } else drag.ring.setLngLat(e.lngLat)
+        }
+        function finish() {
+          if (!drag) return
+          const d = drag
+          drag = null
+          map.getCanvas().style.cursor = pickRef.current ? 'crosshair' : ''
+          if (!d.ring) return
+          d.ring.remove()
+          onLineDragRef.current?.(d.from, d.last)
+        }
+        map.on('mousedown', 'route-hit', begin)
+        map.on('touchstart', 'route-hit', begin)
+        map.on('mousemove', follow)
+        map.on('touchmove', follow)
+        map.on('mouseup', finish)
+        map.on('touchend', finish)
+        map.on('touchcancel', () => { drag?.ring?.remove(); drag = null })
         mapRef.current = map
         map.on('resize', () => placeLabels(map))
         map.on('moveend', () => placeLabels(map))
@@ -309,8 +381,21 @@ export default function RouteMap({
         el.addEventListener('click', (ev) => { ev.stopPropagation(); onSpotRef.current?.(sp.n) })
         markers.current.push(new ml.Marker({ element: el }).setLngLat([sp.lng, sp.lat]).addTo(map))
       }
+      let n = 0
       stops.forEach((s, i) => {
-        markers.current.push(new ml.Marker({ element: pinEl('stop', i + 1) }).setLngLat([s.lng, s.lat]).addTo(map))
+        const el = s.via ? viaEl() : pinEl('stop', ++n)
+        if (movable && !s.via) { el.style.cursor = 'grab'; el.title = `${s.label ?? `Stop ${n}`}: drag to move it` }
+        const mk = new ml.Marker({ element: el, draggable: movable }).setLngLat([s.lng, s.lat]).addTo(map)
+        // A drag ends in a click on the pin; that click must not also take a drag point out.
+        let dragged = false
+        mk.on('dragstart', () => { dragged = true })
+        mk.on('dragend', () => {
+          const p = mk.getLngLat()
+          onStopMoveRef.current?.(i, { lat: p.lat, lng: p.lng })
+          setTimeout(() => { dragged = false }, 60)
+        })
+        if (s.via) el.addEventListener('click', (ev) => { ev.stopPropagation(); if (!dragged) onViaRemoveRef.current?.(i) })
+        markers.current.push(mk)
       })
       for (const g of guards ?? []) {
         markers.current.push(new ml.Marker({ element: guardEl(g.label, g.guarded), anchor: 'bottom' }).setLngLat([g.lng, g.lat]).addTo(map))
@@ -328,7 +413,7 @@ export default function RouteMap({
       const t = setInterval(() => { if (mapRef.current) { clearInterval(t); draw() } }, 120)
       return () => clearInterval(t)
     }
-  }, [line, pieces, spots, spotNumbers, focus, stops, guards, meetup, meetupLabel, end, meet, me])
+  }, [line, pieces, spots, spotNumbers, focus, stops, movable, guards, meetup, meetupLabel, end, meet, me])
 
   // The group's dot and trail, moved in place on every update rather than redrawn.
   useEffect(() => {
@@ -431,7 +516,10 @@ export default function RouteMap({
 
 /** The route as an SVG outline in web-map (Mercator) proportions, framed with a margin like the map's own fit. */
 function sketchOf(line: LatLng[], meetup: LatLng | null): { box: string; points: string; pin: [number, number] | null; r: number } {
-  const xy = (p: LatLng): [number, number] => [p.lng, -Math.log(Math.tan(Math.PI / 4 + (p.lat * Math.PI) / 360)) * (180 / Math.PI)]
+  // Rounded to about a centimetre: Node and the browser disagree in the last digits of Math.log/tan,
+  // which broke hydration on the ride page.
+  const r6 = (n: number) => Math.round(n * 1e6) / 1e6
+  const xy = (p: LatLng): [number, number] => [r6(p.lng), r6(-Math.log(Math.tan(Math.PI / 4 + (p.lat * Math.PI) / 360)) * (180 / Math.PI))]
   const pts = line.map(xy)
   const pin = meetup ? xy(meetup) : null
   const all = pin ? [...pts, pin] : pts

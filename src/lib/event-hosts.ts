@@ -75,6 +75,12 @@ export function splitHosts(joined: string, index: Map<string, KnownOrganizer>): 
       const o = index.get(normHost(text))
       if (o) { hit = { o, j }; break }
     }
+    // A joined name that is itself a registry row loses to its parts when every
+    // part is a group we know (the calendar sync once minted "Boston Cyclists
+    // Union, Cambridge Bicycle Safety, JP Transportation Action Group").
+    if (hit && hit.j - i > 1 && pieces.slice(i, hit.j).every((p) => index.has(normHost(p)))) {
+      hit = { o: index.get(normHost(pieces[i]))!, j: i + 1 }
+    }
     if (hit) {
       if (pending) out.push({ id: null, name: pending, logo: null, url: null })
       pending = null

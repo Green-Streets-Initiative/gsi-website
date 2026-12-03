@@ -1,5 +1,6 @@
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { looksLikeRideCode, type RideLookup } from '@/lib/rides/public'
+import { routeStopsOf } from '@/lib/rides/route-stops'
 
 /**
  * A ride's route as a GPX file: /rides/<code>/gpx (?date=YYYY-MM-DD for one
@@ -32,8 +33,15 @@ export async function GET(req: Request, { params }: { params: Promise<{ code: st
   const title = xml(day?.title ? `${day.title} · ${ride.name}` : ride.name)
   const page = `https://www.gogreenstreets.org/rides/${ride.code}${own && day ? `?date=${day.date}` : ''}`
   const pts = line.map((p) => `<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lng.toFixed(6)}"/>`).join('')
+  // The organizer's stops as named waypoints, so a bike computer or Ride with GPS shows them (Zachary Yaro 2026-12-02).
+  const db = createServerSupabaseClient()
+  const { data: pinRow } = own && day
+    ? await db.from('ride_occurrences').select('route_pins').eq('id', day.id).maybeSingle()
+    : await db.from('ride_series').select('route_pins').eq('id', ride.id).maybeSingle()
+  const wpts = routeStopsOf((pinRow as { route_pins: unknown } | null)?.route_pins)
+    .map((s, i) => `<wpt lat="${s.lat.toFixed(6)}" lon="${s.lng.toFixed(6)}"><name>${xml(s.label ?? `Stop ${i + 1}`)}</name></wpt>`).join('')
   const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Shift by Green Streets Initiative" xmlns="http://www.topografix.com/GPX/1/1">`
-    + `<metadata><name>${title}</name><link href="${xml(page)}"/></metadata><trk><name>${title}</name><trkseg>${pts}</trkseg></trk></gpx>\n`
+    + `<metadata><name>${title}</name><link href="${xml(page)}"/></metadata>${wpts}<trk><name>${title}</name><trkseg>${pts}</trkseg></trk></gpx>\n`
   const file = `${ride.name.replace(/[^\w-]+/g, '-').slice(0, 40)}${own && day ? `-${day.date}` : ''}.gpx`
 
   console.log(JSON.stringify({ fn: 'ride-gpx', code: ride.code, date: own && day ? day.date : null, points: line.length }))

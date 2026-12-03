@@ -1,14 +1,15 @@
 import type { DateRoute, RouteDraft } from './types'
 
 /** The route fields a ride and a ride date both carry (Shift 01432). */
-type SavedRoute = Pick<DateRoute, 'route_waypoints' | 'route_pins' | 'route_flags' | 'comfort_segments'
+type SavedRoute = Pick<DateRoute, 'route_waypoints' | 'route_pins' | 'route_shape' | 'route_flags' | 'comfort_segments'
   | 'comfort_rating' | 'comfort_summary' | 'route_elevation'>
 
 /** A saved route, the ride's or one date's, as the route editor holds it. */
 export function draftOf(r: SavedRoute | null | undefined): RouteDraft | null {
   if (!r || (r.route_waypoints?.length ?? 0) < 2) return null
   return {
-    waypoints: r.route_waypoints, pins: r.route_pins ?? [], flags: r.route_flags ?? [],
+    // The editor's own list (stops and the points the route was dragged through) when there is one (01927).
+    waypoints: r.route_waypoints, pins: r.route_shape?.length ? r.route_shape : r.route_pins ?? [], flags: r.route_flags ?? [],
     comfortSegments: r.comfort_segments, comfortRating: r.comfort_rating, comfortSummary: r.comfort_summary,
     elevation: r.route_elevation, source: 'saved',
   }

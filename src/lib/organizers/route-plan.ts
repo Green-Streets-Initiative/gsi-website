@@ -11,7 +11,7 @@ import { comfortableShare, protectedPct } from '@/components/commute/calm-route'
 export const COMFORT_ORDER = ['protected', 'bike_lane', 'quiet_street', 'shared_road'] as const
 export const COMFORT_LABELS: Record<string, string> = {
   protected: 'Protected bike lane',
-  bike_lane: 'Bike lane',
+  bike_lane: 'Painted bike lane',
   quiet_street: 'Quiet street',
   shared_road: 'Shared road',
 }
@@ -74,7 +74,7 @@ function combineElevation(legs: (RouteElevation | null | undefined)[], legMiles:
 }
 
 /** The route from each leg's chosen option, as the ride stores it. */
-export function routeFromPlan(plan: PlannedRoute, chosen: number[], pins: (LatLng & { label?: string; placeId?: string })[]): RouteDraft {
+export function routeFromPlan(plan: PlannedRoute, chosen: number[], pins: (LatLng & { label?: string; placeId?: string; via?: boolean })[]): RouteDraft {
   const opts: (PlannedLegOption | null)[] = plan.legs.map((leg, i) => leg.options[chosen[i] ?? 0] ?? null)
   const waypoints: LatLng[] = []
   const segments: ComfortSegment[] = []
@@ -100,7 +100,8 @@ export function routeFromPlan(plan: PlannedRoute, chosen: number[], pins: (LatLn
   return {
     waypoints,
     // The place id stays with a named stop, so a re-plan routes to its door again.
-    pins: pins.map((p) => ({ lat: p.lat, lng: p.lng, ...(p.label ? { label: p.label } : {}), ...(p.placeId ? { placeId: p.placeId } : {}) })),
+    // A point the route was dragged through keeps its mark; the database keeps it out of the riders' stops (01927).
+    pins: pins.map((p) => ({ lat: p.lat, lng: p.lng, ...(p.label ? { label: p.label } : {}), ...(p.placeId ? { placeId: p.placeId } : {}), ...(p.via ? { via: true } : {}) })),
     flags,
     comfortSegments: segments.length ? segments : null,
     comfortRating,

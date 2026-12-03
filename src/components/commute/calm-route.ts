@@ -120,7 +120,7 @@ export const MAP_COMFORT_COLORS: Record<string, string> = COMFORT_COLORS_LIGHT
 export const COMFORT_LABELS: Record<string, string> = {
   path: 'Path',
   protected: 'Protected',
-  bike_lane: 'Bike lane',
+  bike_lane: 'Painted bike lane',
   quiet_street: 'Quiet street',
   shared_road: 'Shared road',
 }

@@ -3,7 +3,7 @@
 import { Check } from 'lucide-react'
 import { comfortBreakdown, comfortableShare } from '@/components/commute/calm-route'
 import type { PlannedLegOption } from '@/lib/organizers/api'
-import { calmer } from '@/lib/organizers/route-plan'
+import { calmer, waysWithinTime } from '@/lib/organizers/route-plan'
 import { PACE_MID_MPH, paceOptionsFor, travelMph, type Activity } from '@/lib/organizers/ride-words'
 import { MAP_COMFORT_COLORS, streetKey, streetName } from './RouteReview'
 import { cx } from './ui'
@@ -107,10 +107,15 @@ export default function RouteChoices({ label, options, chosen, onChoose, pace, a
   const timeHead = walk ? 'Walking' : paceName ? `At ${paceName} pace` : 'At a relaxed pace'
   const mins = (o: PlannedLegOption) => (o.distanceMiles / mph) * 60
 
-  let calmest = ways[0]
+  // "Safest" goes to the way a fresh plan starts on: the calmest that isn't
+  // much slower than the quickest (calmestWay's limit), so the badge never
+  // sits on a long detour the planner itself passed over.
+  const inTime = new Set(waysWithinTime(options))
+  const pool = ways.filter((i) => inTime.has(i))
+  let calmest = pool[0] ?? ways[0]
   let fastest = ways[0]
+  for (const i of pool) if (calmer(options[i], options[calmest])) calmest = i
   for (const i of ways) {
-    if (calmer(options[i], options[calmest])) calmest = i
     const d = Math.round(mins(options[i])) - Math.round(mins(options[fastest]))
     if (d < 0 || (d === 0 && calmer(options[i], options[fastest]))) fastest = i
   }
@@ -118,11 +123,11 @@ export default function RouteChoices({ label, options, chosen, onChoose, pace, a
   const order = [calmest, ...(fastest !== calmest ? [fastest] : []), ...ways.filter((i) => i !== calmest && i !== fastest)]
 
   return (
-    <fieldset className="min-w-0">
+    <fieldset className="@container min-w-0">
       <legend className="mb-2 text-[15px] font-bold text-(--ev-ink)">{label ? `${label} pick a way` : 'Pick a way'}</legend>
       <div className="overflow-hidden rounded-xl border border-(--ev-line-mid) bg-white" role="radiogroup" aria-label={label ?? 'Ways to go'}>
         {/* Column heads: wide screens only; on a phone each row labels itself. */}
-        <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_120px_80px] gap-4 border-b border-(--ev-line) bg-(--ev-panel-faint) px-4 py-2 text-[14px] font-semibold text-(--ev-ink-75) sm:grid">
+        <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_120px_80px] gap-4 border-b border-(--ev-line) bg-(--ev-panel-faint) px-4 py-2 text-[14px] font-semibold text-(--ev-ink-75) @lg:grid">
           <span>Way</span>
           <span>{walk ? 'Off busy streets' : 'Bike-friendly'}</span>
           <span>{timeHead}</span>
@@ -138,7 +143,7 @@ export default function RouteChoices({ label, options, chosen, onChoose, pace, a
             <button key={i} type="button" role="radio" aria-checked={on} onClick={() => onChoose(i)}
               aria-label={`${name}${badge ? `, ${badge.toLowerCase()}` : ''}: ${pct}% ${walk ? 'off busy streets' : 'bike-friendly'}, about ${minutesText(mins(o))}, ${o.distanceMiles.toFixed(1)} miles`}
               className={cx(
-                'grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-left transition sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_120px_80px]',
+                'grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-left transition @lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_120px_80px]',
                 row > 0 && 'border-t border-(--ev-line)',
                 on ? 'bg-(--ev-accent-tint-15)' : 'hover:bg-(--ev-panel-faint)',
               )}>
@@ -156,16 +161,16 @@ export default function RouteChoices({ label, options, chosen, onChoose, pace, a
                 </span>
               </span>
               {/* Phone: time and distance sit to the right of the name; the bar takes the next line. */}
-              <span className="text-right sm:hidden">
+              <span className="text-right @lg:hidden">
                 <span className="block text-[15px] font-bold text-(--ev-ink)">{minutesText(mins(o))}</span>
                 <span className="block text-[14px] text-(--ev-ink-75)">{o.distanceMiles.toFixed(1)} mi</span>
               </span>
-              <span className="col-span-2 flex items-center gap-2.5 sm:col-span-1">
+              <span className="col-span-2 flex items-center gap-2.5 @lg:col-span-1">
                 <span className="min-w-0 flex-1"><MiniBar o={o} /></span>
-                <span className="w-[140px] shrink-0 whitespace-nowrap text-[15px] font-bold text-(--ev-ink) sm:w-[44px]">{pct}%<span className="font-semibold text-(--ev-ink-75) sm:hidden"> {walk ? 'off busy streets' : 'bike-friendly'}</span></span>
+                <span className="w-[140px] shrink-0 whitespace-nowrap text-[15px] font-bold text-(--ev-ink) @lg:w-[44px]">{pct}%<span className="font-semibold text-(--ev-ink-75) @lg:hidden"> {walk ? 'off busy streets' : 'bike-friendly'}</span></span>
               </span>
-              <span className="hidden text-[15px] font-bold text-(--ev-ink) sm:block">{minutesText(mins(o))}</span>
-              <span className="hidden text-right text-[15px] font-semibold text-(--ev-ink-85) sm:block">{o.distanceMiles.toFixed(1)} mi</span>
+              <span className="hidden text-[15px] font-bold text-(--ev-ink) @lg:block">{minutesText(mins(o))}</span>
+              <span className="hidden text-right text-[15px] font-semibold text-(--ev-ink-85) @lg:block">{o.distanceMiles.toFixed(1)} mi</span>
             </button>
           )
         })}
@@ -174,7 +179,7 @@ export default function RouteChoices({ label, options, chosen, onChoose, pace, a
         {(['path', 'protected', 'bike_lane', 'quiet_street', 'shared_road'] as const).map((r) => (
           <span key={r} className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: MAP_COMFORT_COLORS[r] }} aria-hidden />
-            {r === 'path' ? 'Path' : r === 'protected' ? 'Protected lane' : r === 'bike_lane' ? 'Bike lane' : r === 'quiet_street' ? 'Quiet street' : walk ? 'Busier street' : 'Shared road'}
+            {r === 'path' ? 'Path' : r === 'protected' ? 'Protected lane' : r === 'bike_lane' ? 'Painted bike lane' : r === 'quiet_street' ? 'Quiet street' : walk ? 'Busier street' : 'Shared road'}
           </span>
         ))}
       </p>
