@@ -286,59 +286,6 @@
   ],
   "pulse_log": [
     {
-      "date": "2026-10-13",
-      "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-13",
-      "mtd": {
-        "window": "2026-10-01..2026-10-13",
-        "impressions": 958,
-        "clicks": 62,
-        "ctr_pct": 6.47,
-        "cost": 393.18,
-        "conversions": 0
-      },
-      "by_campaign": {
-        "How-to Guides": {
-          "impressions": 841,
-          "clicks": 60
-        },
-        "GSI — Brand": {
-          "impressions": 4,
-          "clicks": 1
-        },
-        "Town Walking & Biking": {
-          "impressions": 93,
-          "clicks": 1
-        },
-        "New Routes — Movers": {
-          "impressions": 27,
-          "clicks": 0
-        },
-        "Shift App — Massachusetts": {
-          "impressions": 6,
-          "clicks": 0
-        },
-        "Shift Your Semester — Students": {
-          "impressions": 1,
-          "clicks": 0
-        }
-      },
-      "campaign_status": "all 6 Eligible (Limited): conversion tracking setup is incomplete; Brand also Limited by search volume (unchanged). Header chart said 972 impr; campaign table total 958 (used). Budgets as shown: How-to $50, Brand $30, Town $40, New Routes $109.50, Shift App $110, Semester $110 (account $449.50/day).",
-      "banners": [
-        "Apply for financial products & services certification (known since 10-12; all ads still Eligible, none Limited by policy)",
-        "Protect your account from unauthorized activity",
-        "Recommendation card: Add broad match keywords (not applied)"
-      ],
-      "ads": {
-        "total": 36,
-        "disapproved_seen": 0,
-        "limited_by_policy": 0,
-        "strength": "25 Average, 1 Good, 1 Excellent, 1 Poor (Walking School Bus Ideas, already known), 8 Pending"
-      },
-      "search_terms": "227 terms this month (top 100 read: 474 impr / 33 clicks). Top 25 by impressions all transit how-to lookups in How-to Guides / Paying for the T (boston public transportation 2/20, the t in boston 0/10, how to pay for the t in boston 0/10, boston t 2/9, how to ride the t in boston 0/9, what is the t in boston 0/9) plus 'boston bike paths' 0/4 (Town). Nothing off-target at 3+ impr; no negatives proposed. New Routes flat at 27 impr since 10-07 (judge 10-21).",
-      "alerts": [],
-      "emailed": false
-    },
-    {
       "date": "2026-10-15",
       "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-15",
       "mtd": {
@@ -1776,6 +1723,23 @@
         "poor": "8 Eligible Poor, all known (Walk More Win More, Walking School Bus Ideas, 2 pinned Logan share-a-ride, Getting to Logan, Horn Pond x2, Belle Isle Marsh)"
       },
       "search_terms": "405 rows Dec 1-3; top 30 all on target (middlesex fells reservation 1/21, rose kennedy greenway 0/18, charlie card 1/16, mbta monthly pass 5/11, trails and Logan Express terms). Logan Express parking searches 1/~44 across 5 terms: still the watch item, ad group inside 14 days, so no negatives proposed.",
+      "alerts": [],
+      "emailed": false
+    },
+    {
+      "date": "2026-12-04",
+      "source": "scheduled quick check (ad-grants-pulse), live account, This month = Dec 1-4",
+      "mtd": {
+        "window": "2026-12-01..2026-12-04",
+        "impressions": 2096,
+        "clicks": 202,
+        "ctr_pct": 9.64,
+        "cost": 737.16,
+        "conversions": 14
+      },
+      "by_campaign_note": "Campaign table (lagged slightly, 2,056 / 198): How-to Guides 1,305/147 (11.29%, 13 conv); Town 429/36 (8.31%); Parks and Paths 212/11 (5.26%); Venue Parking 148/8 (5.41%, 1 conv); Semester 2/0; Brand, Shift App, Shift Together 0; New Routes paused.",
+      "ads_note": "Only Not eligible ads are in paused campaigns/ad groups (New Routes, T closures, TD Garden, Gillette, Fenway); no disapprovals.",
+      "search_terms_note": "547 terms; top terms on-target (named trails, Logan Express, MBTA passes). Zero-click 3+ impr terms are own keywords in groups added 11-26 (rose kennedy greenway 0/33, breakheart reservation 0/16, somerville community path 0/14, logan express braintree/framingham) or general T lookups (boston t, the t in boston, boston tram); no off-target negatives, and the 11-26 groups are under 14 days old.",
       "alerts": [],
       "emailed": false
     }
@@ -4158,31 +4122,156 @@
       "month_end_math": "10.95% on 977 impr after ~1.7 days. Pace ~550 impr/day since the 11-26 raises -> ~17,000 for December; 5% needs ~850 clicks, have 107. With zero further clicks the account stays >= 5% until ~2,140 impressions. October and November passed, so no two-month risk.",
       "grant_utilization": "$391.88 Dec 1-2 (pace ~$7,000 for December, up from $3,752.83 in November); main campaigns limited by search volume",
       "search_terms": [
-        { "term": "middlesex fells reservation", "impressions": 19, "clicks": 1, "conversions": 0 },
-        { "term": "charlie card", "impressions": 16, "clicks": 1, "conversions": 0 },
-        { "term": "rose kennedy greenway", "impressions": 14, "clicks": 0, "conversions": 0 },
-        { "term": "boston harborwalk", "impressions": 9, "clicks": 1, "conversions": 0 },
-        { "term": "nashua river rail trail", "impressions": 9, "clicks": 0, "conversions": 0 },
-        { "term": "mbta senior pass", "impressions": 8, "clicks": 0, "conversions": 0 },
-        { "term": "logan express framingham parking rates", "impressions": 8, "clicks": 0, "conversions": 0 },
-        { "term": "mbta monthly pass", "impressions": 7, "clicks": 3, "conversions": 0 },
-        { "term": "bruce freeman rail trail", "impressions": 7, "clicks": 2, "conversions": 0 },
-        { "term": "mbta fares", "impressions": 6, "clicks": 2, "conversions": 1 },
-        { "term": "assabet river rail trail", "impressions": 6, "clicks": 0, "conversions": 0 },
-        { "term": "mass central rail trail", "impressions": 6, "clicks": 1, "conversions": 0 },
-        { "term": "somerville community path", "impressions": 6, "clicks": 0, "conversions": 0 },
-        { "term": "breakheart reservation", "impressions": 6, "clicks": 0, "conversions": 0 },
-        { "term": "braintree logan express parking", "impressions": 5, "clicks": 0, "conversions": 0 },
-        { "term": "charliecard", "impressions": 4, "clicks": 1, "conversions": 0 },
-        { "term": "cape cod rail trail", "impressions": 4, "clicks": 1, "conversions": 0 },
-        { "term": "charles river bike path", "impressions": 4, "clicks": 0, "conversions": 0 },
-        { "term": "neponset river greenway", "impressions": 4, "clicks": 1, "conversions": 0 },
-        { "term": "rail trail", "impressions": 4, "clicks": 0, "conversions": 0 },
-        { "term": "chestnut hill reservoir", "impressions": 4, "clicks": 0, "conversions": 0 },
-        { "term": "beaver brook north reservation", "impressions": 4, "clicks": 0, "conversions": 0 },
-        { "term": "boston subway fare", "impressions": 3, "clicks": 0, "conversions": 0 },
-        { "term": "boston tram", "impressions": 3, "clicks": 0, "conversions": 0 },
-        { "term": "purchase mbta commuter rail tickets", "impressions": 3, "clicks": 1, "conversions": 0 }
+        {
+          "term": "middlesex fells reservation",
+          "impressions": 19,
+          "clicks": 1,
+          "conversions": 0
+        },
+        {
+          "term": "charlie card",
+          "impressions": 16,
+          "clicks": 1,
+          "conversions": 0
+        },
+        {
+          "term": "rose kennedy greenway",
+          "impressions": 14,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "boston harborwalk",
+          "impressions": 9,
+          "clicks": 1,
+          "conversions": 0
+        },
+        {
+          "term": "nashua river rail trail",
+          "impressions": 9,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "mbta senior pass",
+          "impressions": 8,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "logan express framingham parking rates",
+          "impressions": 8,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "mbta monthly pass",
+          "impressions": 7,
+          "clicks": 3,
+          "conversions": 0
+        },
+        {
+          "term": "bruce freeman rail trail",
+          "impressions": 7,
+          "clicks": 2,
+          "conversions": 0
+        },
+        {
+          "term": "mbta fares",
+          "impressions": 6,
+          "clicks": 2,
+          "conversions": 1
+        },
+        {
+          "term": "assabet river rail trail",
+          "impressions": 6,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "mass central rail trail",
+          "impressions": 6,
+          "clicks": 1,
+          "conversions": 0
+        },
+        {
+          "term": "somerville community path",
+          "impressions": 6,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "breakheart reservation",
+          "impressions": 6,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "braintree logan express parking",
+          "impressions": 5,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "charliecard",
+          "impressions": 4,
+          "clicks": 1,
+          "conversions": 0
+        },
+        {
+          "term": "cape cod rail trail",
+          "impressions": 4,
+          "clicks": 1,
+          "conversions": 0
+        },
+        {
+          "term": "charles river bike path",
+          "impressions": 4,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "neponset river greenway",
+          "impressions": 4,
+          "clicks": 1,
+          "conversions": 0
+        },
+        {
+          "term": "rail trail",
+          "impressions": 4,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "chestnut hill reservoir",
+          "impressions": 4,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "beaver brook north reservation",
+          "impressions": 4,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "boston subway fare",
+          "impressions": 3,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "boston tram",
+          "impressions": 3,
+          "clicks": 0,
+          "conversions": 0
+        },
+        {
+          "term": "purchase mbta commuter rail tickets",
+          "impressions": 3,
+          "clicks": 1,
+          "conversions": 0
+        }
       ],
       "search_terms_note": "306 rows Dec 1-2; named rows 83 clicks / 583 impr, 'Other search terms' 24 / 397. All on target; Logan Express parking-rate searches (0/13) are the only watch item; Nov 26 groups inside 14 days, so no negatives proposed.",
       "recommended": [
