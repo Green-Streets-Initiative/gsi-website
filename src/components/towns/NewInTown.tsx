@@ -1,5 +1,5 @@
 import { SectionHeading } from '@/components/org/Section'
-import NewInfraRow from '@/components/new-infra/NewInfraRow'
+import NewInTownList from '@/components/towns/NewInTownList'
 import { comingWhen, type NewInfra } from '@/lib/new-infra'
 import { todayKey } from '@/lib/organizers/ride-words'
 import { translator, type SiteLocale } from '@/lib/site-i18n'
@@ -7,8 +7,9 @@ import { townsStrings } from '@/lib/site-strings/towns'
 import { rich } from '@/components/towns/rich'
 
 /**
- * "New in {town}": bike lanes and paths that opened here in the last two
- * years (Shift 01577), newest first. What's coming is already the Get involved
+ * "New in {town}": bike lanes and paths that opened here in the last six
+ * months (Shift 01577, 01593), newest first, on one map and in a list
+ * (NewInTownList). What's coming is already the Get involved
  * list above, so it gets one line pointing there, not a second list.
  */
 const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
@@ -23,13 +24,7 @@ export default function NewInTown({ info, townName, hasInvolved, locale = 'en' }
         title={t('nit.title', { town: townName })}
         lede={t('nit.lede')}
       />
-      <ul className="divide-y divide-navy/10 border-y border-navy/15">
-        {shown.map((o) => (
-          <li key={`${o.name}|${o.facility}`} className="py-3">
-            <NewInfraRow o={o} onRoute={false} showTown={false} tone="town" locale={locale} />
-          </li>
-        ))}
-      </ul>
+      <NewInTownList opened={shown} mapTitle={t('nit.map', { town: townName })} locale={locale} />
       {info.opened.length > shown.length && (
         <p className="mt-3 text-[14px] text-ink-soft">{t('nit.more', { count: info.opened.length - shown.length })}</p>
       )}

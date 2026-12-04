@@ -14,6 +14,7 @@ A failed or empty answer leaves yesterday's table alone: MassDOT answering
 nothing looks exactly like "no new lanes" (reference_route_data_sources).
 
 Usage:  python massdot_new.py [--dry-run]
+        python massdot_new.py --ends-only [--redo] [--dry-run]   (name the stretches' ends only)
 Env:    SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (not needed with --dry-run).
 Standard library only.
 """
@@ -125,7 +126,152 @@ def heartbeat(started, status, sent, message):
         "p_sent": sent, "p_errors": 0 if status == "ok" else 1, "p_message": message[:500]})
 
 
+# ---- Where each stretch starts and ends (Shift 01933; Keith 2026-12-04: "How
+# can we show where these new stretches are?"). For each record that opened in
+# the window the pages show, ask MassDOT's road inventory which street meets
+# each of its two ends, and store it in massdot_new_bike_facilities.ends. The
+# pages then say "From Davis Square to Somerville Ave". Asked once per record:
+# a record keeps its ends until MassDOT drops it. A failed lookup leaves ends
+# empty, so tomorrow's run asks again.
+
+ROADS = "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventory/MapServer/0/query"
+ENDS_DAYS = 200  # the pages show six months (_nbi_new_since, Shift 01593); a little more so a record has its ends before it shows
+MEETS_M = 20     # a street meets an end when it passes within this many meters
+SUFFIX = {"STREET": "St", "AVENUE": "Ave", "ROAD": "Rd", "BOULEVARD": "Blvd", "HIGHWAY": "Hwy", "PARKWAY": "Pkwy",
+          "DRIVE": "Dr", "PLACE": "Pl", "TERRACE": "Ter", "LANE": "Ln", "COURT": "Ct"}
+KEY_SUFFIX = {"STREET": "ST", "ST": "ST", "AVENUE": "AVE", "AVE": "AVE", "AV": "AVE", "ROAD": "RD", "RD": "RD",
+              "BOULEVARD": "BLVD", "BLVD": "BLVD", "HIGHWAY": "HWY", "HWY": "HWY", "PARKWAY": "PKWY", "PKWY": "PKWY",
+              "DRIVE": "DR", "DR": "DR", "SQUARE": "SQ", "SQ": "SQ", "PLACE": "PL", "PL": "PL", "TERRACE": "TER",
+              "TER": "TER", "LANE": "LN", "LN": "LN"}
+
+
+# What people call a street when MassDOT's full name isn't it.
+SAID_AS = {"MASSACHUSETTS AVENUE": "Mass Ave"}
+
+
+def street_key(name):
+    """'Elm Street', 'ELM ST.' and 'Elm St' are one street (as _nbi_name_key in Shift 01933)."""
+    words = re.sub(r"[.]", "", name or "").upper().split()
+    if words and words[-1] in KEY_SUFFIX:
+        words[-1] = KEY_SUFFIX[words[-1]]
+    return " ".join(words)
+
+
+def street_label(name):
+    """'SOMERVILLE AVENUE' -> 'Somerville Ave', 'DAVIS SQUARE' -> 'Davis Square', 'MCGRATH HIGHWAY' -> 'McGrath Hwy'."""
+    if name in SAID_AS:
+        return SAID_AS[name]
+    words = []
+    for i, w in enumerate(name.split()):
+        if i == len(name.split()) - 1 and w in SUFFIX:
+            words.append(SUFFIX[w])
+        elif w in KEEP_CAPS:
+            words.append(w)
+        elif w.startswith("MC") and len(w) > 2:
+            words.append("Mc" + w[2:].capitalize())
+        else:
+            words.append(w.capitalize())
+    return " ".join(words)
+
+
+def meters_to_line(lat, lng, path):
+    k = math.cos(math.radians(lat))
+    best = float("inf")
+    for (ax, ay), (bx, by) in zip(path, path[1:]):
+        ax, bx, px = ax * k, bx * k, lng * k
+        dx, dy = bx - ax, by - ay
+        ln = dx * dx + dy * dy
+        t = 0 if ln == 0 else max(0.0, min(1.0, ((px - ax) * dx + (lat - ay) * dy) / ln))
+        best = min(best, math.hypot(px - (ax + t * dx), lat - (ay + t * dy)) * 111320)
+    return best
+
+
+def cross_street(lat, lng, own, own_town):
+    """What this end meets: (street, None), or (None, town) at a town line.
+
+    The street other than the record's own: a named square first (it's what
+    people call the place), then the bigger road (MassDOT's functional class,
+    1 = interstate ... 7 = local), then the longer one nearby (Cedar St over
+    Mossland St where both meet Elm St). With none, the next town's MassDOT
+    number when the record's own street carries on into it here (Somerville
+    Ave's lane in Somerville stops at the Cambridge line). (None, None) when
+    the lane just stops mid-block."""
+    params = urllib.parse.urlencode({
+        "geometry": f"{lng},{lat}", "geometryType": "esriGeometryPoint", "inSR": "4326", "outSR": "4326",
+        "distance": "250", "units": "esriSRUnit_Meter", "spatialRel": "esriSpatialRelIntersects",
+        "outFields": "St_Name,F_F_Class,City", "returnGeometry": "true", "f": "json",
+    })
+    page = get_json(f"{ROADS}?{params}", timeout=45)
+    if page.get("error"):
+        raise RuntimeError(f"road inventory error: {page['error']}")
+    seen, other_town = {}, None
+    for f in page.get("features") or []:
+        name = ((f.get("attributes") or {}).get("St_Name") or "").strip()
+        if not name or "RAMP" in name:
+            continue
+        paths = (f.get("geometry") or {}).get("paths") or []
+        near = min((meters_to_line(lat, lng, p) for p in paths if len(p) >= 2), default=float("inf"))
+        if street_key(name) == own:
+            city = (f.get("attributes") or {}).get("City")
+            if city and own_town and city != own_town and near <= MEETS_M:
+                other_town = city
+            continue
+        length = sum(miles(p) for p in paths)
+        cls = (f.get("attributes") or {}).get("F_F_Class") or 7
+        s = seen.setdefault(name, {"near": near, "cls": cls, "length": 0.0})
+        s["near"], s["cls"], s["length"] = min(s["near"], near), min(s["cls"], cls), s["length"] + length
+    meets = [(n, s) for n, s in seen.items() if s["near"] <= MEETS_M]
+    if not meets:
+        return None, other_town
+    meets.sort(key=lambda m: (0 if m[0].endswith(" SQUARE") else 1, m[1]["cls"], -m[1]["length"]))
+    return street_label(meets[0][0]), None
+
+
+def record_ends(geom):
+    """The record's two ends: of its lines' end points, the pair farthest apart."""
+    pts = [p for path in geom for p in (path[0], path[-1])]
+    best, pair = -1.0, None
+    for i, a in enumerate(pts):
+        for b in pts[i + 1:]:
+            d = miles([a, b])
+            if d > best:
+                best, pair = d, (a, b)
+    return pair
+
+
+def fill_ends(dry=False, redo=False):
+    """Name the ends of each recent record that has none yet (redo: every recent record)."""
+    since = (datetime.now(timezone.utc) - timedelta(days=ENDS_DAYS)).strftime("%Y-%m-%d")
+    empty = "" if redo else "&ends=is.null"
+    todo = req("GET", f"/rest/v1/massdot_new_bike_facilities?select=global_id,name,town_id,geom{empty}&opened=gte.{since}", prefer="")
+    named = 0
+    for r in todo or []:
+        pair = record_ends(r.get("geom") or [])
+        if not pair:
+            continue
+        own = street_key(r.get("name"))
+        try:
+            ends = []
+            for x, y in pair:
+                street, town = cross_street(y, x, own, r.get("town_id"))
+                ends.append({"lat": round(y, 6), "lng": round(x, 6), "street": street, **({"town_line": town} if town else {})})
+        except Exception as e:  # noqa: BLE001 - leave it empty; tomorrow asks again
+            print(f"  ends failed for {r['global_id']}: {e}")
+            continue
+        if dry:
+            print(f"  {r.get('name')}: {ends[0]['street'] or ends[0].get('town_line')} to {ends[1]['street'] or ends[1].get('town_line')}")
+        else:
+            req("PATCH", f"/rest/v1/massdot_new_bike_facilities?global_id=eq.{urllib.parse.quote(r['global_id'])}", {"ends": ends})
+        named += 1
+        time.sleep(0.3)
+    return named
+
+
 def main():
+    if "--ends-only" in sys.argv:
+        # Name the ends without refreshing the list (a backfill, or a check with --dry-run).
+        print(f"{fill_ends(dry='--dry-run' in sys.argv, redo='--redo' in sys.argv)} records' ends named")
+        return
     dry = "--dry-run" in sys.argv
     started = datetime.now(timezone.utc)
     try:
@@ -155,7 +301,8 @@ def main():
     checked = req("POST", "/rest/v1/rpc/refresh_osm_event_corroboration", {}, "return=representation")
     # Each stretch's trail, roam, closest way in, photo and Street View spot (Shift 01580).
     placed = req("POST", "/rest/v1/rpc/refresh_new_bike_infra_context", {}, "return=representation")
-    heartbeat(started, "ok", len(rows), f"{len(rows)} facilities; {checked} OSM events checked; {placed} placed")
+    ended = fill_ends()
+    heartbeat(started, "ok", len(rows), f"{len(rows)} facilities; {checked} OSM events checked; {placed} placed; {ended} ends named")
 
 
 if __name__ == "__main__":

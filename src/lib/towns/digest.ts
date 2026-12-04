@@ -21,7 +21,7 @@ import type {
   TownSummary,
 } from '@/lib/towns/queries'
 import { eventNoun, featuredPlan, timeRange, type ActionLine } from '@/lib/towns/digest-actions'
-import { openedLink, openedMeta, openedPlace, openedTitle, type OpenedItem } from '@/lib/new-infra'
+import { openedEnds, openedLink, openedMeta, openedPlace, openedTitle, type OpenedItem } from '@/lib/new-infra'
 
 /**
  * Town digest email — "the town page, delivered."
@@ -423,7 +423,8 @@ export function buildTownDigest(opts: {
       : `https://www.google.com/maps?q=${o.lat},${o.lng}`
     const meta = openedMeta(o, false).replace(/^./, (c) => c.toLowerCase())
     const place = openedPlace(o, false)
-    return `<p style="margin:0 0 6px;font-size:14px;line-height:1.5;color:#5A5C6E;"><a href="${href}" style="color:#191A2E;font-weight:700;">${escapeHtml(openedTitle(o))}</a> — ${escapeHtml(meta)}${place ? ` · ${escapeHtml(place)}` : ''}</p>`
+    const ends = openedEnds(o)
+    return `<p style="margin:0 0 6px;font-size:14px;line-height:1.5;color:#5A5C6E;"><a href="${href}" style="color:#191A2E;font-weight:700;">${escapeHtml(openedTitle(o))}</a> — ${escapeHtml(meta)}${ends ? ` · ${escapeHtml(ends)}` : ''}${place ? ` · ${escapeHtml(place)}` : ''}</p>`
   }
   const infraSection = infraPicks.length
     ? `<tr><td style="padding:0 32px 24px;">

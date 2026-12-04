@@ -42,6 +42,14 @@ export interface OpenedItem {
   near?: string
   photo?: { url: string; credit?: string; credit_url?: string }
   view?: { lat: number; lng: number; heading: number }
+  /** Where it is (Shift 01933, 01934; Keith 2026-12-04): the stretch itself,
+   *  [[[lng, lat], ...], ...], and what meets its two ends, a street or (with
+   *  from_line / to_line) the next town at a town line. */
+  line?: [number, number][][]
+  from?: string
+  to?: string
+  from_line?: boolean
+  to_line?: boolean
 }
 
 export interface ComingItem {
@@ -130,6 +138,16 @@ export function openedPlace(o: OpenedItem, showTown: boolean, locale: SiteLocale
   return showTown && o.town ? t('place.town', { town: o.town }) : null
 }
 
+/** "From Davis Square to Somerville Ave", "From the Cambridge line to Elm St"; null when an end is unknown. */
+export function openedEnds(o: Pick<OpenedItem, 'from' | 'to' | 'from_line' | 'to_line'>, locale: SiteLocale = 'en', keepWhole = false): string | null {
+  if (!o.from || !o.to) return null
+  const t = tr(locale)
+  // On a page, a short street name stays on one line ("Somerville Ave", not "Somerville / Ave").
+  const whole = (name: string) => (keepWhole && name.length <= 18 ? name.replace(/ /g, '\u00A0') : name)
+  const end = (name: string, line?: boolean) => (line ? t('place.town_line', { town: whole(name) }) : whole(name))
+  return t('place.from_to', { from: end(o.from, o.from_line), to: end(o.to, o.to_line) })
+}
+
 /** Where to read more: the trail's page, else its roam, else MassDOT's project page. */
 export function openedLink(o: OpenedItem, locale: SiteLocale = 'en'): { href: string; label: string; external: boolean } | null {
   const t = tr(locale)
@@ -184,7 +202,7 @@ export function comingWhen(c: ComingItem, today: string, locale: SiteLocale = 'e
 export function newInfraForAssistant(n: NewInfra, today: string, onRoute: boolean) {
   return {
     opened: n.opened.slice(0, 6).map((o) => ({
-      what: openedTitle(o), when: openedMeta(o, onRoute), town: o.town, where: openedPlace(o, false),
+      what: openedTitle(o), when: openedMeta(o, onRoute), town: o.town, where: openedPlace(o, false), ends: openedEnds(o),
       page: openedLink(o) ? new URL(openedLink(o)!.href, 'https://www.gogreenstreets.org').toString() : null,
       source: o.source === 'massdot' ? "MassDOT's bike inventory" : 'OpenStreetMap, backed by a second source',
     })),
