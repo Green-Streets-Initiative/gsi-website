@@ -50,6 +50,9 @@ export interface OpenedItem {
   to?: string
   from_line?: boolean
   to_line?: boolean
+  /** When only one end meets a street (a path that stops in the open, Shift
+   *  01935): the way it runs from 'from'. */
+  heading?: 'north' | 'south' | 'east' | 'west'
 }
 
 export interface ComingItem {
@@ -138,13 +141,14 @@ export function openedPlace(o: OpenedItem, showTown: boolean, locale: SiteLocale
   return showTown && o.town ? t('place.town', { town: o.town }) : null
 }
 
-/** "From Davis Square to Somerville Ave", "From the Cambridge line to Elm St"; null when an end is unknown. */
-export function openedEnds(o: Pick<OpenedItem, 'from' | 'to' | 'from_line' | 'to_line'>, locale: SiteLocale = 'en', keepWhole = false): string | null {
-  if (!o.from || !o.to) return null
+/** "From Davis Square to Somerville Ave", "From the Cambridge line to Elm St", or with one end "Runs south from Medford St"; null when neither end is known. */
+export function openedEnds(o: Pick<OpenedItem, 'from' | 'to' | 'from_line' | 'to_line' | 'heading'>, locale: SiteLocale = 'en', keepWhole = false): string | null {
+  if (!o.from || (!o.to && !o.heading)) return null
   const t = tr(locale)
   // On a page, a short street name stays on one line ("Somerville Ave", not "Somerville / Ave").
   const whole = (name: string) => (keepWhole && name.length <= 18 ? name.replace(/ /g, '\u00A0') : name)
   const end = (name: string, line?: boolean) => (line ? t('place.town_line', { town: whole(name) }) : whole(name))
+  if (!o.to) return o.heading ? t('place.runs', { dir: t(`dir.${o.heading}`), from: end(o.from, o.from_line) }) : null
   return t('place.from_to', { from: end(o.from, o.from_line), to: end(o.to, o.to_line) })
 }
 

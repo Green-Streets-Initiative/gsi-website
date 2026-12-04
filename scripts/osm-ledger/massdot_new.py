@@ -137,6 +137,8 @@ def heartbeat(started, status, sent, message):
 ROADS = "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventory/MapServer/0/query"
 ENDS_DAYS = 200  # the pages show six months (_nbi_new_since, Shift 01593); a little more so a record has its ends before it shows
 MEETS_M = 20     # a street meets an end when it passes within this many meters
+NEAR_M = 30      # with none that close, the nearest within this (a path often stops at a street's edge, 20-30 m from its line)
+LINE_M = 40      # an end with no street is at a town line when two towns' borders both pass within this
 SUFFIX = {"STREET": "St", "AVENUE": "Ave", "ROAD": "Rd", "BOULEVARD": "Blvd", "HIGHWAY": "Hwy", "PARKWAY": "Pkwy",
           "DRIVE": "Dr", "PLACE": "Pl", "TERRACE": "Ter", "LANE": "Ln", "COURT": "Ct"}
 KEY_SUFFIX = {"STREET": "ST", "ST": "ST", "AVENUE": "AVE", "AVE": "AVE", "AV": "AVE", "ROAD": "RD", "RD": "RD",
@@ -220,11 +222,32 @@ def cross_street(lat, lng, own, own_town):
         cls = (f.get("attributes") or {}).get("F_F_Class") or 7
         s = seen.setdefault(name, {"near": near, "cls": cls, "length": 0.0})
         s["near"], s["cls"], s["length"] = min(s["near"], near), min(s["cls"], cls), s["length"] + length
-    meets = [(n, s) for n, s in seen.items() if s["near"] <= MEETS_M]
+    meets = [(n, s) for n, s in seen.items() if s["near"] <= MEETS_M] \
+        or [(n, s) for n, s in seen.items() if s["near"] <= NEAR_M]
     if not meets:
         return None, other_town
     meets.sort(key=lambda m: (0 if m[0].endswith(" SQUARE") else 1, m[1]["cls"], -m[1]["length"]))
     return street_label(meets[0][0]), None
+
+
+def town_line_at(lat, lng, own_town):
+    """The other town when this end sits on the record's own town's border
+    (a rail trail built up to the next town: the Mass Central in Barre stops
+    at the New Braintree line), from our town outlines (town_boundaries).
+    Its MassDOT number, as cross_street gives; None when it isn't."""
+    d = 0.002
+    rows = req("GET", "/rest/v1/town_boundaries?select=id,rings&state=eq.MA"
+               f"&min_lat=lte.{lat + d}&max_lat=gte.{lat - d}&min_lng=lte.{lng + d}&max_lng=gte.{lng - d}", prefer="") or []
+    near = []
+    for t in rows:
+        num = (t.get("id") or "").removeprefix("MA:")
+        dist = min((meters_to_line(lat, lng, r) for r in t.get("rings") or [] if len(r) >= 2), default=float("inf"))
+        if dist <= LINE_M:
+            near.append((dist, num))
+    if not any(num == str(own_town) for _, num in near):
+        return None
+    others = sorted(x for x in near if x[1] != str(own_town))
+    return others[0][1] if others else None
 
 
 def record_ends(geom):
@@ -240,12 +263,17 @@ def record_ends(geom):
 
 
 def fill_ends(dry=False, redo=False):
-    """Name the ends of each recent record that has none yet (redo: every recent record)."""
+    """Name the ends of each recent record, MassDOT's and OpenStreetMap's, that has none yet (redo: every recent record)."""
     since = (datetime.now(timezone.utc) - timedelta(days=ENDS_DAYS)).strftime("%Y-%m-%d")
     empty = "" if redo else "&ends=is.null"
-    todo = req("GET", f"/rest/v1/massdot_new_bike_facilities?select=global_id,name,town_id,geom{empty}&opened=gte.{since}", prefer="")
+    todo = [dict(r, table="massdot_new_bike_facilities", key=f"global_id=eq.{urllib.parse.quote(r['global_id'])}")
+            for r in req("GET", f"/rest/v1/massdot_new_bike_facilities?select=global_id,name,town_id,geom{empty}&opened=gte.{since}", prefer="") or []]
+    # OpenStreetMap's new and upgraded stretches show on the same pages (Shift 01935); they carry no town.
+    todo += [dict(r, town_id=None, table="osm_bike_events", key=f"id=eq.{r['id']}")
+             for r in req("GET", f"/rest/v1/osm_bike_events?select=id,name,geom{empty}&status=eq.confirmed"
+                          f"&kind=in.(new,opened,upgrade)&first_seen_at=gte.{since}", prefer="") or []]
     named = 0
-    for r in todo or []:
+    for r in todo:
         pair = record_ends(r.get("geom") or [])
         if not pair:
             continue
@@ -254,6 +282,8 @@ def fill_ends(dry=False, redo=False):
             ends = []
             for x, y in pair:
                 street, town = cross_street(y, x, own, r.get("town_id"))
+                if not street and not town:
+                    town = town_line_at(y, x, r.get("town_id"))
                 ends.append({"lat": round(y, 6), "lng": round(x, 6), "street": street, **({"town_line": town} if town else {})})
         except Exception as e:  # noqa: BLE001 - leave it empty; tomorrow asks again
             print(f"  ends failed for {r['global_id']}: {e}")
@@ -261,7 +291,7 @@ def fill_ends(dry=False, redo=False):
         if dry:
             print(f"  {r.get('name')}: {ends[0]['street'] or ends[0].get('town_line')} to {ends[1]['street'] or ends[1].get('town_line')}")
         else:
-            req("PATCH", f"/rest/v1/massdot_new_bike_facilities?global_id=eq.{urllib.parse.quote(r['global_id'])}", {"ends": ends})
+            req("PATCH", f"/rest/v1/{r['table']}?{r['key']}", {"ends": ends})
         named += 1
         time.sleep(0.3)
     return named
