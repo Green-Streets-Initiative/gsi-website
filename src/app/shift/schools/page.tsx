@@ -161,13 +161,16 @@ export default function ShiftSchoolsPage() {
             </div>
             <div className="mt-10">
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-ink-soft">
-                Alliance Partner
+                Massachusetts Safe Routes to School Alliance Partner
               </p>
               <img
                 src="/srts-alliance-partner.jpg"
                 alt="Massachusetts Safe Routes to School"
                 className="h-auto w-[180px]"
               />
+              <p className="mt-4 max-w-[520px] text-[0.9375rem] leading-[1.6] text-ink-soft">
+                Works alongside your Safe Routes activities and adds the one thing they don&apos;t: the only weekly count for every classroom.
+              </p>
             </div>
           </div>
         </section>
@@ -219,6 +222,12 @@ export default function ShiftSchoolsPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-8 max-w-[680px] text-[1rem] leading-[1.65] text-ink-soft">
+              From our research: in Everett, a district of 7,300 students, 51% walk to school.{' '}
+              <Link href="/programs/what-moves-us/everett-schools" className="font-semibold text-navy underline underline-offset-4">
+                See the Everett study &rarr;
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -281,8 +290,8 @@ export default function ShiftSchoolsPage() {
                   linkLabel: 'See a sample report',
                 },
                 {
-                  title: 'Safe route planning',
-                  body: 'Volunteer-assessed walking and biking routes help families find the safest paths to school — with photo documentation and safety scores.',
+                  title: 'A route map for your school',
+                  body: 'Walking and biking routes to your school, drawn from crash data and street views. We go over the map with you before families see it.',
                 },
                 {
                   title: 'COPPA-clean by design',
@@ -333,7 +342,7 @@ export default function ShiftSchoolsPage() {
                   { label: 'Grade bands', value: 'K–8 (K–2, 3–5, 6–8)' },
                   { label: 'Competition cycle', value: 'Monthly' },
                   { label: 'Modes tracked', value: 'Walk, bike or scooter, bus, car' },
-                  { label: 'Pilot', value: 'Massachusetts schools, 2026' },
+                  { label: 'Pilot', value: 'Massachusetts schools, spring 2027' },
                 ].map((row) => (
                   <div key={row.label}>
                     <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
