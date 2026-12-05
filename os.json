@@ -1,0 +1,41 @@
+{
+  "product": "gsi-website",
+  "name": "gogreenstreets.org, the employer portal and the organiser console",
+  "entity": "gsi",
+  "stage": "live",
+  "entity_rules": "../Documents/GreenStreetsInitiative/Shift/docs/programs/team.json#decision_rules",
+  "surfaces": [
+    {
+      "name": "site",
+      "path": ".",
+      "platform": "web",
+      "product_md": "PRODUCT.md"
+    }
+  ],
+  "slots": {
+    "personas": "../Documents/GreenStreetsInitiative/Shift/docs/programs/personas.md",
+    "principles": null,
+    "design_system": "../Documents/GreenStreetsInitiative/Shift/docs/programs/design/system.md",
+    "brand": "../Documents/GreenStreetsInitiative/Shift/.claude/skills/social-lead/references/brand.md",
+    "plain_words": "../Documents/GreenStreetsInitiative/Shift/docs/programs/plain-words.md",
+    "parity": "../Documents/GreenStreetsInitiative/Shift/docs/programs/product/parity.md",
+    "measurement": "../Documents/GreenStreetsInitiative/Shift/docs/programs/product/features.json",
+    "experiments": null,
+    "growth": null,
+    "competitors": null,
+    "build_plan": null,
+    "architecture": null,
+    "finance": null
+  },
+  "bar_pages": [
+    "src/app/shift/employers/portal/dashboard/page.tsx",
+    "src/app/shift/employers/portal/challenges/ChallengeWizard.tsx",
+    "src/app/shift/employers/portal/impact/page.tsx",
+    "src/app/shift/page.tsx",
+    "src/app/commute-advisor"
+  ],
+  "extensions": {
+    "polish": "../Documents/GreenStreetsInitiative/Shift/docs/os/polish-local.md",
+    "enrich": "../Documents/GreenStreetsInitiative/Shift/docs/os/enrich-local.md"
+  }
+}
