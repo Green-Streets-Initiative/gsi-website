@@ -263,7 +263,20 @@ if (want('cohort')) {
  * portfolio, so a pattern edit cannot look like a traffic change.
  */
 if (want('trigger')) {
-  console.log('\n=== STAGNATION TRIGGER — non-brand discovery impressions (replayed on current portfolio) ===')
+  // From 2026-12-06 the trigger reads US impressions (us_site_totals): the
+  // non-brand query sample fell under 8% of impressions for five weeks and was
+  // half one foreign search. Files before 2026-11-06 carry no US totals, so
+  // until eight US weeks exist the comparison is trailing-4 vs the weeks before.
+  console.log('\n=== STAGNATION TRIGGER — US impressions (us_site_totals; basis from 2026-12-06) ===')
+  const us = series.filter((s) => s.j.us_site_totals).slice(-8).map((s) => ({ end: s.end, v: s.j.us_site_totals.impressions, c: s.j.us_site_totals.clicks }))
+  for (const x of us) console.log(`  ${x.end}  ${String(x.v).padStart(6)} impr  ${String(x.c).padStart(4)} clicks`)
+  if (us.length >= 5) {
+    const t4 = mean(us.slice(-4), (x) => x.v)
+    const prior = us.slice(0, us.length - 4)
+    const p4 = mean(prior, (x) => x.v)
+    console.log(`  trailing 4 wk ${t4.toFixed(1)}/wk vs prior ${prior.length} wk ${p4.toFixed(1)}/wk  ${pct(t4, p4)}${prior.length < 4 ? '  (partial prior window)' : ''}`)
+  }
+  console.log('\n=== (context, former basis) non-brand discovery impressions (replayed on current portfolio) ===')
   const vals = series.slice(-8).map((s) => ({ end: s.end, v: replay(s.j).nonBrand }))
   for (const x of vals) console.log(`  ${x.end}  ${String(x.v).padStart(5)}`)
   if (vals.length === 8) {

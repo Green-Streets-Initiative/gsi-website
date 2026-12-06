@@ -266,7 +266,9 @@
         "(how long|how far|distance|miles|length) .*(loop|trail|path|greenway|bikeway|walk|ride)",
         "(loop|trail|path|greenway|bikeway) .*(how long|how far|distance|miles|length|map|start|parking)",
         "(walking|running|biking|bike|cycling) (loop|route|trail|tour) .*(boston|cambridge|somerville|brookline|arlington|medford|newton|watertown)",
-        "(rail trail|greenway|bikeway) .*(massachusetts|ma\\b|boston|concord|lexington|falmouth|northampton|leominster)"
+        "(rail trail|greenway|bikeway) .*(massachusetts|ma\\b|boston|concord|lexington|falmouth|northampton|leominster)",
+        "(beaver brook|halls? pond|horn pond|northern strand|middlesex fells|breakheart|chestnut hill reservoir|great meadows|aqueduct trail|nashua river|assabet|bruce freeman|spy pond|mystic lakes|belle isle|quincy shore|rose kennedy greenway|blue hills|neponset|southwest corridor|east boston greenway|harborwalk|arnold arboretum)",
+        "\\b(reservation|sanctuary)\\b.*(trail|path|hik|walk|parking|map|loop|access|waterfall)|(trail|path|hik|walk|parking|map|loop|access|waterfall).*\\b(reservation|sanctuary)\\b"
       ],
       "target_urls": [
         "/shift/roams",
@@ -360,7 +362,8 @@
         "(arlington|bedford|belmont|beverly|boston|brookline|burlington|cambridge|chelsea|concord|danvers|dedham|everett|foxborough|framingham|gloucester|lexington|lynn|lynnfield|malden|medford|melrose|milton|newburyport|newton|peabody|quincy|randolph|revere|salem|saugus|somerville|stoneham|walpole|waltham|watertown|wellesley|weymouth|wilmington|winchester|woburn).*(bike|biking|commut|transit|walkway|car.?free)",
         "(bike|walking|shared.?use|multi.?use)\\s*(path|trail|lane)",
         "(greenway|rail trail|community path|minuteman|esplanade|harborwalk)",
-        "bluebikes"
+        "bluebikes",
+        "get(ting)? around (salem|beverly|lynn|quincy|newton|medford|malden|waltham|framingham|arlington|lexington|brookline|concord|gloucester|newburyport)"
       ],
       "target_urls": [
         "/shift/towns",
@@ -534,6 +537,36 @@
         "How can a local business reach people who walk and bike nearby?"
       ],
       "messaging_notes": "Free to join, no fees, no contracts, no POS integration. Frame as reaching engaged local neighbors. This is the weakest-vs-intent page; prioritize its rewrite."
+    },
+    {
+      "id": "fed-up",
+      "audience": "People frustrated with how they get around now: Boston traffic, rush hour, what parking costs, parking tickets. Added 2026-12-06 (deep-dive): /guides/boston-traffic took 1,802 impr / 24 clicks at position 5.3 and /guides/boston-parking-costs 1,215 impr in one week, and their searches ('why is traffic so bad in boston', 'boston common garage rates', 'boston parking ticket cost') bucketed as unmatched. Persona: the fed-up (seo/strategy.md, audience 5). Placed after the other content clusters and before brand so venue and Logan parking still bucket to venue-parking.",
+      "intent": "informational",
+      "priority": 1,
+      "queries": [
+        "why is boston traffic so bad",
+        "when is rush hour in boston",
+        "how much is parking in boston",
+        "boston common garage rates",
+        "how much is a parking ticket in boston"
+      ],
+      "gsc_patterns": [
+        "traffic.*(boston|cambridge|somerville|mass)|(boston|cambridge|somerville).*traffic",
+        "rush hour",
+        "(boston|cambridge|somerville|downtown).*(parking|garage).*(rate|cost|price|how much|cheap|ticket|fine|meter)",
+        "(parking|garage).*(rate|cost|price|how much|cheap|ticket|fine|meter).*(boston|cambridge|somerville|downtown)",
+        "(drive|driving|drivable).*(boston)|boston.*(roads|drivable|driving)"
+      ],
+      "target_urls": [
+        "/guides/boston-traffic",
+        "/guides/boston-parking-costs"
+      ],
+      "proposed_assets": [],
+      "aeo_questions": [
+        "Why is Boston traffic so bad?",
+        "How much does parking cost in Boston?"
+      ],
+      "messaging_notes": "Acknowledge the frustration, then name the specific trips where walking, a bike or the T works, with honest times and costs. Never position against cars or the people who drive them; we add a way, we don't attack one."
     },
     {
       "id": "brand-navigational",

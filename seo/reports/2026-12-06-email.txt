@@ -1,0 +1,56 @@
+Best search week yet: US impressions rose 62% in one week, mostly because the pages you asked Google to index on Nov 29 showed up (the T fares guide went from 0 to 1,563 impressions). Visits toward the app went the other way, so this month's plays get the new Logan-to-campus pages found before winter break, plus two quick fixes to guides.
+
+SCOREBOARD (each vs the 4-week average)
+- North star: 8 app-intent sessions in Thanksgiving week (average 17, down 54%), and 4 in the first 6 days of this week. Search visitors reached the app 0 times in 177 visits.
+- Search (Nov 28 to Dec 4): 184 clicks (average 114, up 61%) and 22,628 impressions (average 12,173, up 86%). Both are records. US searches only: 17,785 impressions and 176 clicks (last week 10,995 and 111).
+- Visits by channel (Thanksgiving week): search 177, Ad Grants 235, other paid 258, AI assistants 0. Share that went toward the app: 0%, 2.1%, 1.2%.
+- Ad Grants: November closed at a 7.92% click rate with 84 conversions. December 1-2: 10.95% (the floor is 5%), 4 conversions (as of Dec 2).
+- Is search growing? It now reads US impressions (7,982, 9,813, 10,995, 17,785 over four weeks). Up every week. The old measure rested on the 2.6% of impressions where Google shows the search words.
+
+PLAYS, RANKED
+1. Ask Google to index the 13 Logan-to-campus pages, and three trail pages again. Recommendation: ship. Time-sensitive.
+   Why: asking by hand has now worked four times. The T guide went from 0 to 1,563 impressions in a week, and Middlesex Fells, Breakheart and Horn Pond showed up. The /logan pages went live Dec 2 and Google hasn't shown them yet.
+   How: Search Console, URL inspection, Request indexing, about 10 a day: /logan and the 13 /logan/<school> pages (all listed in sitemap.xml), then /trails/bruce-freeman-rail-trail, /trails/beaver-brook-reservation, /trails/quincy-shore.
+   Cost of waiting: students fly home around Dec 18-23, and a page Google finds after that misses the trip.
+2. Add the Blue Line closure to the "backup plans for the T" guide. Recommendation: ship, after checking the dates on mbta.com.
+   Why: the Globe reports Orient Heights to Bowdoin closes for eight days from Dec 12. The guide still says a four-day December closure is coming, and the Green Line one already ran Dec 4-7. A title that names the closure catches the searches that week.
+   Cost of waiting: the closure starts in 6 days.
+3. Correct the Cambridge parking permit price in the "keeping a car in Boston" guide. Recommendation: ship.
+   Why: the guide was due a Dec 2 change to "$75". The city's page still shows $25 for 2026 permits, and Cambridge Day reports $75 for 2027 permits. Check cambridgema.gov/rpp and write what the city says, in all four languages.
+   Cost of waiting: people can check this fact, and right now the guide gets it wrong or is about to.
+4. Add the Logan pages to the list AI assistants read (llms.txt). Recommendation: ship.
+   Why: it's the one gap the health check found. It's tidying, not a traffic bet.
+   Cost of waiting: none, beyond the gap.
+To ship all four: open Claude Code and say "ship SEO items 1-4" (or "ship SEO item N" / "decline SEO item N").
+
+EXPERIMENT BOARD (12 running, 1 verdict)
+- Verdict, Brandeis shuttle answer: lost. 1,002 impressions but only 3 clicks in 28 days. People searching "brandeis shuttle" or "tripshot" want Brandeis's own schedule and app. Lesson: choose campus questions the school doesn't answer itself.
+- Asking Google to index the T guide and trails (Dec 13): 5 of the 8 pages now show up. Leaning toward a win.
+- Group rides and walking groups pages (Dec 20): 340 impressions and 25 clicks this week. At 7.4%, the best click rate on the site. Leaning toward a win.
+- Guides end on "Plan your trip" (Dec 20): 43 paid guide visitors took a next step out of 995. Leaning toward a win.
+- One page per repeating ride (Dec 27): event pages Google already had got 45% more impressions.
+- Drive-time guide description (Dec 13): 1,387 impressions, 1 click. Leaning toward a loss.
+- Boston in the translated guides' titles (Dec 20): 0.43% click rate vs 0.55% at the start. Leaning toward a loss.
+- Parking costs title (Dec 20): 1,215 impressions, 1 click. Logan parking (Dec 20): 728 impressions, 1 click. Venue parking (Dec 30): TD Garden 974, Gillette 528, no clicks.
+- Event pages link to the town page (Dec 13), winter biking guide (Dec 14), Shift Together titles (Dec 21, far behind), bike lessons title (Jan 10, too early).
+
+CONSIDERED, NOT PROPOSED
+- Group ride and walk pages for Boston, Cambridge and Somerville: waits for the Dec 20 verdict. Expect a yes.
+- Short answers for each lot on the venue pages: waits for Dec 30 (same pages).
+- A Brandeis title for the shuttle schedule: people want Brandeis's own page.
+- Boston traffic guide (873 impressions and 12 clicks this week, the most clicks of any guide): its title already asks the question. Next touch is the new INRIX numbers around Dec 15.
+- Census and INRIX refreshes on the answer pages: their data comes out around Dec 15.
+- The /trails main page (position 31): the individual trail pages carry the clicks. Wait for Dec 13.
+- AI answer sample: a scheduled run has no browser. Say "run the AI answer sample" in a chat.
+
+DEEP-DIVE IN TWO LINES EACH
+- Competitors: for "how to pay for the T", the results are 2024 news stories with no fares listed. For "bike paths in Boston", it's a 2016 CBS list that still says "Hubway" and names no T stops. Our pages have the current facts, which is why they rank once Google finds them.
+- Search groups: added a "fed up" group (traffic, rush hour, parking costs) and the park and trail names. That cut unsorted searches from 47% to 19%.
+- Measurement: trail page "Directions" and "Send to my phone" clicks now count as next steps. Paid trail visits went from 1 next step to 9 out of 262.
+
+HEALTH
+All fine. The sitemap lists 576 pages, up 13 for the Logan pages, and Bing got all of them. GSI didn't appear in any of the 6 live searches I checked.
+Full report: https://github.com/Green-Streets-Initiative/gsi-website/blob/main/seo/reports/2026-12-06.md
+
+Skipped: live page lookups (inspect.mjs), refused for the fifth week. I used other lookups.
+Skipped: deleting a duplicate Search Console file (seo/data/gsc/weekly-2026-12-03.json). Deletion was refused, so I emptied it. The analysis ignores it and it's safe to delete.

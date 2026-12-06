@@ -356,7 +356,19 @@ numbers.
 
 ## Stagnation trigger (mechanical — do not skip)
 
-Read the trigger on **non-brand discovery impressions**: bucketed
+**Basis from 2026-12-06: US impressions** (`us_site_totals` in the weekly
+files; `analyze.mjs --section trigger` prints it first). The non-brand basis
+below read a query sample that fell under 8% of impressions for five weeks
+(588 of 22,628 in the week to 12-04), half of it one foreign search, and it
+reported −53% while US impressions rose 7,982 → 17,785 in four weeks. The same
+rule applies: increment `stagnant_weeks` when the trailing-4-week mean is within
+±2% of the prior 4 weeks and no experiment is mid-flight; reset on a >5% gain.
+US totals start with the week to 2026-11-13, so the first full 4-over-4 read is
+the week to 2027-01-08; until then read the trailing 4 against the weeks before
+it and say so. Non-brand stays in the report as context. The section below is
+the former basis, kept for its reasoning.
+
+Formerly: read the trigger on **non-brand discovery impressions**: bucketed
 query-dimension impressions from every cluster except `brand-navigational`,
 plus unmatched. Increment `.seo-state.json.stagnant_weeks` when the
 trailing-4-week mean is within ±2% of the prior 4-week window **and** no

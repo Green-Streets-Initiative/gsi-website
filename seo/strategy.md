@@ -129,6 +129,19 @@ bed.
 One line per verdict or hard-won observation, newest first. Next hypotheses
 come from here.
 
+- 2026-12-06 (verdict, Brandeis Thanksgiving answer, lost): 3 clicks in 28
+  days on 1,002 impressions. People searching a campus shuttle by name want
+  the school's own schedule and app (TripShot), not a guide about it. Pick
+  campus questions the school doesn't answer itself.
+- 2026-12-06 (observed): the hand indexing request worked a fourth time and
+  at the largest scale yet. The T fares guide went from 0 to 1,563 impressions
+  in a week; trail pages took 3,359 impressions and 58 clicks; US impressions
+  rose 62% (10,995 → 17,785). The fastest growth lever this season is getting
+  pages found, not rewording them.
+- 2026-12-06 (observed): the non-brand query sample fell to 2.6% of
+  impressions (588 of 22,628) and read −53% while US impressions grew. The
+  stagnation trigger now reads US impressions (methodology.md).
+
 - 2026-11-29 (observed): two weeks after their hand indexing request, the
   walking-groups and group-rides pages took 248 impressions and 17 clicks in
   a week (6.9% CTR), the best click rate of any page class. A lasting page

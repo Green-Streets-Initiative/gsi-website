@@ -1,0 +1,3751 @@
+{
+  "mode": "monthly",
+  "range": {
+    "startDate": "2026-11-06",
+    "endDate": "2026-12-03"
+  },
+  "priorRange": {
+    "startDate": "2026-10-09",
+    "endDate": "2026-11-05"
+  },
+  "site_totals": {
+    "clicks": 512,
+    "impressions": 58732,
+    "ctr": 0.0087,
+    "position": 8.3
+  },
+  "prior_site_totals": {
+    "clicks": 464,
+    "impressions": 32904,
+    "ctr": 0.0141,
+    "position": 6.8
+  },
+  "totals": {
+    "clicks": 80,
+    "impressions": 3937,
+    "ctr": 0.0203,
+    "position": 10.2
+  },
+  "priorTotals": {
+    "clicks": 119,
+    "impressions": 7122,
+    "ctr": 0.0167,
+    "position": 6.6
+  },
+  "clusters": [
+    {
+      "id": "venue-parking",
+      "clicks": 3,
+      "impressions": 420,
+      "avg_position": 9.7,
+      "top_queries": [
+        {
+          "query": "north station garage",
+          "clicks": 2,
+          "impressions": 342,
+          "ctr": 0.005847953216374269,
+          "position": 9.631578947368421
+        },
+        {
+          "query": "alcott garage to td garden",
+          "clicks": 0,
+          "impressions": 33,
+          "ctr": 0,
+          "position": 9.454545454545455
+        },
+        {
+          "query": "how much is parking at fenway park",
+          "clicks": 1,
+          "impressions": 18,
+          "ctr": 0.05555555555555555,
+          "position": 8.11111111111111
+        },
+        {
+          "query": "boston logan central parking",
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0,
+          "position": 9.5
+        },
+        {
+          "query": "best parking for td garden",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "query": "best parking at gillette stadium",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 13
+        },
+        {
+          "query": "best parking for td garden events",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "boston logan airport parking garage",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9.5
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 27
+    },
+    {
+      "id": "white-stadium",
+      "clicks": 0,
+      "impressions": 4,
+      "avg_position": 8.5,
+      "top_queries": [
+        {
+          "query": "boston legacy parking",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 8.5
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "used-car-to-ebike",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "new-to-boston",
+      "clicks": 6,
+      "impressions": 740,
+      "avg_position": 11.4,
+      "top_queries": [
+        {
+          "query": "baldeação",
+          "clicks": 0,
+          "impressions": 282,
+          "ctr": 0,
+          "position": 9.634751773049645
+        },
+        {
+          "query": "getting around boston",
+          "clicks": 4,
+          "impressions": 118,
+          "ctr": 0.03389830508474576,
+          "position": 14.957627118644067
+        },
+        {
+          "query": "baldeação ônibus",
+          "clicks": 0,
+          "impressions": 104,
+          "ctr": 0,
+          "position": 8.14423076923077
+        },
+        {
+          "query": "baldeação de onibus",
+          "clicks": 1,
+          "impressions": 62,
+          "ctr": 0.016129032258064516,
+          "position": 8.161290322580644
+        },
+        {
+          "query": "baldeações",
+          "clicks": 0,
+          "impressions": 30,
+          "ctr": 0,
+          "position": 6.133333333333334
+        },
+        {
+          "query": "baldeacao",
+          "clicks": 0,
+          "impressions": 28,
+          "ctr": 0,
+          "position": 10.071428571428571
+        },
+        {
+          "query": "best way to get around boston",
+          "clicks": 0,
+          "impressions": 23,
+          "ctr": 0,
+          "position": 40.30434782608695
+        },
+        {
+          "query": "best ways to get around boston",
+          "clicks": 0,
+          "impressions": 16,
+          "ctr": 0,
+          "position": 5.5
+        }
+      ],
+      "prev_clicks": 2,
+      "prev_impressions": 330
+    },
+    {
+      "id": "family-logistics",
+      "clicks": 0,
+      "impressions": 1,
+      "avg_position": 31,
+      "top_queries": [
+        {
+          "query": "bike riding lessons for kids near me",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 31
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 1
+    },
+    {
+      "id": "year-round-weather",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 6
+    },
+    {
+      "id": "students-campus",
+      "clicks": 1,
+      "impressions": 19,
+      "avg_position": 8.4,
+      "top_queries": [
+        {
+          "query": "brandeis shuttle to boston",
+          "clicks": 1,
+          "impressions": 18,
+          "ctr": 0.05555555555555555,
+          "position": 6
+        },
+        {
+          "query": "bike to the sea bike kitchen",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 51
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 459
+    },
+    {
+      "id": "roams-trails",
+      "clicks": 21,
+      "impressions": 798,
+      "avg_position": 8.7,
+      "top_queries": [
+        {
+          "query": "somerville community path",
+          "clicks": 5,
+          "impressions": 235,
+          "ctr": 0.02127659574468085,
+          "position": 6.663829787234042
+        },
+        {
+          "query": "alewife parking cost",
+          "clicks": 0,
+          "impressions": 104,
+          "ctr": 0,
+          "position": 8.076923076923077
+        },
+        {
+          "query": "somerville community path map",
+          "clicks": 1,
+          "impressions": 58,
+          "ctr": 0.017241379310344827,
+          "position": 7.982758620689655
+        },
+        {
+          "query": "10 minute drive is how long of a walk",
+          "clicks": 0,
+          "impressions": 44,
+          "ctr": 0,
+          "position": 4.795454545454545
+        },
+        {
+          "query": "a 10 minute drive is how long of a walk",
+          "clicks": 0,
+          "impressions": 35,
+          "ctr": 0,
+          "position": 4.742857142857143
+        },
+        {
+          "query": "alewife garage cost",
+          "clicks": 0,
+          "impressions": 33,
+          "ctr": 0,
+          "position": 7.575757575757576
+        },
+        {
+          "query": "somerville bike path map",
+          "clicks": 2,
+          "impressions": 25,
+          "ctr": 0.08,
+          "position": 7.84
+        },
+        {
+          "query": "sommerville community path",
+          "clicks": 2,
+          "impressions": 21,
+          "ctr": 0.09523809523809523,
+          "position": 6.809523809523809
+        }
+      ],
+      "prev_clicks": 9,
+      "prev_impressions": 624
+    },
+    {
+      "id": "events-programs",
+      "clicks": 9,
+      "impressions": 155,
+      "avg_position": 16.6,
+      "top_queries": [
+        {
+          "query": "boston group rides",
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 12.823529411764707
+        },
+        {
+          "query": "bike to the sea",
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 10.733333333333333
+        },
+        {
+          "query": "walking groups near me",
+          "clicks": 3,
+          "impressions": 10,
+          "ctr": 0.3,
+          "position": 3.7
+        },
+        {
+          "query": "dcr events",
+          "clicks": 1,
+          "impressions": 10,
+          "ctr": 0.1,
+          "position": 5.4
+        },
+        {
+          "query": "boston harborwalk tours and tickets",
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 17.88888888888889
+        },
+        {
+          "query": "walking clubs near me",
+          "clicks": 3,
+          "impressions": 8,
+          "ctr": 0.375,
+          "position": 2.625
+        },
+        {
+          "query": "adult learn to ride a bike",
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 16.857142857142858
+        },
+        {
+          "query": "moving together 2026",
+          "clicks": 1,
+          "impressions": 6,
+          "ctr": 0.16666666666666666,
+          "position": 3.8333333333333335
+        }
+      ],
+      "prev_clicks": 79,
+      "prev_impressions": 4536
+    },
+    {
+      "id": "town-commuters",
+      "clicks": 2,
+      "impressions": 142,
+      "avg_position": 11.9,
+      "top_queries": [
+        {
+          "query": "boston cafe bikers",
+          "clicks": 0,
+          "impressions": 73,
+          "ctr": 0,
+          "position": 6.616438356164384
+        },
+        {
+          "query": "biking brookline",
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 7.222222222222222
+        },
+        {
+          "query": "biking in cambridge",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 11.166666666666666
+        },
+        {
+          "query": "northern strand bike trail",
+          "clicks": 1,
+          "impressions": 5,
+          "ctr": 0.2,
+          "position": 10.2
+        },
+        {
+          "query": "bike path somerville",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 8.5
+        },
+        {
+          "query": "bluebikes",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 8.25
+        },
+        {
+          "query": "bike paths in boston",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 12.666666666666666
+        },
+        {
+          "query": "bike trails massachusetts",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 47
+        }
+      ],
+      "prev_clicks": 3,
+      "prev_impressions": 88
+    },
+    {
+      "id": "drive-time-conversion",
+      "clicks": 1,
+      "impressions": 329,
+      "avg_position": 6.7,
+      "top_queries": [
+        {
+          "query": "5 min drive to walk",
+          "clicks": 0,
+          "impressions": 28,
+          "ctr": 0,
+          "position": 10.071428571428571
+        },
+        {
+          "query": "10 min drive to walk time",
+          "clicks": 0,
+          "impressions": 27,
+          "ctr": 0,
+          "position": 7.703703703703703
+        },
+        {
+          "query": "10 min drive to walk",
+          "clicks": 0,
+          "impressions": 22,
+          "ctr": 0,
+          "position": 4.727272727272727
+        },
+        {
+          "query": "10 minute drive to walk",
+          "clicks": 0,
+          "impressions": 19,
+          "ctr": 0,
+          "position": 4.052631578947368
+        },
+        {
+          "query": "10 minutos de carro equivale a quantos minutos a pé",
+          "clicks": 0,
+          "impressions": 16,
+          "ctr": 0,
+          "position": 8.9375
+        },
+        {
+          "query": "10 min car ride to walk",
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 6.214285714285714
+        },
+        {
+          "query": "10 min drive in miles",
+          "clicks": 0,
+          "impressions": 12,
+          "ctr": 0,
+          "position": 5.75
+        },
+        {
+          "query": "10 minute car ride to walking",
+          "clicks": 0,
+          "impressions": 12,
+          "ctr": 0,
+          "position": 6.5
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 262
+    },
+    {
+      "id": "ebike-curious",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "employers-rto",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 4
+    },
+    {
+      "id": "schools-wellness",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "local-business-partners",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "brand-navigational",
+      "clicks": 17,
+      "impressions": 40,
+      "avg_position": 2.3,
+      "top_queries": [
+        {
+          "query": "green streets initiative",
+          "clicks": 16,
+          "impressions": 31,
+          "ctr": 0.5161290322580645,
+          "position": 1.032258064516129
+        },
+        {
+          "query": "green streets",
+          "clicks": 1,
+          "impressions": 9,
+          "ctr": 0.1111111111111111,
+          "position": 6.444444444444445
+        }
+      ],
+      "prev_clicks": 17,
+      "prev_impressions": 267
+    },
+    {
+      "id": "aeo-sentinels",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    }
+  ],
+  "unmatched_top_queries": [
+    {
+      "query": "1分钱乘公交",
+      "clicks": 0,
+      "impressions": 322,
+      "ctr": 0,
+      "position": 6.633540372670807
+    },
+    {
+      "query": "walking directions",
+      "clicks": 1,
+      "impressions": 107,
+      "ctr": 0.009345794392523364,
+      "position": 8.971962616822431
+    },
+    {
+      "query": "northern strand community trail",
+      "clicks": 2,
+      "impressions": 75,
+      "ctr": 0.02666666666666667,
+      "position": 10
+    },
+    {
+      "query": "beaver brook falls belmont ma hiking trail access",
+      "clicks": 0,
+      "impressions": 64,
+      "ctr": 0,
+      "position": 6.28125
+    },
+    {
+      "query": "baldiação",
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 7.642857142857143
+    },
+    {
+      "query": "baldiacao",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 10.32
+    },
+    {
+      "query": "halls pond sanctuary",
+      "clicks": 1,
+      "impressions": 19,
+      "ctr": 0.05263157894736842,
+      "position": 5.842105263157895
+    },
+    {
+      "query": "bicycle lessons near me",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 12.61111111111111
+    },
+    {
+      "query": "getting around salem",
+      "clicks": 2,
+      "impressions": 17,
+      "ctr": 0.11764705882352941,
+      "position": 10.941176470588236
+    },
+    {
+      "query": "bike commuting gear",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 13.9375
+    },
+    {
+      "query": "bike riding lessons for special needs near me",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 8.666666666666668
+    },
+    {
+      "query": "northern strand",
+      "clicks": 1,
+      "impressions": 14,
+      "ctr": 0.07142857142857142,
+      "position": 7.142857142857143
+    },
+    {
+      "query": "0.5 mile walk",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 9.785714285714286
+    },
+    {
+      "query": "2路公交车实时到站",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 7.538461538461538
+    },
+    {
+      "query": "boston downtown parking rates",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 8.23076923076923
+    },
+    {
+      "query": "why is traffic so bad in boston",
+      "clicks": 2,
+      "impressions": 12,
+      "ctr": 0.16666666666666666,
+      "position": 4.416666666666666
+    },
+    {
+      "query": "boston common parking rates",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 11.75
+    },
+    {
+      "query": "boston common garage rates",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 10.727272727272727
+    },
+    {
+      "query": "beaver brook north reservation",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 10.4
+    },
+    {
+      "query": "bike lessons",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 20.444444444444443
+    },
+    {
+      "query": "bike lessons for adults",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 21.22222222222222
+    },
+    {
+      "query": "boston parking ticket cost",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 6.777777777777778
+    },
+    {
+      "query": "arlington great meadows",
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 0.125,
+      "position": 10.375
+    },
+    {
+      "query": "840 hillside st milton ma 02186",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 36.375
+    },
+    {
+      "query": "bcu labs",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.75
+    },
+    {
+      "query": "adult bike lessons",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 29.428571428571427
+    },
+    {
+      "query": "best urban walking routes that avoid major traffic streets.",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "best way to carry groceries walking",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.714285714285714
+    },
+    {
+      "query": "bike lessons near me",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 14.285714285714286
+    },
+    {
+      "query": "when is rush hour in boston",
+      "clicks": 1,
+      "impressions": 6,
+      "ctr": 0.16666666666666666,
+      "position": 8.666666666666668
+    },
+    {
+      "query": "1.6公里要走多久",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5.166666666666667
+    },
+    {
+      "query": "b line",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.833333333333333
+    },
+    {
+      "query": "beaver brook reservation trails",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "boston common parking garage rates",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 25.333333333333332
+    },
+    {
+      "query": "south border road parking lot",
+      "clicks": 1,
+      "impressions": 5,
+      "ctr": 0.2,
+      "position": 7.6
+    },
+    {
+      "query": "10公里开车多久",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.2
+    },
+    {
+      "query": "about how far was it from lexington to concord",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.8
+    },
+    {
+      "query": "about how far was it from lexington to concord in 1775",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "query": "across lexington",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.2
+    },
+    {
+      "query": "baldiaçao",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.8
+    },
+    {
+      "query": "biking course",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 70
+    },
+    {
+      "query": "boston common parking garage prices",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 15.8
+    },
+    {
+      "query": "boston t how to pay",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.4
+    },
+    {
+      "query": "boston traffic",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.6
+    },
+    {
+      "query": "adult cycling",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 47.5
+    },
+    {
+      "query": "beaver brook reservation waterfall",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.25
+    },
+    {
+      "query": "bicicleta eletrica carrega enquanto pedala",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "bike lessons for adults near me",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 25.5
+    },
+    {
+      "query": "bolt back to school campus rides",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.25
+    },
+    {
+      "query": "boston common parking fee",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 12.25
+    }
+  ],
+  "top_pages": [
+    {
+      "page": "https://www.gogreenstreets.org/guides/how-far-is-a-ten-minute-drive-on-foot",
+      "clicks": 6,
+      "impressions": 5022,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/boston-parking-costs",
+      "clicks": 2,
+      "impressions": 3182,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/td-garden",
+      "clicks": 4,
+      "impressions": 2936,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-far-is-a-ten-minute-drive-on-foot",
+      "clicks": 5,
+      "impressions": 2195,
+      "position": 5.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/gillette-stadium",
+      "clicks": 10,
+      "impressions": 1902,
+      "position": 11.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/minuteman-bikeway",
+      "clicks": 1,
+      "impressions": 1881,
+      "position": 8.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/how-bus-transfers-work",
+      "clicks": 2,
+      "impressions": 1874,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/boston-traffic",
+      "clicks": 23,
+      "impressions": 1678,
+      "position": 5.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/how-far-is-a-ten-minute-drive-on-foot",
+      "clicks": 6,
+      "impressions": 1424,
+      "position": 5.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/how-to-pay-for-the-t",
+      "clicks": 5,
+      "impressions": 1238,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/logan-airport",
+      "clicks": 2,
+      "impressions": 1234,
+      "position": 9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/what-to-wear-on-the-bus-and-train",
+      "clicks": 2,
+      "impressions": 1149,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/brandeis",
+      "clicks": 3,
+      "impressions": 973,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/how-far-is-a-ten-minute-drive-on-foot",
+      "clicks": 2,
+      "impressions": 833,
+      "position": 5.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/somerville-community-path",
+      "clicks": 15,
+      "impressions": 737,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/fenway-park",
+      "clicks": 1,
+      "impressions": 688,
+      "position": 9.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-bus-transfers-work",
+      "clicks": 2,
+      "impressions": 595,
+      "position": 6.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/community-path",
+      "clicks": 6,
+      "impressions": 589,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/fresh-pond-reservation",
+      "clicks": 4,
+      "impressions": 549,
+      "position": 9.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/keeping-a-car-in-boston",
+      "clicks": 6,
+      "impressions": 530,
+      "position": 4.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/mass-central-rail-trail",
+      "clicks": 3,
+      "impressions": 526,
+      "position": 11.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/battle-road-trail",
+      "clicks": 10,
+      "impressions": 509,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/northern-strand-trail",
+      "clicks": 9,
+      "impressions": 476,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/minuteman",
+      "clicks": 2,
+      "impressions": 454,
+      "position": 13.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/bike-lessons",
+      "clicks": 4,
+      "impressions": 444,
+      "position": 18.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/getting-around-boston",
+      "clicks": 5,
+      "impressions": 412,
+      "position": 14.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/where-to-lock-your-bike",
+      "clicks": 3,
+      "impressions": 381,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-newbury-holiday-stroll-2026-12-06",
+      "clicks": 6,
+      "impressions": 341,
+      "position": 7.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walking-groups",
+      "clicks": 20,
+      "impressions": 336,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/commute-advisor",
+      "clicks": 1,
+      "impressions": 323,
+      "position": 9.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/biking-through-a-boston-winter",
+      "clicks": 6,
+      "impressions": 307,
+      "position": 4.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/charles-river-paths",
+      "clicks": 6,
+      "impressions": 298,
+      "position": 7.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/picking-a-walking-route",
+      "clicks": 3,
+      "impressions": 293,
+      "position": 9.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/when-walking-is-faster",
+      "clicks": 0,
+      "impressions": 287,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/backup-plans-for-the-t",
+      "clicks": 3,
+      "impressions": 279,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-to-pay-for-the-t",
+      "clicks": 5,
+      "impressions": 275,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/emerald-necklace",
+      "clicks": 13,
+      "impressions": 274,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/nemba-adventure-series-the-11th-anniversary-turkey-afterburn-2026-11-29",
+      "clicks": 3,
+      "impressions": 273,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/boston-parking-costs",
+      "clicks": 4,
+      "impressions": 272,
+      "position": 5.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/",
+      "clicks": 34,
+      "impressions": 265,
+      "position": 11.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/group-rides",
+      "clicks": 17,
+      "impressions": 262,
+      "position": 13
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/middlesex-fells-reservation-trails",
+      "clicks": 2,
+      "impressions": 255,
+      "position": 11.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/somerville-ma",
+      "clicks": 4,
+      "impressions": 250,
+      "position": 11.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/cold-weather-biking",
+      "clicks": 1,
+      "impressions": 249,
+      "position": 6.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/clipper-city-rail-trail",
+      "clicks": 1,
+      "impressions": 237,
+      "position": 11.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/boston-parking-costs",
+      "clicks": 1,
+      "impressions": 234,
+      "position": 5.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/subway-vs-bus",
+      "clicks": 1,
+      "impressions": 233,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/white-stadium",
+      "clicks": 10,
+      "impressions": 223,
+      "position": 6.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/breakheart-reservation",
+      "clicks": 1,
+      "impressions": 215,
+      "position": 9.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/cambridge-ma",
+      "clicks": 3,
+      "impressions": 213,
+      "position": 12.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/marblehead-rail-trail",
+      "clicks": 3,
+      "impressions": 212,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/bike-commute-gear",
+      "clicks": 2,
+      "impressions": 199,
+      "position": 11.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/mystic-river-greenway",
+      "clicks": 3,
+      "impressions": 190,
+      "position": 13.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/how-to-pay-for-the-t",
+      "clicks": 2,
+      "impressions": 189,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/moving-together-conference-2026-2026-10-27",
+      "clicks": 2,
+      "impressions": 186,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/when-transit-is-faster",
+      "clicks": 1,
+      "impressions": 186,
+      "position": 6.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/your-first-bus-ride",
+      "clicks": 1,
+      "impressions": 182,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/boston-ma",
+      "clicks": 1,
+      "impressions": 181,
+      "position": 12.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/carrying-your-things-on-a-walking-commute",
+      "clicks": 5,
+      "impressions": 165,
+      "position": 5.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/battle-road-trail",
+      "clicks": 2,
+      "impressions": 163,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/subway-vs-bus",
+      "clicks": 1,
+      "impressions": 163,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/mbta-fall-rail-ride-2026-11-07",
+      "clicks": 2,
+      "impressions": 162,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift",
+      "clicks": 2,
+      "impressions": 161,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/friends-of-the-blue-hills",
+      "clicks": 0,
+      "impressions": 159,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/fort-river-trail",
+      "clicks": 1,
+      "impressions": 156,
+      "position": 10.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/northern-strand-trail",
+      "clicks": 2,
+      "impressions": 151,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/when-walking-is-faster",
+      "clicks": 1,
+      "impressions": 150,
+      "position": 7.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-newbury-2026-10-11",
+      "clicks": 0,
+      "impressions": 145,
+      "position": 9.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/bu-cycle-kitchen-buck",
+      "clicks": 1,
+      "impressions": 144,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/when-transit-is-faster",
+      "clicks": 0,
+      "impressions": 133,
+      "position": 6.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/salem-by-rail",
+      "clicks": 4,
+      "impressions": 129,
+      "position": 10.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/twin-cities-rail-trail",
+      "clicks": 1,
+      "impressions": 122,
+      "position": 10.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-11-01",
+      "clicks": 0,
+      "impressions": 118,
+      "position": 9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/danehy-park-parkrun-free-5k-walk-jog-or-run-2026-11-28",
+      "clicks": 0,
+      "impressions": 117,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/about",
+      "clicks": 4,
+      "impressions": 113,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/walking-with-stuff",
+      "clicks": 3,
+      "impressions": 113,
+      "position": 4.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/picking-a-bike-route",
+      "clicks": 4,
+      "impressions": 110,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/marblehead-rail-trail",
+      "clicks": 1,
+      "impressions": 107,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/millennium-park",
+      "clicks": 1,
+      "impressions": 107,
+      "position": 9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/your-first-bus-ride",
+      "clicks": 0,
+      "impressions": 106,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails",
+      "clicks": 3,
+      "impressions": 103,
+      "position": 32.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/your-first-ride-in-a-bike-lane",
+      "clicks": 0,
+      "impressions": 102,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/employers",
+      "clicks": 2,
+      "impressions": 99,
+      "position": 9.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/bike-repair",
+      "clicks": 3,
+      "impressions": 98,
+      "position": 18.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/fluff-fest-2026-2026-09-19",
+      "clicks": 0,
+      "impressions": 98,
+      "position": 13
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/turkey-burner-2026-11-27",
+      "clicks": 7,
+      "impressions": 93,
+      "position": 4.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/what-moves-us/frisoli-youth-center",
+      "clicks": 1,
+      "impressions": 92,
+      "position": 7.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-10-25",
+      "clicks": 0,
+      "impressions": 92,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-11-08",
+      "clicks": 0,
+      "impressions": 87,
+      "position": 10.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/danvers-rail-trail",
+      "clicks": 1,
+      "impressions": 86,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/how-to-use-bluebikes",
+      "clicks": 1,
+      "impressions": 84,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-newbury-2026-09-13",
+      "clicks": 0,
+      "impressions": 82,
+      "position": 9.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/this-weekend",
+      "clicks": 2,
+      "impressions": 80,
+      "position": 11.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/cold-weather-biking",
+      "clicks": 2,
+      "impressions": 79,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/boston-cafe-bikers",
+      "clicks": 2,
+      "impressions": 79,
+      "position": 14.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/norwood-ma",
+      "clicks": 1,
+      "impressions": 79,
+      "position": 16.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/bike-commute-without-sweat",
+      "clicks": 1,
+      "impressions": 77,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/planning-a-transit-trip",
+      "clicks": 0,
+      "impressions": 73,
+      "position": 9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/30th-annual-ciclismo-classico-jingle-ride-2026-12-13",
+      "clicks": 4,
+      "impressions": 71,
+      "position": 4.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/get-involved",
+      "clicks": 1,
+      "impressions": 71,
+      "position": 2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/boston-traffic",
+      "clicks": 0,
+      "impressions": 71,
+      "position": 6.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/streetwise-2nd-annual-transportation-trivia-2026-11-23",
+      "clicks": 8,
+      "impressions": 70,
+      "position": 2.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/walking-through-the-weather",
+      "clicks": 1,
+      "impressions": 69,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/emerson",
+      "clicks": 3,
+      "impressions": 68,
+      "position": 8.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/org_dcr",
+      "clicks": 2,
+      "impressions": 66,
+      "position": 16
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/worcester-earn-a-bike-weab",
+      "clicks": 0,
+      "impressions": 64,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/central-square-safety-improvement-project-virtual-community-2026-11-12",
+      "clicks": 1,
+      "impressions": 63,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/keeping-a-car-in-boston",
+      "clicks": 0,
+      "impressions": 63,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/hall-s-pond-sanctuary-and-amory-woods",
+      "clicks": 2,
+      "impressions": 62,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/getting-around-boston",
+      "clicks": 0,
+      "impressions": 62,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-to-use-bluebikes",
+      "clicks": 0,
+      "impressions": 62,
+      "position": 10.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/belmont-community-path-construction-update-2026-11-10",
+      "clicks": 5,
+      "impressions": 60,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-10-11",
+      "clicks": 0,
+      "impressions": 59,
+      "position": 10.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/danehy-park-loop",
+      "clicks": 1,
+      "impressions": 58,
+      "position": 11.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-needham-intermediate-gravel-ride-2026-10-25",
+      "clicks": 0,
+      "impressions": 57,
+      "position": 9.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/keeping-a-car-in-boston",
+      "clicks": 2,
+      "impressions": 56,
+      "position": 5.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/sudbury-aqueduct-trail",
+      "clicks": 4,
+      "impressions": 55,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/belle-isle-marsh-reservation-paths",
+      "clicks": 1,
+      "impressions": 54,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/boston-cafe-bikers-ride-2026-10-11",
+      "clicks": 0,
+      "impressions": 53,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/mushroom-hunt-2026-11-15",
+      "clicks": 6,
+      "impressions": 49,
+      "position": 5.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/culture-eagles-boston",
+      "clicks": 1,
+      "impressions": 47,
+      "position": 4.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/wakefield-ma",
+      "clicks": 1,
+      "impressions": 47,
+      "position": 7.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events",
+      "clicks": 1,
+      "impressions": 46,
+      "position": 15.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/waltham-ma",
+      "clicks": 1,
+      "impressions": 46,
+      "position": 12.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/boston-walking-meetup",
+      "clicks": 0,
+      "impressions": 46,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/when-transit-is-faster",
+      "clicks": 1,
+      "impressions": 45,
+      "position": 5.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-needham-intermediate-advanced-road-ride-2026-08-18",
+      "clicks": 0,
+      "impressions": 43,
+      "position": 10.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cummins-highway-community-walkthrough-2026-10-24",
+      "clicks": 0,
+      "impressions": 42,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-09-20",
+      "clicks": 0,
+      "impressions": 41,
+      "position": 27.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/streetwise-at-aeronaut-2027-01-20",
+      "clicks": 3,
+      "impressions": 40,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-streets-boston-roslindale-2026-10-18",
+      "clicks": 1,
+      "impressions": 40,
+      "position": 12.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cranksgiving-food-drive-2026-2026-11-15",
+      "clicks": 0,
+      "impressions": 40,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-braintree-enduro-mtb-ride-at-blue-hills-2026-10-29",
+      "clicks": 1,
+      "impressions": 39,
+      "position": 9.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/semi-annual-forum-on-accessibility-at-the-mbta-2026-11-17",
+      "clicks": 1,
+      "impressions": 39,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/winter-solstice-sunrise-hike-to-eliot-tower-12-21-26-2026-12-21",
+      "clicks": 1,
+      "impressions": 39,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/autumn-in-the-arboretum-2026-11-07",
+      "clicks": 0,
+      "impressions": 39,
+      "position": 5.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cranksgiving-worcester-2026-11-14",
+      "clicks": 9,
+      "impressions": 38,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/elm-beacon-connector-mini-ride-2026-11-14",
+      "clicks": 8,
+      "impressions": 38,
+      "position": 5.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/northeastern",
+      "clicks": 1,
+      "impressions": 37,
+      "position": 6.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/everett-harborwalk-encore-boston-harbor-harborwalk",
+      "clicks": 2,
+      "impressions": 35,
+      "position": 9.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/picking-a-bike-route",
+      "clicks": 0,
+      "impressions": 35,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/charles-river-wheelers",
+      "clicks": 1,
+      "impressions": 34,
+      "position": 6.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/os26_newbury_2026-09-06",
+      "clicks": 0,
+      "impressions": 34,
+      "position": 13
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/somerstreets-monster-mash-2026-10-18",
+      "clicks": 0,
+      "impressions": 34,
+      "position": 12.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cannoli-ride-2026-11-14",
+      "clicks": 7,
+      "impressions": 33,
+      "position": 3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/critical-mass-boston",
+      "clicks": 0,
+      "impressions": 33,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/spy-pond-park-path",
+      "clicks": 2,
+      "impressions": 32,
+      "position": 10.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/winchester-ma",
+      "clicks": 1,
+      "impressions": 32,
+      "position": 15.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/walking-with-stuff",
+      "clicks": 0,
+      "impressions": 32,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/what-moves-us",
+      "clicks": 1,
+      "impressions": 31,
+      "position": 15.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-10-04?utm_source=nanopress&utm_medium=web&utm_campaign=east-cambridge-kendall-square-ma",
+      "clicks": 0,
+      "impressions": 31,
+      "position": 22.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/grand-junction-path",
+      "clicks": 2,
+      "impressions": 30,
+      "position": 13.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/tri-community-greenway",
+      "clicks": 1,
+      "impressions": 30,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/streetwise-at-aeronaut-2026-12-16",
+      "clicks": 3,
+      "impressions": 29,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/golden-hour-photography-hike-2026-11-07",
+      "clicks": 0,
+      "impressions": 29,
+      "position": 18.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/boston-harbor-now",
+      "clicks": 0,
+      "impressions": 29,
+      "position": 9.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/bike-commute-without-sweat",
+      "clicks": 1,
+      "impressions": 28,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/peabody-ma",
+      "clicks": 1,
+      "impressions": 28,
+      "position": 11.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/westwood-ma",
+      "clicks": 1,
+      "impressions": 28,
+      "position": 10.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/arlington-s-great-meadows-trails",
+      "clicks": 1,
+      "impressions": 27,
+      "position": 8.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/fixit-clinic-hyde-park-2026-11-07",
+      "clicks": 0,
+      "impressions": 27,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-streets-boston-allston-brighton-2026-10-04",
+      "clicks": 0,
+      "impressions": 27,
+      "position": 16.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-mtb-ride-at-vietnam-trails-2026-10-13",
+      "clicks": 1,
+      "impressions": 26,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/press",
+      "clicks": 1,
+      "impressions": 26,
+      "position": 3.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/landrys-bicycles",
+      "clicks": 0,
+      "impressions": 25,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/walk-n-mass",
+      "clicks": 0,
+      "impressions": 25,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walking-tour-allston-under-construction-2026-10-31",
+      "clicks": 2,
+      "impressions": 24,
+      "position": 14
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_boston_bike_events_f7bb40e355ed",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/glv-bicycle-block-party-social-ride-2026-09-02",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-10-18",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 12.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/babes-bike-boston-2026-09-06",
+      "clicks": 0,
+      "impressions": 23,
+      "position": 4.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_cambridge_learn_to_bike_87175399c37e",
+      "clicks": 0,
+      "impressions": 23,
+      "position": 12
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-braintree-all-levels-saturday-road-ride-2026-10-10",
+      "clicks": 0,
+      "impressions": 23,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/rad-springfield-bike-workshop-2027-01-08",
+      "clicks": 0,
+      "impressions": 23,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_boston_bike_events_323399e30d40",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/critical-mass-boston-group-ride-2026-11-27",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 5.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/family-group-bike-ride-with-bike-to-the-sea-2026-10-18",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 15.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/parkway-cycling-club-wellesley-college-greenhouses-23-miles-2026-10-25",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/nature-walking-group-in-arnold-arboretum/nature-walk-arnold-arboretum",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 11.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/history-hike-of-the-blue-hills-reservation-2026-11-14",
+      "clicks": 1,
+      "impressions": 21,
+      "position": 20.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/donate",
+      "clicks": 0,
+      "impressions": 21,
+      "position": 20.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/boston-women-over-40-walking-group",
+      "clicks": 0,
+      "impressions": 21,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/biking-in-the-rain",
+      "clicks": 1,
+      "impressions": 20,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/gravel-tuesday-2nd-annual-thanksgiving-week-edition-concord-2026-11-24",
+      "clicks": 1,
+      "impressions": 20,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/gloucester-ma",
+      "clicks": 1,
+      "impressions": 20,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/city-of-boston",
+      "clicks": 1,
+      "impressions": 19,
+      "position": 18.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-charlestown-beginner-road-ride-2026-10-04",
+      "clicks": 0,
+      "impressions": 19,
+      "position": 10.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/os26_newbury_2026-09-20",
+      "clicks": 0,
+      "impressions": 19,
+      "position": 11.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ride-chill-2026-10-11",
+      "clicks": 0,
+      "impressions": 19,
+      "position": 7.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/second-saturdays-2026-11-14",
+      "clicks": 0,
+      "impressions": 19,
+      "position": 2.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bpl-east-boston-2026-11-17",
+      "clicks": 1,
+      "impressions": 18,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/learn-to-bike-for-adults-street-skills-levels-3-and-4-2026-10-17",
+      "clicks": 1,
+      "impressions": 18,
+      "position": 12.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/two-year-anniversary-of-the-blue-hills-fire-hike-2026-11-18",
+      "clicks": 1,
+      "impressions": 18,
+      "position": 11.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/contact",
+      "clicks": 0,
+      "impressions": 18,
+      "position": 3.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/city-council-bike-network-plan-2026-11-05",
+      "clicks": 0,
+      "impressions": 18,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/somerville-cycle-social",
+      "clicks": 3,
+      "impressions": 17,
+      "position": 3.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/bike-commute-without-sweat",
+      "clicks": 1,
+      "impressions": 17,
+      "position": 4.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/fall-foliage-walk-franklin-park-2026-11-10",
+      "clicks": 0,
+      "impressions": 17,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/gratitude-after-gravy-hike-2026-11-27",
+      "clicks": 0,
+      "impressions": 17,
+      "position": 5.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/werifesteria-67-a-walk-talk-campfire-with-author-susan-anari-2026-11-10",
+      "clicks": 1,
+      "impressions": 16,
+      "position": 4.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_family_group_bike_ride_with_bi_20260927",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 17.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-intermediate-road-ride-2026-10-14",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 10.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ride-for-your-life-2026-10-25",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 16.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/critical-mass-boston/critical-mass-boston-group-ride",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 11
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_tour_of_waltham_20261004",
+      "clicks": 2,
+      "impressions": 15,
+      "position": 12.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/mcrt-sudhud",
+      "clicks": 1,
+      "impressions": 15,
+      "position": 6.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/back-to-school-rideout-2026-09-26",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 6.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_streetwise_bcu_labs_what_we_ar_20260819",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bcyf-blackstone-2026-10-14",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 26.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/new-years-day-walk-back-bay-boston-5-10-km-2027-01-01",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 6.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/os26_memdrive_2026-09-13",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 25.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/charles-river-community-cleanup-2026-10-24",
+      "clicks": 1,
+      "impressions": 14,
+      "position": 6.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/city-council-hearing-on-blocked-bike-lanes-2026-10-22",
+      "clicks": 0,
+      "impressions": 14,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cpl-nature-club-fresh-pond-nature-walk-collins-2026-12-02",
+      "clicks": 0,
+      "impressions": 14,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/revisit-the-charles-where-bicyclists-played-in-1895-14-2026-10-11",
+      "clicks": 0,
+      "impressions": 14,
+      "position": 7.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walking-group-2026-12-02",
+      "clicks": 1,
+      "impressions": 13,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_bu_cycle_kitchen_f5ec9ea81311",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/central-square-safety-improvement-project-open-house-2026-12-02",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-mtb-ride-at-vietnam-trails-2026-10-27",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 7.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-needham-intermediate-advanced-road-ride-2026-08-25",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/friends-of-mount-auburn-cemetery",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 19.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/weekly-multigroup-community-sunset-walk-at-fresh-pond-option-2026-10-25",
+      "clicks": 2,
+      "impressions": 12,
+      "position": 4.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/november-group-walk-2026-11-07",
+      "clicks": 1,
+      "impressions": 12,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bcyf-blackstone-2026-11-04",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 12.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/intro-to-bluebikes-group-ride-2026-08-08",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 9.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/bike-to-the-sea",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 14.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/dartmouth-natural-resources-trust",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 23.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/roslindale-bicycle-club",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 16.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/lowell-national-historical-park/step-into-history-walking-tour",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/nature-walking-group-arnold-arboretum",
+      "clicks": 1,
+      "impressions": 11,
+      "position": 2.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/the-norwellian-cruiser-fall-ride-new-time-2026-10-17",
+      "clicks": 1,
+      "impressions": 11,
+      "position": 9.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/belchertown-council-on-aging-gentle-walks-2027-01-04",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_boston_bike_events_ddd0384c17e8",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 10.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/critical-mass-boston-group-ride-2026-10-30",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 14.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/fall-cargo-bike-test-drive-event-2026-10-04",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 12
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/massdot-safe-streets-smart-trips-high-school-video-contest-2026-10-04",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/northampton-transportation-parking-commission",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/parkway-cycling-club-wellesley-tour-35-miles-12-14-mph-2026-10-18",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 23.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/rad-springfield-bike-workshop-2026-11-09",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 6.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/jamaica-pond-parkrun/jamaica-pond-parkrun-free-5k-walk-jog-or-run",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/guided-walk-masthead-drive-trail-to-north-river-2026-11-09",
+      "clicks": 1,
+      "impressions": 10,
+      "position": 9.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/adult-learn-to-bike-2026-10-17",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 19.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/friends-of-the-milford-upper-charles-trail-2026-12-02",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 13
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/happy-biking-hour-2026-09-08",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 5.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/henry-ar-foon-bike-ride-2026-10-04",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/knobby-tire-ride-roll-2026-10-25",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 4.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/lgr26_charlestown_road_2026-09-06",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 9.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/emerald-necklace-conservancy/tour-of-charlesgate",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 4.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/old-town-house-park-parkrun/old-town-house-park-parkrun-free-5k-walk-jog-or-run",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 14.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/everybody-hikes-co-ed-led-by-evangeline-2026-11-15",
+      "clicks": 2,
+      "impressions": 9,
+      "position": 4.2
+    }
+  ],
+  "device_split": [
+    {
+      "device": "MOBILE",
+      "clicks": 270,
+      "impressions": 39261
+    },
+    {
+      "device": "DESKTOP",
+      "clicks": 239,
+      "impressions": 19045
+    },
+    {
+      "device": "TABLET",
+      "clicks": 3,
+      "impressions": 426
+    }
+  ],
+  "daily_trend": [
+    {
+      "date": "2026-03-19",
+      "clicks": 7,
+      "impressions": 84
+    },
+    {
+      "date": "2026-03-20",
+      "clicks": 3,
+      "impressions": 64
+    },
+    {
+      "date": "2026-03-21",
+      "clicks": 0,
+      "impressions": 57
+    },
+    {
+      "date": "2026-03-22",
+      "clicks": 0,
+      "impressions": 77
+    },
+    {
+      "date": "2026-03-23",
+      "clicks": 3,
+      "impressions": 69
+    },
+    {
+      "date": "2026-03-24",
+      "clicks": 1,
+      "impressions": 73
+    },
+    {
+      "date": "2026-03-25",
+      "clicks": 6,
+      "impressions": 111
+    },
+    {
+      "date": "2026-03-26",
+      "clicks": 5,
+      "impressions": 100
+    },
+    {
+      "date": "2026-03-27",
+      "clicks": 6,
+      "impressions": 158
+    },
+    {
+      "date": "2026-03-28",
+      "clicks": 0,
+      "impressions": 78
+    },
+    {
+      "date": "2026-03-29",
+      "clicks": 3,
+      "impressions": 106
+    },
+    {
+      "date": "2026-03-30",
+      "clicks": 3,
+      "impressions": 164
+    },
+    {
+      "date": "2026-03-31",
+      "clicks": 6,
+      "impressions": 105
+    },
+    {
+      "date": "2026-04-01",
+      "clicks": 3,
+      "impressions": 97
+    },
+    {
+      "date": "2026-04-02",
+      "clicks": 1,
+      "impressions": 88
+    },
+    {
+      "date": "2026-04-03",
+      "clicks": 6,
+      "impressions": 78
+    },
+    {
+      "date": "2026-04-04",
+      "clicks": 2,
+      "impressions": 78
+    },
+    {
+      "date": "2026-04-05",
+      "clicks": 1,
+      "impressions": 67
+    },
+    {
+      "date": "2026-04-06",
+      "clicks": 1,
+      "impressions": 139
+    },
+    {
+      "date": "2026-04-07",
+      "clicks": 1,
+      "impressions": 139
+    },
+    {
+      "date": "2026-04-08",
+      "clicks": 1,
+      "impressions": 100
+    },
+    {
+      "date": "2026-04-09",
+      "clicks": 8,
+      "impressions": 212
+    },
+    {
+      "date": "2026-04-10",
+      "clicks": 2,
+      "impressions": 100
+    },
+    {
+      "date": "2026-04-11",
+      "clicks": 2,
+      "impressions": 99
+    },
+    {
+      "date": "2026-04-12",
+      "clicks": 1,
+      "impressions": 82
+    },
+    {
+      "date": "2026-04-13",
+      "clicks": 3,
+      "impressions": 151
+    },
+    {
+      "date": "2026-04-14",
+      "clicks": 4,
+      "impressions": 134
+    },
+    {
+      "date": "2026-04-15",
+      "clicks": 4,
+      "impressions": 128
+    },
+    {
+      "date": "2026-04-16",
+      "clicks": 4,
+      "impressions": 125
+    },
+    {
+      "date": "2026-04-17",
+      "clicks": 1,
+      "impressions": 97
+    },
+    {
+      "date": "2026-04-18",
+      "clicks": 2,
+      "impressions": 85
+    },
+    {
+      "date": "2026-04-19",
+      "clicks": 2,
+      "impressions": 70
+    },
+    {
+      "date": "2026-04-20",
+      "clicks": 2,
+      "impressions": 106
+    },
+    {
+      "date": "2026-04-21",
+      "clicks": 5,
+      "impressions": 121
+    },
+    {
+      "date": "2026-04-22",
+      "clicks": 7,
+      "impressions": 116
+    },
+    {
+      "date": "2026-04-23",
+      "clicks": 4,
+      "impressions": 139
+    },
+    {
+      "date": "2026-04-24",
+      "clicks": 2,
+      "impressions": 77
+    },
+    {
+      "date": "2026-04-25",
+      "clicks": 2,
+      "impressions": 94
+    },
+    {
+      "date": "2026-04-26",
+      "clicks": 2,
+      "impressions": 33
+    },
+    {
+      "date": "2026-04-27",
+      "clicks": 3,
+      "impressions": 84
+    },
+    {
+      "date": "2026-04-28",
+      "clicks": 6,
+      "impressions": 79
+    },
+    {
+      "date": "2026-04-29",
+      "clicks": 7,
+      "impressions": 56
+    },
+    {
+      "date": "2026-04-30",
+      "clicks": 2,
+      "impressions": 78
+    },
+    {
+      "date": "2026-05-01",
+      "clicks": 0,
+      "impressions": 66
+    },
+    {
+      "date": "2026-05-02",
+      "clicks": 0,
+      "impressions": 46
+    },
+    {
+      "date": "2026-05-03",
+      "clicks": 0,
+      "impressions": 52
+    },
+    {
+      "date": "2026-05-04",
+      "clicks": 7,
+      "impressions": 86
+    },
+    {
+      "date": "2026-05-05",
+      "clicks": 3,
+      "impressions": 86
+    },
+    {
+      "date": "2026-05-06",
+      "clicks": 4,
+      "impressions": 91
+    },
+    {
+      "date": "2026-05-07",
+      "clicks": 3,
+      "impressions": 72
+    },
+    {
+      "date": "2026-05-08",
+      "clicks": 1,
+      "impressions": 94
+    },
+    {
+      "date": "2026-05-09",
+      "clicks": 0,
+      "impressions": 47
+    },
+    {
+      "date": "2026-05-10",
+      "clicks": 0,
+      "impressions": 30
+    },
+    {
+      "date": "2026-05-11",
+      "clicks": 8,
+      "impressions": 113
+    },
+    {
+      "date": "2026-05-12",
+      "clicks": 4,
+      "impressions": 121
+    },
+    {
+      "date": "2026-05-13",
+      "clicks": 2,
+      "impressions": 115
+    },
+    {
+      "date": "2026-05-14",
+      "clicks": 1,
+      "impressions": 115
+    },
+    {
+      "date": "2026-05-15",
+      "clicks": 0,
+      "impressions": 95
+    },
+    {
+      "date": "2026-05-16",
+      "clicks": 1,
+      "impressions": 78
+    },
+    {
+      "date": "2026-05-17",
+      "clicks": 2,
+      "impressions": 53
+    },
+    {
+      "date": "2026-05-18",
+      "clicks": 0,
+      "impressions": 84
+    },
+    {
+      "date": "2026-05-19",
+      "clicks": 1,
+      "impressions": 69
+    },
+    {
+      "date": "2026-05-20",
+      "clicks": 6,
+      "impressions": 68
+    },
+    {
+      "date": "2026-05-21",
+      "clicks": 4,
+      "impressions": 77
+    },
+    {
+      "date": "2026-05-22",
+      "clicks": 3,
+      "impressions": 82
+    },
+    {
+      "date": "2026-05-23",
+      "clicks": 0,
+      "impressions": 59
+    },
+    {
+      "date": "2026-05-24",
+      "clicks": 0,
+      "impressions": 86
+    },
+    {
+      "date": "2026-05-25",
+      "clicks": 0,
+      "impressions": 69
+    },
+    {
+      "date": "2026-05-26",
+      "clicks": 13,
+      "impressions": 139
+    },
+    {
+      "date": "2026-05-27",
+      "clicks": 6,
+      "impressions": 147
+    },
+    {
+      "date": "2026-05-28",
+      "clicks": 4,
+      "impressions": 135
+    },
+    {
+      "date": "2026-05-29",
+      "clicks": 3,
+      "impressions": 123
+    },
+    {
+      "date": "2026-05-30",
+      "clicks": 0,
+      "impressions": 91
+    },
+    {
+      "date": "2026-05-31",
+      "clicks": 0,
+      "impressions": 111
+    },
+    {
+      "date": "2026-06-01",
+      "clicks": 4,
+      "impressions": 144
+    },
+    {
+      "date": "2026-06-02",
+      "clicks": 4,
+      "impressions": 146
+    },
+    {
+      "date": "2026-06-03",
+      "clicks": 1,
+      "impressions": 128
+    },
+    {
+      "date": "2026-06-04",
+      "clicks": 3,
+      "impressions": 141
+    },
+    {
+      "date": "2026-06-05",
+      "clicks": 4,
+      "impressions": 124
+    },
+    {
+      "date": "2026-06-06",
+      "clicks": 1,
+      "impressions": 136
+    },
+    {
+      "date": "2026-06-07",
+      "clicks": 1,
+      "impressions": 95
+    },
+    {
+      "date": "2026-06-08",
+      "clicks": 2,
+      "impressions": 155
+    },
+    {
+      "date": "2026-06-09",
+      "clicks": 4,
+      "impressions": 181
+    },
+    {
+      "date": "2026-06-10",
+      "clicks": 4,
+      "impressions": 159
+    },
+    {
+      "date": "2026-06-11",
+      "clicks": 2,
+      "impressions": 112
+    },
+    {
+      "date": "2026-06-12",
+      "clicks": 9,
+      "impressions": 122
+    },
+    {
+      "date": "2026-06-13",
+      "clicks": 0,
+      "impressions": 163
+    },
+    {
+      "date": "2026-06-14",
+      "clicks": 2,
+      "impressions": 148
+    },
+    {
+      "date": "2026-06-15",
+      "clicks": 6,
+      "impressions": 202
+    },
+    {
+      "date": "2026-06-16",
+      "clicks": 2,
+      "impressions": 214
+    },
+    {
+      "date": "2026-06-17",
+      "clicks": 2,
+      "impressions": 155
+    },
+    {
+      "date": "2026-06-18",
+      "clicks": 2,
+      "impressions": 134
+    },
+    {
+      "date": "2026-06-19",
+      "clicks": 1,
+      "impressions": 133
+    },
+    {
+      "date": "2026-06-20",
+      "clicks": 0,
+      "impressions": 117
+    },
+    {
+      "date": "2026-06-21",
+      "clicks": 0,
+      "impressions": 133
+    },
+    {
+      "date": "2026-06-22",
+      "clicks": 4,
+      "impressions": 159
+    },
+    {
+      "date": "2026-06-23",
+      "clicks": 0,
+      "impressions": 140
+    },
+    {
+      "date": "2026-06-24",
+      "clicks": 2,
+      "impressions": 168
+    },
+    {
+      "date": "2026-06-25",
+      "clicks": 0,
+      "impressions": 120
+    },
+    {
+      "date": "2026-06-26",
+      "clicks": 2,
+      "impressions": 104
+    },
+    {
+      "date": "2026-06-27",
+      "clicks": 3,
+      "impressions": 116
+    },
+    {
+      "date": "2026-06-28",
+      "clicks": 1,
+      "impressions": 113
+    },
+    {
+      "date": "2026-06-29",
+      "clicks": 3,
+      "impressions": 118
+    },
+    {
+      "date": "2026-06-30",
+      "clicks": 2,
+      "impressions": 168
+    },
+    {
+      "date": "2026-07-01",
+      "clicks": 1,
+      "impressions": 130
+    },
+    {
+      "date": "2026-07-02",
+      "clicks": 2,
+      "impressions": 116
+    },
+    {
+      "date": "2026-07-03",
+      "clicks": 1,
+      "impressions": 132
+    },
+    {
+      "date": "2026-07-04",
+      "clicks": 0,
+      "impressions": 114
+    },
+    {
+      "date": "2026-07-05",
+      "clicks": 1,
+      "impressions": 118
+    },
+    {
+      "date": "2026-07-06",
+      "clicks": 3,
+      "impressions": 157
+    },
+    {
+      "date": "2026-07-07",
+      "clicks": 2,
+      "impressions": 160
+    },
+    {
+      "date": "2026-07-08",
+      "clicks": 0,
+      "impressions": 115
+    },
+    {
+      "date": "2026-07-09",
+      "clicks": 0,
+      "impressions": 146
+    },
+    {
+      "date": "2026-07-10",
+      "clicks": 0,
+      "impressions": 111
+    },
+    {
+      "date": "2026-07-11",
+      "clicks": 0,
+      "impressions": 82
+    },
+    {
+      "date": "2026-07-12",
+      "clicks": 0,
+      "impressions": 116
+    },
+    {
+      "date": "2026-07-13",
+      "clicks": 3,
+      "impressions": 137
+    },
+    {
+      "date": "2026-07-14",
+      "clicks": 2,
+      "impressions": 125
+    },
+    {
+      "date": "2026-07-15",
+      "clicks": 1,
+      "impressions": 128
+    },
+    {
+      "date": "2026-07-16",
+      "clicks": 2,
+      "impressions": 109
+    },
+    {
+      "date": "2026-07-17",
+      "clicks": 1,
+      "impressions": 93
+    },
+    {
+      "date": "2026-07-18",
+      "clicks": 0,
+      "impressions": 108
+    },
+    {
+      "date": "2026-07-19",
+      "clicks": 0,
+      "impressions": 139
+    },
+    {
+      "date": "2026-07-20",
+      "clicks": 2,
+      "impressions": 117
+    },
+    {
+      "date": "2026-07-21",
+      "clicks": 1,
+      "impressions": 141
+    },
+    {
+      "date": "2026-07-22",
+      "clicks": 2,
+      "impressions": 129
+    },
+    {
+      "date": "2026-07-23",
+      "clicks": 1,
+      "impressions": 105
+    },
+    {
+      "date": "2026-07-24",
+      "clicks": 2,
+      "impressions": 126
+    },
+    {
+      "date": "2026-07-25",
+      "clicks": 3,
+      "impressions": 98
+    },
+    {
+      "date": "2026-07-26",
+      "clicks": 1,
+      "impressions": 88
+    },
+    {
+      "date": "2026-07-27",
+      "clicks": 0,
+      "impressions": 115
+    },
+    {
+      "date": "2026-07-28",
+      "clicks": 3,
+      "impressions": 158
+    },
+    {
+      "date": "2026-07-29",
+      "clicks": 1,
+      "impressions": 172
+    },
+    {
+      "date": "2026-07-30",
+      "clicks": 0,
+      "impressions": 124
+    },
+    {
+      "date": "2026-07-31",
+      "clicks": 3,
+      "impressions": 100
+    },
+    {
+      "date": "2026-08-01",
+      "clicks": 0,
+      "impressions": 85
+    },
+    {
+      "date": "2026-08-02",
+      "clicks": 0,
+      "impressions": 117
+    },
+    {
+      "date": "2026-08-03",
+      "clicks": 6,
+      "impressions": 150
+    },
+    {
+      "date": "2026-08-04",
+      "clicks": 1,
+      "impressions": 154
+    },
+    {
+      "date": "2026-08-05",
+      "clicks": 1,
+      "impressions": 141
+    },
+    {
+      "date": "2026-08-06",
+      "clicks": 0,
+      "impressions": 126
+    },
+    {
+      "date": "2026-08-07",
+      "clicks": 0,
+      "impressions": 155
+    },
+    {
+      "date": "2026-08-08",
+      "clicks": 1,
+      "impressions": 143
+    },
+    {
+      "date": "2026-08-09",
+      "clicks": 0,
+      "impressions": 160
+    },
+    {
+      "date": "2026-08-10",
+      "clicks": 2,
+      "impressions": 152
+    },
+    {
+      "date": "2026-08-11",
+      "clicks": 1,
+      "impressions": 195
+    },
+    {
+      "date": "2026-08-12",
+      "clicks": 1,
+      "impressions": 221
+    },
+    {
+      "date": "2026-08-13",
+      "clicks": 2,
+      "impressions": 156
+    },
+    {
+      "date": "2026-08-14",
+      "clicks": 2,
+      "impressions": 177
+    },
+    {
+      "date": "2026-08-15",
+      "clicks": 3,
+      "impressions": 200
+    },
+    {
+      "date": "2026-08-16",
+      "clicks": 3,
+      "impressions": 169
+    },
+    {
+      "date": "2026-08-17",
+      "clicks": 3,
+      "impressions": 224
+    },
+    {
+      "date": "2026-08-18",
+      "clicks": 4,
+      "impressions": 285
+    },
+    {
+      "date": "2026-08-19",
+      "clicks": 4,
+      "impressions": 287
+    },
+    {
+      "date": "2026-08-20",
+      "clicks": 3,
+      "impressions": 215
+    },
+    {
+      "date": "2026-08-21",
+      "clicks": 3,
+      "impressions": 175
+    },
+    {
+      "date": "2026-08-22",
+      "clicks": 0,
+      "impressions": 183
+    },
+    {
+      "date": "2026-08-23",
+      "clicks": 0,
+      "impressions": 168
+    },
+    {
+      "date": "2026-08-24",
+      "clicks": 1,
+      "impressions": 187
+    },
+    {
+      "date": "2026-08-25",
+      "clicks": 2,
+      "impressions": 225
+    },
+    {
+      "date": "2026-08-26",
+      "clicks": 2,
+      "impressions": 192
+    },
+    {
+      "date": "2026-08-27",
+      "clicks": 4,
+      "impressions": 196
+    },
+    {
+      "date": "2026-08-28",
+      "clicks": 2,
+      "impressions": 215
+    },
+    {
+      "date": "2026-08-29",
+      "clicks": 2,
+      "impressions": 254
+    },
+    {
+      "date": "2026-08-30",
+      "clicks": 3,
+      "impressions": 262
+    },
+    {
+      "date": "2026-08-31",
+      "clicks": 8,
+      "impressions": 394
+    },
+    {
+      "date": "2026-09-01",
+      "clicks": 2,
+      "impressions": 375
+    },
+    {
+      "date": "2026-09-02",
+      "clicks": 9,
+      "impressions": 407
+    },
+    {
+      "date": "2026-09-03",
+      "clicks": 4,
+      "impressions": 393
+    },
+    {
+      "date": "2026-09-04",
+      "clicks": 2,
+      "impressions": 465
+    },
+    {
+      "date": "2026-09-05",
+      "clicks": 2,
+      "impressions": 457
+    },
+    {
+      "date": "2026-09-06",
+      "clicks": 5,
+      "impressions": 581
+    },
+    {
+      "date": "2026-09-07",
+      "clicks": 7,
+      "impressions": 527
+    },
+    {
+      "date": "2026-09-08",
+      "clicks": 3,
+      "impressions": 560
+    },
+    {
+      "date": "2026-09-09",
+      "clicks": 2,
+      "impressions": 660
+    },
+    {
+      "date": "2026-09-10",
+      "clicks": 1,
+      "impressions": 655
+    },
+    {
+      "date": "2026-09-11",
+      "clicks": 1,
+      "impressions": 526
+    },
+    {
+      "date": "2026-09-12",
+      "clicks": 2,
+      "impressions": 565
+    },
+    {
+      "date": "2026-09-13",
+      "clicks": 5,
+      "impressions": 397
+    },
+    {
+      "date": "2026-09-14",
+      "clicks": 4,
+      "impressions": 506
+    },
+    {
+      "date": "2026-09-15",
+      "clicks": 3,
+      "impressions": 487
+    },
+    {
+      "date": "2026-09-16",
+      "clicks": 8,
+      "impressions": 503
+    },
+    {
+      "date": "2026-09-17",
+      "clicks": 9,
+      "impressions": 391
+    },
+    {
+      "date": "2026-09-18",
+      "clicks": 3,
+      "impressions": 442
+    },
+    {
+      "date": "2026-09-19",
+      "clicks": 5,
+      "impressions": 722
+    },
+    {
+      "date": "2026-09-20",
+      "clicks": 10,
+      "impressions": 437
+    },
+    {
+      "date": "2026-09-21",
+      "clicks": 5,
+      "impressions": 439
+    },
+    {
+      "date": "2026-09-22",
+      "clicks": 7,
+      "impressions": 399
+    },
+    {
+      "date": "2026-09-23",
+      "clicks": 5,
+      "impressions": 469
+    },
+    {
+      "date": "2026-09-24",
+      "clicks": 9,
+      "impressions": 498
+    },
+    {
+      "date": "2026-09-25",
+      "clicks": 3,
+      "impressions": 447
+    },
+    {
+      "date": "2026-09-26",
+      "clicks": 4,
+      "impressions": 340
+    },
+    {
+      "date": "2026-09-27",
+      "clicks": 5,
+      "impressions": 353
+    },
+    {
+      "date": "2026-09-28",
+      "clicks": 7,
+      "impressions": 398
+    },
+    {
+      "date": "2026-09-29",
+      "clicks": 8,
+      "impressions": 479
+    },
+    {
+      "date": "2026-09-30",
+      "clicks": 9,
+      "impressions": 524
+    },
+    {
+      "date": "2026-10-01",
+      "clicks": 9,
+      "impressions": 590
+    },
+    {
+      "date": "2026-10-02",
+      "clicks": 14,
+      "impressions": 769
+    },
+    {
+      "date": "2026-10-03",
+      "clicks": 27,
+      "impressions": 901
+    },
+    {
+      "date": "2026-10-04",
+      "clicks": 36,
+      "impressions": 1676
+    },
+    {
+      "date": "2026-10-05",
+      "clicks": 10,
+      "impressions": 494
+    },
+    {
+      "date": "2026-10-06",
+      "clicks": 5,
+      "impressions": 469
+    },
+    {
+      "date": "2026-10-07",
+      "clicks": 9,
+      "impressions": 522
+    },
+    {
+      "date": "2026-10-08",
+      "clicks": 5,
+      "impressions": 578
+    },
+    {
+      "date": "2026-10-09",
+      "clicks": 11,
+      "impressions": 708
+    },
+    {
+      "date": "2026-10-10",
+      "clicks": 10,
+      "impressions": 776
+    },
+    {
+      "date": "2026-10-11",
+      "clicks": 12,
+      "impressions": 602
+    },
+    {
+      "date": "2026-10-12",
+      "clicks": 10,
+      "impressions": 539
+    },
+    {
+      "date": "2026-10-13",
+      "clicks": 3,
+      "impressions": 554
+    },
+    {
+      "date": "2026-10-14",
+      "clicks": 10,
+      "impressions": 642
+    },
+    {
+      "date": "2026-10-15",
+      "clicks": 15,
+      "impressions": 722
+    },
+    {
+      "date": "2026-10-16",
+      "clicks": 10,
+      "impressions": 1046
+    },
+    {
+      "date": "2026-10-17",
+      "clicks": 21,
+      "impressions": 1481
+    },
+    {
+      "date": "2026-10-18",
+      "clicks": 42,
+      "impressions": 2838
+    },
+    {
+      "date": "2026-10-19",
+      "clicks": 5,
+      "impressions": 644
+    },
+    {
+      "date": "2026-10-20",
+      "clicks": 18,
+      "impressions": 626
+    },
+    {
+      "date": "2026-10-21",
+      "clicks": 14,
+      "impressions": 621
+    },
+    {
+      "date": "2026-10-22",
+      "clicks": 17,
+      "impressions": 714
+    },
+    {
+      "date": "2026-10-23",
+      "clicks": 22,
+      "impressions": 885
+    },
+    {
+      "date": "2026-10-24",
+      "clicks": 31,
+      "impressions": 643
+    },
+    {
+      "date": "2026-10-25",
+      "clicks": 7,
+      "impressions": 903
+    },
+    {
+      "date": "2026-10-26",
+      "clicks": 37,
+      "impressions": 2045
+    },
+    {
+      "date": "2026-10-27",
+      "clicks": 34,
+      "impressions": 2103
+    },
+    {
+      "date": "2026-10-28",
+      "clicks": 14,
+      "impressions": 1551
+    },
+    {
+      "date": "2026-10-29",
+      "clicks": 14,
+      "impressions": 1492
+    },
+    {
+      "date": "2026-10-30",
+      "clicks": 9,
+      "impressions": 1702
+    },
+    {
+      "date": "2026-10-31",
+      "clicks": 25,
+      "impressions": 1710
+    },
+    {
+      "date": "2026-11-01",
+      "clicks": 18,
+      "impressions": 1496
+    },
+    {
+      "date": "2026-11-02",
+      "clicks": 13,
+      "impressions": 1438
+    },
+    {
+      "date": "2026-11-03",
+      "clicks": 8,
+      "impressions": 1433
+    },
+    {
+      "date": "2026-11-04",
+      "clicks": 19,
+      "impressions": 1493
+    },
+    {
+      "date": "2026-11-05",
+      "clicks": 15,
+      "impressions": 1497
+    },
+    {
+      "date": "2026-11-06",
+      "clicks": 19,
+      "impressions": 1531
+    },
+    {
+      "date": "2026-11-07",
+      "clicks": 18,
+      "impressions": 1566
+    },
+    {
+      "date": "2026-11-08",
+      "clicks": 14,
+      "impressions": 1705
+    },
+    {
+      "date": "2026-11-09",
+      "clicks": 16,
+      "impressions": 1463
+    },
+    {
+      "date": "2026-11-10",
+      "clicks": 17,
+      "impressions": 1474
+    },
+    {
+      "date": "2026-11-11",
+      "clicks": 3,
+      "impressions": 1508
+    },
+    {
+      "date": "2026-11-12",
+      "clicks": 14,
+      "impressions": 1534
+    },
+    {
+      "date": "2026-11-13",
+      "clicks": 18,
+      "impressions": 1425
+    },
+    {
+      "date": "2026-11-14",
+      "clicks": 16,
+      "impressions": 1458
+    },
+    {
+      "date": "2026-11-15",
+      "clicks": 15,
+      "impressions": 1533
+    },
+    {
+      "date": "2026-11-16",
+      "clicks": 19,
+      "impressions": 1878
+    },
+    {
+      "date": "2026-11-17",
+      "clicks": 21,
+      "impressions": 2159
+    },
+    {
+      "date": "2026-11-18",
+      "clicks": 23,
+      "impressions": 1996
+    },
+    {
+      "date": "2026-11-19",
+      "clicks": 18,
+      "impressions": 2056
+    },
+    {
+      "date": "2026-11-20",
+      "clicks": 13,
+      "impressions": 2008
+    },
+    {
+      "date": "2026-11-21",
+      "clicks": 15,
+      "impressions": 2193
+    },
+    {
+      "date": "2026-11-22",
+      "clicks": 20,
+      "impressions": 1815
+    },
+    {
+      "date": "2026-11-23",
+      "clicks": 20,
+      "impressions": 2051
+    },
+    {
+      "date": "2026-11-24",
+      "clicks": 20,
+      "impressions": 1988
+    },
+    {
+      "date": "2026-11-25",
+      "clicks": 11,
+      "impressions": 2160
+    },
+    {
+      "date": "2026-11-26",
+      "clicks": 16,
+      "impressions": 1812
+    },
+    {
+      "date": "2026-11-27",
+      "clicks": 12,
+      "impressions": 2310
+    },
+    {
+      "date": "2026-11-28",
+      "clicks": 28,
+      "impressions": 2602
+    },
+    {
+      "date": "2026-11-29",
+      "clicks": 21,
+      "impressions": 3032
+    },
+    {
+      "date": "2026-11-30",
+      "clicks": 23,
+      "impressions": 3138
+    },
+    {
+      "date": "2026-12-01",
+      "clicks": 36,
+      "impressions": 3498
+    },
+    {
+      "date": "2026-12-02",
+      "clicks": 24,
+      "impressions": 3369
+    },
+    {
+      "date": "2026-12-03",
+      "clicks": 22,
+      "impressions": 3470
+    }
+  ]
+}

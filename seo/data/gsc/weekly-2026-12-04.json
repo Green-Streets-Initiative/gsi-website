@@ -1,0 +1,3238 @@
+{
+  "mode": "weekly",
+  "range": {
+    "startDate": "2026-11-28",
+    "endDate": "2026-12-04"
+  },
+  "priorRange": {
+    "startDate": "2026-11-21",
+    "endDate": "2026-11-27"
+  },
+  "site_totals": {
+    "clicks": 184,
+    "impressions": 22628,
+    "ctr": 0.0081,
+    "position": 9.2
+  },
+  "prior_site_totals": {
+    "clicks": 114,
+    "impressions": 14329,
+    "ctr": 0.008,
+    "position": 8.2
+  },
+  "totals": {
+    "clicks": 28,
+    "impressions": 828,
+    "ctr": 0.0338,
+    "position": 13.5
+  },
+  "priorTotals": {
+    "clicks": 22,
+    "impressions": 1195,
+    "ctr": 0.0184,
+    "position": 9
+  },
+  "clusters": [
+    {
+      "id": "venue-parking",
+      "clicks": 0,
+      "impressions": 13,
+      "avg_position": 10.1,
+      "top_queries": [
+        {
+          "query": "alcott garage to td garden",
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 9.666666666666666
+        },
+        {
+          "query": "airport parking logan",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "query": "airport parking logan boston",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "best parking at gillette stadium for concerts",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "best parking for td garden",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 22
+        }
+      ],
+      "prev_clicks": 2,
+      "prev_impressions": 158
+    },
+    {
+      "id": "white-stadium",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "used-car-to-ebike",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "new-to-boston",
+      "clicks": 0,
+      "impressions": 49,
+      "avg_position": 14.9,
+      "top_queries": [
+        {
+          "query": "baldeação de onibus",
+          "clicks": 0,
+          "impressions": 16,
+          "ctr": 0,
+          "position": 8.75
+        },
+        {
+          "query": "baldeação ônibus",
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 9.5
+        },
+        {
+          "query": "baldeação",
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 11.11111111111111
+        },
+        {
+          "query": "best way to get around boston",
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 28.285714285714285
+        },
+        {
+          "query": "best way to get around in boston",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 42
+        },
+        {
+          "query": "baldeação de ônibus paga",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "baldeacao",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 62
+    },
+    {
+      "id": "family-logistics",
+      "clicks": 0,
+      "impressions": 1,
+      "avg_position": 31,
+      "top_queries": [
+        {
+          "query": "bike riding lessons for kids near me",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 31
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "year-round-weather",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 1
+    },
+    {
+      "id": "students-campus",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 1,
+      "prev_impressions": 88
+    },
+    {
+      "id": "roams-trails",
+      "clicks": 5,
+      "impressions": 221,
+      "avg_position": 12.6,
+      "top_queries": [
+        {
+          "query": "somerville community path",
+          "clicks": 1,
+          "impressions": 54,
+          "ctr": 0.018518518518518517,
+          "position": 6.148148148148148
+        },
+        {
+          "query": "alewife parking cost",
+          "clicks": 0,
+          "impressions": 31,
+          "ctr": 0,
+          "position": 8.129032258064516
+        },
+        {
+          "query": "somerville community path map",
+          "clicks": 1,
+          "impressions": 19,
+          "ctr": 0.05263157894736842,
+          "position": 6.7894736842105265
+        },
+        {
+          "query": "alewife brook pathway",
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 63.53333333333333
+        },
+        {
+          "query": "alewife parking garage cost",
+          "clicks": 0,
+          "impressions": 11,
+          "ctr": 0,
+          "position": 8.454545454545453
+        },
+        {
+          "query": "10 minute drive is how long of a walk",
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "a 10 minute drive is how long of a walk",
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 3.857142857142857
+        },
+        {
+          "query": "fort river trail hadley ma",
+          "clicks": 1,
+          "impressions": 6,
+          "ctr": 0.16666666666666666,
+          "position": 8.666666666666668
+        }
+      ],
+      "prev_clicks": 10,
+      "prev_impressions": 189
+    },
+    {
+      "id": "events-programs",
+      "clicks": 5,
+      "impressions": 54,
+      "avg_position": 24.9,
+      "top_queries": [
+        {
+          "query": "bike to the sea",
+          "clicks": 0,
+          "impressions": 11,
+          "ctr": 0,
+          "position": 8.818181818181818
+        },
+        {
+          "query": "walking clubs near me",
+          "clicks": 3,
+          "impressions": 5,
+          "ctr": 0.6,
+          "position": 2.2
+        },
+        {
+          "query": "bike classes near me",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 19.2
+        },
+        {
+          "query": "walking groups near me",
+          "clicks": 2,
+          "impressions": 3,
+          "ctr": 0.6666666666666666,
+          "position": 2
+        },
+        {
+          "query": "bike repair boston",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 34
+        },
+        {
+          "query": "adult bike riding classes near me",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 58.5
+        },
+        {
+          "query": "adult learn to ride a bike",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 33.5
+        },
+        {
+          "query": "bicycle classes near me",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 51.5
+        }
+      ],
+      "prev_clicks": 2,
+      "prev_impressions": 30
+    },
+    {
+      "id": "town-commuters",
+      "clicks": 1,
+      "impressions": 36,
+      "avg_position": 21.7,
+      "top_queries": [
+        {
+          "query": "biking in cambridge",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 9.6
+        },
+        {
+          "query": "bike paths in boston",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 12.666666666666666
+        },
+        {
+          "query": "bike trails massachusetts",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 47
+        },
+        {
+          "query": "boston bike trails",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "query": "bedford local transit",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 41
+        },
+        {
+          "query": "bike lanes boston",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 46
+        },
+        {
+          "query": "bike paths south shore ma",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48.5
+        },
+        {
+          "query": "bike trail malden ma",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 19
+        }
+      ],
+      "prev_clicks": 0,
+      "prev_impressions": 53
+    },
+    {
+      "id": "drive-time-conversion",
+      "clicks": 0,
+      "impressions": 61,
+      "avg_position": 7.3,
+      "top_queries": [
+        {
+          "query": "10 min drive to walk",
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0,
+          "position": 5.625
+        },
+        {
+          "query": "10 min drive to walk time",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "query": "10 minute drive",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 2.833333333333333
+        },
+        {
+          "query": "10 minutos de carro equivale a quantos minutos a pé",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 10.333333333333334
+        },
+        {
+          "query": "10 minute drive to walk",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 8.8
+        },
+        {
+          "query": "10 minutos en carro cuanto es caminando",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 2
+        },
+        {
+          "query": "10 min car ride to walk",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "query": "10 minutes drive is how many miles",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 5
+        }
+      ],
+      "prev_clicks": 1,
+      "prev_impressions": 71
+    },
+    {
+      "id": "ebike-curious",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "employers-rto",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "schools-wellness",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "local-business-partners",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    },
+    {
+      "id": "brand-navigational",
+      "clicks": 3,
+      "impressions": 6,
+      "avg_position": 3.7,
+      "top_queries": [
+        {
+          "query": "green streets initiative",
+          "clicks": 3,
+          "impressions": 6,
+          "ctr": 0.5,
+          "position": 3.6666666666666665
+        }
+      ],
+      "prev_clicks": 3,
+      "prev_impressions": 10
+    },
+    {
+      "id": "aeo-sentinels",
+      "clicks": 0,
+      "impressions": 0,
+      "avg_position": null,
+      "top_queries": [],
+      "prev_clicks": 0,
+      "prev_impressions": 0
+    }
+  ],
+  "unmatched_top_queries": [
+    {
+      "query": "beaver brook falls belmont ma hiking trail access",
+      "clicks": 0,
+      "impressions": 74,
+      "ctr": 0,
+      "position": 6.405405405405405
+    },
+    {
+      "query": "walking directions",
+      "clicks": 1,
+      "impressions": 21,
+      "ctr": 0.047619047619047616,
+      "position": 8.952380952380953
+    },
+    {
+      "query": "halls pond sanctuary",
+      "clicks": 1,
+      "impressions": 20,
+      "ctr": 0.05,
+      "position": 6
+    },
+    {
+      "query": "horn pond parking",
+      "clicks": 3,
+      "impressions": 17,
+      "ctr": 0.17647058823529413,
+      "position": 7.352941176470588
+    },
+    {
+      "query": "2路公交车实时到站",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.166666666666668
+    },
+    {
+      "query": "beaver brook north reservation",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 10.583333333333334
+    },
+    {
+      "query": "northern strand",
+      "clicks": 1,
+      "impressions": 9,
+      "ctr": 0.1111111111111111,
+      "position": 5.333333333333333
+    },
+    {
+      "query": "b line",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.375
+    },
+    {
+      "query": "arlington great meadows",
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 0.14285714285714285,
+      "position": 9.142857142857142
+    },
+    {
+      "query": "south border road parking lot",
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 0.14285714285714285,
+      "position": 7.142857142857143
+    },
+    {
+      "query": "840 hillside st milton ma 02186",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 39.142857142857146
+    },
+    {
+      "query": "bcu labs",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.571428571428571
+    },
+    {
+      "query": "beaver brook reservation trails",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.714285714285714
+    },
+    {
+      "query": "bike commuting gear",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10.857142857142858
+    },
+    {
+      "query": "across lexington",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "when is rush hour in boston",
+      "clicks": 1,
+      "impressions": 5,
+      "ctr": 0.2,
+      "position": 8.4
+    },
+    {
+      "query": "0.5 mile walk",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.4
+    },
+    {
+      "query": "bike lessons",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 25.4
+    },
+    {
+      "query": "biking course",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 70
+    },
+    {
+      "query": "beaver brook reservation waterfall",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.25
+    },
+    {
+      "query": "free bicycle repair",
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333333333333333,
+      "position": 1
+    },
+    {
+      "query": "10 minutes is how many miles",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "a better city boston",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 18.666666666666668
+    },
+    {
+      "query": "aqueduct trail",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "arlington loop",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "beaver brook north reservation parking",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.6666666666666665
+    },
+    {
+      "query": "beaver brook waltham",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.666666666666667
+    },
+    {
+      "query": "bicycle lessons for adults near me",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 38
+    },
+    {
+      "query": "bicycle lessons near me",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "boston t card",
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 8.5
+    }
+  ],
+  "by_country": [
+    {
+      "country": "usa",
+      "clicks": 176,
+      "impressions": 17785,
+      "position": 7.9
+    },
+    {
+      "country": "bra",
+      "clicks": 3,
+      "impressions": 1077,
+      "position": 13.8
+    },
+    {
+      "country": "arg",
+      "clicks": 0,
+      "impressions": 210,
+      "position": 19.5
+    },
+    {
+      "country": "mex",
+      "clicks": 1,
+      "impressions": 206,
+      "position": 12.9
+    },
+    {
+      "country": "can",
+      "clicks": 1,
+      "impressions": 189,
+      "position": 7.9
+    },
+    {
+      "country": "bgd",
+      "clicks": 0,
+      "impressions": 98,
+      "position": 16.4
+    },
+    {
+      "country": "sgp",
+      "clicks": 1,
+      "impressions": 79,
+      "position": 9.5
+    },
+    {
+      "country": "aus",
+      "clicks": 0,
+      "impressions": 65,
+      "position": 6.4
+    },
+    {
+      "country": "ita",
+      "clicks": 1,
+      "impressions": 40,
+      "position": 8.2
+    },
+    {
+      "country": "are",
+      "clicks": 0,
+      "impressions": 25,
+      "position": 19.3
+    },
+    {
+      "country": "pry",
+      "clicks": 1,
+      "impressions": 23,
+      "position": 17.3
+    },
+    {
+      "country": "aze",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 18.5
+    },
+    {
+      "country": "blr",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 21.8
+    },
+    {
+      "country": "bel",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 2
+    },
+    {
+      "country": "arm",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 14.8
+    }
+  ],
+  "us_site_totals": {
+    "clicks": 176,
+    "impressions": 17785,
+    "ctr": 0.0099,
+    "position": 7.9
+  },
+  "prior_us_site_totals": {
+    "clicks": 111,
+    "impressions": 10995,
+    "ctr": 0.0101,
+    "position": 7.8
+  },
+  "top_pages": [
+    {
+      "page": "https://www.gogreenstreets.org/guides/how-to-pay-for-the-t",
+      "clicks": 5,
+      "impressions": 1563,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/how-far-is-a-ten-minute-drive-on-foot",
+      "clicks": 1,
+      "impressions": 1387,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/boston-parking-costs",
+      "clicks": 1,
+      "impressions": 1215,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/td-garden",
+      "clicks": 0,
+      "impressions": 974,
+      "position": 9.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/boston-traffic",
+      "clicks": 12,
+      "impressions": 873,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/logan-airport",
+      "clicks": 1,
+      "impressions": 728,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-far-is-a-ten-minute-drive-on-foot",
+      "clicks": 2,
+      "impressions": 529,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/gillette-stadium",
+      "clicks": 0,
+      "impressions": 528,
+      "position": 11.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-newbury-holiday-stroll-2026-12-06",
+      "clicks": 7,
+      "impressions": 454,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/what-to-wear-on-the-bus-and-train",
+      "clicks": 1,
+      "impressions": 363,
+      "position": 5.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/somerville-community-path",
+      "clicks": 8,
+      "impressions": 362,
+      "position": 8.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/middlesex-fells-reservation-trails",
+      "clicks": 2,
+      "impressions": 311,
+      "position": 10.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/chestnut-hill-reservoir-loop",
+      "clicks": 1,
+      "impressions": 295,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/mass-central-rail-trail",
+      "clicks": 2,
+      "impressions": 292,
+      "position": 11.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/brandeis",
+      "clicks": 0,
+      "impressions": 289,
+      "position": 9.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/charles-river-paths",
+      "clicks": 9,
+      "impressions": 288,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/nemba-adventure-series-the-11th-anniversary-turkey-afterburn-2026-11-29",
+      "clicks": 3,
+      "impressions": 273,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/northern-strand-trail",
+      "clicks": 5,
+      "impressions": 270,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/breakheart-reservation",
+      "clicks": 1,
+      "impressions": 268,
+      "position": 9.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/when-walking-is-faster",
+      "clicks": 0,
+      "impressions": 239,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/how-far-is-a-ten-minute-drive-on-foot",
+      "clicks": 0,
+      "impressions": 200,
+      "position": 4.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/how-bus-transfers-work",
+      "clicks": 0,
+      "impressions": 192,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/keeping-a-car-in-boston",
+      "clicks": 3,
+      "impressions": 166,
+      "position": 4.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/battle-road-trail",
+      "clicks": 2,
+      "impressions": 158,
+      "position": 12.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/getting-around-boston",
+      "clicks": 0,
+      "impressions": 156,
+      "position": 11.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/fenway-park",
+      "clicks": 0,
+      "impressions": 156,
+      "position": 12.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walking-groups",
+      "clicks": 13,
+      "impressions": 153,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/bike-lessons",
+      "clicks": 3,
+      "impressions": 138,
+      "position": 26.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/millennium-park",
+      "clicks": 1,
+      "impressions": 117,
+      "position": 9.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/where-to-lock-your-bike",
+      "clicks": 0,
+      "impressions": 115,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails",
+      "clicks": 3,
+      "impressions": 114,
+      "position": 31.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/horn-pond-loop",
+      "clicks": 3,
+      "impressions": 113,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/group-rides",
+      "clicks": 8,
+      "impressions": 112,
+      "position": 18
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/danvers-rail-trail",
+      "clicks": 1,
+      "impressions": 111,
+      "position": 9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/boston-parking-costs",
+      "clicks": 1,
+      "impressions": 111,
+      "position": 5.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/minuteman",
+      "clicks": 0,
+      "impressions": 110,
+      "position": 16.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-bus-transfers-work",
+      "clicks": 0,
+      "impressions": 107,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/when-transit-is-faster",
+      "clicks": 0,
+      "impressions": 104,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-to-pay-for-the-t",
+      "clicks": 1,
+      "impressions": 101,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/bike-commute-gear",
+      "clicks": 2,
+      "impressions": 93,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/where-to-lock-your-bike",
+      "clicks": 1,
+      "impressions": 84,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/emerald-necklace",
+      "clicks": 6,
+      "impressions": 83,
+      "position": 9.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/somerville-ma",
+      "clicks": 1,
+      "impressions": 83,
+      "position": 20.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/mystic-river-greenway",
+      "clicks": 1,
+      "impressions": 83,
+      "position": 16.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/commute-advisor",
+      "clicks": 0,
+      "impressions": 80,
+      "position": 11.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/when-walking-is-faster",
+      "clicks": 0,
+      "impressions": 79,
+      "position": 6.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/picking-a-walking-route",
+      "clicks": 1,
+      "impressions": 73,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/cambridge-ma",
+      "clicks": 2,
+      "impressions": 71,
+      "position": 18.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/biking-through-a-boston-winter",
+      "clicks": 1,
+      "impressions": 70,
+      "position": 6.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/hall-s-pond-sanctuary-and-amory-woods",
+      "clicks": 2,
+      "impressions": 67,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/carrying-your-things-on-a-walking-commute",
+      "clicks": 1,
+      "impressions": 67,
+      "position": 4.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/across-lexington",
+      "clicks": 1,
+      "impressions": 64,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/friends-of-the-blue-hills",
+      "clicks": 0,
+      "impressions": 64,
+      "position": 7.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/what-to-carry-on-the-bus-and-train",
+      "clicks": 0,
+      "impressions": 63,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/boston-university",
+      "clicks": 0,
+      "impressions": 63,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/",
+      "clicks": 4,
+      "impressions": 62,
+      "position": 14.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/boston-ma",
+      "clicks": 0,
+      "impressions": 62,
+      "position": 20
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/sudbury-aqueduct-trail",
+      "clicks": 4,
+      "impressions": 61,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/clipper-city-rail-trail",
+      "clicks": 1,
+      "impressions": 60,
+      "position": 13.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/when-walking-is-faster",
+      "clicks": 0,
+      "impressions": 60,
+      "position": 7.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/salem-by-rail",
+      "clicks": 1,
+      "impressions": 59,
+      "position": 10.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-newbury-2026-10-11",
+      "clicks": 0,
+      "impressions": 58,
+      "position": 8.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/belle-isle-marsh-reservation-paths",
+      "clicks": 1,
+      "impressions": 57,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-11-01",
+      "clicks": 0,
+      "impressions": 56,
+      "position": 7.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift",
+      "clicks": 1,
+      "impressions": 55,
+      "position": 10.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/fort-river-trail",
+      "clicks": 1,
+      "impressions": 55,
+      "position": 11.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/everett-ma",
+      "clicks": 0,
+      "impressions": 55,
+      "position": 11.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/salem-bike-path",
+      "clicks": 1,
+      "impressions": 53,
+      "position": 12
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/backup-plans-for-the-t",
+      "clicks": 2,
+      "impressions": 52,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/danehy-park-parkrun-free-5k-walk-jog-or-run-2026-11-28",
+      "clicks": 0,
+      "impressions": 52,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/brookline-ma",
+      "clicks": 1,
+      "impressions": 51,
+      "position": 15.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/when-transit-is-faster",
+      "clicks": 0,
+      "impressions": 51,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/moving-together-conference-2026-2026-10-27",
+      "clicks": 0,
+      "impressions": 49,
+      "position": 13.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/bike-repair",
+      "clicks": 2,
+      "impressions": 48,
+      "position": 21.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/danehy-park-loop",
+      "clicks": 1,
+      "impressions": 48,
+      "position": 13.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/medford-ma",
+      "clicks": 0,
+      "impressions": 48,
+      "position": 14.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/arlington-ma",
+      "clicks": 0,
+      "impressions": 47,
+      "position": 18.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/picking-a-bike-route",
+      "clicks": 4,
+      "impressions": 45,
+      "position": 6.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/30th-annual-ciclismo-classico-jingle-ride-2026-12-13",
+      "clicks": 1,
+      "impressions": 45,
+      "position": 4.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/parking/white-stadium",
+      "clicks": 1,
+      "impressions": 45,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/everett-harborwalk-encore-boston-harbor-harborwalk",
+      "clicks": 2,
+      "impressions": 41,
+      "position": 8.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/tri-community-greenway",
+      "clicks": 1,
+      "impressions": 41,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/boston-parking-costs",
+      "clicks": 0,
+      "impressions": 40,
+      "position": 5.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/planning-a-transit-trip",
+      "clicks": 0,
+      "impressions": 40,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/newton-ma",
+      "clicks": 0,
+      "impressions": 40,
+      "position": 9.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-newbury-2026-09-13",
+      "clicks": 0,
+      "impressions": 39,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/subway-vs-bus",
+      "clicks": 0,
+      "impressions": 37,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/your-first-ride-in-a-bike-lane",
+      "clicks": 0,
+      "impressions": 37,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-needham-intermediate-advanced-road-ride-2026-08-18",
+      "clicks": 0,
+      "impressions": 37,
+      "position": 10.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/norwood-ma",
+      "clicks": 0,
+      "impressions": 37,
+      "position": 24.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/spy-pond-park-path",
+      "clicks": 2,
+      "impressions": 36,
+      "position": 9.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/wachusett-greenways",
+      "clicks": 0,
+      "impressions": 36,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/canton-ma",
+      "clicks": 0,
+      "impressions": 35,
+      "position": 17.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/employers",
+      "clicks": 0,
+      "impressions": 33,
+      "position": 12.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/walking-with-stuff",
+      "clicks": 1,
+      "impressions": 32,
+      "position": 4.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/fluff-fest-2026-2026-09-19",
+      "clicks": 0,
+      "impressions": 31,
+      "position": 17.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-needham-intermediate-gravel-ride-2026-10-25",
+      "clicks": 0,
+      "impressions": 30,
+      "position": 9.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/grand-junction-path",
+      "clicks": 2,
+      "impressions": 28,
+      "position": 13.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/what-moves-us/frisoli-youth-center",
+      "clicks": 0,
+      "impressions": 28,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/boston-parking-costs",
+      "clicks": 0,
+      "impressions": 28,
+      "position": 6.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/b-line-crawl",
+      "clicks": 0,
+      "impressions": 28,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/this-weekend",
+      "clicks": 2,
+      "impressions": 27,
+      "position": 21.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester",
+      "clicks": 0,
+      "impressions": 27,
+      "position": 13.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/trails/arlington-s-great-meadows-trails",
+      "clicks": 1,
+      "impressions": 26,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/your-first-bus-ride",
+      "clicks": 0,
+      "impressions": 26,
+      "position": 10.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/bu-cycle-kitchen-buck",
+      "clicks": 0,
+      "impressions": 25,
+      "position": 7.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs",
+      "clicks": 0,
+      "impressions": 25,
+      "position": 29.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/emerson",
+      "clicks": 1,
+      "impressions": 24,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/winter-solstice-sunrise-hike-to-eliot-tower-12-21-26-2026-12-21",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 12.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/walking-through-the-weather",
+      "clicks": 0,
+      "impressions": 23,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/boston-cafe-bikers",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 14
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/jamaica-pond-parkrun/jamaica-pond-parkrun-free-5k-walk-jog-or-run",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 6.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/planning-a-transit-trip",
+      "clicks": 0,
+      "impressions": 22,
+      "position": 11.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/boston-traffic",
+      "clicks": 0,
+      "impressions": 20,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-braintree-all-levels-saturday-road-ride-2026-10-10",
+      "clicks": 0,
+      "impressions": 20,
+      "position": 10.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/about",
+      "clicks": 1,
+      "impressions": 19,
+      "position": 17.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/worcester-earn-a-bike-weab",
+      "clicks": 0,
+      "impressions": 19,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/hopkinton-ma",
+      "clicks": 0,
+      "impressions": 19,
+      "position": 9.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/cold-weather-biking",
+      "clicks": 1,
+      "impressions": 18,
+      "position": 5.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/central-square-safety-improvement-project-virtual-community-2026-11-12",
+      "clicks": 0,
+      "impressions": 18,
+      "position": 6.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/how-to-pay-for-the-t",
+      "clicks": 0,
+      "impressions": 18,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/how-to-use-bluebikes",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/keeping-a-car-in-boston",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 17.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/belmont-community-path-construction-update-2026-11-10",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 13.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/new-years-day-walk-back-bay-boston-5-10-km-2027-01-01",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/nearby",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 33.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/mit",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/hull-ma",
+      "clicks": 0,
+      "impressions": 16,
+      "position": 15.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/org_dcr",
+      "clicks": 1,
+      "impressions": 15,
+      "position": 13.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cpl-nature-club-fresh-pond-nature-walk-collins-2026-12-02",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-charlestown-beginner-road-ride-2026-10-04",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 11.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/planning-a-transit-trip",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 8.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/picking-a-bike-route",
+      "clicks": 0,
+      "impressions": 14,
+      "position": 7.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-streets-boston-roslindale-2026-10-18",
+      "clicks": 0,
+      "impressions": 14,
+      "position": 16
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/semi-annual-forum-on-accessibility-at-the-mbta-2026-11-17",
+      "clicks": 0,
+      "impressions": 14,
+      "position": 9.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/your-first-bus-ride",
+      "clicks": 0,
+      "impressions": 14,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/bike-to-the-sea",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 13.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/trail-cleanup-linden-square-2026-10-17",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 15.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/get-involved",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 3.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/harbor-islands",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/mushroom-hunt-2026-11-15",
+      "clicks": 1,
+      "impressions": 12,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/emerald-necklace-conservancy/tour-of-charlesgate",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/somerstreets-monster-mash-2026-10-18",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 20.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/transportation-commission-meeting-2026-12-09",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 18.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/what-you-can-do-with-an-e-cargo-bike",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 6.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/belmont-ma",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 7.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/walking-with-stuff",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/history-hike-of-the-blue-hills-reservation-2026-11-14",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 23.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-intermediate-road-ride-2026-10-14",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 11.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-09-20",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 23.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-10-11",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 12.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/lowell-national-historical-park/step-into-history-walking-tour",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/walk-ride-days",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 7.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/biking-in-the-rain",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 14.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/chelsea-ma",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 17.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/babes-bike-bakeries-2026-12-12",
+      "clicks": 1,
+      "impressions": 10,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/turkey-burner-2026-11-27",
+      "clicks": 1,
+      "impressions": 10,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/zh-Hans/guides/when-transit-is-faster",
+      "clicks": 1,
+      "impressions": 10,
+      "position": 9.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_streetwise_bcu_labs_what_we_ar_20260819",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/central-square-safety-improvement-project-open-house-2026-12-02",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 5.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/boston-walking-meetup",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/old-town-house-park-parkrun/old-town-house-park-parkrun-free-5k-walk-jog-or-run",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 14.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walk-network-lunch-2026-12-05",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 10.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/widowmaker-spooky-summits-hike-10-31-27-2027-10-31",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 3.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/help",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 5.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/rad-springfield-community-bike-shop/rad-springfield-bike-workshop",
+      "clicks": 2,
+      "impressions": 9,
+      "position": 6.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/transit-plus-walking-or-biking",
+      "clicks": 1,
+      "impressions": 9,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/bike-commute-without-sweat",
+      "clicks": 1,
+      "impressions": 9,
+      "position": 3.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/boston-cafe-bikers-ride-2026-10-11",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/open-streets-boston-allston-brighton-2026-10-04",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 11
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/friends-of-mount-auburn-cemetery",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 23.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/nature-walking-group-in-arnold-arboretum/nature-walk-arnold-arboretum",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/press",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/billerica-ma",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 15.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/gloucester-ma",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 5.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/lexington-ma",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/lowell-ma",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 10.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/needham-ma",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 8.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/salem-ma",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 24.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/peabody-ma",
+      "clicks": 1,
+      "impressions": 8,
+      "position": 16.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/bruce-freeman-rail-trail-2026-12-03",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_boston_bike_events_9087e696d157",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 30.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bcyf-blackstone-2026-10-14",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 41.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-braintree-enduro-mtb-ride-at-blue-hills-2026-10-29",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 11.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/learn-to-bike-for-adults-street-skills-levels-3-and-4-2026-10-17",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 14.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/os26_newbury_2026-09-06",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 25.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/the-shortest-section-2026-12-20",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 18.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/what-moves-us",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 50.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/andover-ma",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 7.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/chelmsford-ma",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 6.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/streetwise-at-aeronaut-2026-12-16",
+      "clicks": 2,
+      "impressions": 7,
+      "position": 13
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_cambridge_learn_to_bike_87175399c37e",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 15.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/first-day-hike-cape-cod-qigong-in-nature-harwich-2027-01-01",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 5.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/fixit-clinic-hyde-park-2026-11-07",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bcyf-blackstone-2026-11-04",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 15.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/friends-of-the-milford-upper-charles-trail-2026-12-02",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 16
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/golden-hour-photography-hike-2026-11-07",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 29.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-10-25",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/critical-mass-boston",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/walk-n-mass",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 9.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/rad-springfield-bike-workshop-2027-01-08",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/tool-time-bike-repair-open-shop-2026-12-03",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 2.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/tour-of-charlesgate-2026-10-31",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 5.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/walking-with-stuff",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 4.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 7.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/acton-ma",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 13.1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/lynn-ma",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 5.9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/mansfield-ma",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 13
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/reading-ma",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 15.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bpl-east-boston-2026-11-17",
+      "clicks": 1,
+      "impressions": 6,
+      "position": 12
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/getting-around-boston",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/back-to-school-rideout-2026-09-26",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/beginners-hike-with-bruce-2026-12-03",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 9.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/belchertown-council-on-aging-gentle-walks-2027-01-04",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 11.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/bicycle-pedestrian-subcommittee-of-tpc-2026-12-23",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 7.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_family_group_bike_ride_with_bi_20260927",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 16.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/fall-cargo-bike-test-drive-event-2026-10-04",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 18.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/olmsted-and-the-arnold-arboretum-2026-12-19",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/city-of-boston",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 20.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/bike-commute-without-sweat",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/what-moves-us/everett-schools",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 42.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/bakery-run",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 3.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/agawam-ma",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 11
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/beverly-ma",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 7.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/quincy-ma",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 19.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/black-friday-gravel-2026-11-27",
+      "clicks": 1,
+      "impressions": 5,
+      "position": 4.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cranksgiving-worcester-2026-11-14",
+      "clicks": 1,
+      "impressions": 5,
+      "position": 12.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/northeastern",
+      "clicks": 1,
+      "impressions": 5,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/bird-walk-with-nature-man-mike-2026-12-12",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 3.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_boston_bike_events_323399e30d40",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_bu_cycle_kitchen_f5ec9ea81311",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 7.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/city-council-bike-network-plan-2026-11-05",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 5.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cranksgiving-food-drive-2026-2026-11-15",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 13.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/internal-hub-workshop-2026-11-15",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-braintree-all-levels-saturday-road-ride-2026-10-24",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 10.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-mtb-ride-at-vietnam-trails-2026-10-13",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 8.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-needham-womens-non-binary-road-ride-2026-09-10",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 10.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/massdot-safe-streets-smart-trips-high-school-video-contest-2026-10-04",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 9.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/nature-walk-arnold-arboretum-2026-12-12",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/optoutside-walk-off-all-that-turkey-fresh-pond-at-12-00-at-t-2026-11-27",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 12.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/boston-harbor-now",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 8.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/charles-river-wheelers",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 11
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/dartmouth-natural-resources-trust",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 25.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/landrys-bicycles",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 14.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/mit-club-of-boston",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 14.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/roslindale-bicycle-club",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 10.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/parkway-cycling-club-wellesley-tour-35-miles-12-14-mph-2026-10-18",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 39.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ride-chill-2026-10-11",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/arnold-arboretum-of-harvard-university/family-wellness-walk",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 24
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/arnold-arboretum-of-harvard-university/peters-hill-in-winter",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/bikes-not-bombs/tool-time-bike-repair-open-shop",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 73.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/northampton-transportation-and-parking-commission/transportation-parking-commission-meeting",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 8.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/smart-navigation-maps-transit-and-ride-shares-2026-11-04",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 26.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/streetwise-at-aeronaut-2027-01-20",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 9.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/transportation-commission-meeting-2026-11-18",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 4.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/trek-or-treat-ride-bruce-freeman-rail-trail-2026-10-27",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 33.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/two-year-anniversary-of-the-blue-hills-fire-hike-2026-11-18",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 22.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walking-group-2026-12-02",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 6.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walking-tour-allston-under-construction-2026-10-31",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 10.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/where-to-lock-your-bike",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 4.4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/what-moves-us/mgh-ihp",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 38.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/charlton-ma",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 10.6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/dedham-ma",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 8.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/melrose-ma",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 9.2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/bicycle-pedestrian-advisory-committee-bpac-meeting-2026-12-03",
+      "clicks": 1,
+      "impressions": 4,
+      "position": 15.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/hikes-for-tykes-2026-11-12",
+      "clicks": 1,
+      "impressions": 4,
+      "position": 13.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/contact",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_import_free-bike-repair-workshop-at-bpl-east-boston_2026-08-18",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 59.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_massbike_331699ee6936",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 9.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_tour_of_waltham_20261004",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 25.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bpl-mattapan-2026-11-18",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 16.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/arnold-arboretum",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 12.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/culture-eagles-boston",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/northampton-transportation-parking-commission",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 9.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/parkway-cycling-club-belmont-30-miles-11-13-mph-2026-10-17",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 38.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/parkway-cycling-club-wellesley-college-greenhouses-23-miles-2026-10-25",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/critical-mass-boston/critical-mass-boston-group-ride",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 21.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/tour-de-streets-2026-2026-10-24",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 12
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/weekly-multigroup-community-sunset-walk-at-fresh-pond-option-2026-12-06",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 15.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 1.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/arriving-at-work-by-bike",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/privacy",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 14.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/boston-traffic",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 1.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/berklee",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 10.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/tufts",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 12
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/rewards-partners",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/mcrt-sudhud",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 5.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/schools",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 30
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/lincoln-ma",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 17.8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/milton-ma",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 19.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/natick-ma",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/nature-walking-group-arnold-arboretum",
+      "clicks": 1,
+      "impressions": 3,
+      "position": 2
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/biking-in-the-rain",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 7.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/biking-through-a-boston-winter",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 17.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/50-adults-worcester-earn-a-bike-nights-2026-10-06",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 6.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/a-bike-trail-smorgasbord-1-2026-11-03",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 10
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/adult-learn-to-bike-2026-10-17",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 47
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/battery-wharf-amalfi-coast-2026-11-29",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/boston-brewery-meetup-notch-brewery-brighton-2026-11-24",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 4.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_import_free-bike-repair-workshop-at-bpl-mattapan_2026-10-21",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 13
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_sync_boston_bike_events_ddd0384c17e8",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 35.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cemetery-symbolism-walking-tour-2027-04-09",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cemetery-symbolism-walking-tour-2027-06-11",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 5.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/elm-beacon-connector-mini-ride-2026-11-14",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/everybody-hikes-co-ed-led-by-evangeline-2026-12-19",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 56
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/explorers-garden-in-winter-tour-2027-02-13",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/free-bike-repair-workshop-at-bpl-south-boston-2026-10-13",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 26
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/friends-of-the-milford-upper-charles-trail-2026-11-04",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/glv-bicycle-block-party-social-ride-2026-09-02",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/gratitude-after-gravy-hike-2026-11-27",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/gravel-tuesday-2nd-annual-thanksgiving-week-edition-concord-2026-11-24",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/gravel-tuesday-concord-legs-31-miles-2026-10-06",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 8.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/halloween-family-bike-ride-2026-10-18",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 41.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/intro-to-bluebikes-group-ride-2026-08-08",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 9.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-mtb-ride-at-vietnam-trails-2026-10-20",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 9.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-mtb-ride-at-vietnam-trails-2026-10-27",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/mbta-fall-rail-ride-2026-11-07",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 27.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/memorial-drive-recreation-sunday-2026-10-04?utm_source=nanopress&utm_medium=web&utm_campaign=east-cambridge-kendall-square-ma",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 23.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/mitcob26_minuteman_2026-10-01",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 32
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/nubian-square-walk-audit-with-walkma-2026-11-16",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 4
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/emerald-necklace-conservancy",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/girls-in-gear",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 9.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/walking-city-trails-miles-howard",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 21.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/os26_newbury_2026-09-20",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/revisit-the-charles-where-bicyclists-played-in-1895-14-2026-10-11",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ride-for-your-life-2026-10-25",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 49.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walk-network-lunch-2027-01-02",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 62.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/widowwalker-pi-day-hike-3-14-27-2027-03-14",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 23.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/widowwalkers-hike-earth-day-hike-4-22-27-2027-04-22",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 6.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/winter-cycling-clinic-2026-12-15",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 35
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/suffolk",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift-your-semester/umass-boston",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 9.7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/bedford-ma",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 30
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/hingham-ma",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/littleton-ma",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 17.3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/charles-river-community-cleanup-2026-10-24",
+      "clicks": 1,
+      "impressions": 2,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/somerville-cycle-social",
+      "clicks": 1,
+      "impressions": 2,
+      "position": 1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/submit",
+      "clicks": 1,
+      "impressions": 2,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/cashier-guide.html",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 20.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/donate",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/what-you-can-do-with-an-e-cargo-bike",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 9
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/autumn-in-the-arboretum-2026-11-07",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/birding-walk-hike-with-mike-2026-11-21",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/ce_learn-to-ride-malden-adults_2026-08-22",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 29.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cemetery-symbolism-walking-tour-2027-10-08",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 52.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/columbia-point-one-peninsula-many-stories-harborwalk-tour-2026-11-07",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 45.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cpl-nature-club-alewife-afternoon-nature-walk-oneill-2026-12-01",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 4.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/cycle-with-mit-club-of-boston-2026-10-29",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 63
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/discover-mount-auburn-walking-tour-2026-11-07",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 7.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/discover-mount-auburn-walking-tour-2026-12-05",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/family-group-bike-ride-with-bike-to-the-sea-2026-10-18",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 57.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/flat-fixing-2026-11-16",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 1.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/golden-gears-everett-2026-10-17",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/great-commuter-challenge-halloween-2026-10-31",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 57
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/identifying-oaks-and-maples-2026-10-25",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 71
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/knobby-tire-ride-roll-2026-10-25",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 2.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-braintree-all-levels-saturday-road-ride-2026-09-05",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 17.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-braintree-enduro-mtb-ride-at-blue-hills-2026-10-08",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/landrys-natick-intermediate-road-ride-2026-09-09",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 13.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/living-trees-living-traditions-cultural-perspectives-on-plan-2027-01-10",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/make-your-own-gear-2026-12-01",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 29.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/mitcob26_minuteman_2026-10-29",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 12.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/nature-walk-arnold-arboretum-2026-11-28",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/new-years-day-hike-in-beebe-woods-falmouth-2027-01-01",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 5.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/october-group-walk-2026-10-17",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 17
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/old-colony-joint-transportation-committee-2026-12-03",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/organizers/salem-bicycling-and-shared-path-advisory-committee",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/rad-springfield-bike-workshop-2026-11-09",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 10.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/bu-cycle-kitchen/tuesday-night-lights",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/series/wellesley-trails-committee/trails-committee-meeting",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/somerville-cycle-social-esplanade-ride-to-night-shift-2026-10-27",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/somerville-cycle-social-ride-to-notch-brewery-2026-10-20",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 23
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/streetwise-2nd-annual-transportation-trivia-2026-11-23",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 24
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/take-a-hike-during-your-lunch-break-2026-12-02",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/transitmatters-frame-campaign-launch-2026-10-26",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 7
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walk-ride-day-december-2026-2026-12-18",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 6
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walk-ride-day-january-2027-2027-01-29",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 2.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walk-ride-day-september-2026-2026-09-25",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/walking-group-2026-12-16",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/widowalker-resolutions-hike-1-3-27-2027-01-03",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/worcester-tweed-ride-2026-10-24",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/going-together-the-first-time",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 3
+    },
+    {
+      "page": "https://www.gogreenstreets.org/guides/your-first-bus-ride",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 9.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/corporate-challenge",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 90
+    },
+    {
+      "page": "https://www.gogreenstreets.org/programs/what-moves-us/everett-community-fair",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 49.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/alewife-mystic-greenway",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 4.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/charles-loop",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 8
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/freedom-stroll",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/manhan-rail-trail",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 12.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/roams/sunset-pedal",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 4.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/concord-ma",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/shift/towns/grafton-ma",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 6.5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/portland-gale-salt-marshes-and-coastal-exploration-walk-2026-11-27",
+      "clicks": 1,
+      "impressions": 1,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/the-cosmic-tree-a-universal-symbol-of-life-ginkgoes-and-coni-2026-12-20",
+      "clicks": 1,
+      "impressions": 1,
+      "position": 1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/pt-BR/guides/bike-commute-gear",
+      "clicks": 1,
+      "impressions": 1,
+      "position": 1
+    },
+    {
+      "page": "https://shift.gogreenstreets.org/join/DF6AEE",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 5
+    },
+    {
+      "page": "https://www.gogreenstreets.org/es/guides/backup-plans-for-the-t",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 77
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/a-blue-hills-bypass-2026-12-12",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 1
+    },
+    {
+      "page": "https://www.gogreenstreets.org/events/a-simple-machine-bike-convoy-2026-10-11",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 5
+    }
+  ]
+}

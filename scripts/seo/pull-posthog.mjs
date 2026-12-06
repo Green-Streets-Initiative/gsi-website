@@ -265,13 +265,20 @@ const OUTCOME_TRACKING_START = '2026-09-14'
 const ACTIVATION_EVENTS = `'advisor_results_shown', 'snapshot_viewed', 'event_outbound_click', 'event_town_click', 'venue_trip_planned', 'guide_plan_click', 'free_lesson_code_requested', 'trail_gpx_download'`
 // email_signup fires for every list (town digest, newsletter...); only the
 // events list (topic event_alerts: the calendar, kind pages, event pages) counts.
-const ACTIVATED = `(event IN (${ACTIVATION_EVENTS}) OR (event = 'email_signup' AND toString(properties.topic) = 'event_alerts'))`
-const APP_INTENT_EVENTS = `'shift_store_click', 'snapshot_app_cta_clicked', 'advisor_app_cta_clicked'`
+// trail_send_to_phone with step 'sent' ("Send this trail to my phone" on trail
+// and roam pages, PLG L-29, live 2026-11-30) counts as activated; its 'open'
+// and 'failed' steps don't. trail_open_in_shift ("Open in Shift" on a phone)
+// counts as app intent. The trail page's "Directions to <trailhead>" buttons
+// (TrackedLink, event home_cta_clicked, placement trail_directions /
+// trail_parking_directions) count as activated too: a visitor planning the trip
+// there is the trail page's own next step. Added 2026-12-06 (SEO deep-dive).
+const ACTIVATED = `(event IN (${ACTIVATION_EVENTS}) OR (event = 'email_signup' AND toString(properties.topic) = 'event_alerts') OR (event = 'trail_send_to_phone' AND toString(properties.step) = 'sent') OR (event = 'home_cta_clicked' AND toString(properties.placement) IN ('trail_directions', 'trail_parking_directions')))`
+const APP_INTENT_EVENTS = `'shift_store_click', 'snapshot_app_cta_clicked', 'advisor_app_cta_clicked', 'trail_open_in_shift'`
 // The session queries only need pageviews (referrer + click ids live on them)
 // and the outcome events. Scanning every web event (autocapture, web vitals,
 // etc.) over 12 weeks hit PostHog's max execution time on every attempt
 // 2026-11-08; filtering to these is the same result for a fraction of the scan.
-const SESSION_EVENTS = `'$pageview', 'email_signup', ${ACTIVATION_EVENTS}, ${APP_INTENT_EVENTS}`
+const SESSION_EVENTS = `'$pageview', 'email_signup', 'trail_send_to_phone', 'home_cta_clicked', ${ACTIVATION_EVENTS}, ${APP_INTENT_EVENTS}`
 
 const channelSessionsQuery = `
   SELECT week_start, channel, count() AS sessions,
