@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import WeekGrid from '../../WeekGrid'
+import PayDetails from '../../PayDetails'
+import { amountFor, etDay, lengthLabel, longDay, money, rate, type Pay } from '../../pay-words'
 
 /*
  * An instructor's answer to one free lesson request (Shift 01750), from the
@@ -14,6 +16,11 @@ import WeekGrid from '../../WeekGrid'
  * the first time. Their answer picks what the learner is offered next. The
  * intro email and a reminder a week later link here with ?a=after, which puts
  * that step first.
+ *
+ * With pay on for the instructor (Shift 01938), that step is "Get paid": the
+ * day, how long it ran and what's next. We work out the amount from their
+ * rate and pay every Monday; the first time, they say how to be paid (Zelle
+ * or a check). No invoice.
  */
 
 type View = {
@@ -22,8 +29,20 @@ type View = {
   learner?: { first: string; place: string | null; cells: string[]; free: string; note: string | null }
   contact?: { name: string; email: string; phone: string | null; code: string | null } | null
   teacher?: { hello: string; calls_first: boolean; manage_token: string }
-  report?: { day: string | null; next: Next | null } | null
+  report?: Report | null
   today?: string
+  pay?: Pay | null
+  email?: string | null
+  settled?: boolean
+}
+
+type Report = {
+  day: string | null
+  next: Next | null
+  minutes?: number | null
+  amount?: number | null
+  due_on?: string | null
+  paid_at?: string | null
 }
 
 type Next = 'alone' | 'company'
@@ -54,7 +73,7 @@ function dayLabel(day: string): string {
 
 const NEXT_LABEL: Record<Next, string> = {
   alone: 'Ready to ride on their own',
-  company: 'Would like company the first time',
+  company: 'Wants someone to ride with the first time',
 }
 
 /** "We had the lesson": the day (today unless changed) and one tap for what's next. */
@@ -92,13 +111,13 @@ function LessonReport({
     return (
       <div id="after" className={CARD}>
         <Title className={`${HEAD} ${size}`}>Thanks for teaching {first}</Title>
-        <dl className="mt-4 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 text-[1rem]">
+        <dl className="mt-4 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 text-[1.0625rem]">
           <dt className="font-semibold text-navy/80">Lesson</dt>
           <dd className="text-navy">{dayLabel(report.day)}</dd>
           <dt className="font-semibold text-navy/80">Next</dt>
           <dd className="text-navy">{NEXT_LABEL[report.next]}</dd>
         </dl>
-        <p className="mt-4 text-[1rem] leading-relaxed text-navy">
+        <p className="mt-4 text-[1.0625rem] leading-relaxed text-navy">
           We’ll email {first} to ask how it went, and suggest a next step that fits.
         </p>
         <button type="button" onClick={() => setEditing(true)} className={`mt-4 text-[0.9375rem] ${LINK}`}>
@@ -110,7 +129,7 @@ function LessonReport({
   return (
     <div id="after" className={CARD}>
       <Title className={`${HEAD} ${size}`}>{lead ? `Did you and ${first} have your lesson?` : 'After the lesson'}</Title>
-      <p className="mt-2 text-[1rem] leading-relaxed text-navy">
+      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
         Tell us once you’ve had it, so we can ask {first} how it went and know to expect your invoice.
       </p>
       <label htmlFor="lesson-day" className="mt-5 block text-[0.9375rem] font-semibold text-navy">
@@ -122,7 +141,7 @@ function LessonReport({
         value={day}
         max={today}
         onChange={(e) => setDay(e.target.value)}
-        className="mt-1.5 min-h-[48px] w-full max-w-[220px] rounded-xl border-2 border-navy/15 bg-white px-3 text-[1rem] text-navy"
+        className="mt-1.5 min-h-[48px] w-full max-w-[220px] rounded-xl border-2 border-navy/15 bg-white px-3 text-[1.0625rem] text-navy"
       />
       <p className="mt-5 text-[0.9375rem] font-semibold text-navy">What’s next for {first}?</p>
       <div className="mt-2 flex flex-col gap-3">
@@ -144,6 +163,213 @@ function LessonReport({
         </p>
       )}
       <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy/80">Your answer picks what we suggest to {first} next.</p>
+    </div>
+  )
+}
+
+const LENGTHS = [60, 90, 120, 150, 180]
+const HOURS: Record<number, string> = { 60: '1 hr', 90: '1½ hr', 120: '2 hr', 150: '2½ hr', 180: '3 hr' }
+const CHIP = 'min-h-[48px] rounded-xl border-2 px-2 text-[1.0625rem] font-bold transition-colors'
+
+/** When and how this lesson is paid, in one sentence. */
+function payStatus(r: Report, pay: Pay): string {
+  if (r.paid_at) return `Paid on ${longDay(etDay(r.paid_at))}.`
+  const day = longDay(r.due_on ?? pay.payday)
+  if (!pay.method) return `Tell us how to pay you below, and it goes out ${day}.`
+  return pay.method === 'zelle' ? `We’ll pay you on ${day}, by Zelle to ${pay.to}.` : `We’ll mail a check on ${day}.`
+}
+
+/** "Get paid for Anne's lesson": the day, how long it ran, what's next. */
+function PayReport({
+  token, first, report, today, pay, lead, onSaved,
+}: {
+  token: string
+  first: string
+  report: Report
+  today: string
+  pay: Pay
+  lead: boolean
+  onSaved: (v: View) => void
+}) {
+  const reported = !!(report.day && report.next && report.amount !== null && report.amount !== undefined)
+  const [editing, setEditing] = useState(!reported)
+  const [day, setDay] = useState(report.day ?? today)
+  const known = report.minutes ?? null
+  const [minutes, setMinutes] = useState<number | null>(known)
+  const [other, setOther] = useState(known !== null && !LENGTHS.includes(known))
+  const [next, setNext] = useState<Next | null>(report.next)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [settled, setSettled] = useState(false)
+
+  const hourly = pay.hourly !== null
+  const amount = amountFor(pay, minutes)
+  const ready = !!day && !!next && (!hourly || (minutes !== null && minutes >= 15 && minutes <= 480))
+
+  async function save() {
+    if (!ready) return
+    setBusy(true)
+    setFailed(false)
+    try {
+      const v = await call({ action: 'offer_report', token, day, next, ...(hourly ? { minutes } : {}) })
+      setSettled(!!v.settled)
+      onSaved(v)
+      setEditing(false)
+      // No way to pay them yet: bring "How should we pay you?" into view so it isn't missed below the fold.
+      if (v.pay && !v.pay.method) {
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        setTimeout(() => document.getElementById('pay')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }), 60)
+      }
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const Title = lead ? 'h1' : 'h2'
+  const size = lead ? 'text-[1.75rem]' : 'text-[1.375rem]'
+
+  if (!editing && reported) {
+    return (
+      <div id="after" className={CARD}>
+        <Title className={`${HEAD} ${size}`}>Thanks for teaching {first}</Title>
+        <dl className="mt-4 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 text-[1.0625rem]">
+          <dt className="font-semibold text-navy/80">Lesson</dt>
+          <dd className="text-navy">{dayLabel(report.day!)}</dd>
+          {report.minutes ? (
+            <>
+              <dt className="font-semibold text-navy/80">Length</dt>
+              <dd className="text-navy">{lengthLabel(report.minutes)}</dd>
+            </>
+          ) : null}
+          <dt className="font-semibold text-navy/80">Pay</dt>
+          <dd className="font-bold tabular-nums text-navy">{money(report.amount!)}</dd>
+          <dt className="font-semibold text-navy/80">Next</dt>
+          <dd className="text-navy">{NEXT_LABEL[report.next!]}</dd>
+        </dl>
+        <p className="mt-4 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">{payStatus(report, pay)}</p>
+        {settled && (
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy">
+            This lesson is already being paid, so its length can’t change. If it’s wrong, write to{' '}
+            <a href="mailto:info@gogreenstreets.org" className={LINK}>info@gogreenstreets.org</a>.
+          </p>
+        )}
+        {!report.paid_at && (
+          <button type="button" onClick={() => setEditing(true)} className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}>
+            Change
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <div id="after" className={CARD}>
+      <Title className={`${HEAD} ${size}`}>Get paid for {first}’s lesson</Title>
+      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">Tell us the day and how long it ran. We pay every Monday, for lessons you’ve told us about by 9 AM that day.</p>
+
+      <label htmlFor="lesson-day" className="mt-5 block text-[0.9375rem] font-semibold text-navy">
+        Lesson day
+      </label>
+      <input
+        id="lesson-day"
+        type="date"
+        value={day}
+        max={today}
+        onChange={(e) => setDay(e.target.value)}
+        className="mt-1.5 min-h-[48px] w-full max-w-[220px] rounded-xl border-2 border-navy/15 bg-white px-3 text-[1.0625rem] text-navy"
+      />
+
+      {hourly && (
+        <fieldset className="mt-5">
+          <legend className="text-[0.9375rem] font-semibold text-navy">How long was it?</legend>
+          <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6">
+            {LENGTHS.map((m) => {
+              const on = !other && minutes === m
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setOther(false)
+                    setMinutes(m)
+                  }}
+                  className={`${CHIP} ${on ? 'border-forest bg-forest text-white' : 'border-navy/15 bg-white text-navy hover:border-navy/30'}`}
+                >
+                  {HOURS[m]}
+                </button>
+              )
+            })}
+            <button
+              type="button"
+              aria-pressed={other}
+              onClick={() => {
+                setOther(true)
+                setMinutes(null)
+              }}
+              className={`${CHIP} ${other ? 'border-forest bg-forest text-white' : 'border-navy/15 bg-white text-navy hover:border-navy/30'}`}
+            >
+              Other
+            </button>
+          </div>
+          {other && (
+            <div className="mt-3">
+              <label htmlFor="lesson-minutes" className="block text-[0.9375rem] font-semibold text-navy">Minutes</label>
+              <input
+                id="lesson-minutes"
+                type="number"
+                inputMode="numeric"
+                min={15}
+                max={480}
+                step={5}
+                value={minutes ?? ''}
+                onChange={(e) => setMinutes(e.target.value ? Math.round(Number(e.target.value)) : null)}
+                className="mt-1.5 min-h-[48px] w-full max-w-[140px] rounded-xl border-2 border-navy/15 bg-white px-3 text-[1.0625rem] text-navy"
+              />
+            </div>
+          )}
+        </fieldset>
+      )}
+
+      <div aria-live="polite">
+        {amount !== null && (hourly ? minutes : true) ? (
+          <p className="mt-4 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] text-navy">
+            <span className="text-[1.25rem] font-extrabold tabular-nums">{money(amount)}</span>{' '}
+            {hourly ? `for ${lengthLabel(minutes)} at ${rate(pay.hourly!)}` : 'for the lesson'}
+          </p>
+        ) : null}
+      </div>
+
+      <fieldset className="mt-5">
+        <legend className="text-[0.9375rem] font-semibold text-navy">What’s next for {first}?</legend>
+        <div className="mt-2 flex flex-col gap-2">
+          {(['alone', 'company'] as Next[]).map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={next === n}
+              onClick={() => setNext(n)}
+              className={`min-h-[52px] rounded-2xl border-2 px-4 py-3 text-left text-[1.0625rem] font-bold leading-snug transition-colors ${
+                next === n ? 'border-forest bg-forest text-white' : 'border-navy/15 bg-white text-navy hover:border-navy/30'
+              }`}
+            >
+              {NEXT_LABEL[n]}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/80">We use this to suggest {first}’s next step.</p>
+      </fieldset>
+
+      <button type="button" disabled={busy || !ready} onClick={save} className={`${BTN} mt-6 bg-forest text-white`}>
+        {busy ? 'Saving…' : amount !== null && ready ? `Get paid ${money(amount)}` : 'Get paid'}
+      </button>
+      {failed && (
+        <p className="mt-4 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
+          That didn’t save. Please try again.
+        </p>
+      )}
     </div>
   )
 }
@@ -181,13 +407,13 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
   )
 
   if (!view) {
-    return <div className={CARD}>{failed ? retry : <p className="text-[1rem] text-navy/80">Loading…</p>}</div>
+    return <div className={CARD}>{failed ? retry : <p className="text-[1.0625rem] text-navy/80">Loading…</p>}</div>
   }
   if (!view.ok || view.state === 'not_found' || !view.learner || !view.teacher) {
     return (
       <div className={CARD}>
         <h1 className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[1.75rem] font-extrabold leading-tight text-navy">This link has expired</h1>
-        <p className="mt-3 text-[1rem] leading-relaxed text-navy">
+        <p className="mt-3 text-[1.0625rem] leading-relaxed text-navy">
           Write to <a href="mailto:info@gogreenstreets.org" className={LINK}>info@gogreenstreets.org</a> and we’ll sort it out.
         </p>
       </div>
@@ -208,17 +434,38 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
   if (view.state === 'yes' && c) {
     // From the after-lesson link, the report leads and stays on top once saved.
     const lead = from === 'after'
-    const report = view.report && view.today && (
-      <LessonReport token={token} first={l.first} report={view.report} today={view.today} lead={lead} onSaved={setView} />
+    const pay = view.pay
+    const report = view.report && view.today && (pay ? (
+      <PayReport token={token} first={l.first} report={view.report} today={view.today} pay={pay} lead={lead} onSaved={setView} />
+    ) : (
+      <LessonReport token={token} first={l.first} report={{ day: view.report.day, next: view.report.next }} today={view.today} lead={lead} onSaved={setView} />
+    ))
+    // The first time they've reported, how to pay them comes right after.
+    const askPay = pay && !pay.method && view.report?.amount !== null && view.report?.amount !== undefined && (
+      <PayDetails
+        pay={pay}
+        email={view.email ?? null}
+        save={async (d) => {
+          const res = await fetch('/api/free-lesson', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'pay_save', token, ...d }),
+          })
+          const data = await res.json().catch(() => null)
+          if (res.status === 400) return data?.error === 'name' ? 'name' : 'to'
+          if (!data?.state) return 'failed'
+          setView(data)
+          return 'ok'
+        }}
+      />
     )
     const Reach = lead ? 'h2' : 'h1'
     const details = (
       <div className={CARD}>
-        <p className="font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-forest">You’re teaching</p>
-        <Reach className={`mt-1 ${HEAD} ${lead ? 'text-[1.375rem]' : 'text-[1.75rem]'}`}>
+        <Reach className={`${HEAD} ${lead ? 'text-[1.375rem]' : 'text-[1.75rem]'}`}>
           Thanks, {t.hello}. Here’s how to reach {l.first}.
         </Reach>
-        <dl className="mt-5 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-3 border-t border-navy/10 pt-5 text-[1rem]">
+        <dl className="mt-5 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-3 border-t border-navy/10 pt-5 text-[1.0625rem]">
           <dt className="font-semibold text-navy/80">Name</dt>
           <dd className="text-navy">{c.name}</dd>
           <dt className="font-semibold text-navy/80">Email</dt>
@@ -233,25 +480,34 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
               </dd>
             </>
           )}
-          {c.code && (
+          {c.code && !pay && (
             <>
               <dt className="font-semibold text-navy/80">Code</dt>
               <dd className="font-mono font-bold tracking-wider text-navy">{c.code}</dd>
             </>
           )}
         </dl>
-        <p className="mt-5 text-[1rem] leading-relaxed text-navy">
+        <p className="mt-5 text-[1.0625rem] leading-relaxed text-navy">
           {t.calls_first && c.phone
             ? `Give ${l.first} a call to pick a time.`
             : c.phone
               ? `Email ${l.first} to pick a time, or call if email isn’t reaching them.`
               : `Email ${l.first} to pick a time.`} We’ve told them
-          you’ll be in touch, and emailed you these details too. Put the code on your invoice to Green Streets.
+          you’ll be in touch, and emailed you these details too.{' '}
+          {pay
+            ? lead
+              ? ''
+              : 'After the lesson, tell us the day and how long it ran on this page, and we’ll pay you. You don’t need to send an invoice.'
+            : 'Put the code on your invoice to Green Streets.'}
         </p>
         {hours}
       </div>
     )
-    return <div className="flex flex-col gap-4">{lead ? <>{report}{details}</> : <>{details}{report}</>}</div>
+    return (
+      <div className="flex flex-col gap-4">
+        {lead ? <>{report}{askPay}{details}</> : <>{details}{report}{askPay}</>}
+      </div>
+    )
   }
 
   if (view.state !== 'open') {
@@ -264,7 +520,7 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
     return (
       <div className={CARD}>
         <h1 className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[1.75rem] font-extrabold leading-tight text-navy">{msg[0]}</h1>
-        <p className="mt-3 text-[1rem] leading-relaxed text-navy">{msg[1]}</p>
+        <p className="mt-3 text-[1.0625rem] leading-relaxed text-navy">{msg[1]}</p>
         {hours}
       </div>
     )
@@ -272,11 +528,10 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
 
   return (
     <div className={CARD}>
-      <p className="font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-forest">Free road lesson</p>
-      <h1 className="mt-1 [font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[2rem] font-extrabold leading-tight text-navy">
+      <h1 className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[2rem] font-extrabold leading-tight text-navy">
         Can you teach {l.first}?
       </h1>
-      <p className="mt-2 text-[1rem] leading-relaxed text-navy">
+      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
         A lesson on real streets{l.place ? `, near ${l.place}` : ''}, as long as you think it needs. Green Streets pays your usual rate.
       </p>
 
@@ -286,7 +541,7 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
         <p className="mt-2 text-[0.9375rem] leading-snug text-navy">{l.free}</p>
       </div>
       {l.note && (
-        <blockquote className="mt-5 rounded-2xl bg-cream px-4 py-3 text-[1rem] leading-relaxed text-navy">“{l.note}”</blockquote>
+        <blockquote className="mt-5 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">“{l.note}”</blockquote>
       )}
 
       <div className="mt-7 flex flex-col gap-3">

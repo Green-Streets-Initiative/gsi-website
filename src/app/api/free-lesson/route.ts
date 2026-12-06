@@ -8,6 +8,8 @@
  *   teacher_get / teacher_save the instructor's usual hours (/bike-lessons/teach/[token])
  *   offer_report   the instructor's "We had the lesson" on the offer page (Shift 01870)
  *   after_get / after_answer   the learner's page after the lesson (/bike-lessons/after/[token])
+ *   pay_save       how the instructor is paid: Zelle or a mailed check (Shift 01938)
+ *   payout_get / payout_paid / payout_w9   Green Streets' page for one payment (/bike-lessons/pay/[token])
  */
 const FN = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/free-lessons`
 
@@ -18,7 +20,11 @@ const FIELDS: Record<string, string[]> = {
   offer_answer: ['token', 'answer'],
   teacher_get: ['token'],
   teacher_save: ['token', 'hours', 'calls_first', 'paused'],
-  offer_report: ['token', 'day', 'next'],
+  offer_report: ['token', 'day', 'next', 'minutes'],
+  pay_save: ['token', 'manage', 'method', 'to', 'name'],
+  payout_get: ['token'],
+  payout_paid: ['token'],
+  payout_w9: ['token'],
   after_get: ['token'],
   after_answer: ['token', 'had', 'feeling', 'rode', 'words', 'share'],
 }
