@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_t_backup_plans
-reviewed: 2026-11-08
+reviewed: 2026-12-06
 title: "Tu plan B para cuando el T llega tarde o está cerrado"
 summary: "El T llega a tiempo mucho más seguido que hace dos años, pero todavía hay cierres. Cómo elegir un plan B antes de necesitarlo."
 slug: backup-plans-for-the-t
@@ -24,7 +24,7 @@ No. Es más confiable que hace unos años. La MBTA cuenta un viaje en la Línea 
 
 En diciembre de 2024, la MBTA quitó más de 220 zonas lentas, tramos donde los trenes tienen que ir más despacio por seguridad ([MBTA](https://www.mbta.com/projects/track-improvement-program)). Desde entonces han aparecido y desaparecido algunas zonas cortas por reparaciones. En los últimos datos publicados, de mayo de 2026, había unas pocas, entre ellas una zona de 10 millas por hora (mph, o 16 km/h) en Braintree ([TransitMatters](https://dashboard.transitmatters.org/system/slowzones)).
 
-Todavía hay cierres programados para reparaciones, como el cierre de la Línea Roja entre Alewife y Park Street del 21 al 30 de julio de 2026, y el cierre del túnel central de la Línea Verde del 7 al 15 de noviembre de 2026. La MBTA planea otro cierre de cuatro días en la Línea Verde en diciembre y anunciará las fechas con unas semanas de anticipación ([StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)).
+Todavía hay cierres programados para reparaciones, como el cierre de la Línea Roja entre Alewife y Park Street del 21 al 30 de julio de 2026, y los cierres del túnel central de la Línea Verde del 7 al 15 de noviembre y del 4 al 7 de diciembre de 2026. Del sábado 12 al domingo 20 de diciembre de 2026, la Línea Azul no tiene trenes entre Orient Heights y Bowdoin. Hay autobuses gratis desde Orient Heights hasta Maverick y Haymarket, con paradas en Wood Island y Airport, y el ferry de East Boston entre Maverick y Aquarium es gratis durante el cierre. Calcula entre 40 y 55 minutos más de viaje ([MBTA](https://www.mbta.com/alerts/subway)).
 
 ### ¿Qué hicieron los pasajeros durante el cierre de la Línea Roja en julio de 2026?
 

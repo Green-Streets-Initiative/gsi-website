@@ -19,7 +19,7 @@ No. Es más confiable que hace unos años. La MBTA cuenta un viaje en la Línea 
 
 En diciembre de 2024, la MBTA quitó más de 220 zonas lentas, tramos donde los trenes tienen que ir más despacio por seguridad ([MBTA](https://www.mbta.com/projects/track-improvement-program)). Desde entonces han aparecido y desaparecido algunas zonas cortas por reparaciones. En los últimos datos publicados, de mayo de 2026, había unas pocas, entre ellas una zona de 10 millas por hora (mph, o 16 km/h) en Braintree ([TransitMatters](https://dashboard.transitmatters.org/system/slowzones)).
 
-Todavía hay cierres programados para reparaciones, como el cierre de la Línea Roja entre Alewife y Park Street del 21 al 30 de julio de 2026, y el cierre del túnel central de la Línea Verde del 7 al 15 de noviembre de 2026. La MBTA planea otro cierre de cuatro días en la Línea Verde en diciembre y anunciará las fechas con unas semanas de anticipación ([StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)).
+Todavía hay cierres programados para reparaciones, como el cierre de la Línea Roja entre Alewife y Park Street del 21 al 30 de julio de 2026, y los cierres del túnel central de la Línea Verde del 7 al 15 de noviembre y del 4 al 7 de diciembre de 2026. Del sábado 12 al domingo 20 de diciembre de 2026, la Línea Azul no tiene trenes entre Orient Heights y Bowdoin. Hay autobuses gratis desde Orient Heights hasta Maverick y Haymarket, con paradas en Wood Island y Airport, y el ferry de East Boston entre Maverick y Aquarium es gratis durante el cierre. Calcula entre 40 y 55 minutos más de viaje ([MBTA](https://www.mbta.com/alerts/subway)).
 
 ### ¿Qué hicieron los pasajeros durante el cierre de la Línea Roja en julio de 2026?
 
@@ -60,7 +60,7 @@ No. Es más confiable que hace unos años. La MBTA cuenta un viaje en la Línea 
 
 En diciembre de 2024, la MBTA quitó más de 220 zonas lentas, tramos donde los trenes tienen que ir más despacio por seguridad ([MBTA](https://www.mbta.com/projects/track-improvement-program)). Desde entonces han aparecido y desaparecido algunas zonas cortas por reparaciones. En los últimos datos publicados, de mayo de 2026, había unas pocas, entre ellas una zona de 10 millas por hora (mph, o 16 km/h) en Braintree ([TransitMatters](https://dashboard.transitmatters.org/system/slowzones)).
 
-Todavía hay cierres programados para reparaciones, como el cierre de la Línea Roja entre Alewife y Park Street del 21 al 30 de julio de 2026, y el cierre del túnel central de la Línea Verde del 7 al 15 de noviembre de 2026. La MBTA planea otro cierre de cuatro días en la Línea Verde en diciembre y anunciará las fechas con unas semanas de anticipación ([StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)).
+Todavía hay cierres programados para reparaciones, como el cierre de la Línea Roja entre Alewife y Park Street del 21 al 30 de julio de 2026, y los cierres del túnel central de la Línea Verde del 7 al 15 de noviembre y del 4 al 7 de diciembre de 2026. Del sábado 12 al domingo 20 de diciembre de 2026, la Línea Azul no tiene trenes entre Orient Heights y Bowdoin. Hay autobuses gratis desde Orient Heights hasta Maverick y Haymarket, con paradas en Wood Island y Airport, y el ferry de East Boston entre Maverick y Aquarium es gratis durante el cierre. Calcula entre 40 y 55 minutos más de viaje ([MBTA](https://www.mbta.com/alerts/subway)).
 
 ### ¿Qué hicieron los pasajeros durante el cierre de la Línea Roja en julio de 2026?
 
@@ -93,7 +93,7 @@ Prepara tu plan B ahora, antes de necesitarlo.
 
 1. [Planea tu viaje de siempre](https://www.gogreenstreets.org/es/guides/backup-plans-for-the-t#trip-planner). Verás el autobús o el tren y la ruta en bici. El mapa muestra las llegadas en vivo y las estaciones Bluebikes más cercanas.
 2. [Suscríbete a T-Alerts](https://alerts.mbta.com/) (en inglés) para tu línea, así te enteras de un cierre antes de salir de casa.$guidebody$,
-    timezone('America/New_York', '2026-11-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-06 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -1115,7 +1115,7 @@ Massachusetts suma algunos costos propios:
 
 - **Impuesto anual sobre el auto (excise tax):** $25 por cada $1,000 del valor del auto, según su antigüedad. Un auto de $30,000 en su segundo año paga $450 ([Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)).
 - **Registro:** $60 cada dos años ([tarifas del RMV](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)). **Inspección:** $35 al año ([Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)).
-- **Estacionamiento:** En Boston, el permiso para residentes es gratis, pero no te asegura un lugar. En Cambridge, el permiso cuesta $25 y sube a $75 el 1 de diciembre de 2026. Es gratis para residentes con dificultades económicas ([Ciudad de Cambridge](https://www.cambridgema.gov/rpp)). Un espacio por mes en un garaje del centro empieza en unos $395.
+- **Estacionamiento:** En Boston, el permiso para residentes es gratis, pero no te asegura un lugar. En Cambridge, el permiso cuesta $75 al año desde los permisos de 2027 (antes costaba $25). Es gratis para residentes con dificultades económicas ([Ciudad de Cambridge](https://www.cambridgema.gov/rpp)). Un espacio por mes en un garaje del centro empieza en unos $395.
 
 ### ¿Cuánto manejan de verdad las personas aquí?
 
@@ -1155,7 +1155,7 @@ Massachusetts suma algunos costos propios:
 
 - **Impuesto anual sobre el auto (excise tax):** {{price:driving.maExcisePerThousand}} por cada $1,000 del valor del auto, según su antigüedad. Un auto de $30,000 en su segundo año paga $450 ([Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)).
 - **Registro:** {{price:driving.maRegistrationTwoYears}} cada dos años ([tarifas del RMV](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)). **Inspección:** {{price:driving.maInspection}} al año ([Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)).
-- **Estacionamiento:** En Boston, el permiso para residentes es gratis, pero no te asegura un lugar. En Cambridge, el permiso cuesta {{price:driving.cambridgePermitNow}} y sube a {{price:driving.cambridgePermitDecember}} el 1 de diciembre de 2026. Es gratis para residentes con dificultades económicas ([Ciudad de Cambridge](https://www.cambridgema.gov/rpp)). Un espacio por mes en un garaje del centro empieza en unos {{price:parking.bostonCommonMonthly}}.
+- **Estacionamiento:** En Boston, el permiso para residentes es gratis, pero no te asegura un lugar. En Cambridge, el permiso cuesta {{price:driving.cambridgePermitDecember}} al año desde los permisos de 2027 (antes costaba {{price:driving.cambridgePermitNow}}). Es gratis para residentes con dificultades económicas ([Ciudad de Cambridge](https://www.cambridgema.gov/rpp)). Un espacio por mes en un garaje del centro empieza en unos {{price:parking.bostonCommonMonthly}}.
 
 ### ¿Cuánto manejan de verdad las personas aquí?
 
@@ -1185,7 +1185,7 @@ Cancela el registro en línea con tu cuenta MyMassGov, que es gratis, y envía e
 
 1. Elige un viaje corto que sueles hacer en auto, como ir al supermercado o al gimnasio, y [mira cuánto tardas en T o en bici](https://www.gogreenstreets.org/es/guides/keeping-a-car-in-boston#trip-planner).
 2. Haz ese viaje sin el auto durante las próximas dos semanas, y fíjate cuántas veces lo extrañas.$guidebody$,
-    timezone('America/New_York', '2026-10-17 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-06 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -2064,7 +2064,7 @@ Não. Ele está mais confiável do que há alguns anos. A MBTA considera que uma
 
 Em dezembro de 2024, a MBTA acabou com mais de 220 zonas de velocidade reduzida, trechos onde os trens precisam andar mais devagar por segurança ([MBTA](https://www.mbta.com/projects/track-improvement-program)). Desde então, algumas zonas curtas para consertos apareceram e sumiram. Nos últimos dados publicados, de maio de 2026, havia poucas, entre elas uma zona de 10 milhas por hora (mph, ou 16 km/h) em Braintree ([TransitMatters](https://dashboard.transitmatters.org/system/slowzones)).
 
-Fechamentos programados para obras ainda acontecem, como o fechamento da Linha Vermelha entre Alewife e Park Street de 21 a 30 de julho de 2026, e o fechamento do túnel central da Linha Verde de 7 a 15 de novembro de 2026. A MBTA planeja outro fechamento de quatro dias na Linha Verde em dezembro e vai anunciar as datas com algumas semanas de antecedência ([StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)).
+Fechamentos programados para obras ainda acontecem, como o fechamento da Linha Vermelha entre Alewife e Park Street de 21 a 30 de julho de 2026, e os fechamentos do túnel central da Linha Verde de 7 a 15 de novembro e de 4 a 7 de dezembro de 2026. De sábado, 12 de dezembro, a domingo, 20 de dezembro de 2026, a Linha Azul fica sem trens entre Orient Heights e Bowdoin. Ônibus gratuitos vão de Orient Heights até Maverick e Haymarket, com paradas em Wood Island e Airport, e o ferry de East Boston entre Maverick e Aquarium é gratuito durante o fechamento. Conte com 40 a 55 minutos a mais de viagem ([MBTA](https://www.mbta.com/alerts/subway)).
 
 ### O que os passageiros fizeram durante o fechamento da Linha Vermelha em julho de 2026?
 
@@ -2105,7 +2105,7 @@ Não. Ele está mais confiável do que há alguns anos. A MBTA considera que uma
 
 Em dezembro de 2024, a MBTA acabou com mais de 220 zonas de velocidade reduzida, trechos onde os trens precisam andar mais devagar por segurança ([MBTA](https://www.mbta.com/projects/track-improvement-program)). Desde então, algumas zonas curtas para consertos apareceram e sumiram. Nos últimos dados publicados, de maio de 2026, havia poucas, entre elas uma zona de 10 milhas por hora (mph, ou 16 km/h) em Braintree ([TransitMatters](https://dashboard.transitmatters.org/system/slowzones)).
 
-Fechamentos programados para obras ainda acontecem, como o fechamento da Linha Vermelha entre Alewife e Park Street de 21 a 30 de julho de 2026, e o fechamento do túnel central da Linha Verde de 7 a 15 de novembro de 2026. A MBTA planeja outro fechamento de quatro dias na Linha Verde em dezembro e vai anunciar as datas com algumas semanas de antecedência ([StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)).
+Fechamentos programados para obras ainda acontecem, como o fechamento da Linha Vermelha entre Alewife e Park Street de 21 a 30 de julho de 2026, e os fechamentos do túnel central da Linha Verde de 7 a 15 de novembro e de 4 a 7 de dezembro de 2026. De sábado, 12 de dezembro, a domingo, 20 de dezembro de 2026, a Linha Azul fica sem trens entre Orient Heights e Bowdoin. Ônibus gratuitos vão de Orient Heights até Maverick e Haymarket, com paradas em Wood Island e Airport, e o ferry de East Boston entre Maverick e Aquarium é gratuito durante o fechamento. Conte com 40 a 55 minutos a mais de viagem ([MBTA](https://www.mbta.com/alerts/subway)).
 
 ### O que os passageiros fizeram durante o fechamento da Linha Vermelha em julho de 2026?
 
@@ -2138,7 +2138,7 @@ Prepare o seu plano B agora, antes de precisar dele.
 
 1. [Planeje o seu trajeto de sempre](https://www.gogreenstreets.org/pt-BR/guides/backup-plans-for-the-t#trip-planner). Você vai ver o ônibus ou o trem e o caminho de bicicleta, e o mapa mostra as chegadas em tempo real e as estações Bluebikes mais próximas.
 2. [Cadastre-se nos T-Alerts](https://alerts.mbta.com/) (em inglês) para a sua linha, para saber de um fechamento antes de sair de casa.$guidebody$,
-    timezone('America/New_York', '2026-11-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-06 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -3160,7 +3160,7 @@ Massachusetts tem alguns custos próprios:
 
 - **Imposto anual sobre o carro (excise tax):** $25 para cada $1,000 do valor do carro, que é definido pela idade dele. Um carro de $30,000 no segundo ano paga $450 ([Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)).
 - **Registro do carro:** $60 a cada dois anos ([taxas do RMV, o departamento de trânsito do estado](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)). **Inspeção:** $35 por ano ([Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)).
-- **Estacionamento:** Em Boston, a permissão de estacionamento para moradores é grátis, mas não garante uma vaga. Em Cambridge, a permissão custa $25 e sobe para $75 em 1º de dezembro de 2026. Ela é grátis para moradores com dificuldade financeira ([Prefeitura de Cambridge](https://www.cambridgema.gov/rpp)). Uma vaga por mês numa garagem do centro começa em cerca de $395.
+- **Estacionamento:** Em Boston, a permissão de estacionamento para moradores é grátis, mas não garante uma vaga. Em Cambridge, a permissão custa $75 por ano a partir das permissões de 2027 (antes custava $25). Ela é grátis para moradores com dificuldade financeira ([Prefeitura de Cambridge](https://www.cambridgema.gov/rpp)). Uma vaga por mês numa garagem do centro começa em cerca de $395.
 
 ### Quanto as pessoas daqui dirigem de verdade?
 
@@ -3200,7 +3200,7 @@ Massachusetts tem alguns custos próprios:
 
 - **Imposto anual sobre o carro (excise tax):** {{price:driving.maExcisePerThousand}} para cada $1,000 do valor do carro, que é definido pela idade dele. Um carro de $30,000 no segundo ano paga $450 ([Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)).
 - **Registro do carro:** {{price:driving.maRegistrationTwoYears}} a cada dois anos ([taxas do RMV, o departamento de trânsito do estado](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)). **Inspeção:** {{price:driving.maInspection}} por ano ([Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)).
-- **Estacionamento:** Em Boston, a permissão de estacionamento para moradores é grátis, mas não garante uma vaga. Em Cambridge, a permissão custa {{price:driving.cambridgePermitNow}} e sobe para {{price:driving.cambridgePermitDecember}} em 1º de dezembro de 2026. Ela é grátis para moradores com dificuldade financeira ([Prefeitura de Cambridge](https://www.cambridgema.gov/rpp)). Uma vaga por mês numa garagem do centro começa em cerca de {{price:parking.bostonCommonMonthly}}.
+- **Estacionamento:** Em Boston, a permissão de estacionamento para moradores é grátis, mas não garante uma vaga. Em Cambridge, a permissão custa {{price:driving.cambridgePermitDecember}} por ano a partir das permissões de 2027 (antes custava {{price:driving.cambridgePermitNow}}). Ela é grátis para moradores com dificuldade financeira ([Prefeitura de Cambridge](https://www.cambridgema.gov/rpp)). Uma vaga por mês numa garagem do centro começa em cerca de {{price:parking.bostonCommonMonthly}}.
 
 ### Quanto as pessoas daqui dirigem de verdade?
 
@@ -3230,7 +3230,7 @@ Cancele o registro pela internet com a sua conta MyMassGov, o que é grátis, e 
 
 1. Escolha uma viagem curta que você costuma fazer de carro, como ir ao mercado ou à academia, e [veja quanto tempo leva de T ou de bicicleta](https://www.gogreenstreets.org/pt-BR/guides/keeping-a-car-in-boston#trip-planner).
 2. Faça essa viagem sem o carro nas próximas duas semanas, e veja quantas vezes você sente falta dele.$guidebody$,
-    timezone('America/New_York', '2026-10-17 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-06 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -4109,7 +4109,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 2024年12月，MBTA 取消了 220 多个限速区。限速区是指为了安全，列车必须放慢速度的路段（[MBTA](https://www.mbta.com/projects/track-improvement-program)）。从那以后，为了维修而设的短限速区时有时无。在最近公布的 2026年5月数据中，还有几个限速区，包括 Braintree 一个 10 英里/小时（16 公里/小时）的限速区（[TransitMatters](https://dashboard.transitmatters.org/system/slowzones)）。
 
-计划中的维修停运还是会有，比如 2026年7月21日至30日，红线 Alewife 到 Park Street 一段停运；2026年11月7日至15日，绿线中央隧道也停运了。MBTA 计划12月再让绿线停运四天，会提前几周公布日期（[StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)）。
+计划中的维修停运还是会有，比如 2026年7月21日至30日，红线 Alewife 到 Park Street 一段停运；2026年11月7日至15日和12月4日至7日，绿线中央隧道也停运了。2026年12月12日（星期六）至20日（星期日），蓝线 Orient Heights 到 Bowdoin 一段没有列车。免费接驳巴士从 Orient Heights 开到 Maverick 和 Haymarket，途经 Wood Island 和 Airport；停运期间，Maverick 和 Aquarium 之间的 East Boston 渡轮也免费。行程大约要多留 40 到 55 分钟（[MBTA](https://www.mbta.com/alerts/subway)）。
 
 ### 2026年7月红线停运期间，乘客是怎么出行的？
 
@@ -4150,7 +4150,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 2024年12月，MBTA 取消了 220 多个限速区。限速区是指为了安全，列车必须放慢速度的路段（[MBTA](https://www.mbta.com/projects/track-improvement-program)）。从那以后，为了维修而设的短限速区时有时无。在最近公布的 2026年5月数据中，还有几个限速区，包括 Braintree 一个 10 英里/小时（16 公里/小时）的限速区（[TransitMatters](https://dashboard.transitmatters.org/system/slowzones)）。
 
-计划中的维修停运还是会有，比如 2026年7月21日至30日，红线 Alewife 到 Park Street 一段停运；2026年11月7日至15日，绿线中央隧道也停运了。MBTA 计划12月再让绿线停运四天，会提前几周公布日期（[StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)）。
+计划中的维修停运还是会有，比如 2026年7月21日至30日，红线 Alewife 到 Park Street 一段停运；2026年11月7日至15日和12月4日至7日，绿线中央隧道也停运了。2026年12月12日（星期六）至20日（星期日），蓝线 Orient Heights 到 Bowdoin 一段没有列车。免费接驳巴士从 Orient Heights 开到 Maverick 和 Haymarket，途经 Wood Island 和 Airport；停运期间，Maverick 和 Aquarium 之间的 East Boston 渡轮也免费。行程大约要多留 40 到 55 分钟（[MBTA](https://www.mbta.com/alerts/subway)）。
 
 ### 2026年7月红线停运期间，乘客是怎么出行的？
 
@@ -4183,7 +4183,7 @@ Olhe para trás antes de mudar de posição na faixa. Dê uma olhada rápida por
 
 1. [规划你平常的行程](https://www.gogreenstreets.org/zh-Hans/guides/backup-plans-for-the-t#trip-planner)。你会看到可以坐的公交车或火车，还有骑自行车的路线，地图上也会显示实时到站时间和最近的 Bluebikes 站点。
 2. 为你常坐的线路[订阅 T-Alerts](https://alerts.mbta.com/)（英文），这样有停运时，你出门前就会知道。$guidebody$,
-    timezone('America/New_York', '2026-11-08 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-06 12:00'::timestamp),
     'ai',
     NULL
   ),
@@ -5205,7 +5205,7 @@ AAA（美国汽车协会）算过，一辆新车每年开 15,000 英里（24,000
 
 - **汽车税（excise tax）：**按车的价值，每 $1,000 交 $25，车的价值按车龄来定。一辆价值 $30,000、第二年的车，要交 $450（[Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)）。
 - **车辆注册：**每两年 $60（[RMV（州机动车管理处）收费](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)）。**年检：**每年 $35（[Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)）。
-- **停车：**波士顿的居民停车证是免费的，但不保证有车位。Cambridge 的居民停车证现在是 $25，2026年12月1日起涨到 $75，经济困难的居民可以免费办（[Cambridge 市政府](https://www.cambridgema.gov/rpp)）。市中心停车楼的包月车位大约从 $395 起。
+- **停车：**波士顿的居民停车证是免费的，但不保证有车位。Cambridge 的居民停车证从 2027 年度起每年 $75（之前是 $25），经济困难的居民可以免费办（[Cambridge 市政府](https://www.cambridgema.gov/rpp)）。市中心停车楼的包月车位大约从 $395 起。
 
 ### 这里的人实际多久开一次车？
 
@@ -5245,7 +5245,7 @@ AAA（美国汽车协会）算过，一辆新车每年开 15,000 英里（24,000
 
 - **汽车税（excise tax）：**按车的价值，每 $1,000 交 {{price:driving.maExcisePerThousand}}，车的价值按车龄来定。一辆价值 $30,000、第二年的车，要交 $450（[Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)）。
 - **车辆注册：**每两年 {{price:driving.maRegistrationTwoYears}}（[RMV（州机动车管理处）收费](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)）。**年检：**每年 {{price:driving.maInspection}}（[Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)）。
-- **停车：**波士顿的居民停车证是免费的，但不保证有车位。Cambridge 的居民停车证现在是 {{price:driving.cambridgePermitNow}}，2026年12月1日起涨到 {{price:driving.cambridgePermitDecember}}，经济困难的居民可以免费办（[Cambridge 市政府](https://www.cambridgema.gov/rpp)）。市中心停车楼的包月车位大约从 {{price:parking.bostonCommonMonthly}} 起。
+- **停车：**波士顿的居民停车证是免费的，但不保证有车位。Cambridge 的居民停车证从 2027 年度起每年 {{price:driving.cambridgePermitDecember}}（之前是 {{price:driving.cambridgePermitNow}}），经济困难的居民可以免费办（[Cambridge 市政府](https://www.cambridgema.gov/rpp)）。市中心停车楼的包月车位大约从 {{price:parking.bostonCommonMonthly}} 起。
 
 ### 这里的人实际多久开一次车？
 
@@ -5275,7 +5275,7 @@ AAA（美国汽车协会）算过，一辆新车每年开 15,000 英里（24,000
 
 1. 挑一趟你平常开车去的短途行程，比如去买菜或去健身房，[看看坐 T 或骑自行车要多久](https://www.gogreenstreets.org/zh-Hans/guides/keeping-a-car-in-boston#trip-planner)。
 2. 接下来两个星期，去那里都不开车，看看有几次你会觉得没车不方便。$guidebody$,
-    timezone('America/New_York', '2026-10-17 12:00'::timestamp),
+    timezone('America/New_York', '2026-12-06 12:00'::timestamp),
     'ai',
     NULL
   ),

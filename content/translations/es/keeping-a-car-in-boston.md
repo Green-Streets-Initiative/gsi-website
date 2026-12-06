@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_keeping_a_car
-reviewed: 2026-10-16
+reviewed: 2026-12-06
 title: "¿Vale la pena tener auto en Boston?"
 summary: "Depende de cuánto manejes y de dónde lo estaciones. Cuánto cuesta tener un auto aquí, cuánto lo usa la gente de verdad y qué usar los días que necesitas uno."
 slug: keeping-a-car-in-boston
@@ -26,7 +26,7 @@ Massachusetts suma algunos costos propios:
 
 - **Impuesto anual sobre el auto (excise tax):** {{price:driving.maExcisePerThousand}} por cada $1,000 del valor del auto, según su antigüedad. Un auto de $30,000 en su segundo año paga $450 ([Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)).
 - **Registro:** {{price:driving.maRegistrationTwoYears}} cada dos años ([tarifas del RMV](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)). **Inspección:** {{price:driving.maInspection}} al año ([Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)).
-- **Estacionamiento:** En Boston, el permiso para residentes es gratis, pero no te asegura un lugar. En Cambridge, el permiso cuesta {{price:driving.cambridgePermitNow}} y sube a {{price:driving.cambridgePermitDecember}} el 1 de diciembre de 2026. Es gratis para residentes con dificultades económicas ([Ciudad de Cambridge](https://www.cambridgema.gov/rpp)). Un espacio por mes en un garaje del centro empieza en unos {{price:parking.bostonCommonMonthly}}.
+- **Estacionamiento:** En Boston, el permiso para residentes es gratis, pero no te asegura un lugar. En Cambridge, el permiso cuesta {{price:driving.cambridgePermitDecember}} al año desde los permisos de 2027 (antes costaba {{price:driving.cambridgePermitNow}}). Es gratis para residentes con dificultades económicas ([Ciudad de Cambridge](https://www.cambridgema.gov/rpp)). Un espacio por mes en un garaje del centro empieza en unos {{price:parking.bostonCommonMonthly}}.
 
 ### ¿Cuánto manejan de verdad las personas aquí?
 

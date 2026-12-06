@@ -1293,7 +1293,7 @@ Many schools sell the T pass at 11% off through the [MBTA Semester Pass](https:/
 
 ```yaml
 id: mg_keeping_a_car
-reviewed: 2026-10-17
+reviewed: 2026-12-06
 title: "Is it worth keeping a car in Boston?"
 summary: "It depends on how often you drive and where you park it. What owning a car costs here, how often people actually use theirs, and what to use on the days you need one."
 slug: keeping-a-car-in-boston
@@ -1316,7 +1316,7 @@ Massachusetts adds a few costs of its own:
 
 - **Excise tax:** {{price:driving.maExcisePerThousand}} for every $1,000 of the car's value, set by its age. A $30,000 car in its second year owes $450 ([Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)).
 - **Registration:** {{price:driving.maRegistrationTwoYears}} every two years ([RMV fees](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)). **Inspection:** {{price:driving.maInspection}} a year ([Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)).
-- **Parking:** Boston's resident permit is free, but it doesn't promise a space. Cambridge's permit is {{price:driving.cambridgePermitNow}} and goes up to {{price:driving.cambridgePermitDecember}} on December 1, 2026, free for residents facing financial hardship ([City of Cambridge](https://www.cambridgema.gov/rpp)). A monthly garage space downtown starts at about {{price:parking.bostonCommonMonthly}}.
+- **Parking:** Boston's resident permit is free, but it doesn't promise a space. Cambridge's permit is {{price:driving.cambridgePermitDecember}} a year starting with 2027 permits (it was {{price:driving.cambridgePermitNow}}), and free for residents facing financial hardship ([City of Cambridge](https://www.cambridgema.gov/rpp)). A monthly garage space downtown starts at about {{price:parking.bostonCommonMonthly}}.
 
 ### How often do people here actually drive?
 
@@ -1353,7 +1353,7 @@ Cancel the registration online with your MyMassGov account, which is free, and s
 
 ```yaml
 id: mg_t_backup_plans
-reviewed: 2026-11-08
+reviewed: 2026-12-06
 title: "Backup plans for when the T is late or closed"
 summary: "The T runs on time far more often than it did two years ago, but closures still happen. How to pick a backup before you need one."
 slug: backup-plans-for-the-t
@@ -1374,7 +1374,7 @@ No. It's more reliable than it was a few years ago. The MBTA counts a Red, Orang
 
 In December 2024 the MBTA cleared more than 220 slow zones, stretches where trains must go slower for safety ([MBTA](https://www.mbta.com/projects/track-improvement-program)). Short ones for repairs have come and gone since. In the last published data, from May 2026, there were a few, including a 10 mph zone at Braintree ([TransitMatters](https://dashboard.transitmatters.org/system/slowzones)).
 
-Planned repair closures still happen, like the Red Line's closure from Alewife to Park Street on July 21 to 30, 2026, and the Green Line's central tunnel closure on November 7 to 15, 2026. The MBTA plans another four-day Green Line closure in December and says it will announce the dates a few weeks ahead ([StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)).
+Planned repair closures still happen, like the Red Line's closure from Alewife to Park Street on July 21 to 30, 2026, and the Green Line's central tunnel closures on November 7 to 15 and December 4 to 7, 2026. From Saturday, December 12 to Sunday, December 20, 2026, the Blue Line has no trains between Orient Heights and Bowdoin. Free shuttle buses run from Orient Heights to Maverick and Haymarket, stopping at Wood Island and Airport, and the East Boston Ferry between Maverick and Aquarium is free during the closure. Plan on 40 to 55 extra minutes ([MBTA](https://www.mbta.com/alerts/subway)).
 
 ### What did riders do during the July 2026 Red Line closure?
 

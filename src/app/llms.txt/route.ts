@@ -7,6 +7,7 @@ import { SCHOOLS } from '@/lib/semester/schools'
 import { loadEventsForSearch } from '@/app/events/_lib/load'
 import { SITE_URL } from '@/lib/seo'
 import { VENUES } from '@/lib/venues'
+import { loganSchools } from '@/lib/server/logan-campus'
 
 // Served at /llms.txt. Generated (not a static file) so the guide and town
 // inventories stay in sync with the database the same way the sitemap does.
@@ -70,6 +71,15 @@ export async function GET() {
     events = await loadEventsForSearch()
   } catch {
     // DB unreachable — the rest of the file still renders.
+  }
+
+  // Logan to each campus on the T (/logan/<school>, live 2026-12-02), the same
+  // list the sitemap reads. The sign-in page /logan itself stays unlisted.
+  let logan: Awaited<ReturnType<typeof loganSchools>> = []
+  try {
+    logan = await loganSchools()
+  } catch {
+    // DB unreachable — skip the Logan section.
   }
 
   let roams: Awaited<ReturnType<typeof getActiveRoams>> = []
@@ -192,6 +202,16 @@ export async function GET() {
     L.push(`- [Getting around ${s.name}](${SITE_URL}/shift-your-semester/${s.slug})${summary}`)
   }
   L.push('')
+
+  // SEO play 4 of 2026-12-06: the one page class the health check found
+  // missing here. Students fly home Dec 18-23 and back in January.
+  if (logan.length > 0) {
+    L.push('## Logan Airport to campus')
+    for (const s of logan) {
+      L.push(`- [Logan Airport to ${s.shortName} on the T](${SITE_URL}/logan/${s.slug}): The free Silver Line or Massport shuttle from the terminals, where to change, minutes and fare to ${s.dropoff}, the last trip that connects at night, and splitting a taxi with another student from the same school when the T has stopped.`)
+    }
+    L.push('')
+  }
 
   // Venue parking pages (exp-2026-11-3): where to park for a game or show,
   // with each garage's walk and published price, then the train. The prices

@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_keeping_a_car
-reviewed: 2026-10-17
+reviewed: 2026-12-06
 title: "在波士顿养一辆车值得吗？"
 summary: "要看你多常开车，车停在哪里。在这里养车要花多少钱，大家实际多久开一次车，以及需要用车的日子可以用什么。"
 slug: keeping-a-car-in-boston
@@ -26,7 +26,7 @@ AAA（美国汽车协会）算过，一辆新车每年开 15,000 英里（24,000
 
 - **汽车税（excise tax）：**按车的价值，每 $1,000 交 {{price:driving.maExcisePerThousand}}，车的价值按车龄来定。一辆价值 $30,000、第二年的车，要交 $450（[Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)）。
 - **车辆注册：**每两年 {{price:driving.maRegistrationTwoYears}}（[RMV（州机动车管理处）收费](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)）。**年检：**每年 {{price:driving.maInspection}}（[Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)）。
-- **停车：**波士顿的居民停车证是免费的，但不保证有车位。Cambridge 的居民停车证现在是 {{price:driving.cambridgePermitNow}}，2026年12月1日起涨到 {{price:driving.cambridgePermitDecember}}，经济困难的居民可以免费办（[Cambridge 市政府](https://www.cambridgema.gov/rpp)）。市中心停车楼的包月车位大约从 {{price:parking.bostonCommonMonthly}} 起。
+- **停车：**波士顿的居民停车证是免费的，但不保证有车位。Cambridge 的居民停车证从 2027 年度起每年 {{price:driving.cambridgePermitDecember}}（之前是 {{price:driving.cambridgePermitNow}}），经济困难的居民可以免费办（[Cambridge 市政府](https://www.cambridgema.gov/rpp)）。市中心停车楼的包月车位大约从 {{price:parking.bostonCommonMonthly}} 起。
 
 ### 这里的人实际多久开一次车？
 

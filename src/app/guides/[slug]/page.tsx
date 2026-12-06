@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { cache } from 'react'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { notFound, permanentRedirect } from 'next/navigation'
-import GuideView, { searchMeta, type GuideRow, type RelatedGuide } from '@/components/guides/GuideView'
+import GuideView, { activeSearchMeta, type GuideRow, type RelatedGuide } from '@/components/guides/GuideView'
 import { pageMetadata } from '@/lib/seo'
 import { getGuideLocales } from '@/lib/guides/translations'
 import { GUIDE_LANGUAGES, localePrefix } from '@/lib/guides/i18n'
@@ -32,7 +32,7 @@ export async function generateMetadata({
   // Legacy id-based URLs (handled by the page's redirect) and unknown slugs
   // fall back to a generic title rather than the inherited root title.
   if (!guide) return { title: 'Guides — Green Streets Initiative' }
-  const override = guide.slug ? searchMeta[guide.slug] : undefined
+  const override = guide.slug ? activeSearchMeta(guide.slug) : undefined
   const path = `/guides/${guide.slug ?? slug}`
   const locales = await getGuideLocales(guide.id)
   return pageMetadata({

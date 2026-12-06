@@ -435,10 +435,15 @@
     }
   ],
   "pending": [
-    { "report_date": "2026-12-06", "item_n": 1, "type": "Search Console (browser)", "hyp": "hyp-28", "title": "Request indexing: /logan + 13 /logan/<school> pages; re-request bruce-freeman-rail-trail, beaver-brook-reservation, quincy-shore", "ship_steps": "Search Console URL inspection -> Request indexing, ~10 a day, URLs from sitemap.xml (/logan/*). Record in experiments.md as a new experiment; check impressions a week later with pull-gsc.mjs --mode page-queries." },
-    { "report_date": "2026-12-06", "item_n": 2, "type": "guide content (library + migration) + search title", "hyp": "hyp-22", "title": "Blue Line closure Dec 12 (8 days, Orient Heights-Bowdoin) in /guides/backup-plans-for-the-t", "ship_steps": "Confirm dates + shuttles on mbta.com; edit mg backup-plans block in content/micro-guides-library.md (replace the 'four-day December closure' line: Green Line ran Dec 4-7), four languages; build migration; apply; searchMeta title naming the closure; inspect meta; update answer-pages-refresh.json next_check." },
-    { "report_date": "2026-12-06", "item_n": 3, "type": "guide content (library + migration)", "hyp": "hyp-29", "title": "Cambridge resident permit sentence in keeping-a-car-in-boston", "ship_steps": "Check cambridgema.gov/rpp; rewrite to what the city says (likely $75 for 2027 permits, up from $25), four languages; migration; bump reviewed:; set next_check in answer-pages-refresh.json." },
-    { "report_date": "2026-12-06", "item_n": 4, "type": "page edit", "hyp": "hyp-28", "title": "'Logan to campus' section in llms.txt", "ship_steps": "src/app/llms.txt/route.ts: section listing /logan and the /logan/<school> pages (same loader as the sitemap); health-check gap clears." }
+    {
+      "report_date": "2026-12-06",
+      "item_n": 1,
+      "type": "Search Console (browser)",
+      "hyp": "hyp-28",
+      "experiment_id": "exp-2026-12-1",
+      "title": "Finish the request-indexing list: /logan/brandeis, /logan/lesley, /logan/simmons, then /trails/bruce-freeman-rail-trail, /trails/beaver-brook-reservation, /trails/quincy-shore",
+      "ship_steps": "Search Console URL inspection -> Request indexing (the daily quota stopped at 10 on 2026-12-06). Record the date in exp-2026-12-1."
+    }
   ],
   "_shipped_2026_11_08": "exp-2026-11-4 (SEO item 1 of 2026-11-08, Boston in the translated guides' titles) shipped straight to main 2026-11-08 in an interactive session; 79 of 84 titles changed. Verdict 2026-12-20 on locale-page CTR (base 16 / 2,912 = 0.55%).",
   "_shipped_2026_11_15": "SEO items 1, 3 and 4 of 2026-11-15 shipped straight to main in an interactive session (d207784d). Sitemap now 513 URLs: events 205 (36 of them series pages), es / pt-BR / zh-Hans 29 each. Item 2 (request indexing for the five pages) done the same day in Search Console. Later the same day (250c71f9): past one-off rides and walks canonical to their host's page, host pages retitled \"<host>: upcoming group rides and schedule\"; indexing requested by hand for /events/organizers/boston-cafe-bikers and four series pages (critical-mass-boston, wednesday-wheelers, the Fresh Pond sunset walk, the Arnold Arboretum nature walk). Ten hand requests used on 2026-11-15.",
@@ -681,6 +686,43 @@
       "title": "Request indexing for Logan parking and the four events-by-kind pages",
       "shipped_on": "2026-11-15",
       "note": "Indexing requested by hand in Search Console for all five URLs; each confirmed \"added to a priority crawl queue\". Before the request none had been crawled. Check impressions in the week to 2026-11-20 with pull-gsc.mjs --mode page-queries."
+    },
+    {
+      "report_date": "2026-12-06",
+      "item_n": 1,
+      "ref": "no code",
+      "title": "Request indexing for the /logan/<school> pages (10 of 13 on day one)",
+      "shipped_on": "2026-12-06",
+      "experiment_id": "exp-2026-12-1",
+      "note": "Requested by hand in Search Console, each confirmed \"added to a priority crawl queue\": boston-university, northeastern, harvard, mit, boston-college, tufts, berklee, emerson, suffolk, umass-boston. Quota exceeded at brandeis; it, lesley, simmons and the three trail re-requests are in pending. /logan (sign-in, noindex) not requested."
+    },
+    {
+      "report_date": "2026-12-06",
+      "item_n": 2,
+      "ref": "seo/plays-2026-12-06",
+      "title": "Blue Line closure Dec 12-20 in /guides/backup-plans-for-the-t",
+      "shipped_on": "2026-12-06",
+      "experiment_id": "exp-2026-12-2",
+      "live_url": "https://www.gogreenstreets.org/guides/backup-plans-for-the-t",
+      "note": "Search title, description and English quick answers until 2026-12-20; closure paragraph in four languages; live database updated (content_items + 3 translations)."
+    },
+    {
+      "report_date": "2026-12-06",
+      "item_n": 3,
+      "ref": "seo/plays-2026-12-06",
+      "title": "Cambridge resident permit sentence in keeping-a-car-in-boston",
+      "shipped_on": "2026-12-06",
+      "experiment_id": "item-2026-12-06-3",
+      "note": "$75 a year from 2027 permits (was $25), four languages; live database updated."
+    },
+    {
+      "report_date": "2026-12-06",
+      "item_n": 4,
+      "ref": "seo/plays-2026-12-06",
+      "title": "Logan Airport to campus section in llms.txt",
+      "shipped_on": "2026-12-06",
+      "experiment_id": "item-2026-12-06-4",
+      "note": "13 /logan/<school> pages from loganSchools(), same as the sitemap."
     }
   ],
   "deleted_branches": [

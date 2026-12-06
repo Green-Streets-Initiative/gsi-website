@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_t_backup_plans
-reviewed: 2026-11-08
+reviewed: 2026-12-06
 title: "Plano B para quando o T atrasa ou está fechado"
 summary: "O T chega no horário muito mais vezes do que há dois anos, mas as linhas ainda fecham às vezes. Como escolher um plano B antes de precisar dele."
 slug: backup-plans-for-the-t
@@ -24,7 +24,7 @@ Não. Ele está mais confiável do que há alguns anos. A MBTA considera que uma
 
 Em dezembro de 2024, a MBTA acabou com mais de 220 zonas de velocidade reduzida, trechos onde os trens precisam andar mais devagar por segurança ([MBTA](https://www.mbta.com/projects/track-improvement-program)). Desde então, algumas zonas curtas para consertos apareceram e sumiram. Nos últimos dados publicados, de maio de 2026, havia poucas, entre elas uma zona de 10 milhas por hora (mph, ou 16 km/h) em Braintree ([TransitMatters](https://dashboard.transitmatters.org/system/slowzones)).
 
-Fechamentos programados para obras ainda acontecem, como o fechamento da Linha Vermelha entre Alewife e Park Street de 21 a 30 de julho de 2026, e o fechamento do túnel central da Linha Verde de 7 a 15 de novembro de 2026. A MBTA planeja outro fechamento de quatro dias na Linha Verde em dezembro e vai anunciar as datas com algumas semanas de antecedência ([StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)).
+Fechamentos programados para obras ainda acontecem, como o fechamento da Linha Vermelha entre Alewife e Park Street de 21 a 30 de julho de 2026, e os fechamentos do túnel central da Linha Verde de 7 a 15 de novembro e de 4 a 7 de dezembro de 2026. De sábado, 12 de dezembro, a domingo, 20 de dezembro de 2026, a Linha Azul fica sem trens entre Orient Heights e Bowdoin. Ônibus gratuitos vão de Orient Heights até Maverick e Haymarket, com paradas em Wood Island e Airport, e o ferry de East Boston entre Maverick e Aquarium é gratuito durante o fechamento. Conte com 40 a 55 minutos a mais de viagem ([MBTA](https://www.mbta.com/alerts/subway)).
 
 ### O que os passageiros fizeram durante o fechamento da Linha Vermelha em julho de 2026?
 

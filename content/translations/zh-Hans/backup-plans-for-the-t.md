@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_t_backup_plans
-reviewed: 2026-11-08
+reviewed: 2026-12-06
 title: "T 晚点或停运时的备用方案"
 summary: "现在 T 准点的次数比两年前多得多，但线路还是会停运。怎样在需要之前先选好备用方案。"
 slug: backup-plans-for-the-t
@@ -24,7 +24,7 @@ related: [mg_bluebikes, mg_subway_vs_bus, mg_transit_planning]
 
 2024年12月，MBTA 取消了 220 多个限速区。限速区是指为了安全，列车必须放慢速度的路段（[MBTA](https://www.mbta.com/projects/track-improvement-program)）。从那以后，为了维修而设的短限速区时有时无。在最近公布的 2026年5月数据中，还有几个限速区，包括 Braintree 一个 10 英里/小时（16 公里/小时）的限速区（[TransitMatters](https://dashboard.transitmatters.org/system/slowzones)）。
 
-计划中的维修停运还是会有，比如 2026年7月21日至30日，红线 Alewife 到 Park Street 一段停运；2026年11月7日至15日，绿线中央隧道也停运了。MBTA 计划12月再让绿线停运四天，会提前几周公布日期（[StreetsblogMASS](https://mass.streetsblog.org/2026/11/03/another-week-long-green-line-closure-begins-saturday-and-there-are-still-more-to-come)）。
+计划中的维修停运还是会有，比如 2026年7月21日至30日，红线 Alewife 到 Park Street 一段停运；2026年11月7日至15日和12月4日至7日，绿线中央隧道也停运了。2026年12月12日（星期六）至20日（星期日），蓝线 Orient Heights 到 Bowdoin 一段没有列车。免费接驳巴士从 Orient Heights 开到 Maverick 和 Haymarket，途经 Wood Island 和 Airport；停运期间，Maverick 和 Aquarium 之间的 East Boston 渡轮也免费。行程大约要多留 40 到 55 分钟（[MBTA](https://www.mbta.com/alerts/subway)）。
 
 ### 2026年7月红线停运期间，乘客是怎么出行的？
 

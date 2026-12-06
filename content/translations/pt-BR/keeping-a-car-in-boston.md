@@ -2,7 +2,7 @@
 
 ```yaml
 id: mg_keeping_a_car
-reviewed: 2026-10-17
+reviewed: 2026-12-06
 title: "Vale a pena ter carro em Boston?"
 summary: "Depende de quanto você dirige e de onde deixa o carro. Quanto custa ter um carro aqui, quanto as pessoas usam o carro de verdade e o que usar nos dias em que você precisa de um."
 slug: keeping-a-car-in-boston
@@ -26,7 +26,7 @@ Massachusetts tem alguns custos próprios:
 
 - **Imposto anual sobre o carro (excise tax):** {{price:driving.maExcisePerThousand}} para cada $1,000 do valor do carro, que é definido pela idade dele. Um carro de $30,000 no segundo ano paga $450 ([Mass.gov](https://www.mass.gov/info-details/a-brief-introduction-to-motor-vehicle-excise)).
 - **Registro do carro:** {{price:driving.maRegistrationTwoYears}} a cada dois anos ([taxas do RMV, o departamento de trânsito do estado](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees)). **Inspeção:** {{price:driving.maInspection}} por ano ([Mass.gov](https://www.mass.gov/info-details/vehicle-inspections)).
-- **Estacionamento:** Em Boston, a permissão de estacionamento para moradores é grátis, mas não garante uma vaga. Em Cambridge, a permissão custa {{price:driving.cambridgePermitNow}} e sobe para {{price:driving.cambridgePermitDecember}} em 1º de dezembro de 2026. Ela é grátis para moradores com dificuldade financeira ([Prefeitura de Cambridge](https://www.cambridgema.gov/rpp)). Uma vaga por mês numa garagem do centro começa em cerca de {{price:parking.bostonCommonMonthly}}.
+- **Estacionamento:** Em Boston, a permissão de estacionamento para moradores é grátis, mas não garante uma vaga. Em Cambridge, a permissão custa {{price:driving.cambridgePermitDecember}} por ano a partir das permissões de 2027 (antes custava {{price:driving.cambridgePermitNow}}). Ela é grátis para moradores com dificuldade financeira ([Prefeitura de Cambridge](https://www.cambridgema.gov/rpp)). Uma vaga por mês numa garagem do centro começa em cerca de {{price:parking.bostonCommonMonthly}}.
 
 ### Quanto as pessoas daqui dirigem de verdade?
 

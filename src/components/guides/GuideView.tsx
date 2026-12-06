@@ -53,7 +53,18 @@ export interface GuideRow {
 // Search titles for guides whose library title is written for the app and
 // leaves out the words people search with. The page heading keeps the library
 // title. Evidence for each entry is in seo/reports/.
-export const searchMeta: Record<string, { title?: string; description: string; heading?: string }> = {
+/** Today in Boston, YYYY-MM-DD, for entries that stop on a date (`until`). */
+function bostonToday(): string {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+}
+
+/** The search override for a guide, unless its `until` date has passed. */
+export function activeSearchMeta(slug: string) {
+  const m = searchMeta[slug]
+  return m && (!m.until || bostonToday() <= m.until) ? m : undefined
+}
+
+export const searchMeta: Record<string, { title?: string; description: string; heading?: string; until?: string }> = {
   // 2026-10-12: Ad Grants search terms are "how to pay for the t in boston" and
   // siblings; the organic page had 0 impressions with no "Boston" or "MBTA".
   // 2026-10-14: the heading says the same thing the search title does, so an ad
@@ -90,12 +101,43 @@ export const searchMeta: Record<string, { title?: string; description: string; h
     description:
       'Shift introduces people who want to start biking or taking the T to someone nearby who already does, and they go together the first time. How it works, and what to do before, during and after.',
   },
+  // 2026-12-06 (SEO play 2, hyp-22): the Blue Line closes between Orient
+  // Heights and Bowdoin Dec 12-20 (mbta.com/alerts/subway). People search the
+  // closure that week; the title names it, and the guide's closure paragraph
+  // and quick answers say where the shuttles and the free ferry go. Stops
+  // itself after Dec 20; the default title comes back.
+  'backup-plans-for-the-t': {
+    title: 'Blue Line closed Dec 12–20: free shuttles, ferry and backup plans',
+    description:
+      'No Blue Line trains between Orient Heights and Bowdoin from Dec 12 to 20, 2026. Where the free shuttles stop, the free East Boston Ferry, getting to Logan, and backup plans for any T closure.',
+    until: '2026-12-20',
+  },
 }
 
 // The answer, first. An ad visitor typed a fare or pass question and wants the
 // price and the decision in the first screen; everything else on the page is
 // detail. Prices come from the canonical facts file. Keyed by slug.
 const quickAnswers: Record<string, { label: string; text: string }[]> = {
+  // The Blue Line closure, Dec 12-20, 2026 (mbta.com/alerts/subway, read
+  // 2026-12-06). Hidden after the 20th by quickAnswerUntil below.
+  'backup-plans-for-the-t': [
+    {
+      label: 'Blue Line, Dec 12–20',
+      text: 'No trains between Orient Heights and Bowdoin. Plan on 40 to 55 extra minutes.',
+    },
+    {
+      label: 'Free shuttle buses',
+      text: 'Orient Heights, Wood Island, Airport, Maverick and Haymarket. Change to the Orange or Green Line at Haymarket.',
+    },
+    {
+      label: 'Free ferry',
+      text: 'The East Boston Ferry crosses between Maverick and Aquarium (Long Wharf) in about 10 minutes, every 15 to 30 minutes.',
+    },
+    {
+      label: 'To or from Logan',
+      text: 'The Silver Line SL1 runs from the terminals to South Station, free from the airport. The SL3 stops at Airport station.',
+    },
+  ],
   'how-to-pay-for-the-t': [
     {
       label: 'Tap to pay',
@@ -110,6 +152,11 @@ const quickAnswers: Record<string, { label: string; text: string }[]> = {
       text: 'Buy your ticket in the mTicket app before you board. The fare depends on the zone.',
     },
   ],
+}
+
+/** Quick answers that stop on a date (Boston time), like a closure's. */
+const quickAnswerUntil: Record<string, string> = {
+  'backup-plans-for-the-t': '2026-12-20',
 }
 
 // Body sections an ad can land on directly (final URL with #id), and sections
@@ -463,7 +510,9 @@ export default function GuideView({
 }) {
   const guideSlug = g.slug ?? slug
   const cheatSheet = L === 'en' ? cheatSheets[guideSlug] : undefined
-  const quickAnswer = L === 'en' ? quickAnswers[guideSlug] : undefined
+  const quickUntil = quickAnswerUntil[guideSlug]
+  const quickAnswer =
+    L === 'en' && (!quickUntil || bostonToday() <= quickUntil) ? quickAnswers[guideSlug] : undefined
   // The search heading is English wording; a translated page keeps its own title.
   const heading = (L === 'en' ? searchMeta[guideSlug]?.heading : undefined) ?? g.title
   // The route planner, opened in the reader's language (Plan a trip).
