@@ -29,6 +29,55 @@ export type BioLink = {
 export const BIO_LINKS: BioLink[] = [
   // ── This week (dated) ──
   {
+    slug: 'biketowork',
+    label: 'Start biking to work with someone who already does',
+    sublabel: 'Shift Together: a volunteer who lives near you rides your route with you the first time. Free',
+    url: 'https://www.gogreenstreets.org/together/start?utm_source=social&utm_campaign=together-learners',
+    until: '2026-12-31T23:59:00-05:00',
+  },
+  {
+    slug: 'newbus',
+    label: 'More MBTA buses from Sunday, Dec 13: routes 38, 51, 55, 74, 75, 131, 132',
+    sublabel: "The MBTA's page with each route's new hours",
+    url: 'https://www.mbta.com/service-changes/winter-2026-better-bus-network-service-changes',
+    until: '2026-12-20T23:59:00-05:00',
+  },
+  {
+    slug: '55bus',
+    label: 'Ride the 55 on its first day of full service with the 55 Bus Coalition',
+    sublabel: 'Sun Dec 13, remarks 4 PM, ride about 4:30, Fenway Community Center (Jersey St entrance)',
+    url: 'https://www.gogreenstreets.org/events/the-55-bus-coalition-ride-the-55-on-its-first-day-of-full-se-2026-12-13',
+    until: '2026-12-13T16:30:00-05:00',
+  },
+  {
+    slug: 'jingleride',
+    label: "Ciclismo Classico's 30th Jingle Ride: tickets",
+    sublabel: 'Sun Dec 13, 11 AM, from Kickstand Cafe, 594 Mass Ave, Arlington. A holiday bike parade to Boston with carols',
+    url: 'https://www.eventbrite.com/e/30th-annual-ciclismo-classico-jingle-ride-tickets-2004530741408',
+    until: '2026-12-13T11:00:00-05:00',
+  },
+  {
+    slug: 'hotchocolate',
+    label: "Boston Cafe Bikers' Hot Chocolate Crawl",
+    sublabel: 'Sat Dec 12, 10 AM, Boston Common. Four hot chocolate stops, easy pace, no one dropped. Free',
+    url: 'https://www.gogreenstreets.org/events/hot-chocolate-crawl-2026-12-12-2',
+    until: '2026-12-12T10:00:00-05:00',
+  },
+  {
+    slug: 'charlesgate',
+    label: 'Walking tour of Charlesgate: sign up',
+    sublabel: 'Sat Dec 12, 2 to 4 PM, The Grove at Charlesgate. Emerald Necklace Conservancy and Charlesgate Alliance',
+    url: 'https://www.emeraldnecklace.org/calendar/tour-of-charlesgate-261212',
+    until: '2026-12-12T14:00:00-05:00',
+  },
+  {
+    slug: 'sunsetwalk',
+    label: 'Sunday sunset walk around Fresh Pond',
+    sublabel: 'Sun Dec 13, 3:15 PM, Aberdeen Ave and Huron Ave, Cambridge. Boston Walking Meetup Group',
+    url: 'https://www.meetup.com/boston-walking/events/pgbtbvyjcqbrb/',
+    until: '2026-12-13T15:15:00-05:00',
+  },
+  {
     slug: 'give',
     label: 'Give to Green Streets on Giving Tuesday',
     sublabel: 'Help more people start walking, biking and taking transit. Gifts of any size are tax-deductible',
@@ -69,13 +118,6 @@ export const BIO_LINKS: BioLink[] = [
     sublabel: 'Sun Dec 6 from 10 AM. Newbury Street from Berkeley St to Mass Ave, open to people on foot',
     url: 'https://www.boston.gov/departments/transportation/open-newbury-street',
     until: '2026-12-06T17:00:00-05:00',
-  },
-  {
-    slug: 'sunsetwalk',
-    label: 'Sunday sunset walk around Fresh Pond',
-    sublabel: 'Sun Dec 6, 3:15 PM, Aberdeen Ave and Huron Ave, Cambridge. Boston Walking Meetup Group',
-    url: 'https://www.meetup.com/boston-walking/events/pgbtbvyjcqbjb/',
-    until: '2026-12-06T15:15:00-05:00',
   },
   {
     slug: 'meetandride',
@@ -230,13 +272,6 @@ export const BIO_LINKS: BioLink[] = [
     sublabel: 'Sun 3:15 PM, Aberdeen Ave and Huron Ave, Cambridge. Boston Walking Meetup Group',
     url: 'https://www.meetup.com/boston-walking/events/pgbtbvyjcpbdc/',
     until: '2026-11-29T15:15:00-05:00',
-  },
-  {
-    slug: '55bus',
-    label: 'Celebrate the new 55 bus hours with the 55 Bus Coalition',
-    sublabel: 'Wed Nov 18, 5:30 PM, Fenway Community Center. From Dec 13 the 55 runs 6 AM to 7 PM',
-    url: 'https://www.gogreenstreets.org/events/the-55-bus-coalition-celebrate-the-new-55-bus-hours-2026-11-18',
-    until: '2026-11-18T19:00:00-05:00',
   },
   {
     slug: 'butternut',
