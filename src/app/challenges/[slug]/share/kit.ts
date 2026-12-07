@@ -2,7 +2,7 @@
  * The Commercial Break share kit's content. The posts were written through
  * the copy skills and three blind reader rounds (Shift repo:
  * docs/programs/marketing/creative-challenges-outreach/reader-test-outreach-2026-12-02.md,
- * Round 17). Change them the same way, never by hand.
+ * Round 17; page lines revised in Round 18). Change them the same way, never by hand.
  */
 
 export const KIT_SLUG = 'commercial-break'
@@ -67,7 +67,7 @@ export function postsFor(judge: Judge | null, full: string): Post[] {
   if (!judge) return [short, newsletter]
   return [
     {
-      label: 'In your own voice',
+      label: 'For your own account',
       text: `I'm judging a video contest, and I'd love to see what you make. Commercial Break is looking for 30 to 60 second ads that get people walking, biking or riding the T or a bus. Shooting on a phone is fine, and it's free for anyone 13 or older who lives or goes to college in Massachusetts. Five ads win prizes, $500 for the best one, and Green Streets Initiative pays to run all five on Facebook and Instagram during Super Bowl week with your name on them. The video stays yours. Enter by January 17: ${link}`,
     },
     {

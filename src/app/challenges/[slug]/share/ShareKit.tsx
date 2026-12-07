@@ -48,11 +48,11 @@ export default function ShareKit({ judge, content }: { judge: Judge | null; cont
     <>
       <SignHero
         title={judge ? `${judge.first}, thanks for judging` : 'Help spread the word'}
-        lede="Here’s everything you need to post about Commercial Break: words to copy, pictures to save, and your link."
+        lede="If you’d like to post about the contest, it’s all here, ready to copy or change."
       />
 
       <StreetSection>
-        <StreetHeading title="Your link" lede="Use this link in your post. It lets us see how many people came from you, so we can thank you." />
+        <StreetHeading title="Your link" lede="Use this link in your post. Green Streets sees one number from it: how many people visited the contest page from your post." />
         <div className="flex flex-col gap-4 rounded-[20px] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="break-all text-[15px] leading-relaxed text-navy">{link}</p>
           <div className="shrink-0"><CopyButton text={link} label="Copy link" what="link" /></div>
