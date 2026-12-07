@@ -11,7 +11,7 @@ import { etDay, lengthLabel, monthDay, money, shortDay, type Pay } from '../../p
  * 2026-11-12: no weekly posting). We ask them only about people free at these
  * times. Pausing stops new asks without losing the times.
  *
- * With pay on (Shift 01938) the page also holds how we pay them and their
+ * With pay on (Shift 01940) the page also holds how we pay them and their
  * lessons: what each paid, or when it will be paid. #pay is where the
  * "Choose how to get paid" email lands.
  */

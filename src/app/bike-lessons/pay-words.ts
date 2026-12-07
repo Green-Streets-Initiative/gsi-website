@@ -1,5 +1,5 @@
 /*
- * Words for paying lesson instructors (Shift 01938), shared by the lesson
+ * Words for paying lesson instructors (Shift 01940), shared by the lesson
  * page, the instructor's teaching page and Green Streets' payment page. The
  * emails say the same things from Shift's lesson-pay-email.ts.
  */

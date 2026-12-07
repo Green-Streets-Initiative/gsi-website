@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { etDay, lengthLabel, longDay, money, monthDay, shortDay } from '../../pay-words'
 
 /*
- * One instructor payment (Shift 01938). Keith pays in Cambridge Savings Bank
+ * One instructor payment (Shift 01940). Keith pays in Cambridge Savings Bank
  * online banking, then taps "I've paid" here, which emails the instructor the
  * lessons it covers. A page rather than a link in the email, so a mail
  * scanner opening the link can't mark it paid.

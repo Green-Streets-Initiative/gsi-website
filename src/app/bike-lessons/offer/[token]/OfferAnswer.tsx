@@ -17,10 +17,15 @@ import { amountFor, etDay, lengthLabel, longDay, money, rate, type Pay } from '.
  * intro email and a reminder a week later link here with ?a=after, which puts
  * that step first.
  *
- * With pay on for the instructor (Shift 01938), that step is "Get paid": the
+ * With pay on for the instructor (Shift 01940), that step is "Get paid": the
  * day, how long it ran and what's next. We work out the amount from their
  * rate and pay every Monday; the first time, they say how to be paid (Zelle
  * or a check). No invoice.
+ *
+ * Before the lesson, "When's your lesson?" takes the day and time they agreed
+ * with the learner, and we email both a reminder the evening before (Shift
+ * 01940; Keith 2026-12-07, after a learner said she'd miss one because she
+ * forgot).
  */
 
 type View = {
@@ -46,6 +51,10 @@ type Report = {
   /** Days the learner didn't come, oldest first; the second cancels the free lesson (Keith 2026-12-07). */
   missed?: Miss[]
   ended?: boolean
+  /** When they agreed to meet (Shift 01940), and whether the evening-before reminder went. */
+  at?: string | null
+  place?: string | null
+  reminded?: boolean
 }
 
 type Miss = { day: string; amount: number; due_on: string | null; paid_at: string | null }
@@ -81,19 +90,176 @@ const NEXT_LABEL: Record<Next, string> = {
   company: 'Wants someone to ride with the first time',
 }
 
+/** The Eastern day of the lesson time when it's today or past, else today: the day a report starts on. */
+function reportDay(report: Pick<Report, 'at'>, today: string): string {
+  const d = report.at ? etDay(report.at) : null
+  return d && d <= today ? d : today
+}
+
+/** YYYY-MM-DD plus n days. */
+function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d + n, 12)).toISOString().slice(0, 10)
+}
+
+/** "Sunday, December 13, at 10 AM" (Eastern). */
+function atInWords(at: string): string {
+  const d = new Date(at)
+  const day = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' })
+  const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }).replace(':00', '')
+  return `${day}, at ${time}`
+}
+
+const FIELD = 'mt-1.5 min-h-[48px] w-full rounded-xl border-2 border-navy/15 bg-white px-3 text-[1.0625rem] text-navy'
+
+/**
+ * "When's your lesson with Anne?": the day and time they agreed, so we can
+ * remind both the evening before (the hourly run sends from 5 PM Eastern).
+ * Hidden once the lesson is reported or the free lesson has ended, and once
+ * the time has passed, unless the learner missed it and a new time is due.
+ */
+function LessonTime({
+  token, first, report, today, onSaved,
+}: {
+  token: string
+  first: string
+  report: Report
+  today: string
+  onSaved: (v: View) => void
+}) {
+  const atDay = report.at ? etDay(report.at) : null
+  const atTime = report.at
+    ? new Date(report.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })
+    : ''
+  const missed = report.missed ?? []
+  const lastMiss = missed[missed.length - 1]
+  const passed = !!atDay && atDay < today
+  // After a miss on or after the set day, the instructor sets the new time.
+  const again = !!lastMiss && (!atDay || lastMiss.day >= atDay)
+  const [editing, setEditing] = useState(!report.at || passed)
+  const [day, setDay] = useState(passed ? '' : (atDay ?? ''))
+  const [time, setTime] = useState(passed ? '' : atTime)
+  const [place, setPlace] = useState(passed ? '' : (report.place ?? ''))
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState<'day' | 'other' | null>(null)
+
+  if (report.day || report.ended) return null
+  if (passed && !again) return null
+
+  async function save() {
+    if (!day || !time) return
+    setBusy(true)
+    setFailed(null)
+    try {
+      const res = await fetch('/api/free-lesson', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'offer_time', token, day, time, place: place.trim() }),
+      })
+      const data = await res.json().catch(() => null)
+      if (res.status === 400 && data?.error === 'day') return setFailed('day')
+      if (!data?.state) return setFailed('other')
+      onSaved(data)
+      setEditing(false)
+    } catch {
+      setFailed('other')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!editing && report.at && !passed) {
+    const hourEt = Number(new Date().toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }))
+    const eve = addDays(atDay!, -1)
+    const eveName = eve === today ? 'this' : longDay(eve).split(',')[0]
+    const reminder = report.reminded
+      ? `We emailed you both a reminder ${eve === today ? 'this evening' : `on ${eveName} evening`}.`
+      : eve > today || (eve === today && hourEt < 21)
+        ? `We’ll email you both a reminder ${eve === today ? 'this evening' : `on ${eveName} evening`}.`
+        : null
+    return (
+      <div id="when" className={CARD}>
+        <h2 className={`${HEAD} text-[1.375rem]`}>Your lesson with {first}</h2>
+        <p className="mt-3 text-[1.25rem] font-extrabold leading-snug text-navy">{atInWords(report.at)}</p>
+        {report.place && <p className="mt-1 text-[1.0625rem] leading-snug text-navy">At {report.place}</p>}
+        {reminder && <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">{reminder}</p>}
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}
+        >
+          Change
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <div id="when" className={CARD}>
+      <h2 className={`${HEAD} text-[1.375rem]`}>{again ? `When’s ${first}’s new lesson?` : `When’s your lesson with ${first}?`}</h2>
+      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+        Add the {again ? 'new ' : ''}day and time you two agreed, and we’ll email you both a reminder the evening before, so {first} doesn’t
+        forget.
+      </p>
+      <div className="mt-5 grid max-w-[420px] grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-3">
+        <div>
+          <label htmlFor="when-day" className="block text-[0.9375rem] font-semibold text-navy">Day</label>
+          <input id="when-day" type="date" value={day} min={today} onChange={(e) => setDay(e.target.value)} className={FIELD} />
+        </div>
+        <div>
+          <label htmlFor="when-time" className="block text-[0.9375rem] font-semibold text-navy">Time</label>
+          <input id="when-time" type="time" step={900} value={time} onChange={(e) => setTime(e.target.value)} className={FIELD} />
+        </div>
+      </div>
+      <label htmlFor="when-place" className="mt-4 block text-[0.9375rem] font-semibold text-navy">
+        Where you’re meeting <span className="font-normal text-navy/80">(optional)</span>
+      </label>
+      <input
+        id="when-place"
+        type="text"
+        maxLength={120}
+        value={place}
+        placeholder="Like Davis Sq T, Holland St side"
+        onChange={(e) => setPlace(e.target.value)}
+        className={`${FIELD} max-w-[420px] placeholder:text-navy/60`}
+      />
+      {report.at && !passed && (
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy">If you change the time, let {first} know too. The reminder goes out for the new time.</p>
+      )}
+      <button type="button" disabled={busy || !day || !time} onClick={save} className={`${BTN} mt-6 bg-forest text-white`}>
+        {busy ? 'Saving…' : 'Save'}
+      </button>
+      {failed && (
+        <p className="mt-4 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
+          {failed === 'day' ? 'Pick today or a later day.' : 'That didn’t save. Please try again.'}
+        </p>
+      )}
+      {report.at && !passed && (
+        <button
+          type="button"
+          onClick={() => setEditing(false)}
+          className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}
+        >
+          Keep {atInWords(report.at)}
+        </button>
+      )}
+    </div>
+  )
+}
+
 /** "We had the lesson": the day (today unless changed) and one tap for what's next. */
 function LessonReport({
   token, first, report, today, lead, onSaved,
 }: {
   token: string
   first: string
-  report: { day: string | null; next: Next | null }
+  report: { day: string | null; next: Next | null; at?: string | null }
   today: string
   lead: boolean
   onSaved: (v: View) => void
 }) {
   const [editing, setEditing] = useState(!report.day)
-  const [day, setDay] = useState(report.day ?? today)
+  const [day, setDay] = useState(report.day ?? reportDay(report, today))
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -203,9 +369,9 @@ function PayReport({
   const ended = !!report.ended
   const [editing, setEditing] = useState(!reported && !ended)
   const [mode, setMode] = useState<'lesson' | 'no_show'>('lesson')
-  const [missedDay, setMissedDay] = useState(today)
+  const [missedDay, setMissedDay] = useState(reportDay(report, today))
   const canNoShow = pay.no_show !== null && pay.no_show !== undefined && !report.day && !ended
-  const [day, setDay] = useState(report.day ?? today)
+  const [day, setDay] = useState(report.day ?? reportDay(report, today))
   const known = report.minutes ?? null
   const [minutes, setMinutes] = useState<number | null>(known)
   const [other, setOther] = useState(known !== null && !LENGTHS.includes(known))
@@ -213,6 +379,8 @@ function PayReport({
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const [settled, setSettled] = useState(false)
+  // Before the lesson day, the form waits behind one line (the reader test: "do I have to fill this in first?").
+  const [early, setEarly] = useState(false)
 
   const hourly = pay.hourly !== null
   const amount = amountFor(pay, minutes)
@@ -376,6 +544,25 @@ function PayReport({
           className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}
         >
           We had the lesson after all
+        </button>
+      </div>
+    )
+  }
+
+  const atDay = report.at ? etDay(report.at) : null
+  if (atDay && atDay > today && !lastMiss && !early) {
+    return (
+      <div id="after" className={CARD}>
+        <Title className={`${HEAD} ${size}`}>Get paid for {first}’s lesson</Title>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+          After the lesson on {longDay(atDay)}, come back here and tell us how long it ran. We pay every Monday.
+        </p>
+        <button
+          type="button"
+          onClick={() => setEarly(true)}
+          className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}
+        >
+          Had the lesson already? Get paid now
         </button>
       </div>
     )
@@ -566,8 +753,12 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
     const report = view.report && view.today && (pay ? (
       <PayReport token={token} first={l.first} report={view.report} today={view.today} pay={pay} lead={lead} onSaved={setView} />
     ) : (
-      <LessonReport token={token} first={l.first} report={{ day: view.report.day, next: view.report.next }} today={view.today} lead={lead} onSaved={setView} />
+      <LessonReport token={token} first={l.first} report={{ day: view.report.day, next: view.report.next, at: view.report.at }} today={view.today} lead={lead} onSaved={setView} />
     ))
+    // Before the lesson: when it is, for the evening-before reminder.
+    const when = view.report && view.today && (
+      <LessonTime key={`${view.report.at ?? ''}-${view.report.missed?.length ?? 0}`} token={token} first={l.first} report={view.report} today={view.today} onSaved={setView} />
+    )
     // The first time they've reported, how to pay them comes right after.
     const askPay = pay && !pay.method && view.report?.amount !== null && view.report?.amount !== undefined && (
       <PayDetails
@@ -633,7 +824,7 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
     )
     return (
       <div className="flex flex-col gap-4">
-        {lead ? <>{report}{askPay}{details}</> : <>{details}{report}{askPay}</>}
+        {lead ? <>{report}{askPay}{when}{details}</> : <>{details}{when}{report}{askPay}</>}
       </div>
     )
   }

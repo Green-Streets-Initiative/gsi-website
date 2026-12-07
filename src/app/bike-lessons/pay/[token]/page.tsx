@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import PayoutPage from './PayoutPage'
 
 /**
- * Green Streets' page for one instructor payment (Shift 01938), from the
+ * Green Streets' page for one instructor payment (Shift 01940), from the
  * Monday "Pay instructors today" email. Who, how much, how; "I've paid" emails
  * the instructor a receipt. No login: the link is the key. Never indexed.
  */

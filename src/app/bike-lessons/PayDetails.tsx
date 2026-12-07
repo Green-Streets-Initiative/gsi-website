@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { MAIL_TO, PAYER, W9_URL, type Pay } from './pay-words'
 
 /*
- * "How should we pay you?" (Shift 01938). Zelle to an email or phone, or a
+ * "How should we pay you?" (Shift 01940). Zelle to an email or phone, or a
  * check our bank mails: no bank account numbers, no tax ID. Asked once, on
  * the lesson page after the first report, and kept on the instructor's
  * teaching page to change. The W-9 is asked here but never holds pay (Keith
