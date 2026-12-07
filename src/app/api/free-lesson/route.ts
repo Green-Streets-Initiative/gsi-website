@@ -21,6 +21,7 @@ const FIELDS: Record<string, string[]> = {
   teacher_get: ['token'],
   teacher_save: ['token', 'hours', 'calls_first', 'paused'],
   offer_report: ['token', 'day', 'next', 'minutes'],
+  offer_no_show: ['token', 'day'],
   pay_save: ['token', 'manage', 'method', 'to', 'name'],
   payout_get: ['token'],
   payout_paid: ['token'],

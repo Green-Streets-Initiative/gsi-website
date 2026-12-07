@@ -38,6 +38,7 @@ type Lesson = {
   token: string | null
   day: string | null
   minutes: number | null
+  no_show?: boolean
   amount: number | null
   due_on: string | null
   paid_at: string | null
@@ -58,7 +59,7 @@ function Lessons({ lessons, payday }: { lessons: Lesson[]; payday: string }) {
               <div className="min-w-0">
                 <p className="text-[1.0625rem] font-bold text-navy">{l.first}</p>
                 <p className="text-[0.9375rem] text-navy/80">
-                  {l.day ? [shortDay(l.day), lengthLabel(l.minutes)].filter(Boolean).join(' · ') : 'No lesson date yet'}
+                  {l.day ? [shortDay(l.day), l.no_show ? 'Didn’t show up' : lengthLabel(l.minutes)].filter(Boolean).join(' · ') : 'No lesson date yet'}
                 </p>
               </div>
               <div className="shrink-0 text-right">

@@ -12,6 +12,8 @@ export type Pay = {
   name: string | null
   w9: boolean
   payday: string
+  /** What a no-show pays (one hour); null when they aren't offered "didn't show". */
+  no_show?: number | null
 }
 
 /** $82.50 */

@@ -22,7 +22,7 @@ type Payout = {
   paid_at: string | null
   w9: boolean
   set_at: string | null
-  lessons: { first: string; day: string; minutes: number | null; amount: number }[]
+  lessons: { first: string; day: string; minutes: number | null; no_show?: boolean; amount: number }[]
 }
 
 const LINK = 'font-bold text-forest underline underline-offset-4 hover:opacity-80'
@@ -176,7 +176,7 @@ export default function PayoutPage({ token }: { token: string }) {
           <li key={i} className="flex items-baseline justify-between gap-4 py-2.5 text-[1.0625rem]">
             <span className="text-navy">
               <b>{l.first}</b> · {shortDay(l.day)}
-              {l.minutes ? ` · ${lengthLabel(l.minutes)}` : ''}
+              {l.no_show ? ' · didn’t show up' : l.minutes ? ` · ${lengthLabel(l.minutes)}` : ''}
             </span>
             <span className="shrink-0 font-bold tabular-nums text-navy">{money(l.amount)}</span>
           </li>

@@ -40,6 +40,7 @@ type Report = {
   day: string | null
   next: Next | null
   minutes?: number | null
+  no_show_on?: string | null
   amount?: number | null
   due_on?: string | null
   paid_at?: string | null
@@ -191,8 +192,13 @@ function PayReport({
   lead: boolean
   onSaved: (v: View) => void
 }) {
-  const reported = !!(report.day && report.next && report.amount !== null && report.amount !== undefined)
+  const noShow = !!report.no_show_on && report.amount !== null && report.amount !== undefined
+  const reported = noShow || !!(report.day && report.next && report.amount !== null && report.amount !== undefined)
   const [editing, setEditing] = useState(!reported)
+  // "Anne didn't show up" (Keith 2026-12-07): an hour's pay, and no lesson counted.
+  const [mode, setMode] = useState<'lesson' | 'no_show'>(report.no_show_on ? 'no_show' : 'lesson')
+  const [missedDay, setMissedDay] = useState(report.no_show_on ?? today)
+  const canNoShow = pay.no_show !== null && pay.no_show !== undefined && !report.day
   const [day, setDay] = useState(report.day ?? today)
   const known = report.minutes ?? null
   const [minutes, setMinutes] = useState<number | null>(known)
@@ -207,11 +213,13 @@ function PayReport({
   const ready = !!day && !!next && (!hourly || (minutes !== null && minutes >= 15 && minutes <= 480))
 
   async function save() {
-    if (!ready) return
+    if (mode === 'lesson' && !ready) return
     setBusy(true)
     setFailed(false)
     try {
-      const v = await call({ action: 'offer_report', token, day, next, ...(hourly ? { minutes } : {}) })
+      const v = mode === 'no_show'
+        ? await call({ action: 'offer_no_show', token, day: missedDay })
+        : await call({ action: 'offer_report', token, day, next, ...(hourly ? { minutes } : {}) })
       setSettled(!!v.settled)
       onSaved(v)
       setEditing(false)
@@ -229,6 +237,28 @@ function PayReport({
 
   const Title = lead ? 'h1' : 'h2'
   const size = lead ? 'text-[1.75rem]' : 'text-[1.375rem]'
+
+  const change = !report.paid_at && (
+    <button type="button" onClick={() => setEditing(true)} className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}>
+      Change
+    </button>
+  )
+
+  if (!editing && noShow) {
+    return (
+      <div id="after" className={CARD}>
+        <Title className={`${HEAD} ${size}`}>{first} didn’t show up</Title>
+        <dl className="mt-4 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 text-[1.0625rem]">
+          <dt className="font-semibold text-navy/80">Day</dt>
+          <dd className="text-navy">{dayLabel(report.no_show_on!)}</dd>
+          <dt className="font-semibold text-navy/80">Pay</dt>
+          <dd className="font-bold tabular-nums text-navy">{money(report.amount!)}</dd>
+        </dl>
+        <p className="mt-4 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">{payStatus(report, pay)}</p>
+        {change}
+      </div>
+    )
+  }
 
   if (!editing && reported) {
     return (
@@ -260,6 +290,48 @@ function PayReport({
             Change
           </button>
         )}
+      </div>
+    )
+  }
+
+  const failedLine = failed && (
+    <p className="mt-4 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
+      That didn’t save. Please try again.
+    </p>
+  )
+
+  if (mode === 'no_show' && canNoShow) {
+    const owed = pay.no_show!
+    return (
+      <div id="after" className={CARD}>
+        <Title className={`${HEAD} ${size}`}>{first} didn’t show up</Title>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+          If {first} didn’t come, or cancelled on the day, you still get{' '}
+          {hourly ? 'one hour’s pay, ' : ''}
+          <b className="tabular-nums">{money(owed)}</b>. We take your word for it, and we pay every Monday.
+        </p>
+        <label htmlFor="missed-day" className="mt-5 block text-[0.9375rem] font-semibold text-navy">
+          The day you were meant to meet
+        </label>
+        <input
+          id="missed-day"
+          type="date"
+          value={missedDay}
+          max={today}
+          onChange={(e) => setMissedDay(e.target.value)}
+          className="mt-1.5 min-h-[48px] w-full max-w-[220px] rounded-xl border-2 border-navy/15 bg-white px-3 text-[1.0625rem] text-navy"
+        />
+        <button type="button" disabled={busy || !missedDay} onClick={save} className={`${BTN} mt-6 bg-forest text-white`}>
+          {busy ? 'Saving…' : `Get paid ${money(owed)}`}
+        </button>
+        {failedLine}
+        <button
+          type="button"
+          onClick={() => setMode('lesson')}
+          className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}
+        >
+          We had the lesson after all
+        </button>
       </div>
     )
   }
@@ -365,10 +437,15 @@ function PayReport({
       <button type="button" disabled={busy || !ready} onClick={save} className={`${BTN} mt-6 bg-forest text-white`}>
         {busy ? 'Saving…' : amount !== null && ready ? `Get paid ${money(amount)}` : 'Get paid'}
       </button>
-      {failed && (
-        <p className="mt-4 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
-          That didn’t save. Please try again.
-        </p>
+      {failedLine}
+      {canNoShow && (
+        <button
+          type="button"
+          onClick={() => setMode('no_show')}
+          className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}
+        >
+          {first} didn’t show up?
+        </button>
       )}
     </div>
   )
