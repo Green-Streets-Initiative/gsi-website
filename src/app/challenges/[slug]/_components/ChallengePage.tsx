@@ -283,6 +283,8 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
       <Faq tone={showEntries ? 'cream' : 'white'} title={t('faq.title')} items={[
         { q: t('faq.who_q'), a: t('faq.who_a') },
         { q: t('faq.rights_q'), a: t('faq.rights_a') },
+        // Keith 2026-12-07: makers can take back an entry that didn't win.
+        { q: t('faq.takedown_q'), a: t('faq.takedown_a') },
         { q: t('faq.enter_q'), a: t(teenOpen(c.slug) ? 'faq.enter_a_teen' : 'faq.enter_a') },
         // Students at Massachusetts colleges, wherever they're from (Keith 2026-12-02).
         ...(teenOpen(c.slug) ? [{ q: t('faq.college_q'), a: t('faq.college_a') }] : []),
