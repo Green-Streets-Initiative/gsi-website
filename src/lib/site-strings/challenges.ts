@@ -318,6 +318,8 @@ export const creativeStrings = defineStrings(
     'faq.who_a': 'Green Streets Initiative, a nonprofit in Somerville that helps people across Massachusetts walk, bike and ride the T and buses. We make the free Shift app, how-to guides and group rides.',
     'faq.rights_q': 'Who owns my ad?',
     'faq.rights_a': 'You do. Entering lets Green Streets show and share your ad, with your name on it. Only the prize-winning ads run as paid ads: Green Streets, a nonprofit, pays for the ad time, and the ads promote walking, biking and transit. You can still use your ad however you like.',
+    'faq.takedown_q': 'Can I take my ad down later?',
+    'faq.takedown_a': 'Yes, before or after the results, as long as it didn’t win a prize. Email info@gogreenstreets.org with a link to it or its title. Within a week we take it off our website and won’t put it in any new post or ad. Ads that won a prize stay up.',
     'faq.enter_q': 'Who can enter?',
     'faq.enter_a': 'Anyone 18 or older who lives in Massachusetts. Teams can enter together, and it’s free.',
     'faq.gear_q': 'Do I need a camera or editing skills?',
@@ -562,6 +564,8 @@ export const creativeStrings = defineStrings(
       'faq.who_a': 'Green Streets Initiative, una organización sin fines de lucro de Somerville que ayuda a la gente de todo Massachusetts a caminar, ir en bici y viajar en el T y el autobús. Hacemos la app gratuita Shift, guías prácticas y paseos en grupo.',
       'faq.rights_q': '¿De quién es mi anuncio?',
       'faq.rights_a': 'Tuyo. Al participar, permites que Green Streets muestre y comparta tu anuncio, con tu nombre. Solo los anuncios que ganan un premio se usan en anuncios pagados: Green Streets, una organización sin fines de lucro, paga el espacio publicitario, y los anuncios promueven caminar, andar en bici y el transporte público. Tú puedes seguir usándolo como quieras.',
+      'faq.takedown_q': '¿Puedo retirar mi anuncio después?',
+      'faq.takedown_a': 'Sí, antes o después de los resultados, siempre que no haya ganado un premio. Escribe a info@gogreenstreets.org con el enlace o el título. En una semana lo quitamos de nuestro sitio web y no lo usamos en ninguna publicación ni anuncio nuevo. Los anuncios que ganaron un premio se quedan publicados.',
       'faq.enter_q': '¿Quién puede participar?',
       'faq.enter_a': 'Cualquier persona de 18 años o más que viva en Massachusetts. Se puede participar en equipo, y es gratis.',
       'faq.gear_q': '¿Necesito una cámara o saber editar?',
@@ -812,6 +816,8 @@ export const creativeStrings = defineStrings(
       'faq.who_a': 'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville que ajuda as pessoas em todo Massachusetts a caminhar, pedalar e andar de T e ônibus. Fazemos o app gratuito Shift, guias práticos e passeios em grupo.',
       'faq.rights_q': 'De quem é o meu anúncio?',
       'faq.rights_a': 'Seu. Ao participar, você permite que a Green Streets mostre e compartilhe seu anúncio, com o seu nome. Só os anúncios premiados são veiculados em anúncios pagos: a Green Streets, uma organização sem fins lucrativos, paga pelo espaço publicitário, e os anúncios promovem a caminhada, a bike e o transporte público. Você continua podendo usá-lo como quiser.',
+      'faq.takedown_q': 'Posso tirar meu anúncio do ar depois?',
+      'faq.takedown_a': 'Sim, antes ou depois dos resultados, desde que ele não tenha ganhado prêmio. Escreva para info@gogreenstreets.org com o link ou o título. Em uma semana tiramos o anúncio do nosso site e não o usamos em nenhum post ou anúncio novo. Os anúncios premiados continuam no ar.',
       'faq.enter_q': 'Quem pode participar?',
       'faq.enter_a': 'Qualquer pessoa com 18 anos ou mais que more em Massachusetts. Dá para participar em equipe, e é grátis.',
       'faq.gear_q': 'Preciso de câmera ou saber editar?',
@@ -1062,6 +1068,8 @@ export const creativeStrings = defineStrings(
       'faq.who_a': 'Green Streets Initiative，萨默维尔的一家非营利组织，帮助马萨诸塞州各地的人步行、骑车和乘坐地铁、公交。我们制作免费的 Shift 应用、实用指南，并组织集体骑行。',
       'faq.rights_q': '我的广告归谁所有？',
       'faq.rights_a': '归你。参赛即表示你允许 Green Streets 展示和分享你的广告，并署上你的名字。只有获奖的广告才会用于付费广告：广告费由非营利组织 Green Streets 支付，广告宣传的是步行、骑车和公共交通。你自己仍可以随意使用。',
+      'faq.takedown_q': '以后可以撤下我的广告吗？',
+      'faq.takedown_a': '可以，只要它没有获奖，公布结果之前或之后都行。发邮件至 info@gogreenstreets.org，附上作品链接或标题。我们会在一周内把它从网站上撤下，也不会再把它用在任何新的帖子或广告里。获奖的广告会保留。',
       'faq.enter_q': '谁可以参加？',
       'faq.enter_a': '年满 18 岁、住在马萨诸塞州的任何人。可以组队参加，免费。',
       'faq.gear_q': '需要相机或剪辑技术吗？',
@@ -1320,7 +1328,7 @@ export const creativeRulesStrings = defineStrings(
       'Keep it positive and safe. Ads that knock drivers or any group of people, show unsafe or illegal walking, biking or driving, or include nudity, hate or graphic violence can’t win.',
     's4.ai': 'Ads may use AI tools, as long as the result is your own work and you have the rights to it.',
     's4.check':
-      'Every entry goes through an automatic check before it shows in the public gallery. You can take your entry out while entries are open.',
+      'Every entry goes through an automatic check before it shows in the public gallery. You can take down any entry that didn’t win a prize, before or after the results: email info@gogreenstreets.org with a link to it or its title. Within a week, GSI takes it off its website and won’t put it in any new post or ad. If it’s a finalist in the public vote, it comes out of the vote. Ads that won a prize stay up.',
     's5.title': 'Your ad, and what GSI may do with it',
     's5.p1':
       'You keep the copyright in your ad. By entering, you give GSI a free, worldwide, non-exclusive and permanent license to show, share and publish it, including in its gallery and on its social media, and to shorten, caption, subtitle or translate it. GSI credits you by the name you enter where it practically can.',
@@ -1408,7 +1416,7 @@ export const creativeRulesStrings = defineStrings(
       's4.ai':
         'Los anuncios pueden usar herramientas de IA, siempre que el resultado sea tu propio trabajo y tengas los derechos.',
       's4.check':
-        'Cada anuncio pasa por una revisión automática antes de aparecer en la galería pública. Puedes retirar tu anuncio mientras las inscripciones estén abiertas.',
+        'Cada anuncio pasa por una revisión automática antes de aparecer en la galería pública. Puedes retirar cualquier anuncio que no haya ganado un premio, antes o después de los resultados: escribe a info@gogreenstreets.org con el enlace o el título. En una semana, GSI lo quita de su sitio web y no lo usa en ninguna publicación ni anuncio nuevo. Si es finalista en la votación pública, sale de la votación. Los anuncios que ganaron un premio se quedan publicados.',
       's5.title': 'Tu anuncio y lo que GSI puede hacer con él',
       's5.p1':
         'Conservas los derechos de autor de tu anuncio. Al participar, le das a GSI una licencia gratuita, mundial, no exclusiva y permanente para mostrarlo, compartirlo y publicarlo, también en su galería y en sus redes sociales, y para acortarlo, ponerle leyendas o subtítulos, o traducirlo. GSI te da crédito con el nombre que inscribas siempre que sea posible.',
@@ -1495,7 +1503,7 @@ export const creativeRulesStrings = defineStrings(
       's4.ai':
         'Os anúncios podem usar ferramentas de IA, desde que o resultado seja trabalho seu e você tenha os direitos sobre ele.',
       's4.check':
-        'Cada anúncio passa por uma verificação automática antes de aparecer na galeria pública. Você pode retirar seu anúncio enquanto as inscrições estiverem abertas.',
+        'Cada anúncio passa por uma verificação automática antes de aparecer na galeria pública. Você pode retirar qualquer anúncio que não tenha ganhado prêmio, antes ou depois dos resultados: escreva para info@gogreenstreets.org com o link ou o título. Em uma semana, a GSI tira o anúncio do site dela e não o usa em nenhum post ou anúncio novo. Se ele for finalista na votação pública, sai da votação. Os anúncios premiados continuam no ar.',
       's5.title': 'Seu anúncio e o que a GSI pode fazer com ele',
       's5.p1':
         'Você mantém os direitos autorais do seu anúncio. Ao participar, você dá à GSI uma licença gratuita, mundial, não exclusiva e permanente para exibir, compartilhar e publicar o anúncio, inclusive na galeria e nas redes sociais dela, e para encurtá-lo, colocar legendas ou traduzi-lo. A GSI dá crédito a você pelo nome inscrito sempre que for possível.',
@@ -1578,7 +1586,7 @@ export const creativeRulesStrings = defineStrings(
       's4.positive':
         '内容要积极、安全。贬低司机或任何群体、展示不安全或违法的步行、骑车或驾驶行为，或含有裸露、仇恨或血腥暴力内容的广告不能获奖。',
       's4.ai': '广告可以使用 AI 工具，前提是成品是你自己的作品，且你拥有其权利。',
-      's4.check': '每个作品在公开展示前都会经过自动审核。征集期间你可以撤回作品。',
+      's4.check': '每个作品在公开展示前都会经过自动审核。没有获奖的作品，无论在公布结果之前还是之后，你都可以撤下：发邮件至 info@gogreenstreets.org，附上作品链接或标题。GSI 会在一周内把它从网站上撤下，也不会再把它用在任何新的帖子或广告里。如果它是公众投票中的入围作品，会退出投票。获奖的广告会保留。',
       's5.title': '你的广告，以及 GSI 可以如何使用',
       's5.p1':
         '你保留广告的著作权。参赛即表示你授予 GSI 一项免费、全球范围、非独占且永久的许可，可以展示、分享和发布你的广告（包括在作品展示区和社交媒体上），并可以剪短、加字幕或翻译。GSI 会在可行的情况下以你报名时填写的名字为你署名。',
