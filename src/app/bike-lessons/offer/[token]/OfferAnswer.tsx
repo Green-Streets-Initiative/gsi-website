@@ -19,7 +19,7 @@ import { amountFor, etDay, lengthLabel, longDay, money, rate, type Pay } from '.
  *
  * With pay on for the instructor (Shift 01940), that step is "Get paid": the
  * day, how long it ran and what's next. We work out the amount from their
- * rate and pay every Monday; the first time, they say how to be paid (Zelle
+ * rate and pay every Monday; the first time, they say how to be paid (PayPal
  * or a check). No invoice.
  *
  * Before the lesson, "When's your lesson?" takes the day and time they agreed
@@ -347,7 +347,7 @@ function payStatus(r: Pick<Report, 'paid_at' | 'due_on'>, pay: Pay): string {
   if (r.paid_at) return `Paid on ${longDay(etDay(r.paid_at))}.`
   const day = longDay(r.due_on ?? pay.payday)
   if (!pay.method) return `Tell us how to pay you below, and it goes out ${day}.`
-  return pay.method === 'zelle' ? `We’ll pay you on ${day}, by Zelle to ${pay.to}.` : `We’ll mail a check on ${day}.`
+  return pay.method === 'paypal' ? `We’ll pay you on ${day}, by PayPal to ${pay.to}.` : `We’ll mail a check on ${day}.`
 }
 
 /** "Get paid for Anne's lesson": the day, how long it ran, what's next. */

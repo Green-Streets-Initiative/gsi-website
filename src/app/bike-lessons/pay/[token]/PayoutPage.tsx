@@ -15,7 +15,7 @@ type Payout = {
   state: 'due' | 'paid' | 'not_found'
   name: string
   amount: number
-  method: 'zelle' | 'check'
+  method: 'paypal' | 'check'
   to: string
   pay_name: string | null
   due_on: string
@@ -42,7 +42,7 @@ async function call(action: string, token: string): Promise<Payout> {
   return data
 }
 
-/** The Zelle address or mailing address, with a Copy button for pasting into the bank. */
+/** The PayPal email or phone, or the mailing address, with a Copy button for pasting. */
 function CopyValue({ value, copy = value, off = false }: { value: string; copy?: string; off?: boolean }) {
   const [copied, setCopied] = useState(false)
   if (off) return <span className="whitespace-pre-line break-all">{value}</span>
@@ -128,7 +128,7 @@ export default function PayoutPage({ token }: { token: string }) {
 
       <dl className="mt-5 grid grid-cols-[88px_minmax(0,1fr)] gap-x-3 gap-y-3 border-t border-navy/10 pt-5 text-[1.0625rem]">
         <dt className="font-semibold text-navy/80">Pay by</dt>
-        <dd className="text-navy">{p.method === 'zelle' ? 'Zelle' : 'Check, mailed by Bill Pay'}</dd>
+        <dd className="text-navy">{p.method === 'paypal' ? 'PayPal' : 'Check, mailed by Bill Pay'}</dd>
         <dt className="font-semibold text-navy/80">Send to</dt>
         <dd className="text-navy">
           <CopyValue value={p.to} off={paid} />
@@ -138,9 +138,9 @@ export default function PayoutPage({ token }: { token: string }) {
             <dt className="font-semibold text-navy/80">Name</dt>
             <dd className="text-navy">
               <CopyValue value={p.pay_name} off={paid} />
-              {p.method === 'zelle' && !paid && (
+              {p.method === 'paypal' && !paid && (
                 <span className="mt-1 block text-[0.9375rem] leading-snug text-navy/80">
-                  Before you send, check the bank shows this name.
+                  Before you send, check PayPal shows this name.
                 </span>
               )}
             </dd>
@@ -186,8 +186,8 @@ export default function PayoutPage({ token }: { token: string }) {
       {!paid && (
         <>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-navy">
-            {p.method === 'zelle'
-              ? `First send ${money(p.amount)} by Zelle in Cambridge Savings Bank online banking.`
+            {p.method === 'paypal'
+              ? `First send ${money(p.amount)} from Green Streets’ PayPal account.`
               : 'First send the check with Bill Pay on Cambridge Savings Bank’s website.'}
           </p>
           <button type="button" disabled={busy} onClick={() => act('payout_paid')} className={`${BTN} mt-5 bg-forest text-white`}>

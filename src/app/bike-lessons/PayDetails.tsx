@@ -4,14 +4,14 @@ import { useState } from 'react'
 import { MAIL_TO, PAYER, W9_URL, type Pay } from './pay-words'
 
 /*
- * "How should we pay you?" (Shift 01940). Zelle to an email or phone, or a
+ * "How should we pay you?" (Shift 01940). PayPal to an email or phone, or a
  * check our bank mails: no bank account numbers, no tax ID. Asked once, on
  * the lesson page after the first report, and kept on the instructor's
  * teaching page to change. The W-9 is asked here but never holds pay (Keith
  * 2026-12-06).
  */
 
-type Method = 'zelle' | 'check'
+type Method = 'paypal' | 'check'
 
 const LINK = 'font-bold text-forest underline underline-offset-4 hover:opacity-80'
 const HEAD = '[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] font-extrabold leading-tight text-navy'
@@ -19,13 +19,13 @@ const FIELD =
   'mt-1.5 w-full rounded-xl border-2 border-navy/15 bg-white px-3 text-[1.0625rem] text-navy placeholder:text-navy/60 focus:border-forest focus:outline-none'
 
 const METHODS: { id: Method; title: string; line: string }[] = [
-  { id: 'zelle', title: 'Zelle', line: 'To the email or phone number you use with Zelle. Usually arrives the same day.' },
+  { id: 'paypal', title: 'PayPal', line: 'To the email or phone number on your PayPal account. It arrives the day we send it.' },
   { id: 'check', title: 'Check in the mail', line: 'Our bank mails it on the Monday we pay. It usually arrives within a week.' },
 ]
 
 const ERRORS: Record<string, string> = {
   name: 'Enter your full name.',
-  zelle: 'Enter the email or phone number you use with Zelle.',
+  paypal: 'Enter the email or phone number you use with PayPal.',
   check: 'Enter the address where we should mail the check.',
   failed: 'That didn’t save. Please try again.',
 }
@@ -37,16 +37,16 @@ export default function PayDetails({
   lead = false,
 }: {
   pay: Pay
-  /** Their email on file, to start the Zelle box with. */
+  /** Their email on file, to start the PayPal box with. */
   email: string | null
   /** Saves; resolves to false when the server refused a field. */
   save: (d: { method: Method; to: string; name: string }) => Promise<'ok' | 'to' | 'name' | 'failed'>
   lead?: boolean
 }) {
   const [editing, setEditing] = useState(!pay.method)
-  const [method, setMethod] = useState<Method | null>(pay.method ?? 'zelle')
+  const [method, setMethod] = useState<Method | null>(pay.method ?? 'paypal')
   const [name, setName] = useState(pay.name ?? '')
-  const [zelle, setZelle] = useState(pay.method === 'zelle' ? pay.to ?? '' : email ?? '')
+  const [paypal, setPayPal] = useState(pay.method === 'paypal' ? pay.to ?? '' : email ?? '')
   const [address, setAddress] = useState(pay.method === 'check' ? pay.to ?? '' : '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -56,9 +56,9 @@ export default function PayDetails({
 
   async function submit() {
     if (!method) return
-    const to = method === 'zelle' ? zelle.trim() : address.trim()
+    const to = method === 'paypal' ? paypal.trim() : address.trim()
     if (name.trim().length < 2) return setError('name')
-    if (method === 'zelle' ? to.length < 5 : to.replace(/\s/g, '').length < 10) return setError(method)
+    if (method === 'paypal' ? to.length < 5 : to.replace(/\s/g, '').length < 10) return setError(method)
     setBusy(true)
     setError(null)
     const out = await save({ method, to, name: name.trim() })
@@ -81,8 +81,8 @@ export default function PayDetails({
       <div id="pay" className="scroll-mt-24 rounded-[22px] bg-white p-6 sm:p-7">
         <Title className={`${HEAD} ${size}`}>How we pay you</Title>
         <p className="mt-3 whitespace-pre-line text-[1.0625rem] leading-relaxed text-navy">
-          {pay.method === 'zelle'
-            ? `We’ll pay you by Zelle to ${pay.to}.`
+          {pay.method === 'paypal'
+            ? `We’ll pay you by PayPal to ${pay.to}.`
             : `We’ll mail your checks to ${pay.name ? `${pay.name}, ` : ''}${pay.to.replace(/\s*\n\s*/g, ', ')}.`}
         </p>
         <button type="button" onClick={() => setEditing(true)} className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}>
@@ -150,19 +150,19 @@ export default function PayDetails({
             className={`${FIELD} min-h-[48px]`}
             aria-invalid={error === 'name'}
           />
-          {method === 'zelle' ? (
+          {method === 'paypal' ? (
             <>
-              <label htmlFor="pay-zelle" className="mt-4 block text-[0.9375rem] font-semibold text-navy">
-                Email or phone number for Zelle
+              <label htmlFor="pay-paypal" className="mt-4 block text-[0.9375rem] font-semibold text-navy">
+                Email or phone number for PayPal
               </label>
               <input
-                id="pay-zelle"
-                value={zelle}
+                id="pay-paypal"
+                value={paypal}
                 inputMode="email"
                 autoComplete="email"
-                onChange={(e) => setZelle(e.target.value)}
+                onChange={(e) => setPayPal(e.target.value)}
                 className={`${FIELD} min-h-[48px]`}
-                aria-invalid={error === 'zelle'}
+                aria-invalid={error === 'paypal'}
               />
             </>
           ) : (

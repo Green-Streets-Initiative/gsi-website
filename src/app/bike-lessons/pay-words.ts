@@ -7,7 +7,7 @@
 export type Pay = {
   hourly: number | null
   flat: number | null
-  method: 'zelle' | 'check' | null
+  method: 'paypal' | 'check' | null
   to: string | null
   name: string | null
   w9: boolean
@@ -60,9 +60,9 @@ export const monthDay = (day: string) =>
 /** The Eastern date of a timestamp, as YYYY-MM-DD. */
 export const etDay = (ts: string) => new Date(ts).toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
 
-/** "Zelle to evan@example.com" / "Check, mailed to 12 Elm St, Somerville" */
+/** "PayPal to evan@example.com" / "Check, mailed to 12 Elm St, Somerville" */
 export function payBy(method: string, to: string): string {
-  return method === 'zelle' ? `Zelle to ${to}` : `Check, mailed to ${to.replace(/\s*\n\s*/g, ', ')}`
+  return method === 'paypal' ? `PayPal to ${to}` : `Check, mailed to ${to.replace(/\s*\n\s*/g, ', ')}`
 }
 
 export const W9_URL = 'https://www.irs.gov/pub/irs-pdf/fw9.pdf'
