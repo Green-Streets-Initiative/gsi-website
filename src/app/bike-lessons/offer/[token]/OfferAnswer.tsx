@@ -40,11 +40,15 @@ type Report = {
   day: string | null
   next: Next | null
   minutes?: number | null
-  no_show_on?: string | null
   amount?: number | null
   due_on?: string | null
   paid_at?: string | null
+  /** Days the learner didn't come, oldest first; the second cancels the free lesson (Keith 2026-12-07). */
+  missed?: Miss[]
+  ended?: boolean
 }
+
+type Miss = { day: string; amount: number; due_on: string | null; paid_at: string | null }
 
 type Next = 'alone' | 'company'
 
@@ -173,7 +177,7 @@ const HOURS: Record<number, string> = { 60: '1 hr', 90: '1½ hr', 120: '2 hr', 1
 const CHIP = 'min-h-[48px] rounded-xl border-2 px-2 text-[1.0625rem] font-bold transition-colors'
 
 /** When and how this lesson is paid, in one sentence. */
-function payStatus(r: Report, pay: Pay): string {
+function payStatus(r: Pick<Report, 'paid_at' | 'due_on'>, pay: Pay): string {
   if (r.paid_at) return `Paid on ${longDay(etDay(r.paid_at))}.`
   const day = longDay(r.due_on ?? pay.payday)
   if (!pay.method) return `Tell us how to pay you below, and it goes out ${day}.`
@@ -192,13 +196,15 @@ function PayReport({
   lead: boolean
   onSaved: (v: View) => void
 }) {
-  const noShow = !!report.no_show_on && report.amount !== null && report.amount !== undefined
-  const reported = noShow || !!(report.day && report.next && report.amount !== null && report.amount !== undefined)
-  const [editing, setEditing] = useState(!reported)
+  const reported = !!(report.day && report.next && report.amount !== null && report.amount !== undefined)
   // "Anne didn't show up" (Keith 2026-12-07): an hour's pay, and no lesson counted.
-  const [mode, setMode] = useState<'lesson' | 'no_show'>(report.no_show_on ? 'no_show' : 'lesson')
-  const [missedDay, setMissedDay] = useState(report.no_show_on ?? today)
-  const canNoShow = pay.no_show !== null && pay.no_show !== undefined && !report.day
+  // A second miss cancels the learner's free lesson.
+  const missed = report.missed ?? []
+  const ended = !!report.ended
+  const [editing, setEditing] = useState(!reported && !ended)
+  const [mode, setMode] = useState<'lesson' | 'no_show'>('lesson')
+  const [missedDay, setMissedDay] = useState(today)
+  const canNoShow = pay.no_show !== null && pay.no_show !== undefined && !report.day && !ended
   const [day, setDay] = useState(report.day ?? today)
   const known = report.minutes ?? null
   const [minutes, setMinutes] = useState<number | null>(known)
@@ -223,6 +229,7 @@ function PayReport({
       setSettled(!!v.settled)
       onSaved(v)
       setEditing(false)
+      setMode('lesson')
       // No way to pay them yet: bring "How should we pay you?" into view so it isn't missed below the fold.
       if (v.pay && !v.pay.method) {
         const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -244,18 +251,44 @@ function PayReport({
     </button>
   )
 
-  if (!editing && noShow) {
+  const missList = (
+    <ul className="mt-4 divide-y divide-navy/10 border-y border-navy/10 text-[1.0625rem]">
+      {missed.map((m) => (
+        <li key={m.day} className="flex items-baseline justify-between gap-3 py-2">
+          <span className="text-navy">{dayLabel(m.day)} · didn’t show up</span>
+          <span className="font-bold tabular-nums text-navy">{money(m.amount)}</span>
+        </li>
+      ))}
+    </ul>
+  )
+  const lastMiss = missed[missed.length - 1]
+  const unpaid = missed.filter((m) => !m.paid_at)
+  /** "paying Monday, Dec 7" or "paid Dec 7", for a line that already names the amount. */
+  const missWhen = (m: Miss) => (m.paid_at ? `paid ${longDay(etDay(m.paid_at))}` : `paying ${longDay(m.due_on ?? pay.payday)}`)
+
+  if (!editing && !reported && lastMiss) {
     return (
       <div id="after" className={CARD}>
-        <Title className={`${HEAD} ${size}`}>{first} didn’t show up</Title>
-        <dl className="mt-4 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 text-[1.0625rem]">
-          <dt className="font-semibold text-navy/80">Day</dt>
-          <dd className="text-navy">{dayLabel(report.no_show_on!)}</dd>
-          <dt className="font-semibold text-navy/80">Pay</dt>
-          <dd className="font-bold tabular-nums text-navy">{money(report.amount!)}</dd>
-        </dl>
-        <p className="mt-4 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">{payStatus(report, pay)}</p>
-        {change}
+        <Title className={`${HEAD} ${size}`}>{ended ? `${first} missed a second lesson` : `${first} didn’t show up`}</Title>
+        {missList}
+        <p className="mt-4 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">
+          {unpaid.length > 1 && <b className="tabular-nums">{money(unpaid.reduce((t, m) => t + m.amount, 0))} in all. </b>}
+          {payStatus(lastMiss, pay)}
+        </p>
+        <p className="mt-4 text-[1.0625rem] leading-relaxed text-navy">
+          {ended
+            ? `We’ve emailed ${first} that the free lesson is cancelled, so Green Streets won’t book more lessons for ${first}. You keep the pay for both days. If ${first} gets back to us with a reason, we’ll tell you.`
+            : `We’ve emailed ${first} to pick a new day. ${first}’s reply comes to your email.`}
+        </p>
+        {!ended && (
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}
+          >
+            Had the new lesson? Get paid for it
+          </button>
+        )}
       </div>
     )
   }
@@ -279,6 +312,11 @@ function PayReport({
           <dd className="text-navy">{NEXT_LABEL[report.next!]}</dd>
         </dl>
         <p className="mt-4 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">{payStatus(report, pay)}</p>
+        {missed.map((m) => (
+          <p key={m.day} className="mt-3 text-[0.9375rem] leading-relaxed text-navy">
+            Plus <b className="tabular-nums">{money(m.amount)}</b> for {dayLabel(m.day)}, when {first} didn’t show up.
+          </p>
+        ))}
         {settled && (
           <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy">
             This lesson is already being paid, so its length can’t change. If it’s wrong, write to{' '}
@@ -310,6 +348,13 @@ function PayReport({
           {hourly ? 'one hour’s pay, ' : ''}
           <b className="tabular-nums">{money(owed)}</b>. We take your word for it, and we pay every Monday.
         </p>
+        {missed.length > 0 && (
+          <p className="mt-3 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">
+            {first} also missed {dayLabel(lastMiss!.day)}, so this would be the second missed lesson. We’ll email {first}{' '}
+            that the free lesson is cancelled, and Green Streets won’t book more lessons for {first}. The {money(pay.no_show!)}{' '}
+            is yours either way. If {first} gets back to us with a reason, we’ll tell you.
+          </p>
+        )}
         <label htmlFor="missed-day" className="mt-5 block text-[0.9375rem] font-semibold text-navy">
           The day you were meant to meet
         </label>
@@ -340,6 +385,12 @@ function PayReport({
     <div id="after" className={CARD}>
       <Title className={`${HEAD} ${size}`}>Get paid for {first}’s lesson</Title>
       <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">Tell us the day and how long it ran. We pay every Monday, for lessons you’ve told us about by 9 AM that day.</p>
+      {lastMiss && (
+        <p className="mt-3 rounded-2xl bg-cream px-4 py-3 text-[0.9375rem] leading-relaxed text-navy">
+          {first} didn’t show up on {dayLabel(lastMiss.day)}: <b className="tabular-nums">{money(lastMiss.amount)}</b>,{' '}
+          {missWhen(lastMiss)}.
+        </p>
+      )}
 
       <label htmlFor="lesson-day" className="mt-5 block text-[0.9375rem] font-semibold text-navy">
         Lesson day

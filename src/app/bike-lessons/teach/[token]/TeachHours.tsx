@@ -55,7 +55,7 @@ function Lessons({ lessons, payday }: { lessons: Lesson[]; payday: string }) {
       ) : (
         <ul className="mt-3 divide-y divide-navy/10 border-y border-navy/10">
           {lessons.map((l, i) => (
-            <li key={`${l.token ?? i}`} className="flex items-start justify-between gap-4 py-3">
+            <li key={`${l.token ?? ""}-${l.day ?? ""}-${i}`} className="flex items-start justify-between gap-4 py-3">
               <div className="min-w-0">
                 <p className="text-[1.0625rem] font-bold text-navy">{l.first}</p>
                 <p className="text-[0.9375rem] text-navy/80">
