@@ -1,6 +1,7 @@
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { Resend } from 'resend'
 import { passesHumanCheck } from '@/lib/server/human-check'
+import { AMBASSADOR_ROLE, ambassadorTrainingPath } from '@/lib/server/ambassador'
 
 const resend = new Resend(process.env.RESEND_API_KEY!)
 
@@ -14,7 +15,7 @@ interface VolunteerBody {
   turnstile?: string // Cloudflare Turnstile token (lib/server/human-check)
 }
 
-function buildEmailHtml(body: VolunteerBody): string {
+function buildEmailHtml(body: VolunteerBody, trainingUrl: string | null): string {
   const lines: string[] = [
     `<p><strong>Name:</strong> ${body.name}</p>`,
     `<p><strong>Email:</strong> ${body.email}</p>`,
@@ -30,6 +31,10 @@ function buildEmailHtml(body: VolunteerBody): string {
 
   if (body.referral) {
     lines.push(`<p><strong>How they heard about volunteering:</strong> ${body.referral}</p>`)
+  }
+
+  if (trainingUrl) {
+    lines.push(`<p><strong>Their ambassador training (they saw this link on the thank-you screen):</strong> <a href="${trainingUrl}">${trainingUrl}</a></p>`)
   }
 
   lines.push(
@@ -136,18 +141,29 @@ export async function POST(req: Request) {
     console.error('CRM sync error:', crmError)
   }
 
-  // 3. Send Resend notification
+  // 3. Shift Ambassadors get their training link right away (thank-you screen + Keith's email).
+  let trainingPath: string | null = null
+  if (body.roles.includes(AMBASSADOR_ROLE)) {
+    try {
+      trainingPath = await ambassadorTrainingPath(supabase, body.name, body.email)
+    } catch (e) {
+      console.error('Ambassador training link error:', e)
+    }
+  }
+  const trainingUrl = trainingPath ? `https://www.gogreenstreets.org${trainingPath}` : null
+
+  // 4. Send Resend notification
   try {
     await resend.emails.send({
       from: 'Shift Website <noreply@gogreenstreets.org>',
       to: 'keith@gogreenstreets.org',
       subject: `New volunteer inquiry: ${body.name.trim()}`,
-      html: buildEmailHtml(body),
+      html: buildEmailHtml(body, trainingUrl),
     })
   } catch (emailError) {
     // Log but don't fail the request — the DB write succeeded
     console.error('Volunteer form email error:', emailError)
   }
 
-  return Response.json({ success: true })
+  return Response.json({ success: true, trainingPath })
 }

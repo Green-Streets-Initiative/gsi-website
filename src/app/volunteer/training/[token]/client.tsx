@@ -127,7 +127,8 @@ export function BoosterClient({
 // ── Main Component ─────────────────────────────────────────────
 
 export default function TrainingPortalClient(props: TrainingPortalProps) {
-  const { track, modules, volunteerName, schoolName, prerequisiteMet } = props
+  const { track, modules, volunteerName, schoolName, prerequisiteMet, isAmbassador } = props
+  const brand = isAmbassador ? 'Shift Ambassadors' : 'Shift for Schools'
 
   const [activeModuleIndex, setActiveModuleIndex] = useState<number | null>(null)
   const [completions, setCompletions] = useState<Map<string, { completedAt: string; quizPassed: boolean | null; quizScore: number | null }>>(
@@ -182,6 +183,9 @@ export default function TrainingPortalClient(props: TrainingPortalProps) {
     // tables are not writable by anon). The server re-checks every module is
     // complete and sets the same expiry.
     await supabase.rpc('volunteer_training_certify', { p_token: props.token })
+    if (isAmbassador) {
+      try { (await import('posthog-js')).default.capture('ambassador_training_done', { surface: 'web' }) } catch { /* analytics never blocks */ }
+    }
 
     // Notify GSI admin of completion (fire-and-forget)
     supabase.functions.invoke('training-complete-notify', {
@@ -189,7 +193,7 @@ export default function TrainingPortalClient(props: TrainingPortalProps) {
         volunteer_id: props.volunteerId,
         track_title: track.title,
         volunteer_name: volunteerName,
-        school_name: schoolName,
+        school_name: isAmbassador ? null : schoolName,
       },
     }).catch(() => {})
 
@@ -208,6 +212,35 @@ export default function TrainingPortalClient(props: TrainingPortalProps) {
           <p className="mt-2 text-sm text-[#6B7280]">
             You need to complete the Parent Volunteer Certification before starting the {track.title}.
             Please check your email for a training link, or contact your Green Streets coordinator.
+          </p>
+        </div>
+      </main>
+    )
+  }
+
+  // ── Certified: an ambassador goes on to make their handout ──
+  if (certified && isAmbassador) {
+    const firstName = volunteerName.trim().split(/\s+/)[0]
+    // /ambassadors/me fills in the sign-in email from here (this device only, never in a URL).
+    try { if (props.volunteerEmail) localStorage.setItem('gsi_ambassador_email', props.volunteerEmail) } catch { /* storage blocked */ }
+    return (
+      <main className="min-h-screen bg-[#F4F8EE] flex items-center justify-center p-6">
+        <div className="max-w-lg text-center">
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+            <Confetti size={40} weight="regular" />
+          </div>
+          <h1 className="text-2xl font-bold text-[#191A2E]">You&apos;re done{firstName ? `, ${firstName}` : ''}</h1>
+          <p className="mt-3 text-[17px] leading-relaxed text-[#374151]">
+            Next, make your handout. You sign in with the email you use for Shift, so get Shift on
+            your phone first if you don&apos;t have it yet.
+          </p>
+          <a href="/ambassadors/me" className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-[#191A2E] px-7 text-[15px] font-semibold text-white">
+            Make your handout
+          </a>
+          <p className="mt-4">
+            <a href="https://shift.gogreenstreets.org/get" className="text-[15px] font-semibold text-[#2D6A4F] underline underline-offset-2">
+              Get Shift
+            </a>
           </p>
         </div>
       </main>
@@ -279,13 +312,13 @@ export default function TrainingPortalClient(props: TrainingPortalProps) {
       <div className="bg-[#191A2E] px-6 py-8">
         <div className="mx-auto max-w-2xl">
           <div className="flex items-center gap-2 text-sm text-[#52B788]">
-            <span>Shift for Schools</span>
+            <span>{brand}</span>
             <span className="text-[#52B788]/50">·</span>
             <span>Volunteer Training</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold text-white">{track.title}</h1>
           <p className="mt-1 text-sm text-[#8A8DA8]">
-            {volunteerName} · {schoolName}
+            {isAmbassador ? volunteerName : `${volunteerName} · ${schoolName}`}
           </p>
         </div>
       </div>
@@ -406,7 +439,7 @@ export default function TrainingPortalClient(props: TrainingPortalProps) {
       {/* Footer */}
       <div className="mx-auto max-w-2xl px-6 pb-12">
         <p className="text-center text-xs text-[#9CA3AF]">
-          Shift for Schools · Green Streets Initiative · gogreenstreets.org
+          {brand} · Green Streets Initiative · gogreenstreets.org
         </p>
       </div>
     </main>

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { PILL } from '@/components/org/Section'
 import { useRef, useState } from 'react'
 import { useTurnstile } from '@/lib/useTurnstile'
+import posthog from 'posthog-js'
 
 /* ── Role data ── */
 
@@ -18,7 +19,7 @@ const ROLES = [
       'Help people in your community discover the Shift app and log their first trip.',
     timeAsk: '2–4 hours/month',
     session:
-      'You meet people where they are \u2014 school pickup lines, community events, farmers markets, neighborhood meetings \u2014 and start a different kind of conversation: which of their short trips could they walk, bike, or take transit for? You help people download the app, pick one trip to try a new way, and see what those trips add up to. The best moment is when someone tells you they walked to the coffee shop for the first time, and liked it.\n\nTraining included.',
+      'You meet people where they are \u2014 school pickup lines, community events, farmers markets, neighborhood meetings \u2014 and start a different kind of conversation: which of their short trips could they walk, bike, or take transit for? You help people download the app, pick one trip to try a new way, and see what those trips add up to. The best moment is when someone tells you they walked to the coffee shop for the first time, and liked it.\n\nRight after you sign up, you get a 15-minute online training. Keith Anderson, our executive director, emails you to set up a call and plan your first time out, and you get a handout with your own QR code.',
   },
   {
     name: 'Story Collector',
@@ -134,6 +135,8 @@ export default function GetInvolvedPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+  // Shift Ambassadors: the training link the API made (lib/server/ambassador.ts).
+  const [trainingPath, setTrainingPath] = useState<string | null>(null)
 
   function handleRoleClick(roleName: string) {
     setSelectedRoles((prev) => {
@@ -200,6 +203,11 @@ export default function GetInvolvedPage() {
         return
       }
 
+      const data = await res.json().catch(() => ({}))
+      if (typeof data.trainingPath === 'string') {
+        setTrainingPath(data.trainingPath)
+        try { posthog.capture('ambassador_signed_up', { surface: 'web' }) } catch { /* analytics never blocks */ }
+      }
       setSubmitted(true)
     } catch {
       setError('Something went wrong — please try again or email us at info@gogreenstreets.org')
@@ -289,16 +297,31 @@ export default function GetInvolvedPage() {
                 <h2 className="font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] font-normal leading-[1.1] text-navy">
                   Thanks{firstName ? `, ${firstName}` : ''}.
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-                  We&apos;ll be in touch within a week. In the meantime, download the
-                  Shift app and take your first active trip.
-                </p>
-                <Link
-                  href="/shift"
-                  className={`${PILL} mt-6`}
-                >
-                  Download the app &rarr;
-                </Link>
+                {trainingPath ? (
+                  <>
+                    <p className="mt-3 text-[17px] font-semibold text-navy">Your training is ready</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+                      It takes about 15 minutes and saves as you go. Keith will email you to set up a
+                      call and plan your first time out.
+                    </p>
+                    <Link href={trainingPath} className={`${PILL} mt-6`}>
+                      Start your training &rarr;
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+                      We&apos;ll be in touch within a week. In the meantime, download the
+                      Shift app and take your first active trip.
+                    </p>
+                    <Link
+                      href="/shift"
+                      className={`${PILL} mt-6`}
+                    >
+                      Download the app &rarr;
+                    </Link>
+                  </>
+                )}
               </div>
             ) : (
               <>

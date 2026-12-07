@@ -46,12 +46,16 @@ export interface TrainingPortalProps {
   token: string
   volunteerId: string
   volunteerName: string
+  /** An ambassador's sign-up email, kept on this device at the finish so /ambassadors/me fills it in. Null for school volunteers. */
+  volunteerEmail: string | null
   schoolName: string
   track: TrackData
   modules: (ModuleData & { questions: QuestionData[]; completion: ModuleCompletion | null })[]
   prerequisiteMet: boolean
   backgroundCheckStatus: string
   coriRequired: boolean
+  /** Shift Ambassador Training (track 5, Shift 01949): no school; the finish opens the ambassador page. */
+  isAmbassador: boolean
 }
 
 // Booster refresher (?booster=<result_id>) — must resolve BEFORE the
@@ -153,7 +157,7 @@ async function getTrainingData(token: string) {
       ? new Date(new Date(existingCert.certified_at).getTime() + track.recertification_months * 30.44 * 24 * 60 * 60 * 1000)
       : null
     if (!expiresAt || expiresAt > now) {
-      return { alreadyCertified: true, trackTitle: track.title }
+      return { alreadyCertified: true, trackTitle: track.title, isAmbassador: track.track_number === 5 }
     }
     // Certification expired — allow re-taking
   }
@@ -179,7 +183,7 @@ async function getTrainingData(token: string) {
   // 4. Get volunteer info for display
   const { data: volunteer } = await supabase
     .from('volunteer_profiles')
-    .select('display_name, role, school_id, background_check_status, schools!inner(name)')
+    .select('display_name, email, role, school_id, background_check_status, schools(name)')
     .eq('id', assignment.volunteer_id)
     .single()
 
@@ -223,6 +227,7 @@ async function getTrainingData(token: string) {
     token: assignment.token,
     volunteerId: assignment.volunteer_id,
     volunteerName,
+    volunteerEmail: track.track_number === 5 ? ((volunteer as any)?.email ?? null) : null,
     schoolName,
     track: {
       id: track.id,
@@ -274,6 +279,7 @@ async function getTrainingData(token: string) {
     prerequisiteMet,
     backgroundCheckStatus: (volunteer as any)?.background_check_status ?? 'not_required',
     coriRequired: ['parent_volunteer', 'route_volunteer'].includes((volunteer as any)?.role ?? ''),
+    isAmbassador: track.track_number === 5,
   } satisfies TrainingPortalProps
 }
 
@@ -317,10 +323,17 @@ export default async function TrainingPortalPage({
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
             <Check size={28} weight="bold" />
           </div>
-          <h1 className="text-xl font-bold text-[#191A2E]">Already Certified</h1>
+          <h1 className="text-xl font-bold text-[#191A2E]">{data.isAmbassador ? 'You finished the training' : 'Already Certified'}</h1>
           <p className="mt-2 text-sm text-[#6B7280]">
-            You&apos;ve already completed the {data.trackTitle}. No further action needed!
+            {data.isAmbassador
+              ? 'Your handout and the people who joined with your code are on your ambassador page.'
+              : <>You&apos;ve already completed the {data.trackTitle}. No further action needed!</>}
           </p>
+          {data.isAmbassador && (
+            <a href="/ambassadors/me" className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#191A2E] px-6 text-sm font-semibold text-white">
+              Open your ambassador page
+            </a>
+          )}
         </div>
       </main>
     )
