@@ -33,6 +33,8 @@ type View = {
   state: 'open' | 'yes' | 'no' | 'expired' | 'closed' | 'not_found'
   learner?: { first: string; place: string | null; cells: string[]; free: string; note: string | null }
   contact?: { name: string; email: string; phone: string | null; code: string | null } | null
+  /** Whether the learner has agreed to the release (Shift 01954); null while no release is in force. */
+  release?: { signed: boolean } | null
   teacher?: { hello: string; calls_first: boolean; manage_token: string }
   report?: Report | null
   today?: string
@@ -796,6 +798,16 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
               <dt className="font-semibold text-navy/80">Phone</dt>
               <dd>
                 <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`} className={LINK}>{c.phone}</a>
+              </dd>
+            </>
+          )}
+          {view.release && (
+            <>
+              <dt className="font-semibold text-navy/80">Release</dt>
+              <dd className={view.release.signed ? 'font-semibold text-forest' : 'font-semibold text-[#B42318]'}>
+                {view.release.signed
+                  ? 'Agreed'
+                  : `Not yet. We’ve emailed ${l.first} a link. Teach once this says Agreed.`}
               </dd>
             </>
           )}

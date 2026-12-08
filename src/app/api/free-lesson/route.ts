@@ -7,21 +7,31 @@
  *   offer_get / offer_answer   the instructor's Yes / Can't page (/bike-lessons/offer/[token])
  *   teacher_get / teacher_save the instructor's usual hours (/bike-lessons/teach/[token])
  *   offer_report   the instructor's "We had the lesson" on the offer page (Shift 01870)
+ *   offer_no_show  the learner didn't come: an hour's pay (Shift 01940)
+ *   offer_time     the instructor's "When's the lesson?", for the evening-before reminder (Shift 01940)
  *   after_get / after_answer   the learner's page after the lesson (/bike-lessons/after/[token])
- *   pay_save       how the instructor is paid: Zelle or a mailed check (Shift 01938)
+ *   terms_get      the release and instructor terms in force (Shift 01954); draft: the newest wording
+ *   release_get / release_agree  the learner's release page (/bike-lessons/release/[token])
+ *   teacher_cert   the instructor's League number, membership date and agreed terms (Shift 01954)
+ *   pay_save       how the instructor is paid: Zelle or a mailed check (Shift 01940)
  *   payout_get / payout_paid / payout_w9   Green Streets' page for one payment (/bike-lessons/pay/[token])
  */
 const FN = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/free-lessons`
 
 const FIELDS: Record<string, string[]> = {
   match: ['place', 'lat', 'lng'],
-  claim: ['name', 'email', 'phone', 'place', 'cells', 'teacher', 'availability', 'note', 'source', 'website'],
+  claim: ['name', 'email', 'phone', 'place', 'cells', 'teacher', 'availability', 'note', 'source', 'website', 'release'],
   offer_get: ['token'],
   offer_answer: ['token', 'answer'],
   teacher_get: ['token'],
   teacher_save: ['token', 'hours', 'calls_first', 'paused'],
+  teacher_cert: ['token', 'lci_number', 'lci_expires_on', 'terms'],
+  terms_get: ['draft'],
+  release_get: ['token'],
+  release_agree: ['token', 'release'],
   offer_report: ['token', 'day', 'next', 'minutes'],
   offer_no_show: ['token', 'day'],
+  offer_time: ['token', 'day', 'time'],
   pay_save: ['token', 'manage', 'method', 'to', 'name'],
   payout_get: ['token'],
   payout_paid: ['token'],

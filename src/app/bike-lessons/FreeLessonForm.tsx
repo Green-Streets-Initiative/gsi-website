@@ -8,6 +8,7 @@ import { trackAdConversion } from '@/lib/ad-pixels'
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { bikeLessonsStrings } from '@/lib/site-strings/bike-lessons'
 import { emailSuggestion } from '@/lib/email-typo'
+import ReleaseText, { useLessonTerms } from './ReleaseText'
 
 /*
  * The free 1:1 street lesson, matched to an instructor (Shift 01750, Keith
@@ -79,6 +80,11 @@ export default function FreeLessonForm({
   const [source, setSource] = useState('')
   const [locating, setLocating] = useState(false)
   const [geoErr, setGeoErr] = useState(false)
+  // The release (Shift 01954): shown and required only while one is in force.
+  const { release } = useLessonTerms()
+  const [signer, setSigner] = useState<'self' | 'parent'>('self')
+  const [parentName, setParentName] = useState('')
+  const [agreed, setAgreed] = useState(false)
   const seq = useRef(0)
   // The ZIP a shared location turned into: already looked up, so typing it in doesn't look it up again.
   const resolved = useRef('')
@@ -242,6 +248,8 @@ export default function FreeLessonForm({
     }
     // Required for an instructor who calls first; otherwise optional, but a number typed has to be whole.
     if ((chosen.calls_first || phone.trim()) && phone.replace(/\D/g, '').length < 10) return fail(t('lessons.err_phone', { name: chosen.name }), 'phone')
+    if (release && signer === 'parent' && parentName.trim().length < 2) return fail(t('lessons.err_parent'), 'parent')
+    if (release && !agreed) return fail(t('lessons.err_release'), 'release')
     setStatus('sending')
     try {
       const res = await fetch('/api/free-lesson', {
@@ -258,6 +266,7 @@ export default function FreeLessonForm({
           note: note.trim(),
           source,
           website,
+          ...(release ? { release: { terms: release.id, signer, parent_name: signer === 'parent' ? parentName.trim() : null } } : {}),
         }),
       })
       const data = await res.json().catch(() => null)
@@ -286,6 +295,7 @@ export default function FreeLessonForm({
       if (data?.error === 'phone') return fail(t('lessons.err_phone', { name: chosen.name }), 'server_phone')
       if (data?.error === 'availability') return fail(t('lessons.err_cells'), 'server_cells')
       if (data?.error === 'place') return fail(t('lessons.err_place_unknown'), 'server_place')
+      if (data?.error === 'release') return fail(t('lessons.err_release'), 'server_release')
       fail(t('lessons.err_failed'), `server_${res.status}`)
     } catch {
       fail(t('lessons.err_failed'), 'network')
@@ -642,6 +652,66 @@ export default function FreeLessonForm({
             className="hidden"
             name="website"
           />
+          {chosen && cells.size > 0 && release && (
+            <fieldset className="mt-5">
+              <legend className="sr-only">{release.title}</legend>
+              <ReleaseText terms={release} />
+              {locale !== 'en' && (
+                <p className="mt-2 text-[0.875rem] leading-snug text-navy/80">{t('lessons.release_english')}</p>
+              )}
+              <p className={`${LABEL} mt-4`}>{t('lessons.release_for')}</p>
+              <div className="flex flex-col gap-2" role="radiogroup" aria-label={t('lessons.release_for')}>
+                {(['self', 'parent'] as const).map((v) => (
+                  <label
+                    key={v}
+                    className={`flex min-h-[48px] flex-1 cursor-pointer items-center gap-3 rounded-xl border px-4 ${
+                      signer === v ? 'border-forest bg-forest/10' : 'border-navy/15 bg-white'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="lesson-signer"
+                      checked={signer === v}
+                      onChange={() => {
+                        setSigner(v)
+                        clearError()
+                      }}
+                      className="h-5 w-5 shrink-0 accent-forest"
+                    />
+                    <span className="text-[1rem] text-navy">{t(v === 'self' ? 'lessons.release_me' : 'lessons.release_child')}</span>
+                  </label>
+                ))}
+              </div>
+              {signer === 'parent' && (
+                <label className="mt-3 block">
+                  <span className={LABEL}>{t('lessons.release_parent')}</span>
+                  <input
+                    type="text"
+                    value={parentName}
+                    onChange={(e) => {
+                      setParentName(e.target.value)
+                      clearError()
+                    }}
+                    autoComplete="name"
+                    maxLength={80}
+                    className={FIELD}
+                  />
+                </label>
+              )}
+              <label className="mt-4 flex min-h-[48px] cursor-pointer items-start gap-3">
+                <input
+                  type="checkbox"
+                  checked={agreed}
+                  onChange={(e) => {
+                    setAgreed(e.target.checked)
+                    clearError()
+                  }}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-forest"
+                />
+                <span className="text-[1rem] font-semibold leading-snug text-navy">{t('lessons.release_agree')}</span>
+              </label>
+            </fieldset>
+          )}
           {chosen && cells.size > 0 && (
             <>
               <button type="submit" disabled={status === 'sending'} className={`${buttonClass} mt-4 w-full disabled:opacity-50`}>

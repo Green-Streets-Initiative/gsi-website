@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import WeekGrid from '../../WeekGrid'
 import PayDetails from '../../PayDetails'
 import { etDay, lengthLabel, monthDay, money, shortDay, type Pay } from '../../pay-words'
+import ReleaseText, { useLessonTerms, type Terms } from '../../ReleaseText'
 
 /*
  * An instructor's usual teaching times (Shift 01750). Set once, from their
@@ -14,6 +15,10 @@ import { etDay, lengthLabel, monthDay, money, shortDay, type Pay } from '../../p
  * With pay on (Shift 01940) the page also holds how we pay them and their
  * lessons: what each paid, or when it will be paid. #pay is where the
  * "Choose how to get paid" email lands.
+ *
+ * Their League Cycling Instructor number, when their League membership runs
+ * out, and the instructor terms (Shift 01954): at the top until they're in,
+ * then one line at the bottom they can change.
  */
 
 type Teacher = { name: string; org: string | null; hello: string; area: string; hours: string[]; calls_first: boolean; paused: boolean; active: boolean }
@@ -43,7 +48,144 @@ type Lesson = {
   due_on: string | null
   paid_at: string | null
 }
-type Loaded = { ok: boolean; teacher?: Teacher; pay?: Pay | null; email?: string | null; lessons?: Lesson[] }
+type Cert = { number: string | null; expires_on: string | null; agreed: boolean; agreed_at: string | null; terms: Terms | null }
+type Loaded = { ok: boolean; teacher?: Teacher; cert?: Cert; pay?: Pay | null; email?: string | null; lessons?: Lesson[] }
+
+const FIELD =
+  'min-h-[48px] w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-[1rem] text-navy outline-none transition-colors focus:border-forest'
+const todayET = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+
+/** Their League number, membership date and the terms: the form until it's done, then one line. */
+function CertCard({ token, cert, onSaved }: { token: string; cert: Cert; onSaved: (d: Loaded) => void }) {
+  const draft = useLessonTerms().teacher
+  // The terms in force; on a ?terms=draft preview, the wording waiting for approval.
+  const terms = cert.terms ?? draft
+  const done = !!cert.number && !!cert.expires_on && cert.expires_on >= todayET() && (cert.agreed || !cert.terms)
+  const [open, setOpen] = useState(!done)
+  const [number, setNumber] = useState(cert.number ?? '')
+  const [until, setUntil] = useState(cert.expires_on ?? '')
+  const [agree, setAgree] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+
+  async function save() {
+    if (!/^[A-Za-z0-9-]{2,20}$/.test(number.replace(/\s+/g, ''))) return setError('Type your League Cycling Instructor number.')
+    if (!until || until < todayET()) return setError('Pick the date your League membership runs out.')
+    if (terms && !agree) return setError('Tick the box to agree to the terms.')
+    setSaving(true)
+    setError('')
+    try {
+      const res = await fetch('/api/free-lesson', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'teacher_cert', token, lci_number: number, lci_expires_on: until, terms: terms?.id ?? null }),
+      })
+      const d = await res.json().catch(() => null)
+      if (res.status === 400) {
+        setError(
+          d?.error === 'number'
+            ? 'Type your League Cycling Instructor number.'
+            : d?.error === 'expires'
+              ? 'Pick the date your League membership runs out.'
+              : 'Tick the box to agree to the terms.',
+        )
+      } else if (d?.teacher) {
+        onSaved(d)
+        setOpen(false)
+      } else setError('That didn’t save. Please try again.')
+    } catch {
+      setError('That didn’t save. Please try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  if (!open) {
+    return (
+      <div className={`${CARD} flex items-start justify-between gap-4`}>
+        <p className="text-[1.0625rem] leading-relaxed text-navy">
+          <b>League Cycling Instructor {cert.number}</b>
+          <span className="block text-[0.9375rem] text-navy/80">
+            Membership good through {cert.expires_on ? monthDay(cert.expires_on) + ', ' + cert.expires_on.slice(0, 4) : ''}
+            {cert.agreed && cert.agreed_at ? ` · Terms agreed ${monthDay(etDay(cert.agreed_at))}` : ''}
+          </span>
+        </p>
+        <button type="button" onClick={() => setOpen(true)} className={`${LINK} min-h-[44px] shrink-0 text-[0.9375rem]`}>
+          Change
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <div className={CARD}>
+      <h2 className={`${HEAD} text-[1.5rem]`}>Your League certification</h2>
+      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+        Add your League Cycling Instructor number and the date your League membership runs out.
+      </p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <label className="block">
+          <span className="mb-1 block text-[0.9375rem] font-semibold text-navy">League Cycling Instructor number</span>
+          <input
+            type="text"
+            value={number}
+            onChange={(e) => {
+              setNumber(e.target.value)
+              setError('')
+            }}
+            inputMode="text"
+            autoComplete="off"
+            maxLength={20}
+            className={FIELD}
+          />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-[0.9375rem] font-semibold text-navy">League membership good through</span>
+          <input
+            type="date"
+            value={until}
+            min={todayET()}
+            onChange={(e) => {
+              setUntil(e.target.value)
+              setError('')
+            }}
+            className={FIELD}
+          />
+        </label>
+      </div>
+      {terms && (
+        <>
+          <div className="mt-5">
+            <ReleaseText terms={terms} />
+          </div>
+          <label className="mt-4 flex min-h-[48px] cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={agree}
+              onChange={(e) => {
+                setAgree(e.target.checked)
+                setError('')
+              }}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-forest"
+            />
+            <span className="text-[1.0625rem] font-semibold leading-snug text-navy">I agree to these terms.</span>
+          </label>
+        </>
+      )}
+      <button
+        type="button"
+        onClick={save}
+        disabled={saving}
+        className="mt-5 flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-forest px-6 text-[1.0625rem] font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+      >
+        {saving ? 'Saving…' : 'Save'}
+      </button>
+      <p className="mt-3 min-h-[24px] text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
+        {error}
+      </p>
+    </div>
+  )
+}
 
 /** Their lessons, newest first: paid, being paid, or waiting on the length. */
 function Lessons({ lessons, payday }: { lessons: Lesson[]; payday: string }) {
@@ -87,6 +229,7 @@ function Lessons({ lessons, payday }: { lessons: Lesson[]; payday: string }) {
 export default function TeachHours({ token }: { token: string }) {
   const [teacher, setTeacher] = useState<Teacher | null | 'missing'>(null)
   const [extra, setExtra] = useState<Omit<Loaded, 'ok' | 'teacher'>>({})
+  const [cert, setCert] = useState<Cert | null>(null)
   const [hours, setHours] = useState<Set<string>>(new Set())
   const [calls, setCalls] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -96,6 +239,7 @@ export default function TeachHours({ token }: { token: string }) {
 
   const load = (t: Teacher, d?: Loaded) => {
     if (d) setExtra({ pay: d.pay ?? null, email: d.email ?? null, lessons: d.lessons ?? [] })
+    if (d?.cert) setCert(d.cert)
     setTeacher(t)
     setHours(new Set(t.hours))
     setCalls(t.calls_first)
@@ -143,8 +287,11 @@ export default function TeachHours({ token }: { token: string }) {
   }
 
   const pay = extra.pay
+  const certDone = !!cert?.number && !!cert.expires_on && cert.expires_on >= todayET() && (cert.agreed || !cert.terms)
+  const certCard = cert && <CertCard key={`${cert.number}-${cert.agreed_at}`} token={token} cert={cert} onSaved={(d) => d.teacher && load(d.teacher, d)} />
   return (
     <div className="flex flex-col gap-4">
+      {!certDone && certCard}
       <div className={CARD}>
         <h1 className={`${HEAD} text-[2rem]`}>Hi {teacher.hello}. When do you usually teach?</h1>
         <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
@@ -240,6 +387,7 @@ export default function TeachHours({ token }: { token: string }) {
           />
         </>
       )}
+      {certDone && certCard}
     </div>
   )
 }
