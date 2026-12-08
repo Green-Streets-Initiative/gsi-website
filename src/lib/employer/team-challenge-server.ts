@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { TEAM_CHALLENGE, emailDomain, type TeamResult } from './team-challenge'
+import { SIGNUP_FROM_TAG, TEAM_CHALLENGE, emailDomain, type TeamResult } from './team-challenge'
 import { findCompanyMatch, type CompanyForMatch } from './team-challenge-match'
 import { verifyDomain, websiteUrl } from './team-challenge-domain'
 import type { TeamChallengeSignup } from './team-challenge-token'
@@ -172,6 +172,9 @@ export async function createTeam(db: SupabaseClient, s: TeamChallengeSignup): Pr
           key: TEAM_CHALLENGE.key,
           at: now.toISOString(),
           source: 'challenge_page',
+          ...(s.from && s.from in SIGNUP_FROM_TAG
+            ? { from: s.from, tags: [SIGNUP_FROM_TAG[s.from as keyof typeof SIGNUP_FROM_TAG]] }
+            : {}),
           website,
           domain_verified: domainVerified,
         },

@@ -37,6 +37,15 @@ export const TEAM_CHALLENGE = {
   rulesPath: '/events/walk-ride-day/rules',
 } as const
 
+/**
+ * Known ?from= values on the challenge page link, and the tag each puts on the
+ * team (groups.onboarding.signup.tags). 'shift-member': the note a Shift member
+ * sends their own HR from the app's "Bring your workplace" card (employer
+ * item 37, campaign 1), counted by the Employer Lead as emp-champion.
+ */
+export const SIGNUP_FROM = ['shift-member'] as const
+export const SIGNUP_FROM_TAG: Record<(typeof SIGNUP_FROM)[number], string> = { 'shift-member': 'emp-champion' }
+
 /** Today as an Eastern calendar date, 'YYYY-MM-DD'. */
 export function todayEt(now = new Date()): string {
   return now.toLocaleDateString('en-CA', { timeZone: 'America/New_York' })

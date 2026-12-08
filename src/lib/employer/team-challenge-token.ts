@@ -26,6 +26,12 @@ export interface TeamChallengeSignup {
   headcount: number
   /** The company website, as typed (required since 2026-10-31; links signed before carry none). */
   website: string
+  /**
+   * Where the sign-up came from, when the page link said (?from=). 'shift-member'
+   * is the note a Shift member sends their own HR from the app (Shift
+   * lib/workplace-champion.ts); createTeam tags those teams emp-champion.
+   */
+  from?: string
 }
 
 interface Payload extends TeamChallengeSignup {
@@ -71,6 +77,13 @@ export function verifyTeamChallengeToken(token: string): TeamChallengeTokenResul
   if (p.exp * 1000 < Date.now()) return { ok: false, error: 'expired' }
   return {
     ok: true,
-    signup: { company: p.company, name: p.name ?? '', email: p.email, headcount: p.headcount, website: typeof p.website === 'string' ? p.website : '' },
+    signup: {
+      company: p.company,
+      name: p.name ?? '',
+      email: p.email,
+      headcount: p.headcount,
+      website: typeof p.website === 'string' ? p.website : '',
+      ...(typeof p.from === 'string' && p.from ? { from: p.from } : {}),
+    },
   }
 }

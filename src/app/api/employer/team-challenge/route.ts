@@ -1,5 +1,5 @@
 import { createServerSupabaseClient } from '@/lib/supabase-server'
-import { EMAIL_RE, TEAM_CHALLENGE, emailDomain, isPersonalEmail, signupOpen } from '@/lib/employer/team-challenge'
+import { EMAIL_RE, SIGNUP_FROM, TEAM_CHALLENGE, emailDomain, isPersonalEmail, signupOpen } from '@/lib/employer/team-challenge'
 import { websiteUrl } from '@/lib/employer/team-challenge-domain'
 import { signTeamChallengeToken } from '@/lib/employer/team-challenge-token'
 import { sendConfirmEmail } from '@/lib/employer/team-challenge-email'
@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 
 // `fax` is the honeypot (a hidden field people never see). `website` is the
 // real company website, required since 2026-10-31 for the domain check.
-type Body = { company?: string; name?: string; email?: string; headcount?: string | number; website?: string; fax?: string }
+type Body = { company?: string; name?: string; email?: string; headcount?: string | number; website?: string; fax?: string; from?: string }
 
 const INQUIRY_TYPE = 'Employer team challenge sign-up'
 
@@ -50,6 +50,8 @@ export async function POST(req: Request) {
   const email = (body.email ?? '').trim().toLowerCase()
   const website = (body.website ?? '').trim()
   const headcount = Math.round(Number(body.headcount))
+  // ?from= on the page link, kept only when it's a known source (see SIGNUP_FROM).
+  const from = typeof body.from === 'string' && (SIGNUP_FROM as readonly string[]).includes(body.from) ? body.from : undefined
 
   if (company.length < 2 || company.length > 120) return Response.json({ error: 'Enter your company’s name.', field: 'company' }, { status: 400 })
   if (name.length < 1 || name.length > 120) return Response.json({ error: 'Enter your name.', field: 'name' }, { status: 400 })
@@ -88,7 +90,9 @@ export async function POST(req: Request) {
     email,
     inquiry_type: INQUIRY_TYPE,
     message:
-      `Signed up on the team challenge page for ${TEAM_CHALLENGE.label.range}. About ${headcount} people. Website: ${website}. Waiting on them to confirm their email.` +
+      `Signed up on the team challenge page for ${TEAM_CHALLENGE.label.range}. About ${headcount} people. Website: ${website}.` +
+      (from === 'shift-member' ? ' Came from a Shift member\'s note (emp-champion).' : '') +
+      ' Waiting on them to confirm their email.' +
       (ip ? `\nIP ${ip}` : ''),
     company_name: company,
     team_size: String(headcount),
@@ -97,7 +101,7 @@ export async function POST(req: Request) {
 
   let token: string
   try {
-    token = signTeamChallengeToken({ company, name, email, headcount, website })
+    token = signTeamChallengeToken({ company, name, email, headcount, website, ...(from ? { from } : {}) })
   } catch (err) {
     console.error('[team-challenge] signing failed:', err)
     return Response.json({ error: 'Something went wrong on our side. Write to info@gogreenstreets.org and we’ll set you up.' }, { status: 500 })

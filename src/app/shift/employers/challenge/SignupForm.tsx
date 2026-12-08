@@ -17,6 +17,12 @@ export default function SignupForm() {
   const [values, setValues] = useState({ company: '', website: '', name: '', email: '', headcount: '' })
   // Honeypot: hidden from people, filled in by bots. Named so a browser never autofills it.
   const [fax, setFax] = useState('')
+  // ?from= on the link (a Shift member's note sends ?from=shift-member), passed on so the team is tagged.
+  const [from, setFrom] = useState<string | undefined>(undefined)
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get('from')
+    if (f) setFrom(f.slice(0, 40))
+  }, [])
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
@@ -59,7 +65,7 @@ export default function SignupForm() {
       const res = await fetch('/api/employer/team-challenge', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, fax }),
+        body: JSON.stringify({ ...values, fax, from }),
       })
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; field?: Field }
       if (!res.ok || !data.ok) {
