@@ -74,7 +74,7 @@ export function StreetSection({
   className?: string
 }) {
   return (
-    <section id={id} className={`${tone === 'white' ? 'bg-white' : 'bg-cream'} ${className}`}>
+    <section id={id} className={`scroll-mt-[60px] ${tone === 'white' ? 'bg-white' : 'bg-cream'} ${className}`}>
       <div className={`${CONTAINER} ${closing ? 'pb-20 pt-10 lg:pb-24 lg:pt-12' : 'py-10 lg:py-12'}`}>
         <div className={width === 'read' ? 'max-w-[900px]' : ''}>{children}</div>
       </div>
