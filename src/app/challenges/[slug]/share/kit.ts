@@ -46,7 +46,7 @@ export function cardsFor(judge: Judge | null): Card[] {
       label: 'Your judge card',
       square: `${IMG}/${judge.card}-square.jpg`,
       story: `${IMG}/${judge.card}-story.jpg`,
-      alt: `A card reading "I'm judging a video ad contest, ${judge.name}, ${judge.org}".`,
+      alt: `A card reading "I'm judging a video ad contest, ${judge.name}, ${judge.org}", with the ${judge.org} logo.`,
     },
     contest,
   ]
