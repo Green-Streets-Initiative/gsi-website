@@ -15,6 +15,7 @@ export type Judge = { key: string; first: string; name: string; org: string; car
 const JUDGES: Judge[] = [
   { key: 'walkmass', first: 'Emma', name: 'Emma Itri', org: 'WalkMass', card: 'judge-walkmass' },
   { key: 'smc', first: 'Pablo', name: 'Pablo Torroella', org: 'Somerville Media Center', card: 'judge-smc' },
+  { key: 'transitmatters', first: 'Chris', name: 'Chris Friend', org: 'TransitMatters', card: 'judge-transitmatters' },
 ]
 
 export const judgeFor = (key: string) => JUDGES.find((j) => j.key === key) ?? null
