@@ -366,6 +366,8 @@ function Sheet({ view, link, choice, locale, onClose, onDone }: {
         <p className="mt-4 text-[16px] leading-relaxed text-navy">
           {choice.kind === 'brand' ? t('sheet.brand') : t('sheet.shop', { name })}
         </p>
+        {/* What Tremendous's card page says (checked with a $1 card, 2026-12-08). */}
+        {choice.kind === 'brand' && name === 'Visa' && <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{t('sheet.visa')}</p>}
         {onlineOnly && <p className="mt-3 text-[16px] font-semibold leading-relaxed text-navy">{t('sheet.online_only', { name })}</p>}
         {locations && (
           <fieldset className="mt-5">
