@@ -33,7 +33,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
-      <Nav variant="light" street locale={locale} />
+      <Nav variant={isBreak(slug) ? 'dark' : 'light'} street locale={locale} />
       <main className={`min-h-[70vh] bg-cream${isBreak(slug) ? ' cb-page' : ''}`}>
         <ParentOk locale={locale} />
       </main>

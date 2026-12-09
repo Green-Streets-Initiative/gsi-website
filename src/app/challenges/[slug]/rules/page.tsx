@@ -64,7 +64,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
   return (
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
-      <Nav variant="light" street locale={locale} />
+      <Nav variant={isBreak(slug) ? 'dark' : 'light'} street locale={locale} />
       <main className={`bg-cream pt-[60px]${isBreak(slug) ? ' cb-page' : ''}`}>
         <article className="mx-auto max-w-[720px] px-6 pb-20 pt-8 lg:pt-10">
           <Link href={withLang(withPreview(`/challenges/${c.slug}`, preview), locale)} className="inline-flex min-h-[44px] items-center text-[15px] font-bold text-forest underline-offset-4 hover:underline">

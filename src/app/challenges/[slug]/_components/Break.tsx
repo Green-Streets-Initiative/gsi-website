@@ -223,7 +223,7 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
   return (
     <>
     <section id="prizes" className={`cb bg-[#F3F1EA] text-navy ${ANCHOR}`}>
-      <div className={`${CONTAINER} py-14 md:py-24`}>
+      <div className={`${CONTAINER} pb-4 pt-14 md:pb-6 md:pt-24`}>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b-[3px] border-navy pb-5">
           <h2 className="cb-d max-w-[20ch] text-balance text-[clamp(2.75rem,5.4vw,5rem)] leading-[0.86]">{t('log.title')}</h2>
           <p className="max-w-[360px] text-pretty text-[1.0625rem] leading-[1.45]">{t('log.where', { range: dayRange(t, c.results_at, runEnd(c.results_at), locale) })}</p>
@@ -232,14 +232,17 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
           {rows.map((p, i) => {
             const top = p.key === 'grand'
             return (
-              <li key={p.key} className="grid grid-cols-[8px_84px_minmax(0,1fr)_auto] items-center gap-x-3.5 border-b border-navy/[0.18] py-4 md:grid-cols-[10px_132px_minmax(0,1fr)_auto] md:gap-x-6">
-                <span aria-hidden className="self-stretch" style={{ background: BAR_COLORS[i % BAR_COLORS.length] }} />
+              // Phone: the amount sits under the name, so the row holds at double-size text (gate review 12).
+              <li key={p.key} className="flex flex-wrap items-center gap-x-3.5 gap-y-3 border-b border-navy/[0.18] py-4 md:grid md:grid-cols-[10px_132px_minmax(0,1fr)_auto] md:gap-x-6">
+                <span aria-hidden className="h-[84px] w-2 shrink-0 md:h-auto md:w-auto md:self-stretch" style={{ background: BAR_COLORS[i % BAR_COLORS.length] }} />
                 <LogPic p={p} t={t} />
-                <div className="min-w-0">
+                {/* With large text the name drops under the picture instead of squeezing beside it. */}
+                <div className="min-w-[9rem] flex-1 md:min-w-0">
                   <h3 className={`cb-c hyphens-auto leading-[1.02] [overflow-wrap:anywhere] ${top ? 'text-[1.5rem] md:text-[2.375rem]' : 'text-[1.375rem] md:text-[1.75rem]'}`}>{prizeName(t, p)}</h3>
                   <p className="mt-1.5 text-[0.9375rem] leading-[1.35] text-[#3C3D4A] md:text-[1rem]">{who(p.key)}<br />{format(p)}</p>
+                  <p className={`cb-d mt-2 leading-[0.85] md:hidden ${top ? 'text-[2.75rem] text-[#C8281F]' : 'text-[2.125rem]'}`}>{p.amount}</p>
                 </div>
-                <span className={`cb-d whitespace-nowrap text-right leading-[0.85] [-webkit-text-size-adjust:none] [text-size-adjust:none] ${top ? 'text-[3.25rem] text-[#C8281F] md:text-[6rem]' : 'text-[2.375rem] md:text-[3.5rem]'}`}>{p.amount}</span>
+                <span className={`cb-d whitespace-nowrap text-right max-md:hidden leading-[0.85] [-webkit-text-size-adjust:none] [text-size-adjust:none] ${top ? 'text-[3.25rem] text-[#C8281F] md:text-[6rem]' : 'text-[2.375rem] md:text-[3.5rem]'}`}>{p.amount}</span>
               </li>
             )
           })}

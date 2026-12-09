@@ -73,7 +73,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
     return (
       <div className="street" lang={SITE_LOCALE_TAG[locale]}>
         <HtmlLang locale={locale} />
-        <Nav variant="light" street locale={locale} />
+        <Nav variant={isBreak(slug) ? 'dark' : 'light'} street locale={locale} />
         <OwnEntry slug={slug} id={id} preview={preview} locale={locale} />
         <Footer variant="light" locale={locale} />
       </div>
@@ -82,7 +82,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
   return (
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
-      <Nav variant="light" street locale={locale} />
+      <Nav variant={isBreak(slug) ? 'dark' : 'light'} street locale={locale} />
       <main className={`min-h-[70vh] bg-cream${isBreak(slug) ? ' cb-page' : ''}`}>
         {isMonthly(data.challenge)
           ? <ImageEntry initial={data} preview={preview} locale={locale} />
