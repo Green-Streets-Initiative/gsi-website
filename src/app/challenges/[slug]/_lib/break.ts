@@ -98,6 +98,7 @@ export const JUDGE_META: Record<string, { title: BreakKey; logo: string; logoW: 
   'Janie Katz-Christy': { title: 'judge.katzchristy', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68, url: '/about' },
   // GSI board member, added as a judge by Keith 2026-12-09.
   'Sophie Schmitt': { title: 'judge.schmitt', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68, url: '/about' },
+  'Tiffany Cogell': { title: 'judge.cogell', logo: `${IMG}/logo-bcu.svg`, logoW: 480, logoH: 480, url: 'https://bostoncyclistsunion.org/' },
   'Courtney Doyle': { title: 'judge.doyle', logo: `${IMG}/logo-adclub.svg`, logoW: 480, logoH: 480, url: 'https://www.theadclub.org/' },
 }
 

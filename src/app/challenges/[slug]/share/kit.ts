@@ -19,6 +19,7 @@ const JUDGES: Judge[] = [
   { key: 'adclub', first: 'Courtney', name: 'Courtney Doyle', org: 'The Ad Club', card: 'judge-adclub' },
   { key: 'janie', first: 'Janie', name: 'Janie Katz-Christy', org: 'Green Streets Initiative', card: 'judge-janie' },
   { key: 'sophie', first: 'Sophie', name: 'Sophie Schmitt', org: 'Green Streets Initiative', card: 'judge-sophie' },
+  { key: 'bcu', first: 'Tiffany', name: 'Tiffany Cogell', org: 'Boston Cyclists Union', card: 'judge-bcu' },
 ]
 
 export const judgeFor = (key: string) => JUDGES.find((j) => j.key === key) ?? null

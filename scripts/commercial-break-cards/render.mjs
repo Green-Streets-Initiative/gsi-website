@@ -24,6 +24,8 @@ const JUDGES = [
   { key: 'janie', name: 'Janie Katz-Christy', org: 'Green Streets Initiative', logo: 'gsi', credit: 'Photo: John Phelan / Wikimedia Commons, CC BY 3.0' },
   // Salem, unsplash.com/photos/people-walking-in-front-of-a-red-brick-building-FZn37u-nnsI
   { key: 'sophie', name: 'Sophie Schmitt', org: 'Green Streets Initiative', logo: 'gsi', credit: 'Photo: Chloë Forbes-Kindlen / Unsplash' },
+  // Midnight Marathon bike ride, Hopkinton, commons.wikimedia.org/wiki/File:Bicyclists_at_Boston_Marathon_start_line_for_%22Midnight_Marathon%22_bike_ride_2025_1.jpg
+  { key: 'bcu', name: 'Tiffany Cogell', org: 'Boston Cyclists Union', credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0' },
 ]
 const HERO = `file://${PUB}/challenges/commercial-break/hero-medford-tufts.jpg`
 const HERO_CREDIT = 'Photos: Hutima and Santeri Viinamäki / Wikimedia Commons, CC BY-SA 4.0'

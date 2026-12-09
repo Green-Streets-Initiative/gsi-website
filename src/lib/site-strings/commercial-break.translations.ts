@@ -131,6 +131,7 @@ export const breakEs: Dict = {
   'judge.katzchristy': 'Fundadora emérita',
   'judge.doyle': 'Directora de Marca y Marketing de Canales',
   'judge.schmitt': 'Miembro de la junta directiva',
+  'judge.cogell': 'Directora ejecutiva interina',
   'judges.score': 'Cada juez califica cada anuncio del 1 al 5 en las mismas cuatro cosas:',
   'score.1': 'Transmite su mensaje',
   'score.2': 'Una idea original',
@@ -372,6 +373,7 @@ export const breakPtBR: Dict = {
   'judge.katzchristy': 'Fundadora emérita',
   'judge.doyle': 'Diretora de Marca e Marketing de Canais',
   'judge.schmitt': 'Membro do conselho',
+  'judge.cogell': 'Diretora executiva interina',
   'judges.score':
     'Cada jurado dá a cada anúncio uma nota de 1 a 5 nos mesmos quatro pontos:',
   'score.1': 'Passa a mensagem',
@@ -611,6 +613,7 @@ export const breakZhHans: Dict = {
   'judge.katzchristy': '荣誉创始人',
   'judge.doyle': '品牌与渠道营销总监',
   'judge.schmitt': '董事会成员',
+  'judge.cogell': '临时执行董事',
   'judges.score': '每位评委都从同样的四个方面给每支广告打 1 到 5 分：',
   'score.1': '表达清楚',
   'score.2': '创意新颖',
