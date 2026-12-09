@@ -16,6 +16,9 @@ export const breakEn = {
 
   // First screen
   'hero.lede': 'Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The best video wins $500. The best walking, biking and transit videos win $125 each, and so do the best image ad and People’s Choice, picked by public vote. The six winning ads run on Facebook and Instagram during Super Bowl week.',
+  'hero.lede_short': 'Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The six winning ads run on Facebook and Instagram during Super Bowl week.',
+  'card.total': 'in gift cards',
+  'card.top': '{amount} for the best video',
   'hero.lede_judging': 'Entries are closed, and the judges are scoring every ad. Next, the public votes on the finalists for People’s Choice. The six winning ads run on Facebook and Instagram during Super Bowl week.',
   'hero.lede_vote': 'The judges picked the finalists. Now you pick People’s Choice: watch the finalists below and vote for the ad you like best. The six winning ads run on Facebook and Instagram during Super Bowl week.',
   'hero.lede_results': 'The winners are in. Here are the six ads that run on Facebook and Instagram during Super Bowl week, and the people who made them.',
@@ -49,6 +52,10 @@ export const breakEn = {
   'log.foot': 'Each ad can win one prize. It runs with its maker’s first name and last initial, or, if you’re 18 or older, a different name you pick when you enter. We announce the winners {date}.',
   'log.total': '{total} in all',
   // Under the Enter button: the first thing a maker asks (blind reader, 2026-12-09).
+  // Keith's words, 2026-12-09.
+  'hero.enter_by': 'Enter by {date}',
+  'hero.open_to': 'Open to those 13 and older:',
+  'hero.rules_link': 'see official rules',
   'hero.keep': 'Free for anyone 13 or older who lives or goes to college in Massachusetts. Prizes are gift cards for local shops, Amazon or Visa. You keep the copyright and can post your ad anywhere.',
   'hero.brief_1': 'Make it about walking, biking, or a bus or train.',
   'hero.brief_2': 'Make people want to try it. Funny or serious both work.',

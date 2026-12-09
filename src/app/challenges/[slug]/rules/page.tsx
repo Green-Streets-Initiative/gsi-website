@@ -12,6 +12,7 @@ import { creativeRulesStrings, creativeStrings, rich } from '@/lib/site-strings/
 import { callRulesStrings } from '@/lib/site-strings/creative-calls'
 import BackToList from '../_components/BackToList'
 import { breakStrings } from '@/lib/site-strings/commercial-break'
+import { isBreak } from '../_lib/break'
 
 /**
  * Official rules for a creative challenge, written from the challenge's own
@@ -64,7 +65,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
-      <main className="bg-cream pt-[60px]">
+      <main className={`bg-cream pt-[60px]${isBreak(slug) ? ' cb-page' : ''}`}>
         <article className="mx-auto max-w-[720px] px-6 pb-20 pt-8 lg:pt-10">
           <Link href={withLang(withPreview(`/challenges/${c.slug}`, preview), locale)} className="inline-flex min-h-[44px] items-center text-[15px] font-bold text-forest underline-offset-4 hover:underline">
             &larr; {c.title}

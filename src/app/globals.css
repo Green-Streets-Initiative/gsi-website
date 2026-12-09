@@ -290,3 +290,19 @@
    whole map. Keep the text folded behind the (i) until it's pointed at or tapped. */
 .map-tiny .maplibregl-ctrl-attrib:not(:hover):not(:focus-within) .maplibregl-ctrl-attrib-inner { display: none; }
 .map-tiny .maplibregl-ctrl-attrib:not(:hover):not(:focus-within) { background: transparent; }
+
+/* Commercial Break's own look (Keith 2026-12-09, "its own look"): Archivo from
+   extra-condensed black for display to normal width for reading, the colours of
+   a broadcast test card, square corners. Used only inside the contest's pages. */
+.cb { font-family: var(--font-archivo); font-stretch: 100%; }
+.cb-d { font-family: var(--font-archivo); font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.01em; }
+.cb-c { font-family: var(--font-archivo); font-weight: 800; font-stretch: 75%; }
+.cb-btn { font-family: var(--font-archivo); font-weight: 800; font-stretch: 87%; }
+/* The rest of the contest's pages pick the look up from their wrapper: Archivo for
+   everything, condensed black capitals for section titles, the warm paper colour
+   for cream, and square corners (a dot or an avatar that must stay round says cb-round). */
+.cb-page { font-family: var(--font-archivo); font-stretch: 100%; }
+.cb-page .font-headline { font-family: var(--font-archivo); font-weight: 800; font-stretch: 75%; letter-spacing: -0.005em; }
+.cb-page h2.font-headline { font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.9; }
+.cb-page.bg-cream, .cb-page .bg-cream { background-color: #F3F1EA; }
+.cb-page [class*="rounded"]:not(.cb-round) { border-radius: 0; }

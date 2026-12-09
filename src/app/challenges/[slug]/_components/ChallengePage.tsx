@@ -16,7 +16,7 @@ import { track } from '../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
 import { breakStrings } from '@/lib/site-strings/commercial-break'
-import { AllowedSection, BreakHero, BreakSmallPrint, ClosingSection, DatesSection, ForSection, JudgesSection, PageNav, PrizesSection } from './Break'
+import { AllowedSection, BREAK_BTN, BreakHero, BreakSmallPrint, ClosingSection, DatesSection, ForSection, JudgesSection, PageNav, PrizesSection, RecDot } from './Break'
 import { EnterBar, NavEnter, SharePanel } from './BreakClient'
 import { dayRange, isBreak, lastMinute, monthDay } from '../_lib/break'
 import { FormatIcon } from './FormatIcon'
@@ -90,12 +90,15 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
   const enterHref = link(`/challenges/${c.slug}/enter`)
   const rulesHref = link(`/challenges/${c.slug}/rules`)
 
+  // Commercial Break's first screen has its own square button with the recording light (Keith 2026-12-09).
+  const btn = brk ? BREAK_BTN : PRIMARY
+  const dot = brk ? <RecDot /> : null
   const cta = c.phase === 'open'
-    ? <Link href={enterHref} className={PRIMARY}>{t('cta.enter')}</Link>
+    ? <Link href={enterHref} className={btn}>{dot}{t('cta.enter')}</Link>
     : c.phase === 'voting' && c.finalists_ready
-    ? <a href="#finalists" className={PRIMARY}>{t('vote.peoples')}</a>
+    ? <a href="#finalists" className={btn}>{dot}{t('vote.peoples')}</a>
     : c.phase === 'results' && c.results_ready
-    ? <a href="#winners" className={PRIMARY}>{t('cta.winners')}</a>
+    ? <a href="#winners" className={btn}>{dot}{t('cta.winners')}</a>
     : null
 
   // Before entries open, an empty gallery is a dead end: show it once there is something in it.
@@ -150,7 +153,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
     <>
       {brk ? (
         <>
-          <BreakHero c={c} t={tb} locale={locale} cta={cta} when={when} />
+          <BreakHero c={c} t={tb} locale={locale} cta={cta} when={when} rulesHref={rulesHref} />
           {early && <PageNav t={tb} cta={c.phase === 'open' ? <NavEnter href={enterHref} label={t('cta.enter')} /> : undefined} />}
         </>
       ) : (
@@ -345,7 +348,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
           <ClosingSection
             t={tb}
             tone={showEntries ? 'cream' : 'white'}
-            headline={when}
+            headline={c.phase === 'open' ? tb('hero.enter_by', { date: longDayEn(lastMinute(c.entries_close_at).toISOString(), locale) }) : when}
             action={c.phase === 'open' ? { href: enterHref, label: t('cta.enter') }
               : c.phase === 'voting' && c.finalists_ready ? { href: '#finalists', label: t('vote.peoples') }
               : c.phase === 'results' && c.results_ready ? { href: '#winners', label: t('cta.winners') }
@@ -355,7 +358,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
           />
           {early && <SharePanel t={tb} tone={showEntries ? 'white' : 'cream'} title={c.title} locale={locale} />}
           <BreakSmallPrint t={tb} tone={early ? (showEntries ? 'white' : 'cream') : (showEntries ? 'cream' : 'white')} />
-          {c.phase === 'open' && <EnterBar href={enterHref} label={t('cta.enter')} note={tb('bar.by', { date: lastDay(c.entries_close_at) })} />}
+          {c.phase === 'open' && <EnterBar href={enterHref} label={t('cta.enter')} note={tb('hero.enter_by', { date: longDayEn(lastMinute(c.entries_close_at).toISOString(), locale) })} />}
         </>
       ) : (
         <>

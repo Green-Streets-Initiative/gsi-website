@@ -11,6 +11,7 @@ import { SITE_LOCALE_TAG, translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeStrings } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
+import { isBreak } from '../_lib/break'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,7 +42,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
-      <main className="min-h-[70vh] bg-cream">
+      <main className={`min-h-[70vh] bg-cream${isBreak(slug) ? ' cb-page' : ''}`}>
         <div className="mx-auto w-full max-w-[640px] px-6 pt-[76px]">
           <Link href={withLang(withPreview(`/challenges/${slug}`, preview), locale)} className="inline-flex min-h-[44px] items-center text-[15px] font-bold text-forest underline-offset-4 hover:underline">
             &larr; {data.challenge.title}

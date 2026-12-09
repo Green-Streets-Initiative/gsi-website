@@ -11,6 +11,7 @@ import { SITE_LOCALE_TAG, translator } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeStrings } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
+import { isBreak } from '../../_lib/break'
 
 /**
  * One entry's page, the link entrants send around ("vote for my ad"). Its
@@ -82,7 +83,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
-      <main className="min-h-[70vh] bg-cream">
+      <main className={`min-h-[70vh] bg-cream${isBreak(slug) ? ' cb-page' : ''}`}>
         {isMonthly(data.challenge)
           ? <ImageEntry initial={data} preview={preview} locale={locale} />
           : <EntryShare initial={data} preview={preview} locale={locale} />}

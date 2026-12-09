@@ -73,8 +73,9 @@ export default async function Page({ params, searchParams }: { params: Params; s
   return (
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
-      <Nav variant="light" street locale={locale} />
-      <main className="bg-cream">
+      {/* Commercial Break opens on its own studio dark, so the site bar is dark there (Keith 2026-12-09). */}
+      <Nav variant={isBreak(data.challenge.slug) ? 'dark' : 'light'} street locale={locale} />
+      <main className={`bg-cream${isBreak(slug) ? ' cb-page' : ''}`}>
         {isMonthly(data.challenge)
           ? <MonthlyPage initial={data} preview={preview} locale={locale} />
           : <ChallengePage initial={data} preview={preview} locale={locale} />}

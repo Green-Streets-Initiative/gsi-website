@@ -8,6 +8,7 @@ import { siteLocale } from '@/lib/site-locale'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 import { anyTeenOpen } from '../_lib/api'
 import ParentOk from './ParentOk'
+import { isBreak } from '../_lib/break'
 
 /**
  * A parent's or guardian's OK for a teen's photo, meme or artwork (the teen
@@ -25,14 +26,15 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return { title: translator(callStrings, locale)('ok.meta'), robots: { index: false, follow: false } }
 }
 
-export default async function Page({ searchParams }: { searchParams: Search }) {
+export default async function Page({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Search }) {
   if (!anyTeenOpen()) notFound()
+  const { slug } = await params
   const locale = await siteLocale((await searchParams).lang)
   return (
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
-      <main className="min-h-[70vh] bg-cream">
+      <main className={`min-h-[70vh] bg-cream${isBreak(slug) ? ' cb-page' : ''}`}>
         <ParentOk locale={locale} />
       </main>
       <Footer variant="light" locale={locale} />

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { Check, X } from '@phosphor-icons/react'
-import { FormatIcon, FormatScreen } from './FormatIcon'
+import { FormatIcon } from './FormatIcon'
 import PhotoCredit from '@/components/PhotoCredit'
 import type { SiteLocale, T } from '@/lib/site-i18n'
 import type { BreakKey } from '@/lib/site-strings/commercial-break'
@@ -42,57 +42,68 @@ function Credit({ photo, t }: { photo: Pick<Photo, 'credit' | 'creditUrl' | 'cre
 // First screen
 // ---------------------------------------------------------------------------
 
-export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale: SiteLocale; cta: ReactNode; when: string | null }) {
-  const early = c.phase === 'soon' || c.phase === 'open'
-  return (
-    <section className="bg-cream pt-[60px]">
-      <div className={`${CONTAINER} pb-8 pt-5 md:pt-10 lg:pb-10`}>
-        {/* Phone: the name, the photo, then the offer and the button, so a zoomed-in window still opens on
-            the name. Wide: words left, photo right. Photo credits are in the page's small print. */}
-        <div className="grid gap-4 md:grid-cols-2 md:gap-x-10 md:gap-y-5 lg:gap-x-12">
-            {/* Display type (the title, the prize amounts, the numbers row) keeps its size when a phone is set to large text: at double size one word no longer fits the screen, and it is already several times the body size. Body text still scales. */}
-            <h1 lang="en" className="hyphens-auto [-webkit-text-size-adjust:none] [text-size-adjust:none] font-headline text-[clamp(min(3rem,13.5vw),13.5vw,5.25rem)] font-extrabold leading-[0.9] [overflow-wrap:anywhere] tracking-[-0.03em] text-navy md:col-start-1 md:row-start-1 md:self-end md:text-[clamp(3rem,6.5vw,5.375rem)]">
-              {/* One word a line; the space keeps it "Commercial Break" to a screen reader and in search results. */}
-              {c.title.split(' ').map((w, i) => <span key={i} className="block">{w}{' '}</span>)}
-            </h1>
-          <div className="order-3 md:order-none md:col-start-1 md:row-start-2 md:self-start">
-            {/* Once entries close, the first paragraph says where the contest is: judging, the vote, the winners (gate review 16). */}
-            <p className="max-w-[560px] text-[1.0625rem] leading-[1.55] text-navy md:text-[1.25rem] md:leading-[1.5]">{t(early ? 'hero.lede' : c.phase === 'voting' ? 'hero.lede_vote' : c.phase === 'results' ? 'hero.lede_results' : 'hero.lede_judging')}</p>
-            {early && c.takes_stills && (
-              <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2.5">
-                {(['video', 'still'] as const).map((k) => (
-                  <li key={k} className="inline-flex items-center gap-3 text-[1.0625rem] font-bold text-navy">
-                    <FormatScreen kind={k} />
-                    {k === 'video' ? t('form.kind_video', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60 }) : t('form.kind_still')}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {/* BreakClient watches this row: the Enter button follows the reader once it has scrolled away. */}
-            <div id="hero-cta" className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              {cta}
-              {when && <p className="text-[1rem] font-bold text-navy">{when}</p>}
-            </div>
-            {/* What to make, in three short lines, right under the Enter button so the button stays on a phone's first screen (gate review 14). */}
-            {/* Only while entries are open: during the vote it would tell makers they can still upload (gate review 15). */}
-            {early && <ul className="mt-5 space-y-1.5 text-[1.0625rem] leading-[1.45] text-navy">
-              {(['hero.brief_1', 'hero.brief_2', 'hero.brief_3'] as const).map((k, i) => (
-                <li key={k} className="flex gap-3"><span aria-hidden className="w-4 shrink-0 font-headline font-extrabold text-forest">{i + 1}</span>{t(k)}</li>
-              ))}
-            </ul>}
-            {early && <p className="mt-4 max-w-[560px] text-[1rem] leading-[1.5] text-ink-soft">{t('hero.keep')}</p>}
-          </div>
-          <figure className="order-2 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
-            {/* A phone held up on the Medford/Tufts platform, showing colour bars: the ad you make, where people will see it. */}
-            <div className="relative overflow-hidden rounded-[20px] md:rounded-[28px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={HERO_PHOTO.src} width={HERO_PHOTO.width} height={HERO_PHOTO.height} alt={t(HERO_PHOTO.alt)}
-                fetchPriority="high" className="aspect-[2/1] max-h-[34svh] w-full object-cover object-[50%_60%] md:aspect-[4/5] md:max-h-none md:object-center" />
-            </div>
-          </figure>
-        </div>
+/** The contest's own button: square, white on the studio dark, with the camera's red recording light (Keith 2026-12-09, "its own look"). */
+export const BREAK_BTN = 'cb-btn inline-flex min-h-[56px] items-center justify-center gap-3 bg-white px-7 text-[1.125rem] leading-tight text-navy transition-colors hover:bg-[#E8E6DF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+export function RecDot() {
+  return <span aria-hidden className="cb-round size-[11px] shrink-0 rounded-full bg-[#E0332B] shadow-[0_0_0_4px_rgba(224,51,43,0.18)]" />
+}
 
-        <p className="mt-6 max-w-[760px] text-pretty text-[1.0625rem] leading-[1.55] text-navy lg:mt-8">{t('hero.runby')}</p>
+/** The seven bars of a broadcast test card, then its castellation row. */
+const BAR_COLORS = ['#BFBFBF', '#C4C400', '#00C0C0', '#00BF00', '#BF00BF', '#C00000', '#0000C0']
+const CAST_COLORS = ['#0000C0', '#131313', '#BF00BF', '#131313', '#00C0C0', '#131313', '#BFBFBF']
+
+/*
+ * Commercial Break's first screen in its own look (Keith 2026-12-09): the studio dark, the name set huge in
+ * Archivo with BREAK cut out of a white block, the photo bleeding off the right edge, a square white button,
+ * and a test card below carrying the prize money. Text sits on solid colour, never on the photo.
+ */
+export function BreakHero({ c, t, locale, cta, when, rulesHref }: { c: ChallengeView; t: Tb; locale: SiteLocale; cta: ReactNode; when: string | null; rulesHref: string }) {
+  const early = c.phase === 'soon' || c.phase === 'open'
+  // While entries are open the date is spelled out (Keith 2026-12-09: "Enter by Sunday, January 17").
+  const line = c.phase === 'open' ? t('hero.enter_by', { date: longDay(lastMinute(c.entries_close_at).toISOString(), locale) }) : when
+  const [first, ...rest] = c.title.split(' ')
+  const grand = c.prizes.find((p) => p.key === 'grand')
+  return (
+    <section className="cb bg-navy pt-[60px] text-white">
+      <div className="grid md:h-[calc(100svh-168px)] md:min-h-[600px] md:grid-cols-[1fr_44%]">
+        <div className="relative z-[2] flex min-w-0 flex-col justify-between px-4 pb-7 pt-5 md:pb-9 md:pl-8 md:pr-0 md:pt-8 lg:pl-10">
+          {/* Display type keeps its size when a phone is set to large text; the body still scales. */}
+          <h1 lang="en" className="cb-d text-[17.4vw] leading-[0.8] [-webkit-text-size-adjust:none] [text-size-adjust:none] md:mr-[-34%] md:text-[clamp(5.25rem,15.2vw,15.625rem)]">
+            <span className="inline-block bg-navy pr-[0.1em] pt-[0.04em]">{first}</span>{' '}<br aria-hidden />
+            <span className="-ml-[0.04em] inline-block bg-white px-[0.08em] pt-[0.04em] text-navy">{rest.join(' ')}</span>
+          </h1>
+          <div className="mt-6 md:mt-10">
+            {/* Once entries close, the first paragraph says where the contest is: judging, the vote, the winners (gate review 16). */}
+            <p className="max-w-[540px] text-pretty text-[1.125rem] leading-[1.5] text-white/80 md:text-[1.25rem]">{t(early ? 'hero.lede_short' : c.phase === 'voting' ? 'hero.lede_vote' : c.phase === 'results' ? 'hero.lede_results' : 'hero.lede_judging')}</p>
+            {/* BreakClient watches this row: the Enter button follows the reader once it has scrolled away. */}
+            <div id="hero-cta" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 max-md:[&>a]:w-full">
+              {cta}
+              {(line || early) && (
+                <div className="text-[1rem] leading-[1.4]">
+                  {line && <p className="font-semibold text-white">{line}</p>}
+                  {early && <p className="text-white/80">{t('hero.open_to')} <Link href={rulesHref} className="text-white underline decoration-white/50 underline-offset-[3px] hover:decoration-white">{t('hero.rules_link')}</Link></p>}
+                </div>
+              )}
+            </div>
+            <p className="mt-6 max-w-[540px] text-pretty text-[0.9375rem] leading-[1.5] text-white/75">{t('hero.runby')}</p>
+          </div>
+        </div>
+        <figure className="relative h-[280px] overflow-hidden bg-[#222] md:h-auto">
+          {/* A phone held up on the Medford/Tufts platform, showing colour bars: the ad you make, where people will see it. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={HERO_PHOTO.src} width={HERO_PHOTO.width} height={HERO_PHOTO.height} alt={t(HERO_PHOTO.alt)}
+            fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_58%]" />
+          {HERO_PHOTO.place && <figcaption className="absolute bottom-0 left-0 bg-navy px-3 py-2 text-[0.8125rem] text-white/80">{t(HERO_PHOTO.place)}</figcaption>}
+        </figure>
+      </div>
+      {/* The test card, with the prize money in its black box. */}
+      <div className="relative h-[128px] md:h-[108px]">
+        <div aria-hidden className="grid h-[76%] grid-cols-7">{BAR_COLORS.map((b) => <span key={b} style={{ background: b }} />)}</div>
+        <div aria-hidden className="grid h-[24%] grid-cols-7">{CAST_COLORS.map((b, i) => <span key={i} style={{ background: b }} />)}</div>
+        <p className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 whitespace-nowrap bg-navy px-5 py-2.5 text-center md:flex-row md:gap-5 md:px-7 md:py-3 md:text-left">
+          <span className="cb-d text-[2.75rem] leading-[0.9] md:text-[3.25rem]">{c.total_prizes}</span>
+          <span className="text-[0.9375rem] leading-[1.3] text-white/80 md:text-[1rem]"><b className="font-semibold text-white">{t('card.total')}</b><br />{grand && t('card.top', { amount: grand.amount })}</span>
+        </p>
       </div>
     </section>
   )
@@ -104,13 +115,13 @@ export function PageNav({ t, cta }: { t: Tb; cta?: ReactNode }) {
     ['#prizes', 'nav.prizes'], ['#for', 'nav.for'], ['#dates', 'nav.dates'], ['#judges', 'nav.judges'], ['#allowed', 'nav.allowed'], ['#faq', 'nav.faq'],
   ]
   return (
-    <nav aria-label={t('nav.aria')} className="sticky top-[60px] z-40 border-b-2 border-navy/[0.1] bg-cream">
+    <nav aria-label={t('nav.aria')} className="cb sticky top-[60px] z-40 border-b border-white/[0.14] bg-navy">
       <div className={`${CONTAINER} flex items-center gap-4`}>
         {/* On a phone the row runs off the right edge; the fade there says it slides. */}
         <ul className="-mx-3 flex min-w-0 flex-1 gap-1 overflow-x-auto whitespace-nowrap py-1 [scrollbar-width:none] max-md:pr-10 max-md:[mask-image:linear-gradient(to_right,#000_calc(100%-48px),transparent)] [&::-webkit-scrollbar]:hidden">
           {links.map(([href, key]) => (
             <li key={href}>
-              <a href={href} className="inline-flex min-h-[44px] items-center rounded-full px-3 text-[0.9375rem] font-bold text-navy hover:bg-navy/[0.06]">{t(key)}</a>
+              <a href={href} className="inline-flex min-h-[44px] items-center px-3 text-[0.9375rem] font-semibold text-white/85 hover:bg-white/[0.08] hover:text-white">{t(key)}</a>
             </li>
           ))}
         </ul>
@@ -179,13 +190,13 @@ function Bars() {
   )
 }
 
-/** A row's picture: the category's own photo, the feed still for still ads, colour bars for the top prize, a green tile for the vote. */
+/** A row's picture: the category's own photo, the feed still for image ads, colour bars for the top prize, a dark tile for the vote. */
 function LogPic({ p, t }: { p: { key: string; category: string | null }; t: Tb }) {
   const photo = p.category === 'still' ? FEED_PHOTO : p.category ? CATEGORY_PHOTOS[p.category] : undefined
   return (
-    <span className="block h-[52px] w-[72px] shrink-0 overflow-hidden rounded-[6px] md:h-[64px] md:w-[96px]">
+    <span className="block h-[84px] w-[84px] shrink-0 overflow-hidden md:h-[88px] md:w-[132px]">
       {p.key === 'grand' ? <Bars /> : p.key === 'peoples_choice' ? (
-        <span className="flex h-full w-full items-center justify-center bg-forest px-1 text-center font-headline text-[0.875rem] font-extrabold leading-tight text-white">{t('log.vote_tile')}</span>
+        <span className="cb-d flex h-full w-full items-center justify-center bg-navy px-1 text-center text-[1.25rem] leading-[0.9] text-white md:text-[1.375rem]">{t('log.vote_tile')}</span>
       ) : photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={photo.src} width={photo.width} height={photo.height} alt="" loading="lazy" className={`h-full w-full object-cover ${'crop' in photo ? photo.crop ?? '' : ''}`} />
@@ -195,68 +206,55 @@ function LogPic({ p, t }: { p: { key: string; category: string | null }; t: Tb }
 }
 
 /*
- * The prizes as a TV station's commercial log for Super Bowl week (direction A, Keith 2026-12-09): one numbered
- * row per winning ad, with its picture, who picks it, its length and its gift card. Laid out from the trade's own
- * artifact so it doesn't read as a template (blind board 2026-12-09 ranked it above the old prize cards).
+ * The prizes as a TV rundown for Super Bowl week, in the contest's own look (Keith 2026-12-09): one row per
+ * winning ad, marked with a colour from the test card, with its picture, who picks it, its length and its
+ * gift card; the top prize's amount in the recording-light red.
  */
 export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; locale: SiteLocale }) {
-  // The top prize first, the still ad last, as the log lists them.
+  // The top prize first, the image ad last, as the rundown lists them.
   const rank = (k: string) => (k === 'grand' ? 0 : k === 'peoples_choice' ? 4 : k === 'still' ? 5 : 1)
   const rows = [...c.prizes].sort((a, b) => rank(a.key) - rank(b.key))
   const vote = dayRange(t, c.judging_close_at, lastMinute(c.voting_close_at), locale)
   const len = t('log.len_video', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60 })
-  // People's Choice takes videos and image ads alike (Keith 2026-12-09), so it shows both.
-  const format = (p: { key: string; category?: string | null }, size: number) =>
-    p.category === 'still' ? <><FormatIcon kind="still" size={size} />{t('log.len_still')}</>
-    : p.key === 'peoples_choice' && c.takes_stills ? <><FormatIcon kind="video" size={size} /><FormatIcon kind="still" size={size} />{t('log.len_any')}</>
-    : <><FormatIcon kind="video" size={size} />{len}</>
+  // People's Choice takes videos and image ads alike (Keith 2026-12-09), so it says both.
+  const format = (p: { key: string; category?: string | null }) =>
+    p.category === 'still' ? t('log.len_still') : p.key === 'peoples_choice' && c.takes_stills ? t('log.len_any') : len
   const who = (k: string) => (k === 'grand' ? t('log.who_grand') : k === 'peoples_choice' ? t('log.who_vote', { range: vote }) : t('log.who_judges'))
   return (
-    <StreetSection id="prizes" className={ANCHOR}>
-      <div className="overflow-hidden rounded-[14px] bg-white shadow-[0_1px_0_rgba(25,26,46,0.08),0_24px_60px_-36px_rgba(25,26,46,0.45)]">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 bg-navy px-5 py-5 md:px-8 md:py-6">
-          <h2 className="min-w-0 hyphens-auto text-balance font-headline text-[clamp(1.625rem,3.2vw,2.375rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-white [overflow-wrap:anywhere]">{t('log.title')}</h2>
-          <p className="text-pretty text-[1rem] leading-snug text-white/85">{t('log.where', { range: dayRange(t, c.results_at, runEnd(c.results_at), locale) })}</p>
+    <>
+    <section id="prizes" className={`cb bg-[#F3F1EA] text-navy ${ANCHOR}`}>
+      <div className={`${CONTAINER} py-14 md:py-24`}>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b-[3px] border-navy pb-5">
+          <h2 className="cb-d max-w-[20ch] text-balance text-[clamp(2.75rem,5.4vw,5rem)] leading-[0.86]">{t('log.title')}</h2>
+          <p className="max-w-[360px] text-pretty text-[1.0625rem] leading-[1.45]">{t('log.where', { range: dayRange(t, c.results_at, runEnd(c.results_at), locale) })}</p>
         </div>
-        <table className="w-full border-collapse text-left">
-          <thead className="max-md:sr-only">
-            <tr className="border-b-2 border-navy text-[0.875rem] font-bold text-ink-soft">
-              <th scope="col" className="w-[64px] py-3 pl-8 pr-2"><span className="sr-only">#</span></th>
-              <th scope="col" className="w-[112px] py-3 pr-4"><span className="sr-only">{t('log.col_prize')}</span></th>
-              <th scope="col" className="py-3 pr-4">{t('log.col_prize')}</th>
-              <th scope="col" className="py-3 pr-4">{t('log.col_who')}</th>
-              <th scope="col" className="py-3 pr-4">{t('log.col_length')}</th>
-              <th scope="col" className="py-3 pr-8 text-right">{t('log.col_card')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((p, i) => {
-              const top = p.key === 'grand'
-              return (
-                <tr key={p.key} className={`border-b border-navy/[0.12] last:border-b-0 ${top ? 'bg-cream' : ''}`}>
-                  <td className="py-4 pl-8 pr-2 align-middle font-headline text-[1.75rem] font-extrabold leading-none text-forest max-md:hidden">{i + 1}</td>
-                  <td className="py-3 pl-4 pr-3 align-middle md:py-4 md:pl-0 md:pr-4"><LogPic p={p} t={t} /></td>
-                  <th scope="row" className="hyphens-auto py-3 pr-3 align-middle text-[1rem] font-bold leading-snug text-navy [overflow-wrap:anywhere] md:py-4 md:pr-4 md:text-[1.0625rem]">
-                    {prizeName(t, p)}
-                    {/* Phone: who picks it and the length sit under the name, since their columns are hidden. */}
-                    <span className="mt-0.5 block text-[0.875rem] font-normal text-ink-soft md:hidden">{who(p.key)}<span className="mt-0.5 flex flex-wrap items-center gap-1">{format(p, 14)}</span></span>
-                    {/* Phone: the amount goes under the name so the row fits from 360 px and at 200% text (gate review 14). */}
-                    <span className={`mt-1.5 block whitespace-nowrap font-headline font-extrabold leading-none tracking-[-0.02em] md:hidden ${top ? 'text-[1.75rem] text-forest' : 'text-[1.375rem] text-navy'}`}>{p.amount}</span>
-                  </th>
-                  <td className="py-4 pr-4 align-middle text-[1rem] leading-snug text-navy max-md:hidden">{who(p.key)}</td>
-                  <td className="py-4 pr-4 align-middle text-[0.9375rem] text-ink-soft max-md:hidden"><span className="inline-flex items-center gap-1.5 whitespace-nowrap">{format(p, 18)}</span></td>
-                  <td className={`whitespace-nowrap py-3 pr-4 text-right max-md:hidden align-middle font-headline font-extrabold leading-none tracking-[-0.02em] md:py-4 md:pr-8 ${top ? 'text-[2rem] text-forest md:text-[2.75rem]' : 'text-[1.5rem] text-navy md:text-[2rem]'}`}>{p.amount}</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t-2 border-navy bg-cream px-5 py-4 md:px-8">
-          <p className="text-pretty text-[0.9375rem] leading-snug text-navy">{t('log.foot', { date: longDay(c.results_at, locale) })}</p>
-          <p className="font-headline text-[1.375rem] font-extrabold text-navy">{t('log.total', { total: c.total_prizes })}</p>
+        <ol>
+          {rows.map((p, i) => {
+            const top = p.key === 'grand'
+            return (
+              <li key={p.key} className="grid grid-cols-[8px_84px_minmax(0,1fr)_auto] items-center gap-x-3.5 border-b border-navy/[0.18] py-4 md:grid-cols-[10px_132px_minmax(0,1fr)_auto] md:gap-x-6">
+                <span aria-hidden className="self-stretch" style={{ background: BAR_COLORS[i % BAR_COLORS.length] }} />
+                <LogPic p={p} t={t} />
+                <div className="min-w-0">
+                  <h3 className={`cb-c hyphens-auto leading-[1.02] [overflow-wrap:anywhere] ${top ? 'text-[1.5rem] md:text-[2.375rem]' : 'text-[1.375rem] md:text-[1.75rem]'}`}>{prizeName(t, p)}</h3>
+                  <p className="mt-1.5 text-[0.9375rem] leading-[1.35] text-[#3C3D4A] md:text-[1rem]">{who(p.key)}<br />{format(p)}</p>
+                </div>
+                <span className={`cb-d whitespace-nowrap text-right leading-[0.85] [-webkit-text-size-adjust:none] [text-size-adjust:none] ${top ? 'text-[3.25rem] text-[#C8281F] md:text-[6rem]' : 'text-[2.375rem] md:text-[3.5rem]'}`}>{p.amount}</span>
+              </li>
+            )
+          })}
+        </ol>
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
+          <p className="max-w-[640px] text-pretty text-[1rem] leading-[1.5] text-[#3C3D4A]">{t('log.foot', { date: longDay(c.results_at, locale) })}</p>
+          {/* The total set big inside its own sentence, whichever side of it the language puts the amount. */}
+          <p className="text-[1rem] text-[#3C3D4A]">{t('log.total', { total: '\u0000' }).split('\u0000').map((part, i) => (
+            <span key={i}>{i > 0 && <span className="cb-d text-[2.75rem] leading-none text-navy">{c.total_prizes}</span>}{part}</span>
+          ))}</p>
         </div>
       </div>
-      <p className={`mt-6 max-w-[640px] ${BODY}`}>{t('prizes.note')}</p>
+    </section>
+    <StreetSection>
+      <p className={`max-w-[640px] ${BODY}`}>{t('prizes.note')}</p>
       {/* Where the six run, with a drawing of one in a phone's feed (was its own section before the log). */}
       <div id="run" className={`mt-14 grid items-center gap-10 lg:mt-20 lg:grid-cols-[6fr_5fr] lg:gap-16 ${ANCHOR}`}>
         <div>
@@ -271,6 +269,7 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
         </figure>
       </div>
     </StreetSection>
+    </>
   )
 }
 
@@ -323,7 +322,7 @@ export function DatesSection({ c, t, locale }: { c: ChallengeView; t: Tb; locale
       <ol className="ml-3 mt-8 grid lg:ml-0 lg:mt-10 lg:grid-cols-4">
         {stops.map((s, i) => (
           <li key={s.name} className="relative border-l-4 border-navy pb-8 pl-7 last:pb-0 lg:border-l-0 lg:border-t-4 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-8">
-            <span aria-hidden className={`absolute -left-[14px] top-0 h-6 w-6 rounded-full border-4 border-navy lg:-top-[14px] lg:left-0 ${i === here ? 'bg-forest' : 'bg-white'}`} />
+            <span aria-hidden className={`cb-round absolute -left-[14px] top-0 h-6 w-6 rounded-full border-4 border-navy lg:-top-[14px] lg:left-0 ${i === here ? 'bg-forest' : 'bg-white'}`} />
             <h3 className={`${H3} -mt-1 lg:mt-0`}>{s.name}</h3>
             <p className="mt-1.5 text-pretty text-[1.0625rem] leading-[1.55] text-navy">{s.d}</p>
           </li>
@@ -454,13 +453,15 @@ export function ClosingSection({ t, headline, action, rulesHref, rulesLabel, ton
   return (
     <StreetSection tone={tone} roomy>
       {headline && (
-        <div id="closing-cta" className="flex flex-col gap-6 rounded-[24px] bg-forest p-7 text-white md:flex-row md:items-center md:justify-between lg:p-12">
-          <h2 className="text-balance font-headline text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.02em] text-white">{headline}</h2>
-          {action && (
-            <Link href={action.href} className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full bg-white px-8 text-[1.0625rem] font-bold text-forest transition-opacity hover:opacity-90">
-              {action.label}
-            </Link>
-          )}
+        // The studio dark with the test card's bars along its top, in the contest's own look (Keith 2026-12-09).
+        <div id="closing-cta" className="cb overflow-hidden bg-navy text-white">
+          <div aria-hidden className="grid h-3 grid-cols-7">{BAR_COLORS.map((c) => <span key={c} style={{ background: c }} />)}</div>
+          <div className="flex flex-col gap-6 p-7 md:flex-row md:items-center md:justify-between lg:p-12">
+            <h2 className="cb-d text-balance text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.9]">{headline}</h2>
+            {action && (
+              <Link href={action.href} className={`${BREAK_BTN} shrink-0`}><RecDot />{action.label}</Link>
+            )}
+          </div>
         </div>
       )}
       <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-1 text-[1rem]">

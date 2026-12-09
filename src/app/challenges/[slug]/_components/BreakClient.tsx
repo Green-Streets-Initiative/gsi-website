@@ -129,13 +129,13 @@ export function EnterBar({ href, label, note }: { href: string; label: string; n
     <>
       <div ref={end} aria-hidden className="h-px" />
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t-2 border-navy/[0.1] bg-cream px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 transition-transform duration-200 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}
+        className={`cb fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.14] bg-navy px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 transition-transform duration-200 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}
         // Off screen it must not take a tab stop or a screen reader's attention.
         inert={!show}
       >
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <p className="text-[0.9375rem] font-bold leading-tight text-navy">{note}</p>
-          <Link href={href} className="inline-flex min-h-[48px] max-w-full items-center justify-center rounded-full bg-navy px-7 py-2 text-center text-[1rem] font-bold leading-tight text-white">{label}</Link>
+          <p className="text-[0.9375rem] font-semibold leading-tight text-white">{note}</p>
+          <Link href={href} className="cb-btn inline-flex min-h-[48px] max-w-full items-center justify-center gap-2.5 bg-white px-6 py-2 text-center text-[1rem] leading-tight text-navy"><span aria-hidden className="cb-round size-[9px] shrink-0 rounded-full bg-[#E0332B]" />{label}</Link>
         </div>
       </div>
     </>
@@ -147,8 +147,8 @@ export function NavEnter({ href, label }: { href: string; label: string }) {
   const hero = useOnScreen('hero-cta')
   return (
     <Link href={href} inert={hero}
-      className={`inline-flex min-h-[44px] items-center justify-center rounded-full bg-navy px-6 text-[0.9375rem] font-bold text-white transition-opacity duration-200 hover:opacity-90 ${hero ? 'opacity-0' : 'opacity-100'}`}>
-      {label}
+      className={`cb-btn inline-flex min-h-[44px] items-center justify-center gap-2.5 bg-white px-5 text-[0.9375rem] text-navy transition-opacity duration-200 hover:bg-[#E8E6DF] ${hero ? 'opacity-0' : 'opacity-100'}`}>
+      <span aria-hidden className="cb-round size-[9px] shrink-0 rounded-full bg-[#E0332B]" />{label}
     </Link>
   )
 }

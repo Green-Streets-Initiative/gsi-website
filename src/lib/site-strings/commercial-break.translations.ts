@@ -12,6 +12,9 @@ export const breakEs: Dict = {
 
   // First screen
   'hero.lede': 'Haz un anuncio en video o en imagen que anime a la gente de Massachusetts a caminar, ir en bici o tomar el autobús o el tren. El mejor video gana $500. Los mejores videos de caminar, de bici y de transporte público ganan $125 cada uno, igual que el mejor anuncio en imagen y el Premio del Público, que se elige por votación pública. Los seis anuncios ganadores salen en Facebook e Instagram durante la semana del Super Bowl.',
+  'hero.lede_short': 'Haz un anuncio en video o en imagen que anime a la gente de Massachusetts a caminar, ir en bici o tomar el autobús o el tren. Los seis anuncios ganadores salen en Facebook e Instagram durante la semana del Super Bowl.',
+  'card.total': 'en tarjetas de regalo',
+  'card.top': '{amount} para el mejor video',
   'hero.lede_judging': 'Ya no se aceptan anuncios y el jurado está calificando cada uno. Después, el público vota entre los finalistas por el Premio del Público. Los seis anuncios ganadores salen en Facebook e Instagram durante la semana del Super Bowl.',
   'hero.lede_vote': 'El jurado eligió a los finalistas. Ahora tú eliges el Premio del Público: mira los finalistas abajo y vota por el anuncio que más te guste. Los seis anuncios ganadores salen en Facebook e Instagram durante la semana del Super Bowl.',
   'hero.lede_results': 'Ya tenemos ganadores. Aquí están los seis anuncios que salen en Facebook e Instagram durante la semana del Super Bowl, y las personas que los hicieron.',
@@ -44,6 +47,10 @@ export const breakEs: Dict = {
   'log.vote_tile': 'Voto del público',
   'log.foot': 'Cada anuncio puede ganar un premio. Sale con el nombre de pila y la inicial del apellido de quien lo hizo o, si tienes 18 años o más, con otro nombre que elijas al participar. Anunciamos a los ganadores el {date}.',
   'log.total': '{total} en total',
+  // Keith's words, 2026-12-09.
+  'hero.enter_by': 'Participa hasta el {date}',
+  'hero.open_to': 'Abierto a personas de 13 años o más:',
+  'hero.rules_link': 'consulta las reglas oficiales',
   'hero.keep': 'Es gratis para cualquier persona de 13 años o más que viva o estudie en la universidad en Massachusetts. Los premios son tarjetas de regalo de tiendas locales, Amazon o Visa. Los derechos de autor siguen siendo tuyos y puedes publicar tu anuncio donde quieras.',
   'hero.brief_1': 'Haz que trate de caminar, la bici, o el autobús o el tren.',
   'hero.brief_2': 'Que den ganas de probarlo. Puede ser divertido o serio.',
@@ -246,6 +253,9 @@ export const breakPtBR: Dict = {
 
   // First screen
   'hero.lede': 'Faça um anúncio em vídeo ou em imagem que leve as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. O melhor vídeo ganha $500. Os melhores vídeos de caminhada, de bike e de transporte público ganham $125 cada, assim como o melhor anúncio em imagem e o Escolha do Público, decidido por votação pública. Os seis anúncios vencedores passam no Facebook e no Instagram na semana do Super Bowl.',
+  'hero.lede_short': 'Faça um anúncio em vídeo ou em imagem que leve as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. Os seis anúncios vencedores passam no Facebook e no Instagram na semana do Super Bowl.',
+  'card.total': 'em vales-presente',
+  'card.top': '{amount} para o melhor vídeo',
   'hero.lede_judging': 'As inscrições estão encerradas e os jurados estão avaliando cada anúncio. Depois, o público vota entre os finalistas no Escolha do Público. Os seis anúncios vencedores passam no Facebook e no Instagram na semana do Super Bowl.',
   'hero.lede_vote': 'Os jurados escolheram os finalistas. Agora é você quem escolhe o Escolha do Público: veja os finalistas abaixo e vote no anúncio de que mais gostar. Os seis anúncios vencedores passam no Facebook e no Instagram na semana do Super Bowl.',
   'hero.lede_results': 'Saíram os vencedores. Aqui estão os seis anúncios que passam no Facebook e no Instagram na semana do Super Bowl, e as pessoas que os fizeram.',
@@ -278,6 +288,10 @@ export const breakPtBR: Dict = {
   'log.vote_tile': 'Voto do público',
   'log.foot': 'Cada anúncio pode ganhar um prêmio. Ele sai com o primeiro nome e a inicial do sobrenome de quem fez ou, se você tem 18 anos ou mais, com outro nome que você escolher na inscrição. Anunciamos os vencedores em {date}.',
   'log.total': '{total} no total',
+  // Keith's words, 2026-12-09.
+  'hero.enter_by': 'Participe até {date}',
+  'hero.open_to': 'Aberto a quem tem 13 anos ou mais:',
+  'hero.rules_link': 'veja o regulamento oficial',
   'hero.keep': 'É grátis para qualquer pessoa de 13 anos ou mais que more ou faça faculdade em Massachusetts. Os prêmios são vale-presentes de lojas locais, Amazon ou Visa. Os direitos autorais continuam sendo seus, e você pode publicar seu anúncio onde quiser.',
   'hero.brief_1': 'Faça sobre caminhada, bicicleta, ou ônibus ou trem.',
   'hero.brief_2': 'Dê vontade de experimentar. Pode ser engraçado ou sério.',
@@ -479,6 +493,9 @@ export const breakZhHans: Dict = {
 
   // First screen
   'hero.lede': '做一个视频广告或图片广告，让马萨诸塞州的人去步行、骑车，或者坐公交、坐火车。最佳视频奖 $500。最佳步行、骑车和公共交通视频各得 $125，最佳图片广告和由公众投票选出的观众选择奖也各得 $125。六个获奖广告会在超级碗那一周登上 Facebook 和 Instagram。',
+  'hero.lede_short': '做一个视频广告或图片广告，让马萨诸塞州的人去步行、骑车，或者坐公交、坐火车。六个获奖广告会在超级碗那一周登上 Facebook 和 Instagram。',
+  'card.total': '礼品卡奖金',
+  'card.top': '最佳视频 {amount}',
   'hero.lede_judging': '投稿已经截止，评委正在给每个广告打分。接下来，公众会在入围作品中投票选出观众选择奖。六个获奖广告会在超级碗那一周登上 Facebook 和 Instagram。',
   'hero.lede_vote': '评委已经选出入围作品。现在由你来选观众选择奖：看看下面的入围作品，给你最喜欢的广告投一票。六个获奖广告会在超级碗那一周登上 Facebook 和 Instagram。',
   'hero.lede_results': '获奖者出炉了。下面是在超级碗那一周登上 Facebook 和 Instagram 的六个广告，以及做出它们的人。',
@@ -510,6 +527,10 @@ export const breakZhHans: Dict = {
   'log.vote_tile': '公众投票',
   'log.foot': '每个广告最多赢一个奖。广告署上作者的名字和姓氏首字母；如果你年满 18 岁，也可以用报名时选的别的名字。我们在{date}公布获奖者。',
   'log.total': '共 {total}',
+  // Keith's words, 2026-12-09.
+  'hero.enter_by': '截止日期：{date}',
+  'hero.open_to': '13 岁及以上均可参加：',
+  'hero.rules_link': '查看正式规则',
   'hero.keep': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以免费参加。奖品是本地商店、Amazon 或 Visa 的礼品卡。版权归你所有，你可以把广告发到任何地方。',
   'hero.brief_1': '主题是步行、骑车，或公交、火车。',
   'hero.brief_2': '让人想去试试。搞笑或严肃都行。',
