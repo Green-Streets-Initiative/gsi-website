@@ -36,3 +36,44 @@ From gate review 10 (docs/gate/2026-12-09-commercial-break-4.md, PASS WITH NOTES
 
 From gate review 2026-12-09 (docs/gate/2026-12-09-lesson-release.md, must-fix 12):
 - Mon Dec 14 · /bike-lessons/release and the form · the release itself in Spanish, Portuguese and Chinese, translated by a person and approved by Keith (today those pages show the English release with a one-paragraph summary in their language) · review 1, must-fix 12
+
+From gate reviews 2 and 3 (docs/gate/2026-12-09-lesson-release-2.md, -3.md), still open:
+- Wed Dec 9 · Keith · the release's own lines the readers stumbled on: "Please read this before you ask for a lesson" on the email page, "so neither can sue", "The bill goes to you and your health insurance", "You confirm you are healthy enough to ride" said to a parent · his approved wording, so his call · review 2 next 3–4, review 3 next 2–3
+- Done Dec 9 · Keith ruled lessons are adults only: "My child" and the parent name are gone from the form, the email page and the app; the release's "Your part" says "You confirm you are 18 or older and healthy enough to ride" (Shift 01961, 01962) and the agree box adds "I'm 18 or older." · review 2 next 5, review 3 next 4, review 1 item 8
+- Thu Dec 10 · /bike-lessons · one line on who Green Streets is and why the lesson is free, under "Green Streets Initiative pays for it" · review 3 next 5
+- Thu Dec 10 · /bike-lessons sent screen · lead with what happens next, hide the form's instructions once sent, the app line last · review 2 next 6, review 3 next 6
+- Done Dec 9 · /bike-lessons/release/[token] · "choose who", parent-name and agree errors beside their controls, with focus · review 3 next 8
+- Thu Dec 10 · /bike-lessons at 200% text · the time grid wraps or scrolls instead of shrinking; photo credit stays on screen · review 2 next 9, review 3 next 7
+
+From gate review 4 (docs/gate/2026-12-09-lesson-release-4.md), the League step on the instructor's lesson page:
+- Done Dec 9 · League email and listing · the description tells Dana to sign up here (no "please don't register"); "Where" is the meeting spot the instructor typed, never the learner's town; a "Class size: 1" row; the email says what the League's form asks, that the waiver is on the next page, to confirm the League's email, and to stop and reply if anything asks to pay; "your name doesn't show" is gone · review 4 must-fix 1–3
+- Done Dec 9 · evening-before reminder · "Jordan needs your signed League waiver to teach you. If you haven't signed it yet…" · review 4 next 1
+- Thu Dec 10 · /bike-lessons/offer League step · rows for course type and length or end time, once an instructor tells us what the League's class form asks (Keith: don't ask the League; ask Mark or Evan when they post their first one) · review 4 next 2
+- Thu Dec 10 · /bike-lessons/offer League step · after "Email it to Dana", one line on where the instructor sees on the League's site that Dana signed (from the same instructor) · review 4 next 3
+- Done Dec 9 · Copy buttons · when the browser blocks the clipboard the words are selected and the row says "Press ⌘-C to copy" · review 4 next 4
+- Done Dec 9 · events · lesson_time_set and lesson_league_posted sent from the lesson page; features.json has web-lesson-league-step and the release job no longer says "or as a parent" · review 4 next 5
+- Thu Dec 10 · League email · readers asked how long the League form takes, why it wants a mailing address, and what the League's confirm email asks: get the answers from Mark or Evan when they post their first lesson, then say them in leagueEmail() (copy skill and reader test) · League email reader test 2026-12-09
+- Thu Dec 10 · Shift edge functions · tests for leagueEmail() and the reminder's League line; deno check of today's edits saved with the gate record · review 4 next 6
+- Done Dec 9 · "Open the League's instructor site" button text is centred on a phone · review 4 next 7
+- Fri Dec 11 · /bike-lessons/offer at desktop · two columns, or a look of its own for the League step, so it isn't a thin column of cards on an empty field · review 4 next 8
+- Thu Dec 10 · /bike-lessons sent screen · the jump bar highlights "Group rides" while the form is in view: highlight "Street lesson" · review 4 next 9
+- Done Dec 9 · League link check · real League event ids are 15 characters, so the 10–24 rule stays; the refusal now says to copy the whole link with its ?event= code · review 4 next 10, review 5 next 6
+- Done Dec 9 · League email and listing · match the League's real page: four short pages with Next Page, the waiver on the last; the listing says "fill in the form below" · review 5 must-fix 1
+- Thu Dec 10 · /bike-lessons "How it works" and the email page · one line saying the instructor will also send the League's waiver to sign online, so the second waiver isn't a surprise (all four languages, copy skill and reader test) · review 5 next 1
+- Done Dec 9 · League step "Where" · the note asks for the town so the League's map can place it · review 5 next 2
+- Thu Dec 10 · /bike-lessons/offer · when the instructor changes the lesson time after posting, prompt them to change the date on the League site and send Dana the new date · review 5 next 3
+- Thu Dec 10 · League email · say what the League's confirm email asks (joins the item above) · review 5 next 4
+- Done Dec 9 · the button reads "Open the League site", one line on a phone · review 5 next 5
+From gate review 6 (docs/gate/2026-12-09-lesson-release-6.md, PASS WITH NOTES), the League email, all before the League step is switched on:
+- Thu Dec 10 · leagueEmail() · the League's first page has its newsletter box already ticked: say so and that it can be unticked · review 6 next 1
+- Thu Dec 10 · leagueEmail() · the League page is headed "Register for a Smart Cycling Class": say that's the League's name for every lesson, private ones too · review 6 next 2
+- Thu Dec 10 · leagueEmail() preview line · "Fill in the League's form and sign its waiver before…" in place of "Sign up" · review 6 next 3
+- Thu Dec 10 · leagueEmail() · the League's site asks for donations at the top: say that can be skipped, and to stop and reply only if the form itself asks to pay · review 6 next 4
+- Done Dec 9 · deno check after the 13:07 edits saved (2026-12-09-lesson-release-deno-6.txt); the site typecheck runs once memory allows, before the site goes out · review 6 next 5
+- Fri Dec 11 · Keith or the steward · app body text floor: gates.md says 17pt, system.md says 15 for app screens · review 4 next 11
+- Done Dec 9 · test data · the test instructor's greeting is "Jordan" · review 4 next 12
+- Fri Dec 11 · /bike-lessons · class and ride cards: short lines or chips in place of dot-separated strips · review 3 next 10
+- Fri Dec 11 · /bike-lessons on a phone · "Find an instructor" visible on the first screen · review 3 next 11
+- Mon Dec 14 · /bike-lessons · a photo of a real Green Streets lesson on a quiet street (asked of the instructors in this week's notes), credit off the picture, alt text that names the rider; softer or labelled empty time grid · review 2 next 1, review 3 next 1 and 13
+- Mon Dec 14 · /bike-lessons and the email page · each instructor's photo and one line in their own words (asked of the instructors in this week's notes) · review 1 must-fix 14, review 3 next 14
+- Done Dec 9: town in "Choose someone else" (review 3 next 9); share image on /bike-lessons/release (review 3 next 12); app agreement event (review 2 next 12).

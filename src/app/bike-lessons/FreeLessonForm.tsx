@@ -33,11 +33,16 @@ const NOTE = 'text-[1rem] leading-[1.55] text-navy'
 
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
 const PARTS = ['am', 'pm', 'eve'] as const
+/** Which field a failed check is about, so its message shows there. */
+const FIELD_OF: Record<string, string> = {
+  place: 'lesson-place', place_unknown: 'lesson-place', name: 'lesson-name',
+  email: 'lesson-email', email_typo: 'lesson-email', phone: 'lesson-phone', release: 'lesson-agree',
+}
 const PART_KEY = { am: 'lessons.part_am', pm: 'lessons.part_pm', eve: 'lessons.part_eve' } as const
 /** Forest, the one accent on GSI pages (blue is Shift's; brown was retired 2026-10-12). */
 const FOREST = '#2D6A4F'
 
-type Teacher = { id: string; name: string; org: string | null; area: string; hours: string[]; calls_first: boolean }
+type Teacher = { id: string; name: string; org: string | null; area: string; hours: string[]; calls_first: boolean; league?: string | null }
 type Status = 'idle' | 'sending' | 'sent' | 'already' | 'far' | 'full' | 'error'
 type Look = { state: 'none' } | { state: 'looking' } | { state: 'bad' } | { state: 'ok'; place: string; teachers: Teacher[]; left: number }
 
@@ -74,6 +79,7 @@ export default function FreeLessonForm({
   const [website, setWebsite] = useState('')
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
+  const [errAt, setErrAt] = useState<string | null>(null)
   const [askedName, setAskedName] = useState('')
   const [showWho, setShowWho] = useState(false)
   const [noteOpen, setNoteOpen] = useState(false)
@@ -82,9 +88,10 @@ export default function FreeLessonForm({
   const [geoErr, setGeoErr] = useState(false)
   // The release (Shift 01954): shown and required only while one is in force.
   const { release } = useLessonTerms()
-  const [signer, setSigner] = useState<'self' | 'parent'>('self')
-  const [parentName, setParentName] = useState('')
   const [agreed, setAgreed] = useState(false)
+  // ?test=1: a rehearsal for reviewers. The function checks everything and saves nothing, emails no one,
+  // and nothing is counted (the events print to the console instead).
+  const [test, setTest] = useState(false)
   const seq = useRef(0)
   // The ZIP a shared location turned into: already looked up, so typing it in doesn't look it up again.
   const resolved = useRef('')
@@ -106,6 +113,7 @@ export default function FreeLessonForm({
       // A ZIP from the link (the getting-around kit's card): looked up at once, so they see who teaches there.
       const zip = params.get('zip')
       if (zip && /^\d{5}$/.test(zip)) setPlace(zip)
+      if (params.get('test') === '1') setTest(true)
       const raw = params.get('utm_source') || sessionStorage.getItem('gsi_lesson_src') || ''
       const clean = raw.toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 30)
       if (clean) {
@@ -204,20 +212,36 @@ export default function FreeLessonForm({
   const teachers = look.state === 'ok' ? look.teachers : []
   const ranked = useMemo(() => {
     const fits = (x: Teacher) => x.hours.filter((h) => cells.has(h)).length
+    // With a release to agree to, only instructors in the League's directory teach (01958), as the
+    // server does once the release is in force; the draft preview behaves the same.
     return teachers
+      .filter((x) => !release || !!x.league)
       .map((x) => ({ ...x, fits: fits(x) }))
       .sort((a, b) => b.fits - a.fits)
-  }, [teachers, cells])
+  }, [teachers, cells, release])
   // The best fit is picked until they pick someone themselves.
   const chosen = ranked.find((x) => x.id === picked) ?? ranked.find((x) => x.fits > 0) ?? null
   const teaches = (cell: string) => ranked.find((x) => x.hours.includes(cell))
+  // "Gray times have no instructor near you" only when some time is gray (gate 2026-12-09 #2).
+  const anyGray = DAYS.some((d) => PARTS.some((p) => !teaches(`${d}-${p}`)))
 
   const clearError = () => {
     if (status === 'error') setStatus('idle')
+    setErrAt(null)
   }
+  const fieldErr = (id: string) =>
+    status === 'error' && errAt === id ? (
+      <span id={`${id}-err`} className="mt-1 block text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
+        {error}
+      </span>
+    ) : null
   const fail = (msg: string, reason = 'other') => {
     setStatus('error')
     setError(msg)
+    // The message shows beside the field it is about, and that field gets focus (gate 2026-12-09 #2).
+    const at = FIELD_OF[reason.replace(/^server_/, '')] ?? null
+    setErrAt(at)
+    if (at) requestAnimationFrame(() => document.getElementById(at)?.focus())
     // Counted so a form that stops working shows up as errors, not silence (Nov 13 to 17: 0 of 6 finished).
     try {
       posthog.capture('free_lesson_form_error', { reason })
@@ -248,7 +272,6 @@ export default function FreeLessonForm({
     }
     // Required for an instructor who calls first; otherwise optional, but a number typed has to be whole.
     if ((chosen.calls_first || phone.trim()) && phone.replace(/\D/g, '').length < 10) return fail(t('lessons.err_phone', { name: chosen.name }), 'phone')
-    if (release && signer === 'parent' && parentName.trim().length < 2) return fail(t('lessons.err_parent'), 'parent')
     if (release && !agreed) return fail(t('lessons.err_release'), 'release')
     setStatus('sending')
     try {
@@ -266,7 +289,8 @@ export default function FreeLessonForm({
           note: note.trim(),
           source,
           website,
-          ...(release ? { release: { terms: release.id, signer, parent_name: signer === 'parent' ? parentName.trim() : null } } : {}),
+          ...(test ? { test: true } : {}),
+          ...(release ? { release: { terms: release.id, signer: 'self', parent_name: null } } : {}),
         }),
       })
       const data = await res.json().catch(() => null)
@@ -274,6 +298,19 @@ export default function FreeLessonForm({
       if (res.ok && (state === 'sent' || state === 'already' || state === 'far' || state === 'full')) {
         setAskedName(data?.teacher?.name ?? chosen.name)
         setStatus(state)
+        if (test) {
+          console.info('[test] would count', state === 'sent' ? 'free_lesson_code_requested' : 'free_lesson_code_unavailable', { state })
+          if (release) console.info('[test] would count lesson_release_agreed', { source: 'form', signer: 'self' })
+          return
+        }
+        // The release went with the request (the function keeps it with the words shown).
+        if (release) {
+          try {
+            posthog.capture('lesson_release_agreed', { source: 'form', signer: 'self', terms: release.id })
+          } catch {
+            /* analytics must never break the form */
+          }
+        }
         // Only a request sent to an instructor is a result for the ads; the rest are tracked apart.
         if (state === 'sent') {
           gaEvent('free_lesson_code_requested')
@@ -307,7 +344,9 @@ export default function FreeLessonForm({
       <div role="status" ref={box}>
         <p className="text-[1.125rem] font-bold leading-snug text-forest">{t('lessons.sent_title', { name: name.trim().split(/\s+/)[0] })}</p>
         <p className={`${NOTE} mt-2`}>{t('lessons.sent_asked', { teacher: askedName })}</p>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/80">{t('lessons.sent_code', { email: email.trim() })}</p>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/80">
+          {test ? t('lessons.test_mode') : t('lessons.sent_code', { email: email.trim() })}
+        </p>
         {after}
       </div>
     )
@@ -396,11 +435,12 @@ export default function FreeLessonForm({
           {locating ? t('lessons.locating') : t('lessons.use_location')}
         </button>
       )}
-      <p className="min-h-[22px] text-[0.875rem] leading-snug text-navy/80" aria-live="polite">
+      <p className="min-h-[22px] text-[0.9375rem] leading-snug text-navy/80" aria-live="polite">
         {look.state === 'looking' && t('lessons.place_looking')}
         {look.state === 'bad' && <span className="font-semibold text-[#B42318]">{t('lessons.err_place_unknown')}</span>}
         {geoErr && look.state !== 'bad' && <span className="font-semibold text-[#B42318]">{t('lessons.err_location')}</span>}
       </p>
+      {look.state !== 'bad' && fieldErr('lesson-place')}
 
       {far && <div className="mt-2">{farNote}</div>}
       {full && <div className="mt-2">{fullNote}</div>}
@@ -409,11 +449,14 @@ export default function FreeLessonForm({
         <>
           <fieldset className="mt-3">
             <legend className={LABEL}>{t('lessons.label_availability')}</legend>
-            <p className="mb-2 text-[0.875rem] leading-snug text-navy/80">{t('lessons.when_hint')}</p>
-            <div className="grid grid-cols-[34px_repeat(7,minmax(0,1fr))] gap-1" role="group">
+            <p className="mb-2 text-[0.9375rem] leading-snug text-navy/80">
+              {t('lessons.when_hint')}
+              {anyGray && <> {t('lessons.when_gray')}</>}
+            </p>
+            <div className="grid grid-cols-[34px_repeat(7,minmax(0,1fr))] gap-[4px]" role="group">
               <span />
               {DAYS.map((d, i) => (
-                <span key={d} className="text-center text-[0.875rem] font-semibold text-navy/80" aria-hidden="true">
+                <span key={d} className="text-center text-[0.9375rem] font-semibold text-navy/80" aria-hidden="true">
                   {dayShort[i]}
                 </span>
               ))}
@@ -454,8 +497,15 @@ export default function FreeLessonForm({
               <div className="min-w-0">
                 <p className="text-[1rem] leading-snug text-navy">
                   <span className="font-bold">{t('lessons.ask_first', { name: chosen.name })}</span>{' '}
-                  <span className="text-navy/80">{t('lessons.chosen_why', { name: chosen.name })}</span>
+                  <span className="text-navy/80">
+                    {t(chosen.league ? 'lessons.chosen_why' : 'lessons.chosen_area', { name: chosen.name, area: chosen.area })}
+                  </span>
                 </p>
+                {chosen.league && (
+                  <a href={chosen.league} target="_blank" rel="noopener" className={`${LINK} mt-1 inline-flex min-h-[44px] items-center text-[0.9375rem]`}>
+                    {t('lessons.teacher_listing', { name: chosen.name })}
+                  </a>
+                )}
                 {ranked.length > 1 && (
                   <button type="button" onClick={() => setShowWho(true)} className={`${LINK} mt-1 min-h-[44px] text-[0.9375rem]`}>
                     {t('lessons.pick_other')}
@@ -497,13 +547,15 @@ export default function FreeLessonForm({
                           {x.name}
                           {x.org && <span className="font-normal text-navy/80"> · {x.org}</span>}
                         </span>
+                        {/* Where they teach (gate 2026-12-09 #3). */}
+                        {x.area && <span className="text-[0.9375rem] leading-snug text-navy/80">{t('lessons.teaches_in', { area: x.area })}</span>}
                         <span className="flex flex-wrap items-center gap-2">
                           <FitMeter fits={x.fits} of={cells.size} />
-                          <span className="text-[0.875rem] font-semibold text-navy">
+                          <span className="text-[0.9375rem] font-semibold text-navy">
                             {x.fits ? t('lessons.fits', { n: x.fits }) : t('lessons.fits_none')}
                           </span>
                           {x.calls_first && (
-                            <span className="rounded-full bg-forest/10 px-2 py-0.5 text-[0.875rem] font-bold text-[#1F4D3A]">
+                            <span className="rounded-full bg-forest/10 px-2 py-0.5 text-[0.9375rem] font-bold text-[#1F4D3A]">
                               {t('lessons.calls_first')}
                             </span>
                           )}
@@ -518,7 +570,8 @@ export default function FreeLessonForm({
 
           {chosen && cells.size > 0 && (
             <>
-              <label className="mt-5 block">
+              {/* Lessons are for adults only (Keith 2026-12-09); the agree box confirms 18 or older. */}
+              <label className="mt-4 block">
                 <span className={LABEL}>{t('lessons.label_name')}</span>
                 <input
                   type="text"
@@ -527,11 +580,15 @@ export default function FreeLessonForm({
                     setName(e.target.value)
                     clearError()
                   }}
+                  id="lesson-name"
                   autoComplete="name"
                   maxLength={80}
                   required
+                  aria-invalid={errAt === 'lesson-name' || undefined}
+                  aria-describedby={errAt === 'lesson-name' ? 'lesson-name-err' : undefined}
                   className={FIELD}
                 />
+                {fieldErr('lesson-name')}
               </label>
               <label className="mt-3 block">
                 <span className={LABEL}>{t('lessons.label_email')}</span>
@@ -544,11 +601,14 @@ export default function FreeLessonForm({
                   }}
                   onBlur={() => setTypoShown(true)}
                   placeholder="you@email.com"
+                  id="lesson-email"
                   autoComplete="email"
                   required
-                  aria-describedby={askTypo ? 'lesson-email-typo' : undefined}
+                  aria-invalid={errAt === 'lesson-email' || undefined}
+                  aria-describedby={errAt === 'lesson-email' ? 'lesson-email-err' : askTypo ? 'lesson-email-typo' : undefined}
                   className={FIELD}
                 />
+                {fieldErr('lesson-email')}
               </label>
               {askTypo && typo && (
                 <div id="lesson-email-typo" className="mt-2 rounded-xl bg-forest/10 px-4 py-3">
@@ -603,12 +663,16 @@ export default function FreeLessonForm({
                     setPhone(e.target.value)
                     clearError()
                   }}
+                  id="lesson-phone"
                   autoComplete="tel"
                   maxLength={30}
                   required={!!chosen?.calls_first}
+                  aria-invalid={errAt === 'lesson-phone' || undefined}
+                  aria-describedby={errAt === 'lesson-phone' ? 'lesson-phone-err' : undefined}
                   className={FIELD}
                 />
-                <span className="mt-1 block text-[0.875rem] leading-snug text-navy/80">
+                {fieldErr('lesson-phone')}
+                <span className="mt-1 block text-[0.9375rem] leading-snug text-navy/80">
                   {chosen?.calls_first
                     ? t('lessons.phone_why', { name: chosen.name })
                     : t('lessons.phone_share')}
@@ -653,54 +717,18 @@ export default function FreeLessonForm({
             name="website"
           />
           {chosen && cells.size > 0 && release && (
-            <fieldset className="mt-5">
+            <fieldset className="mt-5 min-w-0">
               <legend className="sr-only">{release.title}</legend>
-              <ReleaseText terms={release} />
+              <ReleaseText terms={release} opener={t('lessons.release_open')} />
               {locale !== 'en' && (
-                <p className="mt-2 text-[0.875rem] leading-snug text-navy/80">{t('lessons.release_english')}</p>
-              )}
-              <p className={`${LABEL} mt-4`}>{t('lessons.release_for')}</p>
-              <div className="flex flex-col gap-2" role="radiogroup" aria-label={t('lessons.release_for')}>
-                {(['self', 'parent'] as const).map((v) => (
-                  <label
-                    key={v}
-                    className={`flex min-h-[48px] flex-1 cursor-pointer items-center gap-3 rounded-xl border px-4 ${
-                      signer === v ? 'border-forest bg-forest/10' : 'border-navy/15 bg-white'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="lesson-signer"
-                      checked={signer === v}
-                      onChange={() => {
-                        setSigner(v)
-                        clearError()
-                      }}
-                      className="h-5 w-5 shrink-0 accent-forest"
-                    />
-                    <span className="text-[1rem] text-navy">{t(v === 'self' ? 'lessons.release_me' : 'lessons.release_child')}</span>
-                  </label>
-                ))}
-              </div>
-              {signer === 'parent' && (
-                <label className="mt-3 block">
-                  <span className={LABEL}>{t('lessons.release_parent')}</span>
-                  <input
-                    type="text"
-                    value={parentName}
-                    onChange={(e) => {
-                      setParentName(e.target.value)
-                      clearError()
-                    }}
-                    autoComplete="name"
-                    maxLength={80}
-                    className={FIELD}
-                  />
-                </label>
+                <p className="mt-2 text-[0.9375rem] leading-snug text-navy/80">{t('lessons.release_english')}</p>
               )}
               <label className="mt-4 flex min-h-[48px] cursor-pointer items-start gap-3">
                 <input
                   type="checkbox"
+                  id="lesson-agree"
+                  aria-invalid={errAt === 'lesson-agree' || undefined}
+                  aria-describedby={errAt === 'lesson-agree' ? 'lesson-agree-err' : undefined}
                   checked={agreed}
                   onChange={(e) => {
                     setAgreed(e.target.checked)
@@ -710,17 +738,23 @@ export default function FreeLessonForm({
                 />
                 <span className="text-[1rem] font-semibold leading-snug text-navy">{t('lessons.release_agree')}</span>
               </label>
+              {fieldErr('lesson-agree')}
             </fieldset>
           )}
           {chosen && cells.size > 0 && (
             <>
+              {test && (
+                <p className="mt-4 rounded-xl bg-navy/[0.06] px-4 py-2 text-[0.9375rem] font-semibold text-navy" role="note">
+                  {t('lessons.test_mode')}
+                </p>
+              )}
               <button type="submit" disabled={status === 'sending'} className={`${buttonClass} mt-4 w-full disabled:opacity-50`}>
                 {status === 'sending' ? t('lessons.sending') : t('lessons.send_to', { name: chosen.name })}
               </button>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/80">{t('lessons.form_note')}</p>
             </>
           )}
-          {status === 'error' && (
+          {status === 'error' && !errAt && (
             <p className="mt-2 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
               {error}
             </p>
@@ -734,7 +768,7 @@ export default function FreeLessonForm({
 function PartRow({ label, cells }: { label: string; cells: ReactNode[] }) {
   return (
     <>
-      <span className="flex items-center text-[0.875rem] font-semibold text-navy/80">{label}</span>
+      <span className="flex items-center text-[0.9375rem] font-semibold text-navy/80">{label}</span>
       {cells}
     </>
   )

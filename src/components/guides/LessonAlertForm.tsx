@@ -14,7 +14,7 @@ import { useTurnstile } from '@/lib/useTurnstile'
 
 const T = {
   heading: [
-    'Get an email when a lesson is posted near you',
+    'Get an email when a class is posted near you',
     'Recibe un correo cuando publiquen una clase cerca de ti',
     'Receba um email quando publicarem uma aula perto de você',
     '附近有课程发布时收到邮件',
@@ -112,7 +112,7 @@ export default function LessonAlertForm({ locale: L = 'en' }: { locale?: GuideLo
         <form onSubmit={submit} noValidate>
           <div className="flex flex-col gap-3 sm:flex-row">
             <label className="flex-1">
-              <span className="mb-1 block text-[0.875rem] font-semibold text-navy">{t('email')}</span>
+              <span className="mb-1 block text-[0.9375rem] font-semibold text-navy">{t('email')}</span>
               <input
                 type="email"
                 value={email}
@@ -128,7 +128,7 @@ export default function LessonAlertForm({ locale: L = 'en' }: { locale?: GuideLo
               />
             </label>
             <label className="sm:w-[42%]">
-              <span className="mb-1 block text-[0.875rem] font-semibold text-navy">{t('place')}</span>
+              <span className="mb-1 block text-[0.9375rem] font-semibold text-navy">{t('place')}</span>
               <input
                 type="text"
                 value={place}
@@ -168,7 +168,7 @@ export default function LessonAlertForm({ locale: L = 'en' }: { locale?: GuideLo
               {error}
             </p>
           )}
-          <p className="mt-2 text-[0.875rem] leading-relaxed text-navy/80">{t('note')}</p>
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/80">{t('note')}</p>
         </form>
       )}
     </div>

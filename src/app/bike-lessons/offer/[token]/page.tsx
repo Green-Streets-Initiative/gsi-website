@@ -22,12 +22,14 @@ export default async function Page({ params, searchParams }: Props) {
   const { token } = await params
   const a = (await searchParams).a
   const from = a === 'yes' || a === 'no' || a === 'after' ? a : null
+  // ?league=1: the League step while its switch is off (Shift 01960), for the gate reviewer.
+  const league = (await searchParams).league === '1'
   return (
     <>
       <Nav variant="light" />
       <main className="bg-cream px-4 pb-16" style={{ paddingTop: '84px' }}>
         <div className="mx-auto w-full max-w-[520px]">
-          <OfferAnswer token={token} from={from} />
+          <OfferAnswer token={token} from={from} league={league} />
         </div>
       </main>
       <Footer variant="light" />

@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import posthog from 'posthog-js'
 import WeekGrid from '../../WeekGrid'
 import PayDetails from '../../PayDetails'
 import { amountFor, etDay, lengthLabel, longDay, money, rate, type Pay } from '../../pay-words'
@@ -57,6 +58,8 @@ type Report = {
   at?: string | null
   place?: string | null
   reminded?: boolean
+  /** Posting the lesson on the League's site (Shift 01960); null while that step is off. */
+  league?: { url: string | null; sent_at: string | null } | null
 }
 
 type Miss = { day: string; amount: number; due_on: string | null; paid_at: string | null }
@@ -156,11 +159,12 @@ function LessonTime({
       const res = await fetch('/api/free-lesson', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'offer_time', token, day, time, place: place.trim() }),
+        body: JSON.stringify({ action: 'offer_time', token, day, time, place: place.trim(), league: !!report.league }),
       })
       const data = await res.json().catch(() => null)
       if (res.status === 400 && data?.error === 'day') return setFailed('day')
       if (!data?.state) return setFailed('other')
+      posthog.capture('lesson_time_set', { place: !!place.trim(), league: !!report.league })
       onSaved(data)
       setEditing(false)
     } catch {
@@ -243,6 +247,202 @@ function LessonTime({
           className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}
         >
           Keep {atInWords(report.at)}
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** One line to type on the League's form, with a button that copies it. */
+function CopyRow({ label, value, note }: { label: string; value: string; note?: string }) {
+  const [copied, setCopied] = useState(false)
+  // When the browser blocks the clipboard, select the words so the instructor can copy them by hand (gate r4 next 4).
+  const [manual, setManual] = useState(false)
+  const text = useRef<HTMLParagraphElement>(null)
+  function byHand() {
+    const sel = window.getSelection()
+    if (text.current && sel) {
+      const range = document.createRange()
+      range.selectNodeContents(text.current)
+      sel.removeAllRanges()
+      sel.addRange(range)
+    }
+    setManual(true)
+  }
+  return (
+    <div className="flex items-start gap-3 border-t border-navy/10 py-3">
+      <div className="min-w-0 flex-1">
+        <p className="text-[0.9375rem] font-semibold text-navy/80">{label}</p>
+        <p ref={text} className="break-words text-[1.0625rem] leading-snug text-navy">{value}</p>
+        {note && <p className="mt-1 text-[0.9375rem] leading-snug text-navy/80">{note}</p>}
+        {manual && (
+          <p className="mt-1 text-[0.9375rem] font-semibold leading-snug text-navy" role="status">
+            Selected. Press {/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘-C' : 'Ctrl-C'} to copy.
+          </p>
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          if (!navigator.clipboard) return byHand()
+          navigator.clipboard.writeText(value).then(() => {
+            setManual(false)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 1500)
+          }, byHand)
+        }}
+        aria-label={`Copy ${label.toLowerCase()}`}
+        className="min-h-[44px] shrink-0 rounded-full border border-navy/20 bg-white px-4 text-[0.9375rem] font-bold text-navy hover:border-forest"
+      >
+        {copied ? 'Copied' : 'Copy'}
+      </button>
+    </div>
+  )
+}
+
+/**
+ * "Post this lesson on the League site" (Shift 01960; the League, 2026-12-09):
+ * an instructor's League insurance covers the lesson once it is posted on
+ * bikeleague.org and the learner signs the League's waiver. We fill in what to
+ * type, they paste back the lesson's sign-up link, and we email it to the
+ * learner (and put it in the evening-before reminder).
+ */
+function LeagueStep({
+  token, first, report, onSaved,
+}: {
+  token: string
+  first: string
+  report: Report
+  onSaved: (v: View) => void
+}) {
+  const league = report.league
+  const [editing, setEditing] = useState(!league?.url)
+  const [url, setUrl] = useState(league?.url ?? '')
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState<'url' | 'other' | null>(null)
+  if (!league || !report.at || report.day || report.ended) return null
+  const at = new Date(report.at)
+  const date = at.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' })
+  const time = at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })
+
+  async function save() {
+    if (!url.trim()) return setFailed('url')
+    setBusy(true)
+    setFailed(null)
+    try {
+      const res = await fetch('/api/free-lesson', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'offer_league', token, url: url.trim() }),
+      })
+      const data = await res.json().catch(() => null)
+      if (res.status === 400 && data?.error === 'url') return setFailed('url')
+      if (!data?.state) return setFailed('other')
+      posthog.capture('lesson_league_posted', { resent: !!report.league?.sent_at })
+      onSaved(data)
+      setEditing(false)
+    } catch {
+      setFailed('other')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!editing && league.url) {
+    return (
+      <div id="league" className={CARD}>
+        <h2 className={`${HEAD} text-[1.375rem]`}>Posted on the League site</h2>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+          {league.sent_at
+            ? `Done. We emailed ${first} the link to sign the League’s waiver, and it’s in ${first}’s reminder the evening before.`
+            : `Saved. We couldn’t email ${first} just now; the link is in ${first}’s reminder the evening before.`}
+        </p>
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}
+        >
+          Change link
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <div id="league" className={CARD}>
+      <h2 className={`${HEAD} text-[1.375rem]`}>Post this lesson on the League site</h2>
+      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+        The League’s insurance covers you for this lesson once it’s posted on the League’s site and {first} signs the League’s waiver
+        (<a href="https://bikeleague.org/ridesmart/become-instructor/faq/" target="_blank" rel="noopener" className={LINK}>the League’s rules</a>).
+        Copy what’s below into the League’s form, then paste the lesson’s sign-up link here and we’ll email it to {first}.
+      </p>
+      <div className="mt-4">
+        <CopyRow label="Title" value="Private bike lesson" />
+        <CopyRow label="Date" value={date} />
+        <CopyRow label="Time" value={time} />
+        {/* Where the lesson meets, as the instructor typed it; the learner's own town stays off the public map (gate r4 must-fix 2). */}
+        {report.place ? (
+          <CopyRow label="Where" value={report.place} note="Where you’ll meet. Add the town so the League’s map can place it, and use a public spot." />
+        ) : (
+          <div className="border-t border-navy/10 py-3">
+            <p className="text-[0.9375rem] font-semibold text-navy/80">Where</p>
+            <p className="text-[1.0625rem] leading-snug text-navy">
+              Type where you’ll meet, with the town, at a public spot. The League shows classes on a public map.
+            </p>
+          </div>
+        )}
+        <CopyRow label="Cost" value="Free" />
+        <CopyRow label="Class size" value="1" note="If the League’s form asks how many can sign up." />
+        {/* No learner name: the League shows classes on a public map. The learner opens this listing from our email, so it tells them to sign up (gate r4 must-fix 1). */}
+        <CopyRow
+          label="Description"
+          value="A private one-on-one lesson booked through Green Streets Initiative. If Green Streets emailed you this link, this is your lesson: fill in the form below."
+        />
+      </div>
+      <a
+        href="https://connect.bikeleague.org/"
+        target="_blank"
+        rel="noopener"
+        className={`${BTN} mt-4 border-2 border-forest bg-white text-center text-forest`}
+      >
+        Open the League site
+      </a>
+      <label htmlFor="league-url" className="mt-5 block text-[0.9375rem] font-semibold text-navy">Sign-up link for this lesson</label>
+      <input
+        id="league-url"
+        type="url"
+        inputMode="url"
+        value={url}
+        placeholder="bikeleague.org/class-registration/?event=…"
+        onChange={(e) => {
+          setUrl(e.target.value)
+          setFailed(null)
+        }}
+        aria-invalid={failed === 'url' || undefined}
+        aria-describedby={failed ? 'league-url-err' : undefined}
+        className={`${FIELD} placeholder:text-navy/60`}
+      />
+      {failed && (
+        <p id="league-url-err" className="mt-2 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">
+          {failed === 'url'
+            ? 'We can’t use that link. Copy the whole link from your class’s page on the League site, including the code after ?event='
+            : 'That didn’t save. Please try again.'}
+        </p>
+      )}
+      <button type="button" disabled={busy} onClick={save} className={`${BTN} mt-4 bg-forest text-white`}>
+        {busy ? 'Sending…' : `Email it to ${first}`}
+      </button>
+      {league.url && (
+        <button
+          type="button"
+          onClick={() => {
+            setUrl(league.url ?? '')
+            setFailed(null)
+            setEditing(false)
+          }}
+          className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}
+        >
+          Keep the link you sent
         </button>
       )}
     </div>
@@ -691,14 +891,14 @@ function PayReport({
   )
 }
 
-export default function OfferAnswer({ token, from }: { token: string; from: 'yes' | 'no' | 'after' | null }) {
+export default function OfferAnswer({ token, from, league = false }: { token: string; from: 'yes' | 'no' | 'after' | null; league?: boolean }) {
   const [view, setView] = useState<View | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    call({ action: 'offer_get', token }).then(setView, () => setFailed(true))
-  }, [token])
+    call({ action: 'offer_get', token, ...(league ? { league: true } : {}) }).then(setView, () => setFailed(true))
+  }, [token, league])
 
   async function answer(a: 'yes' | 'no') {
     setBusy(true)
@@ -760,6 +960,10 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
     // Before the lesson: when it is, for the evening-before reminder.
     const when = view.report && view.today && (
       <LessonTime key={`${view.report.at ?? ''}-${view.report.missed?.length ?? 0}`} token={token} first={l.first} report={view.report} today={view.today} onSaved={setView} />
+    )
+    // Once the time is set: post it on the League's site and send the learner its sign-up link.
+    const post = view.report && (
+      <LeagueStep key={view.report.league?.url ?? 'none'} token={token} first={l.first} report={view.report} onSaved={setView} />
     )
     // The first time they've reported, how to pay them comes right after.
     const askPay = pay && !pay.method && view.report?.amount !== null && view.report?.amount !== undefined && (
@@ -836,7 +1040,7 @@ export default function OfferAnswer({ token, from }: { token: string; from: 'yes
     )
     return (
       <div className="flex flex-col gap-4">
-        {lead ? <>{report}{askPay}{when}{details}</> : <>{details}{when}{report}{askPay}</>}
+        {lead ? <>{report}{askPay}{when}{post}{details}</> : <>{details}{when}{post}{report}{askPay}</>}
       </div>
     )
   }

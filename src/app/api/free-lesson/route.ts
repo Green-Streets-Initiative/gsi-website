@@ -9,6 +9,7 @@
  *   offer_report   the instructor's "We had the lesson" on the offer page (Shift 01870)
  *   offer_no_show  the learner didn't come: an hour's pay (Shift 01940)
  *   offer_time     the instructor's "When's the lesson?", for the evening-before reminder (Shift 01940)
+ *   offer_league   the lesson's League sign-up link, emailed to the learner (Shift 01960)
  *   after_get / after_answer   the learner's page after the lesson (/bike-lessons/after/[token])
  *   terms_get      the release and instructor terms in force (Shift 01954); draft: the newest wording
  *   release_get / release_agree  the learner's release page (/bike-lessons/release/[token])
@@ -20,8 +21,10 @@ const FN = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/free-lessons`
 
 const FIELDS: Record<string, string[]> = {
   match: ['place', 'lat', 'lng'],
-  claim: ['name', 'email', 'phone', 'place', 'cells', 'teacher', 'availability', 'note', 'source', 'website', 'release'],
-  offer_get: ['token'],
+  // test: the page's ?test=1 rehearsal; the function checks everything and saves and sends nothing.
+  claim: ['name', 'email', 'phone', 'place', 'cells', 'teacher', 'availability', 'note', 'source', 'website', 'release', 'test'],
+  // league: the page's ?league=1 preview of the League step while its switch is off.
+  offer_get: ['token', 'league'],
   offer_answer: ['token', 'answer'],
   teacher_get: ['token'],
   teacher_save: ['token', 'hours', 'calls_first', 'paused'],
@@ -31,7 +34,8 @@ const FIELDS: Record<string, string[]> = {
   release_agree: ['token', 'release'],
   offer_report: ['token', 'day', 'next', 'minutes'],
   offer_no_show: ['token', 'day'],
-  offer_time: ['token', 'day', 'time'],
+  offer_time: ['token', 'day', 'time', 'place', 'league'],
+  offer_league: ['token', 'url'],
   pay_save: ['token', 'manage', 'method', 'to', 'name'],
   payout_get: ['token'],
   payout_paid: ['token'],

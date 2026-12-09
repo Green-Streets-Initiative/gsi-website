@@ -43,10 +43,21 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const t = translator(bikeLessonsStrings, await siteLocale((await searchParams).lang))
+  // Its own share preview: the street photo, the page's title and url (gate 2026-12-09, must-fix 10).
+  const image = { url: `https://www.gogreenstreets.org${STREET_PHOTO.src}`, width: STREET_PHOTO.width, height: STREET_PHOTO.height, alt: t('lessons.photo_alt') }
   return {
     title: t('lessons.meta_title'),
     description: t('lessons.meta_description'),
     alternates: { canonical: '/bike-lessons' },
+    openGraph: {
+      title: t('lessons.meta_title'),
+      description: t('lessons.meta_description'),
+      url: 'https://www.gogreenstreets.org/bike-lessons',
+      siteName: 'Green Streets Initiative',
+      type: 'website',
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image', title: t('lessons.meta_title'), description: t('lessons.meta_description'), images: [image.url] },
   }
 }
 
@@ -150,7 +161,7 @@ function when(e: Ev, locale: SiteLocale): string {
   return date.toLocaleString(SITE_LOCALE_TAG[locale], opts)
 }
 
-/** A real street of the kind learners worry about, where our first requests came from (Somerville). */
+/** A real street of the kind learners worry about: Washington Street in downtown Boston. */
 const STREET_PHOTO = {
   // Washington Street at the Paramount, Downtown Crossing: the green lane, a bus and a car (Unsplash License,
   // unsplash.com/photos/JwAeeifBANs). PhotoCredit turns "Name / Unsplash" into Unsplash's required credit.
@@ -241,7 +252,7 @@ export default async function BikeLessonsPage({ searchParams }: { searchParams: 
         <div className={`${CONTAINER} pb-12 lg:pt-12 lg:pb-16`}>
           {/* On a phone the street comes first, as a short band; on a wide screen it fills the right column. */}
           {streetPhoto('-mx-6 mb-6 h-[150px] sm:mx-0 sm:mt-8 sm:h-[220px] sm:rounded-[16px] lg:hidden')}
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-14">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:items-start lg:gap-14">
             <div className="min-w-0">
               <h1 className={H1}>
                 {/* One worry per line, as the learners listed them (and as on the ad). */}
@@ -253,13 +264,20 @@ export default async function BikeLessonsPage({ searchParams }: { searchParams: 
                   ))}
               </h1>
               <p className={`${BODY} mt-4 max-w-[600px] text-[1.125rem]`}>{t('lessons.lede')}</p>
+              {/* The first question every reader asked (reader tests 2026-12-09); the release promises the same. */}
+              <p className={`${BODY} mt-2 max-w-[600px] text-[1.125rem]`}>{t('lessons.quiet_start')}</p>
 
               {/* The form sits right under the promise: the one thing to do on this page. */}
-              <div className="mt-6 max-w-[600px] rounded-[20px] bg-cream p-6 sm:p-7">
+              <div className="mt-6 max-w-[600px] rounded-[20px] bg-cream p-[20px] sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className={H3}>{t('lessons.form_title')}</h2>
                 </div>
-                <p className="mt-2 mb-4 text-[0.9375rem] leading-relaxed text-navy/80">{t('lessons.form_area')}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/80">{t('lessons.form_area')}</p>
+                {/* Said here, in plain words, not only inside the release (gate 2026-12-09, must-fix 5). */}
+                <p className="mt-1 mb-4 text-[0.9375rem] leading-relaxed text-navy">
+                  {t('lessons.bring')}{' '}
+                  <a href="#classes" className={LINK}>{t('lessons.bring_link')}</a>
+                </p>
                 <FreeLessonForm
                   buttonClass={BUTTON}
                   leagueUrl={league?.url}
@@ -281,7 +299,8 @@ export default async function BikeLessonsPage({ searchParams }: { searchParams: 
                 <a href="#group-rides" className={LINK}>{t('lessons.other_company_link')}</a>
               </p>
             </div>
-            {streetPhoto('hidden min-h-[520px] rounded-[16px] lg:block')}
+            {/* At its own shape (3:2), held in view while the form grows (gate 2026-12-09, must-fix 4). */}
+            {streetPhoto('hidden aspect-[1400/934] rounded-[16px] lg:sticky lg:top-[140px] lg:block')}
           </div>
         </div>
       </section>

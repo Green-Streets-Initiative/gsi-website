@@ -124,13 +124,13 @@ export default function RideCards({ rides, locale }: { rides: RideCard[]; locale
               <div className="relative">
                 <Band r={r} typeColor={meta.color} />
                 <div className="absolute top-3 left-3 rounded-[12px] px-3 py-2 leading-none shadow-[0_2px_8px_rgba(15,16,30,0.25)]" style={{ background: 'rgba(25,26,46,0.96)' }}>
-                  <span className="block text-[13px] font-bold tracking-[0.06em] text-gold uppercase">{top}</span>
+                  <span className="block text-[15px] font-bold tracking-[0.06em] text-gold uppercase">{top}</span>
                   <span className="mt-1 block text-[19px] font-extrabold text-white">{day}</span>
-                  {time && <span className="mt-1 block text-[14px] font-medium text-white/85">{time}</span>}
+                  {time && <span className="mt-1 block text-[15px] font-medium text-white/85">{time}</span>}
                 </div>
               </div>
               <div className="flex flex-1 flex-col gap-2 px-4 pt-3.5 pb-4">
-                <span className="flex min-w-0 items-center gap-1.5 text-[14px] font-medium text-navy/80">
+                <span className="flex min-w-0 items-center gap-1.5 text-[15px] font-medium text-navy/80">
                   <Icon size={16} style={{ color: meta.ink }} aria-hidden />
                   <span className="truncate">{[typeLabel(r.event_type, locale), organizer].filter(Boolean).join(' · ')}</span>
                 </span>
@@ -140,7 +140,7 @@ export default function RideCards({ rides, locale }: { rides: RideCard[]; locale
                 {chips.length > 0 && (
                   <span className="flex flex-wrap gap-1.5">
                     {chips.map((c) => (
-                      <span key={c} className="rounded-full bg-forest/10 px-2.5 py-1 text-[14px] font-bold leading-tight text-forest">{c}</span>
+                      <span key={c} className="rounded-full bg-forest/10 px-2.5 py-1 text-[15px] font-bold leading-tight text-forest">{c}</span>
                     ))}
                   </span>
                 )}

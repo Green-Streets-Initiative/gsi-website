@@ -156,7 +156,7 @@ function CertCard({ token, cert, onSaved }: { token: string; cert: Cert; onSaved
       {terms && (
         <>
           <div className="mt-5">
-            <ReleaseText terms={terms} />
+            <ReleaseText terms={terms} titled />
           </div>
           <label className="mt-4 flex min-h-[48px] cursor-pointer items-start gap-3">
             <input

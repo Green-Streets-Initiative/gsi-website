@@ -13,3 +13,8 @@
 {"when": "2026-12-09 10:53", "verdict": "fail", "record": "docs/gate/2026-12-09-commercial-break-5.md"}
 {"when": "2026-12-09 11:05", "verdict": "notes", "record": "docs/gate/2026-12-09-commercial-break-6.md"}
 {"when": "2026-12-09 11:33", "verdict": "notes", "record": "docs/gate/2026-12-09-commercial-break-7.md"}
+{"when": "2026-12-09 11:11", "verdict": "fail", "record": "docs/gate/2026-12-09-lesson-release-2.md"}
+{"when": "2026-12-09 11:34", "verdict": "fail", "record": "docs/gate/2026-12-09-lesson-release-3.md"}
+{"when": "2026-12-09 12:53", "verdict": "fail", "record": "docs/gate/2026-12-09-lesson-release-4.md"}
+{"when": "2026-12-09 13:06", "verdict": "fail", "record": "docs/gate/2026-12-09-lesson-release-5.md"}
+{"when": "2026-12-09 13:13", "verdict": "notes", "record": "docs/gate/2026-12-09-lesson-release-6.md"}

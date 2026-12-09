@@ -1,0 +1,4 @@
+2026-12-09 13:06 deno check, gate review 5
+[0m[32mCheck[0m _shared/lesson-match-email.ts
+[0m[32mCheck[0m free-lessons/index.ts
+exit 0

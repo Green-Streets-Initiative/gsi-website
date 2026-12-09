@@ -1,0 +1,4 @@
+deno check 2026-12-09 12:56 after review 4 fixes
+Check _shared/lesson-match-email.ts
+Check free-lessons/index.ts
+exit 0

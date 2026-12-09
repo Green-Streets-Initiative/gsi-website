@@ -1,0 +1,4 @@
+deno check 2026-12-09 13:14 after review 6
+Check _shared/lesson-match-email.ts
+Check free-lessons/index.ts
+exit 
