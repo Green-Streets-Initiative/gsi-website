@@ -20,6 +20,10 @@ const JUDGES = [
   { key: 'transitmatters', name: 'Chris Friend', org: 'TransitMatters', credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0' },
   // Back Bay, Orange Line: commons.wikimedia.org/wiki/File:MBTA_Orange_Line_train_at_Back_Bay_February_2025.jpg
   { key: 'adclub', name: 'Courtney Doyle', org: 'The Ad Club', credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0' },
+  // Green Streets' own judges (Keith 2026-12-09): Norwottuck Rail Trail bridge, commons.wikimedia.org/wiki/File:Norwottuck_Rail_Trail_Bridge,_Northampton_MA.jpg
+  { key: 'janie', name: 'Janie Katz-Christy', org: 'Green Streets Initiative', logo: 'gsi', credit: 'Photo: John Phelan / Wikimedia Commons, CC BY 3.0' },
+  // Salem, unsplash.com/photos/people-walking-in-front-of-a-red-brick-building-FZn37u-nnsI
+  { key: 'sophie', name: 'Sophie Schmitt', org: 'Green Streets Initiative', logo: 'gsi', credit: 'Photo: Chloë Forbes-Kindlen / Unsplash' },
 ]
 const HERO = `file://${PUB}/challenges/commercial-break/hero-medford-tufts.jpg`
 const HERO_CREDIT = 'Photos: Hutima and Santeri Viinamäki / Wikimedia Commons, CC BY-SA 4.0'
@@ -72,7 +76,7 @@ function card({ w, h, photo, photoH, photoPos = 'center', head, headSize, who, s
   <div class="panel" data-panel style="padding:${Math.round(pad * 0.75)}px ${pad}px ${Math.round(pad * 0.6)}px">
     ${title}
     <div class="head" data-head style="font-size:${headSize}px;margin-top:${Math.round(pad * 0.45)}px">${esc(head)}</div>
-    ${who ? `<div class="who" style="margin-top:${Math.round(pad * 0.35)}px"><div><div class="name" style="font-size:${Math.round(headSize * 0.62)}px">${esc(who.name)}</div><div class="org" style="font-size:${Math.round(headSize * 0.42)}px;margin-top:4px">${esc(who.org)}</div></div><div class="chip" style="width:240px;height:96px;padding:14px 18px"><img src="file://${PUB}/challenges/commercial-break/logo-${who.key}.png"></div></div>` : ''}
+    ${who ? `<div class="who" style="margin-top:${Math.round(pad * 0.35)}px"><div><div class="name" style="font-size:${Math.round(headSize * 0.62)}px">${esc(who.name)}</div><div class="org" style="font-size:${Math.round(headSize * 0.42)}px;margin-top:4px">${esc(who.org)}</div></div><div class="chip" style="width:240px;height:96px;padding:14px 18px"><img src="file://${PUB}/challenges/commercial-break/logo-${who.logo ?? who.key}.png"></div></div>` : ''}
     <div class="sub" data-sub style="font-size:${subSize}px;margin-top:${Math.round(pad * 0.3)}px">${esc(sub)}</div>
     <div class="foot" style="margin-top:auto;padding-top:${Math.round(pad * 0.3)}px"><span class="mark" style="font-size:${markSize}px"><b>Green Streets</b> Initiative</span><span class="url" style="font-size:${urlSize}px">${URL_SHOWN}</span></div>
   </div>
@@ -119,7 +123,7 @@ const ST = { w: 1080, h: 1920, photoH: 920, barH: 40, pad: 84 }
 await shoot('contest-square', 1080, 1080, card({ ...SQ, photo: HERO, photoPos: '50% 64%', head: S.contest_head, headSize: S.contest_head_sq ?? 54, sub: S.contest_sub, subSize: 30, credit: HERO_CREDIT }))
 await shoot('contest-story', 1080, 1920, card({ ...ST, photo: HERO, photoPos: '50% 62%', head: S.contest_head, headSize: S.contest_head_st ?? 76, sub: S.contest_sub, subSize: 42, credit: HERO_CREDIT, markSize: 36, urlSize: 26 }))
 for (const j of JUDGES.filter((x) => !process.env.ONLY || x.key === process.env.ONLY)) {
-  const who = { key: j.key, name: j.name, org: j.org }
+  const who = { key: j.key, name: j.name, org: j.org, logo: j.logo }
   await shoot(`judge-${j.key}-square`, 1080, 1080, card({ ...SQ, photoH: 300, photo: `file://${HERE}photos/${j.key}-square.jpg`, head: S.judge_head, headSize: S.judge_head_sq ?? 58, who, sub: S.judge_sub, subSize: 30, credit: j.credit }))
   await shoot(`judge-${j.key}-story`, 1080, 1920, card({ ...ST, photoH: 860, photo: `file://${HERE}photos/${j.key}-story.jpg`, head: S.judge_head, headSize: S.judge_head_st ?? 80, who, sub: S.judge_sub, subSize: 42, credit: j.credit, markSize: 36, urlSize: 26 }))
 }
