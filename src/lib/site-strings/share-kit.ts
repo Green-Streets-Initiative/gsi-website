@@ -40,18 +40,18 @@ export const kitEn = {
   'words.lede': 'Copy one and change anything you like. Your link is already in it.',
   'post.short_label': 'Short post (Bluesky, X, Threads)',
   'post.short':
-    'Make a 30‑60 second video or an image ad that gets people walking, biking or taking transit in Massachusetts. Best video wins a $500 gift card, best image ad $125, and the winners run as ads on Instagram and Facebook in Super Bowl week. By Jan 17: {link}',
+    'Make a 30‑60 second video or an image ad that gets people walking, biking or taking transit in Massachusetts. Best video wins a $500 gift card, best image ad $125, and the winners run as ads on Instagram and Facebook in Super Bowl week. By January 17: {link}',
   'post.news_label': 'Newsletter paragraph',
   'post.news':
-    'Green Streets Initiative, a Somerville nonprofit that helps people walk, bike and take transit, is running Commercial Break, a contest for ads that get people walking, biking or taking a bus or train in Massachusetts. You can make a 30 to 60 second video, or an image ad: one picture, like a post in your feed. It’s free for anyone 13 or older who lives or goes to college in Massachusetts, and 13 to 17 need a parent’s OK. You enter on the contest page, with no account needed. Six ads win prizes: $500 for the best video ad, $125 each for the best walking, biking and transit videos, $125 for People’s Choice and $125 for the best image ad. Green Streets pays to run all six on Facebook and Instagram across Massachusetts during Super Bowl week with the maker’s name on them, and makers keep the copyright.',
+    'Green Streets Initiative, a Somerville nonprofit that helps people walk, bike and take transit, is running Commercial Break, a contest for ads that get people walking, biking or taking a bus or train in Massachusetts. You can make a 30 to 60 second video, or an image ad: one picture, like a post in your feed. It’s open to anyone 13 or older who lives or goes to college in Massachusetts, and 13 to 17 need a parent’s OK. You enter on the contest page, with no account needed. Six ads win prizes: $500 for the best video ad, $125 each for the best walking, biking and transit videos, $125 for People’s Choice and $125 for the best image ad. Green Streets pays to run all six on Facebook and Instagram across Massachusetts during Super Bowl week with the maker’s name on them, and makers keep the copyright.',
   'post.news_end_judge': '{name} from {org} is one of the judges, and entries close January 17: {link}',
   'post.news_end': 'Entries close January 17: {link}',
   'post.own_label': 'For your own account',
   'post.own':
-    'I’m judging an ad contest, and I’d love to see what you make. Commercial Break wants 30 to 60 second videos, or image ads, that get people walking, biking or taking a bus or train. A phone is fine, and it’s free for anyone 13 or older who lives or goes to college in Massachusetts. Six ads win prizes, $500 for the best video and $125 for the best image ad, and Green Streets Initiative pays to run all six on Facebook and Instagram during Super Bowl week with your name on them. Your ad stays yours. Enter by January 17: {link}',
+    'I’m judging an ad contest, and I’d love to see what you make. Commercial Break wants 30 to 60 second videos, or image ads, that get people walking, biking or taking a bus or train. A phone is fine, and it’s open to anyone 13 or older who lives or goes to college in Massachusetts. Six ads win prizes, $500 for the best video and $125 for the best image ad, and Green Streets Initiative pays to run all six on Facebook and Instagram during Super Bowl week with your name on them. Your ad stays yours. Enter by January 17: {link}',
   'post.org_label': 'For your organization’s account',
   'post.org':
-    'Know someone who makes videos or graphics? Our own {name} is one of the judges for Commercial Break, an ad contest from Green Streets Initiative, a Massachusetts nonprofit. Make a 30 to 60 second video or an image ad that gets people walking, biking or taking a bus or train. Your phone is enough. The best video wins a $500 gift card, five more ads win $125 each, and all six run on Facebook and Instagram in Super Bowl week with your name on them. You keep the rights to your ad. It’s free for anyone 13 or older in Massachusetts. Enter by January 17: {link}',
+    'Know someone who makes videos or graphics? Our own {name} is one of the judges for Commercial Break, an ad contest from Green Streets Initiative, a Massachusetts nonprofit. Make a 30 to 60 second video or an image ad that gets people walking, biking or taking a bus or train. Your phone is enough. The best video wins a $500 gift card, five more ads win $125 each, and all six run on Facebook and Instagram in Super Bowl week with your name on them. You keep the rights to your ad. It’s open to anyone 13 or older in Massachusetts. Enter by January 17: {link}',
 
   'facts.title': 'Writing your own?',
   'facts.lede': 'These are the facts to get right.',
@@ -60,7 +60,7 @@ export const kitEn = {
   'facts.wins_k': 'What wins',
   'facts.wins_v': 'Funny, moving, or it just makes people want to go. Show something true about the trip, the place or the people, and keep it kind to everyone, drivers included.',
   'facts.who_k': 'Who can enter',
-  'facts.who_v': 'Anyone 13 or older who lives in Massachusetts or goes to college here. 13 to 17 need a parent’s OK by email. Free, up to 3 entries each.',
+  'facts.who_v': 'Anyone 13 or older who lives in Massachusetts or goes to college here. 13 to 17 need a parent’s OK by email. Up to 3 entries each.',
   'facts.how_k': 'How to enter',
   'facts.how_v': 'Upload the video or image, or paste a YouTube, Vimeo or TikTok link, on the contest page. No account needed.',
   'facts.prizes_k': 'Prizes',

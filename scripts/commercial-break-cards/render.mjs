@@ -26,64 +26,76 @@ const HERO_CREDIT = 'Photos: Hutima and Santeri Viinamäki / Wikimedia Commons, 
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
+// Commercial Break's own look (Keith 2026-12-09): the studio dark, Archivo from extra-condensed black for the
+// contest's name to normal width for reading, the broadcast test card's colours, square corners. Text sits on
+// solid colour, never on the photo.
+const BARS = ['#BFBFBF', '#C4C400', '#00C0C0', '#00BF00', '#BF00BF', '#C00000', '#0000C0']
+const CAST = ['#0000C0', '#131313', '#BF00BF', '#131313', '#00C0C0', '#131313', '#BFBFBF']
 const css = `
-@font-face { font-family: Overpass; font-weight: 600 800; src: url(file://${PUB}/fonts/web/overpass-600-800-latin.woff2) format('woff2'); }
-@font-face { font-family: Overpass; font-weight: 600 800; src: url(file://${PUB}/fonts/web/overpass-600-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
-@font-face { font-family: Treb; font-weight: 400; src: url(file://${PUB}/fonts/trebuchet-regular.ttf); }
-@font-face { font-family: Treb; font-weight: 700; src: url(file://${PUB}/fonts/trebuchet-bold.ttf); }
+@font-face { font-family: Archivo; font-weight: 400 900; font-stretch: 62% 125%; src: url(file://${PUB}/fonts/web/archivo-62-125-latin.woff2) format('woff2'); }
+@font-face { font-family: Archivo; font-weight: 400 900; font-stretch: 62% 125%; src: url(file://${PUB}/fonts/web/archivo-62-125-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
 * { margin: 0; box-sizing: border-box; }
-body { background: #F5F8EF; color: #191A2E; font-family: Treb, 'PingFang SC', sans-serif; -webkit-font-smoothing: antialiased; }
-.card { position: relative; overflow: hidden; background: #F5F8EF; }
-.photo { position: absolute; left: 0; top: 0; width: 100%; object-fit: cover; }
-.box { position: absolute; background: #2E6E50; color: #fff; border-radius: 24px; box-shadow: 0 14px 30px rgba(25,26,46,.18); }
-.head { font-family: Overpass, 'PingFang SC', sans-serif; font-weight: 800; letter-spacing: -0.01em; line-height: 1.05; text-wrap: balance; white-space: pre-line; }
-html[lang=zh-Hans] .head { word-break: keep-all; }
-.who { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.name { font-family: Overpass, 'PingFang SC', sans-serif; font-weight: 700; }
-.org { font-weight: 700; opacity: .9; }
-.chip { background: #fff; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+body { background: #191A2E; color: #fff; font-family: Archivo, 'PingFang SC', sans-serif; font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+.card { position: relative; overflow: hidden; background: #191A2E; display: flex; }
+.shot { position: relative; overflow: hidden; flex-shrink: 0; background: #222; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.credit { position: absolute; left: 0; bottom: 0; background: #191A2E; color: rgba(255,255,255,.8); }
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); flex-shrink: 0; }
+.bars span { display: block; }
+.panel { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+.title { display: inline-block; align-self: flex-start; font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.01em; line-height: .8; white-space: nowrap; }
+.title span { display: inline-block; padding: .05em .1em 0 0; }
+.title .cut { background: #fff; color: #191A2E; padding: .05em .08em 0; }
+.head { font-weight: 800; font-stretch: 75%; line-height: 1.02; text-wrap: balance; }
+html[lang=zh-Hans] .head { word-break: keep-all; font-stretch: 100%; }
+.sub { color: rgba(255,255,255,.82); line-height: 1.32; text-wrap: pretty; margin-bottom: 20px; }
+.who { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.name { font-weight: 800; font-stretch: 87%; }
+.org { color: rgba(255,255,255,.82); }
+.chip { background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .chip img { display: block; max-width: 100%; max-height: 100%; }
-.sub { position: absolute; font-size: 38px; line-height: 1.3; text-wrap: pretty; }
-.foot { position: absolute; border-top: 3px solid #191A2E; display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 6px; justify-content: space-between; align-items: baseline; }
-.mark { font-family: Treb; color: #191A2E; white-space: nowrap; }
-.mark b { color: #2E6E50; }
-.url { color: #4A4B63; white-space: nowrap; }
-.credit { position: absolute; color: #4A4B63; }
+.foot { margin-top: auto; border-top: 2px solid rgba(255,255,255,.3); display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 6px; justify-content: space-between; align-items: baseline; }
+.mark { color: #fff; white-space: nowrap; font-weight: 700; }
+.mark b { color: #7FD1A4; font-weight: 700; }
+.url { color: rgba(255,255,255,.75); white-space: nowrap; }
 `
 
-function card({ w, h, photo, photoH, photoPos = 'center', boxTop, head, headSize, who, sub, credit, subSize = 38, footY, urlSize = 22, markSize = 34, pad = 104 }) {
-  return `<div class="card" style="width:${w}px;height:${h}px">
-  <img class="photo" src="${photo}" style="height:${photoH}px;object-position:${photoPos}">
-  <div class="box" style="left:${pad}px;right:${pad}px;top:${boxTop}px;padding:40px 44px 42px">
-    <div class="head" style="font-size:${headSize}px">${esc(head)}</div>
-    ${who ? `<div class="who" style="margin-top:22px"><div><div class="name" style="font-size:40px">${esc(who.name)}</div><div class="org" style="font-size:28px;margin-top:6px">${esc(who.org)}</div></div><div class="chip" style="width:250px;height:100px;padding:14px 18px"><img src="file://${PUB}/challenges/commercial-break/logo-${who.key}.png"></div></div>` : ''}
-  </div>
-  <div class="sub" data-sub style="left:${pad}px;right:${pad}px;font-size:${subSize}px">${esc(sub)}</div>
-  <div class="credit" data-credit style="left:${pad}px;right:${pad}px;font-size:19px">${esc(credit)}</div>
-  <div class="foot" style="left:${pad}px;right:${pad}px;top:${footY}px;padding-top:26px">
-    <span class="mark" style="font-size:${markSize}px"><b>Green Streets</b> Initiative</span><span class="url" style="font-size:${urlSize}px">${URL_SHOWN}</span>
+const bars = (h) => `<div class="bars" style="height:${h}px">${BARS.map((c) => `<span style="background:${c}"></span>`).join('')}</div>
+<div class="bars" style="height:${Math.round(h / 3)}px">${CAST.map((c) => `<span style="background:${c}"></span>`).join('')}</div>`
+const title = `<div class="title" data-title><span>Commercial</span><br><span class="cut">Break</span></div>`
+
+// Square and story: the photo, the test card, then the panel with the contest's name, the line, the maker or judge, the words.
+function card({ w, h, photo, photoH, photoPos = 'center', head, headSize, who, sub, credit, subSize = 38, pad = 72, barH = 30, urlSize = 22, markSize = 30 }) {
+  return `<div class="card" style="width:${w}px;height:${h}px;flex-direction:column">
+  <div class="shot" style="height:${photoH}px"><img src="${photo}" style="object-position:${photoPos}"><div class="credit" style="font-size:18px;padding:8px 14px">${esc(credit)}</div></div>
+  ${bars(barH)}
+  <div class="panel" data-panel style="padding:${Math.round(pad * 0.75)}px ${pad}px ${Math.round(pad * 0.6)}px">
+    ${title}
+    <div class="head" data-head style="font-size:${headSize}px;margin-top:${Math.round(pad * 0.45)}px">${esc(head)}</div>
+    ${who ? `<div class="who" style="margin-top:${Math.round(pad * 0.35)}px"><div><div class="name" style="font-size:${Math.round(headSize * 0.62)}px">${esc(who.name)}</div><div class="org" style="font-size:${Math.round(headSize * 0.42)}px;margin-top:4px">${esc(who.org)}</div></div><div class="chip" style="width:240px;height:96px;padding:14px 18px"><img src="file://${PUB}/challenges/commercial-break/logo-${who.key}.png"></div></div>` : ''}
+    <div class="sub" data-sub style="font-size:${subSize}px;margin-top:${Math.round(pad * 0.3)}px">${esc(sub)}</div>
+    <div class="foot" style="margin-top:auto;padding-top:${Math.round(pad * 0.3)}px"><span class="mark" style="font-size:${markSize}px"><b>Green Streets</b> Initiative</span><span class="url" style="font-size:${urlSize}px">${URL_SHOWN}</span></div>
   </div>
 </div>`
 }
 
-// Places the line under the box, then the credit, after the box has its real height.
+// The contest's name fills the panel's width; then the line and the words shrink a step at a time until the panel holds them.
 const settle = () => {
-  const box = document.querySelector('.box'), head = document.querySelector('.head'), sub = document.querySelector('[data-sub]'), cr = document.querySelector('[data-credit]')
-  const foot = document.querySelector('.foot')
-  const place = () => {
-    const top = box.offsetTop + box.offsetHeight + 34
-    sub.style.top = top + 'px'
-    cr.style.top = top + sub.offsetHeight + 22 + 'px'
-    return cr.offsetTop + cr.offsetHeight
-  }
-  // Longer languages: shrink the headline and the line under it a step at a time until they clear the footer.
-  let bottom = place(), steps = 0
-  while (bottom > foot.offsetTop - 16 && steps < 20) {
+  const panel = document.querySelector('[data-panel]'), t = document.querySelector('[data-title]')
+  const head = document.querySelector('[data-head]'), sub = document.querySelector('[data-sub]')
+  const cs = getComputedStyle(panel)
+  const width = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+  t.style.fontSize = '100px'
+  t.style.fontSize = 100 * width / t.offsetWidth + 'px'
+  let steps = 0
+  const over = () => panel.scrollHeight > panel.clientHeight + 1
+  while (over() && steps < 30) {
     head.style.fontSize = parseFloat(getComputedStyle(head).fontSize) * 0.96 + 'px'
     sub.style.fontSize = parseFloat(getComputedStyle(sub).fontSize) * 0.97 + 'px'
-    bottom = place(); steps++
+    if (steps > 4) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * 0.96 + 'px'
+    steps++
   }
-  return { bottom, foot: foot.offsetTop, steps }
+  return { bottom: over() ? 1 : 0, foot: 0, steps }
 }
 
 const b = await chromium.launch({ channel: 'chrome', headless: true })
@@ -97,25 +109,28 @@ async function shoot(name, w, h, html) {
   await p.goto(`file://${page}`, { waitUntil: 'load' })
   await p.evaluate(() => document.fonts.ready)
   const m = await p.evaluate(settle)
-  if (m.bottom > m.foot - 12) console.warn(`${name}: text runs into the footer (${m.bottom} > ${m.foot})`)
+  if (m.bottom) console.warn(`${name}: the words still don't fit (${m.steps} steps)`)
   await p.screenshot({ path: `${OUT}/${name}.png` })
 }
 
-const SQ = { w: 1080, h: 1080, photoH: 560, boxTop: 452, footY: 964 }
-const ST = { w: 1080, h: 1920, photoH: 1180, boxTop: 1010, footY: 1790 }
+const SQ = { w: 1080, h: 1080, photoH: 340, barH: 24, pad: 64 }
+const ST = { w: 1080, h: 1920, photoH: 920, barH: 40, pad: 84 }
 
-await shoot('contest-square', 1080, 1080, card({ ...SQ, photo: HERO, photoPos: '50% 64%', head: S.contest_head, headSize: S.contest_head_sq ?? 58, sub: S.contest_sub, subSize: 33, credit: HERO_CREDIT }))
-await shoot('contest-story', 1080, 1920, card({ ...ST, photoH: 1040, boxTop: 860, photo: HERO, photoPos: '50% 62%', head: S.contest_head, headSize: S.contest_head_st ?? 84, sub: S.contest_sub, subSize: 46, credit: HERO_CREDIT }))
+await shoot('contest-square', 1080, 1080, card({ ...SQ, photo: HERO, photoPos: '50% 64%', head: S.contest_head, headSize: S.contest_head_sq ?? 54, sub: S.contest_sub, subSize: 30, credit: HERO_CREDIT }))
+await shoot('contest-story', 1080, 1920, card({ ...ST, photo: HERO, photoPos: '50% 62%', head: S.contest_head, headSize: S.contest_head_st ?? 76, sub: S.contest_sub, subSize: 42, credit: HERO_CREDIT, markSize: 36, urlSize: 26 }))
 for (const j of JUDGES.filter((x) => !process.env.ONLY || x.key === process.env.ONLY)) {
   const who = { key: j.key, name: j.name, org: j.org }
-  await shoot(`judge-${j.key}-square`, 1080, 1080, card({ ...SQ, photo: `file://${HERE}photos/${j.key}-square.jpg`, head: S.judge_head, headSize: S.judge_head_sq ?? 60, who, sub: S.judge_sub, subSize: 35, credit: j.credit }))
-  await shoot(`judge-${j.key}-story`, 1080, 1920, card({ ...ST, photo: `file://${HERE}photos/${j.key}-story.jpg`, head: S.judge_head, headSize: S.judge_head_st ?? 84, who, sub: S.judge_sub, subSize: 46, credit: j.credit }))
+  await shoot(`judge-${j.key}-square`, 1080, 1080, card({ ...SQ, photoH: 300, photo: `file://${HERE}photos/${j.key}-square.jpg`, head: S.judge_head, headSize: S.judge_head_sq ?? 58, who, sub: S.judge_sub, subSize: 30, credit: j.credit }))
+  await shoot(`judge-${j.key}-story`, 1080, 1920, card({ ...ST, photoH: 860, photo: `file://${HERE}photos/${j.key}-story.jpg`, head: S.judge_head, headSize: S.judge_head_st ?? 80, who, sub: S.judge_sub, subSize: 42, credit: j.credit, markSize: 36, urlSize: 26 }))
 }
-await shoot('link-preview', 1200, 630, `<div class="card" style="width:1200px;height:630px">
-  <img class="photo" src="${HERO}" style="width:470px;height:630px;object-position:50% 70%">
-  <div class="box" style="left:420px;right:56px;top:56px;padding:34px 38px 36px"><div class="head" style="font-size:${S.contest_head_og ?? 48}px">${esc(S.contest_head)}</div></div>
-  <div class="sub" data-sub style="left:476px;right:56px;font-size:26px">${esc(S.contest_sub)}</div>
-  <div class="credit" data-credit style="left:476px;right:56px;font-size:15px"></div>
-  <div class="foot" style="left:476px;right:56px;top:560px;padding-top:16px"><span class="mark" style="font-size:28px"><b>Green Streets</b> Initiative</span></div>
+await shoot('link-preview', 1200, 630, `<div class="card" style="width:1200px;height:630px;flex-direction:row">
+  <div class="shot" style="width:430px;height:630px"><img src="${HERO}" style="object-position:50% 70%"></div>
+  <div style="display:flex;flex-direction:column;width:22px"><div style="flex:1;display:grid;grid-template-rows:repeat(7,1fr)">${BARS.map((c) => `<span style="background:${c}"></span>`).join('')}</div></div>
+  <div class="panel" data-panel style="padding:44px 52px 34px">
+    ${title}
+    <div class="head" data-head style="font-size:${S.contest_head_og ?? 40}px;margin-top:24px">${esc(S.contest_head)}</div>
+    <div class="sub" data-sub style="font-size:22px;margin-top:14px">${esc(S.contest_sub)}</div>
+    <div class="foot" style="padding-top:14px"><span class="mark" style="font-size:24px"><b>Green Streets</b> Initiative</span></div>
+  </div>
 </div>`)
 await b.close()

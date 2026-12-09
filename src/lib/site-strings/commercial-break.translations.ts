@@ -171,7 +171,7 @@ export const breakEs: Dict = {
   'faq.down_a':
     'Si no ganó un premio, sí. Escribe a info@gogreenstreets.org, y en una semana lo quitamos de nuestro sitio web y no lo volvemos a usar.\n\nUn anuncio ganador se queda publicado, y es posible que lo sigamos usando en nuestros anuncios hasta por tres años a partir del 9 de febrero.',
   'faq.enter_q': '¿Quién puede participar?',
-  'faq.enter_a': 'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en la universidad aquí. Eso incluye a estudiantes que viven en Massachusetts y estudian en otro estado. Si tienes de 13 a 17 años, primero un padre, una madre o un tutor da su permiso por correo. El personal puede inscribir a un equipo de una escuela o un programa juvenil, y la tarjeta de regalo sale a nombre del programa. Participar es gratis.',
+  'faq.enter_a': 'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en la universidad aquí. Eso incluye a estudiantes que viven en Massachusetts y estudian en otro estado. Si tienes de 13 a 17 años, primero un padre, una madre o un tutor da su permiso por correo. El personal puede inscribir a un equipo de una escuela o un programa juvenil, y la tarjeta de regalo sale a nombre del programa.',
   'faq.where_q': 'No estoy cerca de Boston. ¿Esto es para mí?',
   'faq.where_a':
     'Sí. El concurso es para todo Massachusetts. Autobús o tren quiere decir cualquiera que sea público: la WRTA en Worcester, la PVTA en el Pioneer Valley, el tren de cercanías, el T.',
@@ -411,7 +411,7 @@ export const breakPtBR: Dict = {
   'faq.down_a':
     'Se ele não tiver ganhado prêmio, sim. Escreva para info@gogreenstreets.org, e em uma semana tiramos o anúncio do nosso site e não o usamos mais.\n\nUm anúncio vencedor continua no ar, e podemos continuar usando-o nos nossos anúncios por até três anos a partir de 9 de fevereiro.',
   'faq.enter_q': 'Quem pode participar?',
-  'faq.enter_a': 'Qualquer pessoa de 13 anos ou mais que more em Massachusetts ou faça faculdade aqui. Isso inclui estudantes que moram em Massachusetts e estudam em outro estado. Se você tem de 13 a 17 anos, antes um responsável dá o OK por e-mail. A equipe de uma escola ou programa para jovens pode inscrever um time, e o vale-presente sai em nome do programa. Participar é grátis.',
+  'faq.enter_a': 'Qualquer pessoa de 13 anos ou mais que more em Massachusetts ou faça faculdade aqui. Isso inclui estudantes que moram em Massachusetts e estudam em outro estado. Se você tem de 13 a 17 anos, antes um responsável dá o OK por e-mail. A equipe de uma escola ou programa para jovens pode inscrever um time, e o vale-presente sai em nome do programa.',
   'faq.where_q': 'Não estou perto de Boston. Isso é para mim?',
   'faq.where_a':
     'Sim. O concurso é para todo Massachusetts. Ônibus ou trem quer dizer qualquer um que seja público: a WRTA em Worcester, a PVTA no Pioneer Valley, o trem suburbano, o T.',
@@ -646,7 +646,7 @@ export const breakZhHans: Dict = {
   'faq.down_a':
     '没有获奖的话，可以。发邮件至 info@gogreenstreets.org，我们会在一周内把它从网站上撤下，以后也不会再用。\n\n获奖广告会保留，从 2月9日起的三年内，我们可能会继续把它用在我们的广告里。',
   'faq.enter_q': '谁可以参加？',
-  'faq.enter_a': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以参加，包括家住马萨诸塞州、在外州上学的学生。如果你 13 到 17 岁，需要先由父母或监护人通过邮件同意。工作人员可以代表学校或青少年项目的团队报名，礼品卡会以项目名义开出。参加免费。',
+  'faq.enter_a': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以参加，包括家住马萨诸塞州、在外州上学的学生。如果你 13 到 17 岁，需要先由父母或监护人通过邮件同意。工作人员可以代表学校或青少年项目的团队报名，礼品卡会以项目名义开出。',
   'faq.where_q': '我不在波士顿附近。这个比赛也是为我办的吗？',
   'faq.where_a':
     '是的。比赛面向整个马萨诸塞州。只要是公共的公交或火车都算：Worcester 的 WRTA、Pioneer Valley 的 PVTA、通勤铁路、T。',

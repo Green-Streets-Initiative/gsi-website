@@ -172,7 +172,7 @@ export const breakEn = {
   'faq.down_a':
     'If it didn’t win a prize, yes. Email info@gogreenstreets.org, and within a week it’s off our website and won’t be used again.\n\nA winning ad stays up, and we may keep using it in our ads for up to three years from February 9.',
   'faq.enter_q': 'Who can enter?',
-  'faq.enter_a': 'Anyone 13 or older who lives in Massachusetts or goes to college here. That includes students whose home is in Massachusetts and whose school is in another state. If you’re 13 to 17, a parent or guardian OKs it by email first. Staff can enter for a school or youth program team, and the gift card is made out to the program. Entering is free.',
+  'faq.enter_a': 'Anyone 13 or older who lives in Massachusetts or goes to college here. That includes students whose home is in Massachusetts and whose school is in another state. If you’re 13 to 17, a parent or guardian OKs it by email first. Staff can enter for a school or youth program team, and the gift card is made out to the program.',
   'faq.where_q': 'I’m not near Boston. Is this for me?',
   'faq.where_a':
     'Yes. The contest is for all of Massachusetts. A bus or train means any public one: the WRTA in Worcester, the PVTA in the Pioneer Valley, commuter rail, the T.',
