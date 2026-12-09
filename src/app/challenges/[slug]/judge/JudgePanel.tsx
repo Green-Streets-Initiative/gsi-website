@@ -128,6 +128,9 @@ function ScoreCard({ c, entry, canScore, judgeKey, onSaved, onPrev, onNext }: {
       <p className="mt-1 text-[15px] text-ink-soft">{entry.credit_name} · {categoryLabel(c, entry.category)}</p>
       <div className="mt-4"><Player entry={entry} /></div>
       <p className="mt-4 text-[16px] text-navy"><span className="font-bold">What it says: </span>{entry.says}</p>
+      {entry.ai_used != null && (
+        <p className="mt-1 text-[16px] text-navy"><span className="font-bold">AI tools: </span>{entry.ai_used ? `Yes. ${entry.ai_note ?? ''}` : 'No'}</p>
+      )}
 
       <div className="mt-6 space-y-5 rounded-[20px] bg-white p-5">
         {CRITERIA.map((k) => (

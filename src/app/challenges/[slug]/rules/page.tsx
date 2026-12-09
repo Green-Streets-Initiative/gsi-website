@@ -10,6 +10,8 @@ import { siteTime, translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeRulesStrings, creativeStrings, rich } from '@/lib/site-strings/challenges'
 import { callRulesStrings } from '@/lib/site-strings/creative-calls'
+import BackToList from '../_components/BackToList'
+import { breakStrings } from '@/lib/site-strings/commercial-break'
 
 /**
  * Official rules for a creative challenge, written from the challenge's own
@@ -81,6 +83,19 @@ export default async function Page({ params, searchParams }: { params: Params; s
           )}
 
           {monthly ? <MonthlyRules c={c} locale={locale} /> : (<>
+          {/* Every section a tap away, so nobody scrolls twelve sections to find the prizes (review 6). */}
+          <nav id="sections" aria-label={translator(breakStrings, locale)('nav.aria')} className="mt-8 scroll-mt-[84px] rounded-[16px] bg-white px-5 py-4">
+            <ol className="grid gap-x-6 sm:grid-cols-2">
+              {SECTIONS.map((n) => (
+                <li key={n}>
+                  <a href={`#s${n}`} className="flex min-h-[44px] items-center gap-2 text-[16px] font-bold text-forest underline-offset-4 hover:underline">
+                    <span className="w-[1.75em] shrink-0 whitespace-nowrap tabular-nums text-ink-soft">{n}.</span>{t(`s${n}.title` as Parameters<typeof t>[0])}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <BackToList target="sections" label={translator(breakStrings, locale)('nav.aria')} />
           <S n={1} title={t('s1.title')}>
             <P>{t('s1.p1', { title: c.title })}</P>
             <P>{t('s1.p2', { title: c.title })}</P>
@@ -106,6 +121,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
           <S n={4} title={t('s4.title')}>
             <Ul items={[
               t('s4.make', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60, cats: catList }),
+              ...(c.takes_stills ? [t('s4.still', { cats: catList })] : []),
               t('s4.upload'),
               t('s4.enter', { n: c.max_entries_per_person }),
               t(teen ? 's4.original_teen' : 's4.original'),
@@ -126,13 +142,14 @@ export default async function Page({ params, searchParams }: { params: Params; s
             {teen && <P>{t('s6.own')}</P>}
             <P>{t('s6.p2', { cats: catList, n: c.finalist_count })}</P>
             <P>{t('s6.p3')}</P>
+            {c.takes_stills && <P>{t('s6.still')}</P>}
           </S>
 
           <S n={7} title={t('s7.title')}>
             <ul className="mt-3 divide-y-2 divide-navy/[0.08] border-y-2 border-navy/[0.14]">
               {c.prizes.map((p) => (
                 <li key={p.key} className="flex items-baseline justify-between gap-4 py-3 text-[16px] text-navy">
-                  <span>{p.label}{p.key === 'grand' ? t('s7.grand') : p.category ? t('s7.category') : p.key === 'peoples_choice' ? t('s7.peoples') : ''}</span>
+                  <span>{p.label}{p.key === 'grand' ? t('s7.grand') : p.category === 'still' ? t('s7.still') : p.category ? t('s7.category') : p.key === 'peoples_choice' ? t('s7.peoples') : ''}</span>
                   <span className="font-bold">{p.amount}</span>
                 </li>
               ))}
@@ -163,7 +180,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
           </S>
 
           <S n={12} title={t('s12.title')}>
-            <P>{rich(t('s12.p1'), { email: <a href="mailto:info@gogreenstreets.org" className="font-bold text-forest underline underline-offset-4">info@gogreenstreets.org</a> })}</P>
+            <P>{rich(t('s12.p1'), { email: <a href="mailto:info@gogreenstreets.org" className="font-bold text-forest underline underline-offset-4 [overflow-wrap:anywhere]">info@gogreenstreets.org</a> })}</P>
           </S>
           </>)}
         </article>
@@ -173,9 +190,11 @@ export default async function Page({ params, searchParams }: { params: Params; s
   )
 }
 
+const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+
 function S({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-10">
+    <section id={`s${n}`} className="mt-10 scroll-mt-[84px]">
       <h2 className="font-headline text-[1.375rem] font-extrabold leading-tight text-navy">{n}. {title}</h2>
       {children}
     </section>

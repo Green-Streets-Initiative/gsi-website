@@ -45,7 +45,7 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
     }
   }
 
-  const mail = <a href="mailto:info@gogreenstreets.org" className="font-bold text-forest underline underline-offset-4">info@gogreenstreets.org</a>
+  const mail = <a href="mailto:info@gogreenstreets.org" className="font-bold text-forest underline underline-offset-4 [overflow-wrap:anywhere]">info@gogreenstreets.org</a>
   if (bad) {
     return (
       <Panel title={t('ok.bad_title')}>
@@ -110,8 +110,8 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
         {(view.video ? [
           rich(t('ok.gallery_ad', { first, challenge: view.challenge.title }), { credit: <span className="font-bold">{e.credit_name}</span> }),
           t('ok.license_ad', { first, close: view.challenge.entries_close_at ? longDay(view.challenge.entries_close_at, locale) : '' }),
-          t('ok.people_ad', { first }),
-          t('ok.prize_ad'),
+          t(e.platform === 'image' ? 'ok.people_still' : 'ok.people_ad', { first }),
+          t(e.platform === 'image' ? 'ok.prize_still' : 'ok.prize_ad'),
         ] : [
           rich(t('ok.gallery', { first }), { credit: <span className="font-bold">{e.credit_name}</span> }),
           rich(t('ok.license', { first }), {

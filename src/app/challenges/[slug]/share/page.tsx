@@ -4,6 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import ShareKit from './ShareKit'
 import { KIT_SLUG, judgeFor } from './kit'
+import { siteLocale } from '@/lib/site-locale'
 
 /**
  * The share kit for Commercial Break: words to copy, cards to save and a
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 }
 
 type Params = Promise<{ slug: string }>
-type Search = Promise<{ j?: string | string[]; from?: string | string[] }>
+type Search = Promise<{ j?: string | string[]; from?: string | string[]; lang?: string | string[] }>
 
 export default async function Page({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { slug } = await params
@@ -28,11 +29,12 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const key = typeof sp.j === 'string' ? sp.j.slice(0, 40).toLowerCase() : ''
   const from = typeof sp.from === 'string' ? sp.from.slice(0, 40).toLowerCase().replace(/[^a-z0-9-]/g, '') : ''
   const judge = judgeFor(key)
+  const locale = await siteLocale(sp.lang)
   return (
     <div className="street">
       <Nav variant="light" street />
       <main className="bg-cream">
-        <ShareKit judge={judge} content={judge?.key ?? from} />
+        <ShareKit judge={judge} content={judge?.key ?? from} locale={locale} />
       </main>
       <Footer variant="light" />
     </div>

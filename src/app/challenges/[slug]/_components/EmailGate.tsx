@@ -11,9 +11,11 @@ import { creativeStrings, rich } from '@/lib/site-strings/challenges'
  * when the server doesn't already know the person's name. Entering and voting
  * both start here; nobody needs a Shift account.
  */
-export default function EmailGate({ slug, preview, intro, onVerified, onCancel, locale = 'en' }: {
+export default function EmailGate({ slug, preview, intro, onVerified, onCancel, locale = 'en', voteOnly = false }: {
   slug: string
   preview: string
+  /** Voting needs only the email: no first-name box (gate review 7). An entry asks for the name on its form. */
+  voteOnly?: boolean
   /** One line above the email field. */
   intro: string
   onVerified: (p: Person) => void
@@ -36,7 +38,7 @@ export default function EmailGate({ slug, preview, intro, onVerified, onCancel, 
     setError(null)
     try {
       const r = await post<{ ok: boolean; needs_name?: boolean }>({ action: 'code', email: email.trim(), slug, preview, locale })
-      setNeedsName(!!r.needs_name)
+      setNeedsName(!!r.needs_name && !voteOnly)
       setCode('')
       if (step === 'code') setResent(true)
       setStep('code')
@@ -55,6 +57,7 @@ export default function EmailGate({ slug, preview, intro, onVerified, onCancel, 
       const r = await post<{ token: string; first_name: string; last_name: string | null; town: string | null }>({
         action: 'verify', email: email.trim(), code: code.trim(),
         ...(firstName.trim() ? { first_name: firstName.trim() } : {}),
+        ...(voteOnly ? { vote_only: true } : {}),
       })
       const p: Person = { token: r.token, first_name: r.first_name, last_name: r.last_name, town: r.town, email: email.trim().toLowerCase() }
       writePerson(p)

@@ -51,7 +51,10 @@ export default async function Page({ params, searchParams }: { params: Params; s
           ? <ImageEnterFlow c={data.challenge} preview={preview} locale={locale} />
           : <EnterFlow c={data.challenge} preview={preview} locale={locale} />}
       </main>
-      <Footer variant="light" locale={locale} />
+      {/* The form has its own newsletter tick, so the footer's sign-up block is left off here: two asks crowded the entry (gate review 2026-12-08). */}
+      <div className="[&_#newsletter]:hidden">
+        <Footer variant="light" locale={locale} />
+      </div>
     </div>
   )
 }

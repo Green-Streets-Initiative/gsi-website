@@ -1,0 +1,9 @@
+# Site-wide items (gogreenstreets.org)
+
+Things one screen can't fix. Each is written once; while open it doesn't fail a
+screen's gate 1 or 6. Mark `closed <date>` when it is seen fixed on screen.
+
+- The logo is the name "Green Streets Initiative" typed in Trebuchet, with no drawn mark. A blind reader said "someone typed the name in a font … A studio would not ship this", and at 16px it "does not register as a brand" · seen 2026-12-09 in docs/gate/2026-12-09-commercial-break-3.md (also 2026-12-09-commercial-break-2.md) · waits on: whether to commission a designed GSI mark, Keith · open
+- The favicon is a lime and blue double chevron that shares no colour, shape or letter with the green and navy wordmark. A blind reader said it "looks like a generic fast-forward icon" that "could belong to any organization" · seen 2026-12-09 in docs/gate/2026-12-09-commercial-break-3.md · waits on: the same mark decision (the favicon should be cut from the new mark), Keith · open
+- The shared footer lists "Shift app" and "Shift towns" with no word on what Shift is. A first-time reader from outside said "I have no idea what Shift is, and the page never says." · seen 2026-12-09 in docs/gate/2026-12-09-commercial-break-3.md · waits on: one line under the footer's Shift heading saying what it is (Green Streets' free app), the site builder · open
+- The shared header crowds nine small links and two buttons into one line at desktop. A blind reader called it "a cramped nav … that pulls attention away from the contest" (run 9's reader: "the nav is tiny"). The footer and newsletter block read as ad talk to a first-time reader ("Helping people move better", "new ways to move better": "'Move better' means nothing.") · seen 2026-12-09 in docs/gate/2026-12-09-commercial-break-4.md · waits on: a lighter header (fewer top-level links, larger type) and one plain line for the footer and newsletter, the site builder · open

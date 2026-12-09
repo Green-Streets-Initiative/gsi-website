@@ -10,6 +10,8 @@ import { translator } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeStrings } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
+import { breakStrings } from '@/lib/site-strings/commercial-break'
+import { linkPreview, isBreak } from './_lib/break'
 
 /**
  * A creative challenge (Commercial Break first): the brief, the prizes, the
@@ -41,13 +43,23 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const title = isMonthly(c)
     ? translator(callStrings, await siteLocale(sp.lang))('meta.title', { title: c.title })
     : t('meta.title', { title: c.title, prizes: c.total_prizes })
+  // Commercial Break's own page words are translated; any other challenge uses its database tagline.
+  const description = isBreak(c.slug) ? translator(breakStrings, await siteLocale(sp.lang))('meta.description') : c.tagline
+  // A shared link to Commercial Break shows its link-preview card, in the page's language.
+  const locale = await siteLocale(sp.lang)
+  const card = linkPreview(locale)
+  const images = isBreak(c.slug)
+    ? [{ url: card.src, width: card.width, height: card.height, alt: translator(breakStrings, locale)('og.alt') }]
+    : undefined
+  // In a chat or a feed, "Commercial Break" alone says nothing: the shared link carries the page's full title.
+  const shareTitle = isBreak(c.slug) ? title.replace(/\s*\|\s*Green Streets Initiative$/, '') : c.title
   return {
     title,
-    description: c.tagline,
+    description,
     robots: preview ? { index: false, follow: false } : undefined,
     alternates: { canonical: `/challenges/${c.slug}` },
-    openGraph: { title: c.title, description: c.tagline, siteName: 'Green Streets Initiative', type: 'website', url: c.share_url },
-    twitter: { card: 'summary_large_image', title: c.title, description: c.tagline },
+    openGraph: { title: shareTitle, description, siteName: 'Green Streets Initiative', type: 'website', url: c.share_url, images },
+    twitter: { card: 'summary_large_image', title: shareTitle, description, images: images?.map((i) => i.url) },
   }
 }
 

@@ -23,9 +23,10 @@
     "experiments": null,
     "growth": null,
     "competitors": null,
-    "build_plan": null,
+    "build_plan": "docs/os/build-plan.md",
     "architecture": null,
-    "finance": null
+    "finance": null,
+    "bar_refs": "docs/os/bar-refs.md"
   },
   "bar_pages": [
     "src/app/shift/employers/portal/dashboard/page.tsx",

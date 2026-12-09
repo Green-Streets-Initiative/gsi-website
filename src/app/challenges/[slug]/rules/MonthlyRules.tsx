@@ -69,7 +69,7 @@ export default function MonthlyRules({ c, locale }: { c: ChallengeView; locale: 
       </S>
       <S n={10} title={t('s10.title')}><P>{t('s10.p1')}</P></S>
       <S n={11} title={t('s11.title')}>
-        <P>{rich(t('s11.p1'), { email: <a href="mailto:info@gogreenstreets.org" className="font-bold text-forest underline underline-offset-4">info@gogreenstreets.org</a> })}</P>
+        <P>{rich(t('s11.p1'), { email: <a href="mailto:info@gogreenstreets.org" className="font-bold text-forest underline underline-offset-4 [overflow-wrap:anywhere]">info@gogreenstreets.org</a> })}</P>
       </S>
     </>
   )

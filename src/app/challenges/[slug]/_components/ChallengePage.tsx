@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { SignHero, StreetHeading, StreetSection, StepSign, H3 } from './street'
 import {
   categoryLabel, errorText, fetchChallenge, joinNewsletter, lastDay as lastDayEn, longDay as longDayEn, post, prizeFor,
@@ -15,9 +15,14 @@ import Faq from './Faq'
 import { track } from '../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
+import { breakStrings } from '@/lib/site-strings/commercial-break'
+import { AllowedSection, BreakHero, BreakSmallPrint, ClosingSection, DatesSection, ForSection, JudgesSection, PageNav, PrizesSection } from './Break'
+import { EnterBar, NavEnter, SharePanel } from './BreakClient'
+import { dayRange, isBreak, lastMinute, monthDay } from '../_lib/break'
 
 export default function ChallengePage({ initial, preview, locale = 'en' }: { initial: ChallengeResponse; preview: string; locale?: SiteLocale }) {
   const t = translator(creativeStrings, locale)
+  const tb = translator(breakStrings, locale)
   const shortDay = (iso: string) => shortDayEn(iso, locale)
   const longDay = (iso: string) => longDayEn(iso, locale)
   const lastDay = (iso: string) => lastDayEn(iso, locale)
@@ -31,6 +36,8 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
   const [newsletter, setNewsletter] = useState(false)
 
   const c = data.challenge
+  // Commercial Break has its own first screen and sections (Break.tsx); any other video challenge keeps the plain layout.
+  const brk = isBreak(c.slug)
   const reload = useCallback(async (p: Person | null) => {
     const fresh = await fetchChallenge(c.slug, preview, p?.token).catch(() => null)
     if (fresh) setData(fresh)
@@ -90,7 +97,10 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
     : null
 
   // Before entries open, an empty gallery is a dead end: show it once there is something in it.
-  const showEntries = c.phase !== 'soon' || data.count > 0
+  // Commercial Break also waits for its first ad while entries are open: two rounds of blind readers took an
+  // empty "Entries so far" as a contest nobody had entered (2026-12-08). Its page says an ad "shows on this
+  // page with the other entries", which is true from the first one.
+  const showEntries = brk ? data.count > 0 || (c.phase !== 'soon' && c.phase !== 'open') : c.phase !== 'soon' || data.count > 0
   const when = c.phase === 'soon'
     ? t('when.soon', { date: longDay(c.opens_at) })
     : c.phase === 'open'
@@ -136,28 +146,35 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
 
   return (
     <>
-      <SignHero
-        title={c.title}
-        lede={<p>{c.tagline}</p>}
-        aside={c.phase === 'soon' || c.phase === 'open' ? <Storyboard locale={locale} /> : undefined}
-        after={
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
-            {cta}
-            <ul className="flex flex-wrap gap-2 text-[15px] font-semibold text-navy">
-              <li className="rounded-full bg-white px-3.5 py-1.5">{t('chip.total', { amount: c.total_prizes })}</li>
-              {grand && (
-                <li className="rounded-full bg-white px-3.5 py-1.5">
-                  {/* The prize's name is the database's, in English; only English lowercases it mid-sentence. */}
-                  {t('chip.grand', { amount: grand.amount, label: locale === 'en' ? grand.label.toLowerCase() : grand.label })}
-                </li>
-              )}
-              {when && <li className="rounded-full bg-white px-3.5 py-1.5">{when}</li>}
-            </ul>
-          </div>
-        }
-      />
+      {brk ? (
+        <>
+          <BreakHero c={c} t={tb} locale={locale} cta={cta} when={when} />
+          {early && <PageNav t={tb} cta={c.phase === 'open' ? <NavEnter href={enterHref} label={t('cta.enter')} /> : undefined} />}
+        </>
+      ) : (
+        <SignHero
+          title={c.title}
+          lede={<p>{c.tagline}</p>}
+          aside={c.phase === 'soon' || c.phase === 'open' ? <Storyboard locale={locale} /> : undefined}
+          after={
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+              {cta}
+              <ul className="flex flex-wrap gap-2 text-[15px] font-semibold text-navy">
+                <li className="rounded-full bg-white px-3.5 py-1.5">{t('chip.total', { amount: c.total_prizes })}</li>
+                {grand && (
+                  <li className="rounded-full bg-white px-3.5 py-1.5">
+                    {/* The prize's name is the database's, in English; only English lowercases it mid-sentence. */}
+                    {t('chip.grand', { amount: grand.amount, label: locale === 'en' ? grand.label.toLowerCase() : grand.label })}
+                  </li>
+                )}
+                {when && <li className="rounded-full bg-white px-3.5 py-1.5">{when}</li>}
+              </ul>
+            </div>
+          }
+        />
+      )}
 
-      {early && how}
+      {early && !brk && how}
 
       {data.me && data.me.entries.length > 0 && (
         <StreetSection tone="white">
@@ -184,6 +201,16 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
             </Link>
           )}
         </StreetSection>
+      )}
+
+      {brk && early && (
+        <>
+          <PrizesSection c={c} t={tb} locale={locale} />
+          <ForSection c={c} t={tb} />
+          <DatesSection c={c} t={tb} locale={locale} />
+          <JudgesSection judges={data.judges} t={tb} />
+          <AllowedSection c={c} t={tb} />
+        </>
       )}
 
       {c.results_ready && winners.length > 0 && (
@@ -228,7 +255,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
         </StreetSection>
       )}
 
-      {(c.phase === 'soon' || c.phase === 'open') && (
+      {!brk && (c.phase === 'soon' || c.phase === 'open') && (
         <StreetSection>
           <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
             <div>
@@ -261,7 +288,12 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
         </StreetSection>
       )}
 
-      {!early && how}
+      {!early && (brk ? (
+        <>
+          <DatesSection c={c} t={tb} locale={locale} />
+          <JudgesSection judges={data.judges} t={tb} />
+        </>
+      ) : how)}
 
       {showEntries && (
       <StreetSection tone="white" id="entries">
@@ -280,28 +312,73 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
       </StreetSection>
       )}
 
-      <Faq tone={showEntries ? 'cream' : 'white'} title={t('faq.title')} items={[
-        { q: t('faq.who_q'), a: t('faq.who_a') },
-        { q: t('faq.rights_q'), a: t('faq.rights_a') },
-        // Keith 2026-12-07: makers can take back an entry that didn't win.
-        { q: t('faq.takedown_q'), a: t('faq.takedown_a') },
-        { q: t('faq.enter_q'), a: t(teenOpen(c.slug) ? 'faq.enter_a_teen' : 'faq.enter_a') },
-        // Students at Massachusetts colleges, wherever they're from (Keith 2026-12-02).
-        ...(teenOpen(c.slug) ? [{ q: t('faq.college_q'), a: t('faq.college_a') }] : []),
-        { q: t('faq.gear_q'), a: t('faq.gear_a') },
-        { q: t('faq.music_q'), a: t('faq.music_a') },
-        { q: t('faq.win_q'), a: t('faq.win_a', { n: c.finalist_count, total: c.total_prizes }) },
-      ]} />
+      {brk ? (
+        <>
+          <Faq flow tone={showEntries ? 'cream' : 'white'} title={tb('faq.title')} items={[
+            // No "Who runs this?": the first screen already says it (review 6).
+            { q: tb('faq.own_q'), a: tb('faq.own_a') },
+            { q: tb('faq.down_q'), a: tb('faq.down_a') },
+            { q: tb('faq.enter_q'), a: tb('faq.enter_a') },
+            { q: tb('faq.where_q'), a: tb('faq.where_a') },
+            { q: tb('faq.need_q'), a: tb('faq.need_a') },
+            { q: tb('faq.gear_q'), a: tb('faq.gear_a') },
+            { q: tb('faq.music_q'), a: tb('faq.music_a') },
+            // Creators who make ads for the cause, as ideas (Keith 2026-12-08: no past winners to show yet).
+            { q: tb('faq.examples_q'), a: rich(tb('faq.examples_a'), {
+              sam: <OutLink href="https://www.instagram.com/samwestby/">Sam Westby</OutLink>,
+              utc: <OutLink href="https://www.instagram.com/urbantruthcollective/">Urban Truth Collective</OutLink>,
+              rovelo: <OutLink href="https://www.instagram.com/rovelocreative/">Rovélo Creative</OutLink>,
+              pd: <OutLink href="https://www.instagram.com/pedestriandignity/">Pedestrian Dignity</OutLink>,
+              njb: <OutLink href="https://www.youtube.com/@NotJustBikes">Not Just Bikes</OutLink>,
+              otu: <OutLink href="https://www.youtube.com/@OhTheUrbanity">Oh The Urbanity!</OutLink>,
+            }) },
+            { q: tb('faq.win_q'), a: tb('faq.win_a', { n: c.finalist_count, grand: grand?.amount ?? '', category: c.prizes.find((p) => p.key === 'peoples_choice')?.amount ?? '', still: c.prizes.find((p) => p.category === 'still')?.amount ?? '' }) },
+            { q: tb('faq.vote_q'), a: tb('faq.vote_a', { range: dayRange(tb, c.judging_close_at, lastMinute(c.voting_close_at), locale) }) },
+            { q: tb('faq.change_q'), a: tb('faq.change_a', { date: lastDay(c.entries_close_at), n: c.max_entries_per_person }) },
+            { q: tb('faq.seen_q'), a: tb('faq.seen_a') },
+            { q: tb('faq.hear_q'), a: tb('faq.hear_a', { date: monthDay(c.results_at, locale) }) },
+          ]} />
+          <ClosingSection
+            t={tb}
+            tone={showEntries ? 'cream' : 'white'}
+            headline={when}
+            action={c.phase === 'open' ? { href: enterHref, label: t('cta.enter') }
+              : c.phase === 'voting' && c.finalists_ready ? { href: '#finalists', label: t('vote.peoples') }
+              : c.phase === 'results' && c.results_ready ? { href: '#winners', label: t('cta.winners') }
+              : null}
+            rulesHref={rulesHref}
+            rulesLabel={t('closing.rules')}
+          />
+          {early && <SharePanel t={tb} tone={showEntries ? 'white' : 'cream'} title={c.title} locale={locale} />}
+          <BreakSmallPrint t={tb} tone={early ? (showEntries ? 'white' : 'cream') : (showEntries ? 'cream' : 'white')} />
+          {c.phase === 'open' && <EnterBar href={enterHref} label={t('cta.enter')} note={tb('bar.by', { date: lastDay(c.entries_close_at) })} />}
+        </>
+      ) : (
+        <>
+          <Faq tone={showEntries ? 'cream' : 'white'} title={t('faq.title')} items={[
+            { q: t('faq.who_q'), a: t('faq.who_a') },
+            { q: t('faq.rights_q'), a: t('faq.rights_a') },
+            // Keith 2026-12-07: makers can take back an entry that didn't win.
+            { q: t('faq.takedown_q'), a: t('faq.takedown_a') },
+            { q: t('faq.enter_q'), a: t(teenOpen(c.slug) ? 'faq.enter_a_teen' : 'faq.enter_a') },
+            // Students at Massachusetts colleges, wherever they're from (Keith 2026-12-02).
+            ...(teenOpen(c.slug) ? [{ q: t('faq.college_q'), a: t('faq.college_a') }] : []),
+            { q: t('faq.gear_q'), a: t('faq.gear_a') },
+            { q: t('faq.music_q'), a: t('faq.music_a') },
+            { q: t('faq.win_q'), a: t('faq.win_a', { n: c.finalist_count, total: c.total_prizes }) },
+          ]} />
 
-      <StreetSection closing tone={showEntries ? 'white' : 'cream'}>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[16px]">
-          {c.phase === 'open' && <Link href={enterHref} className={PRIMARY}>{t('cta.enter')}</Link>}
-          <ShareButton url={c.share_url} title={c.title} locale={locale} />
-          <Link href={rulesHref} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.rules')}</Link>
-          <a href="mailto:info@gogreenstreets.org" className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.questions')}</a>
-        </div>
-        <p className="mt-6 max-w-[640px] text-[15px] leading-relaxed text-ink-soft">{t('closing.fine')}</p>
-      </StreetSection>
+          <StreetSection closing tone={showEntries ? 'white' : 'cream'}>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[16px]">
+              {c.phase === 'open' && <Link href={enterHref} className={PRIMARY}>{t('cta.enter')}</Link>}
+              <ShareButton url={c.share_url} title={c.title} locale={locale} />
+              <Link href={rulesHref} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.rules')}</Link>
+              <a href="mailto:info@gogreenstreets.org" className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{t('closing.questions')}</a>
+            </div>
+            <p className="mt-6 max-w-[640px] text-[15px] leading-relaxed text-ink-soft">{t('closing.fine')}</p>
+          </StreetSection>
+        </>
+      )}
 
       <PlayerDialog c={c} entry={playing} onClose={() => setPlaying(null)} locale={locale}>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -326,6 +403,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
             onVerified={(p) => { setPerson(p); castVote(voteFor, p) }}
             onCancel={() => setVoteFor(null)}
             locale={locale}
+            voteOnly
           />
           <label className="mt-5 flex items-start gap-3 text-[15px] text-navy">
             <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="mt-1 h-5 w-5 accent-forest" />
@@ -348,4 +426,9 @@ function VoteDialog({ onClose, children, label, heading }: { title: string; onCl
       </div>
     </div>
   )
+}
+
+/** A link to someone else's site, opened in a new tab. */
+function OutLink({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="font-bold text-forest underline underline-offset-4">{children}</a>
 }

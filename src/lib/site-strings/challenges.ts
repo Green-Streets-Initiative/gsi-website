@@ -297,9 +297,9 @@ export const hubStrings = defineStrings(
 
 export const creativeStrings = defineStrings(
   {
-    'meta.title': '{title}: a video ad contest with {prizes} in prizes | Green Streets Initiative',
+    'meta.title': '{title}: an ad contest with {prizes} in prizes | Green Streets Initiative',
     'meta.not_found': 'Not found',
-    'meta.enter': 'Send your ad | Green Streets Initiative',
+    'meta.enter': 'Enter your ad | Green Streets Initiative',
     'meta.rules': 'Official rules | {name} | Green Streets Initiative',
     'meta.entry_title': '{title}, by {credit} | {challenge}',
     'meta.entry_finalist': "A {challenge} finalist. Vote for People's Choice.",
@@ -460,7 +460,7 @@ export const creativeStrings = defineStrings(
     'enter.come_back': 'Come back when entries open.',
     'enter.thanks': 'Thanks to everyone who entered. See the entries and what happens next.',
     'enter.back': 'Back to {title}',
-    'enter.title': 'Send your ad',
+    'enter.title': 'Enter your ad',
     'enter.intro': "First, your email. We'll send a code to confirm it, and tell you if your ad makes the final.",
     'done.title': 'Your ad is in.',
     'done.pending': '{title} is entered. It shows in the gallery once our quick check finishes, usually within minutes.',
@@ -484,20 +484,20 @@ export const creativeStrings = defineStrings(
     'form.says_placeholder': "The bus gets you there before you'd find parking.",
     'form.about': 'It’s mostly about',
     'form.last': 'Last name',
-    'form.last_hint': 'For a prize. Only the initial shows.',
+    'form.last_hint': 'So we can check you can enter and send a prize. Only the initial shows.',
     'form.town': 'Your city or town',
-    'form.town_placeholder': 'Somerville',
+    'form.town_placeholder': 'Worcester',
     'form.credit': 'Credit it as',
-    'form.credit_hint': 'Made it with others? Name the team.',
+    'form.credit_hint': 'Your own name, a team name or a handle like @yourname.',
     'form.eligible': 'I’m 18 or older and live in Massachusetts.',
     'form.rights': 'I made this, I have the rights to its music and images, and everyone in it agreed to be in it.',
-    'form.agree': 'I agree to the {link}, including that Green Streets may share and run my ad, with credit.',
+    'form.agree': 'I agree to the {link}, including that Green Streets may show and share my ad, with credit, and run it as a paid ad for up to three years if it wins a prize.',
     'form.agree_link': 'official rules',
     'form.newsletter': 'Send me the Green Streets newsletter, once a month. (Optional)',
     'form.uploading': 'Uploading… {pct}%',
     'form.checking': 'Checking your video…',
-    'form.submit': 'Enter my ad',
-    'form.closes': 'Entries close {date}.',
+    'form.submit': 'Enter your ad',
+    'form.closes': 'Entries close {date} at 11:59 PM.',
     'file.type': 'Choose an MP4, MOV or WebM video.',
     'file.too_big':
       'That file is {size} MB. Videos can be up to {max} MB: export it at 1080p, or post it on YouTube, Vimeo or TikTok and paste the link.',
@@ -530,6 +530,7 @@ export const creativeStrings = defineStrings(
     'age.hint': 'You need to be 13 or older to enter. If you’re 13 to 17, we’ll ask your parent or guardian to say OK by email.',
     'parent.label': 'Your parent’s or guardian’s email',
     'parent.hint': 'We’ll email them a link to watch your ad and say OK with one button. Once they do, it goes in the gallery with your first name and last initial ({name}). If it wins, the gift card ($125 to $500) goes to them.',
+    'parent.hint_still': 'We’ll email them a link to see your ad and say OK with one button. Once they do, it goes in the gallery with your first name and last initial ({name}). If it wins, the $125 gift card goes to them.',
     'done.title_teen': 'One more step: your parent’s OK.',
     'done.teen': 'We emailed {email} to OK {title}. It goes in the gallery once they say OK. If they don’t by {date}, we take it out, so ask them to look for our email.',
     'mine.waiting': 'Waiting for your parent’s OK',
@@ -543,7 +544,7 @@ export const creativeStrings = defineStrings(
   },
   {
     es: {
-      'meta.title': '{title}: concurso de anuncios en video con {prizes} en premios | Green Streets Initiative',
+      'meta.title': '{title}: concurso de anuncios con {prizes} en premios | Green Streets Initiative',
       'meta.not_found': 'No encontrado',
       'meta.enter': 'Envía tu anuncio | Green Streets Initiative',
       'meta.rules': 'Reglas oficiales | {name} | Green Streets Initiative',
@@ -735,21 +736,21 @@ export const creativeStrings = defineStrings(
       'form.says_placeholder': 'En autobús llegas antes de que encuentres estacionamiento.',
       'form.about': 'Trata sobre todo de',
       'form.last': 'Apellido',
-      'form.last_hint': 'Para enviarte un premio. Solo se muestra la inicial.',
+      'form.last_hint': 'Para comprobar que puedes participar y enviarte un premio. Solo se muestra la inicial.',
       'form.town': 'Tu ciudad o pueblo',
-      'form.town_placeholder': 'Somerville',
+      'form.town_placeholder': 'Worcester',
       'form.credit': 'Crédito a nombre de',
-      'form.credit_hint': '¿Lo hiciste con otras personas? Pon el nombre del equipo.',
+      'form.credit_hint': 'Tu nombre, el nombre de un equipo o un usuario como @tunombre.',
       'form.eligible': 'Tengo 18 años o más y vivo en Massachusetts.',
       'form.rights':
         'Yo lo hice, tengo los derechos de su música e imágenes, y todas las personas que aparecen aceptaron salir.',
-      'form.agree': 'Acepto las {link}, incluido que Green Streets pueda compartir y publicar mi anuncio, con crédito.',
+      'form.agree': 'Acepto las {link}, incluido que Green Streets pueda mostrar y compartir mi anuncio, con crédito, y publicarlo como anuncio pagado durante un máximo de tres años si gana un premio.',
       'form.agree_link': 'reglas oficiales',
       'form.newsletter': 'Envíame el boletín de Green Streets, una vez al mes. (Opcional)',
       'form.uploading': 'Subiendo… {pct}%',
       'form.checking': 'Revisando tu video…',
-      'form.submit': 'Inscribir mi anuncio',
-      'form.closes': 'Las inscripciones cierran el {date}.',
+      'form.submit': 'Envía tu anuncio',
+      'form.closes': 'Las inscripciones cierran el {date} a las 11:59 p. m.',
       'file.type': 'Elige un video MP4, MOV o WebM.',
       'file.too_big':
         'Ese archivo pesa {size} MB. Los videos pueden pesar hasta {max} MB: expórtalo en 1080p, o publícalo en YouTube, Vimeo o TikTok y pega el enlace.',
@@ -783,6 +784,7 @@ export const creativeStrings = defineStrings(
       'age.hint': 'Necesitas tener 13 años o más para participar. Si tienes de 13 a 17, le pediremos permiso a tu padre, madre o tutor por correo.',
       'parent.label': 'Correo de tu padre, madre o tutor',
       'parent.hint': 'Le enviaremos un enlace para ver tu anuncio y dar su permiso con un solo botón. Cuando lo dé, aparece en la galería con tu nombre y la inicial de tu apellido ({name}). Si gana, la tarjeta de regalo (de $125 a $500) le llega a esa persona.',
+      'parent.hint_still': 'Le enviaremos un enlace para ver tu anuncio y dar su permiso con un solo botón. Cuando lo dé, aparece en la galería con tu nombre y la inicial de tu apellido ({name}). Si gana, la tarjeta de regalo de $125 le llega a esa persona.',
       'done.title_teen': 'Un paso más: el permiso de tu padre, madre o tutor.',
       'done.teen': 'Le escribimos a {email} para que dé su permiso para {title}. Aparece en la galería en cuanto lo dé. Si no lo da antes del {date}, lo retiramos: pídele que busque nuestro correo.',
       'mine.waiting': 'Esperando el permiso de tu padre, madre o tutor',
@@ -795,7 +797,7 @@ export const creativeStrings = defineStrings(
       'program.hint': 'Si eres del personal y participas por un equipo juvenil, escribe el nombre del programa. Una tarjeta de regalo que gane el anuncio sale a nombre del programa, no al tuyo, y te llega por correo.',
     },
     'pt-BR': {
-      'meta.title': '{title}: concurso de anúncios em vídeo com {prizes} em prêmios | Green Streets Initiative',
+      'meta.title': '{title}: concurso de anúncios com {prizes} em prêmios | Green Streets Initiative',
       'meta.not_found': 'Não encontrado',
       'meta.enter': 'Envie seu anúncio | Green Streets Initiative',
       'meta.rules': 'Regras oficiais | {name} | Green Streets Initiative',
@@ -986,21 +988,21 @@ export const creativeStrings = defineStrings(
       'form.says_placeholder': 'De ônibus você chega antes de achar onde estacionar.',
       'form.about': 'Fala principalmente de',
       'form.last': 'Sobrenome',
-      'form.last_hint': 'Para o prêmio. Só a inicial aparece.',
+      'form.last_hint': 'Para conferir se você pode participar e enviar um prêmio. Só a inicial aparece.',
       'form.town': 'Sua cidade',
-      'form.town_placeholder': 'Somerville',
+      'form.town_placeholder': 'Worcester',
       'form.credit': 'Crédito para',
-      'form.credit_hint': 'Fez com outras pessoas? Coloque o nome da equipe.',
+      'form.credit_hint': 'Seu nome, o nome de uma equipe ou um @ como @seunome.',
       'form.eligible': 'Tenho 18 anos ou mais e moro em Massachusetts.',
       'form.rights':
         'Eu fiz este anúncio, tenho os direitos das músicas e imagens, e todas as pessoas que aparecem concordaram em aparecer.',
-      'form.agree': 'Aceito as {link}, inclusive que a Green Streets pode compartilhar e veicular meu anúncio, com crédito.',
+      'form.agree': 'Aceito as {link}, inclusive que a Green Streets pode mostrar e compartilhar meu anúncio, com crédito, e veiculá-lo como anúncio pago por até três anos se ele ganhar um prêmio.',
       'form.agree_link': 'regras oficiais',
       'form.newsletter': 'Quero receber a newsletter da Green Streets, uma vez por mês. (Opcional)',
       'form.uploading': 'Enviando… {pct}%',
       'form.checking': 'Verificando seu vídeo…',
-      'form.submit': 'Enviar meu anúncio',
-      'form.closes': 'As inscrições encerram em {date}.',
+      'form.submit': 'Envie seu anúncio',
+      'form.closes': 'As inscrições encerram em {date}, às 23h59.',
       'file.type': 'Escolha um vídeo MP4, MOV ou WebM.',
       'file.too_big':
         'Esse arquivo tem {size} MB. Os vídeos podem ter até {max} MB: exporte em 1080p, ou publique no YouTube, Vimeo ou TikTok e cole o link.',
@@ -1035,6 +1037,7 @@ export const creativeStrings = defineStrings(
       'age.hint': 'Você precisa ter 13 anos ou mais para participar. Se você tem de 13 a 17, vamos pedir a autorização do seu pai, mãe ou responsável por e-mail.',
       'parent.label': 'E-mail do seu pai, mãe ou responsável',
       'parent.hint': 'Vamos mandar um link para essa pessoa assistir ao seu anúncio e autorizar com um botão. Depois da autorização, ele entra na galeria com seu primeiro nome e a inicial do sobrenome ({name}). Se ganhar, o vale-presente (de US$ 125 a US$ 500) vai para essa pessoa.',
+      'parent.hint_still': 'Vamos mandar um link para essa pessoa ver o seu anúncio e autorizar com um botão. Depois da autorização, ele entra na galeria com seu primeiro nome e a inicial do sobrenome ({name}). Se ganhar, o vale-presente de US$ 125 vai para essa pessoa.',
       'done.title_teen': 'Só falta a autorização do seu responsável.',
       'done.teen': 'Mandamos um e-mail para {email} pedindo a autorização para {title}. O anúncio entra na galeria assim que a pessoa autorizar. Se não houver autorização até {date}, a gente tira o anúncio: peça para procurarem nosso e-mail.',
       'mine.waiting': 'Esperando a autorização do seu responsável',
@@ -1047,7 +1050,7 @@ export const creativeStrings = defineStrings(
       'program.hint': 'Se você é da equipe de um programa e está inscrevendo um time de jovens, informe o nome do programa. Um vale-presente que o anúncio ganhar sai em nome do programa, não no seu, e chega no seu e-mail.',
     },
     'zh-Hans': {
-      'meta.title': '{title}：总奖金 {prizes} 的视频广告比赛 | Green Streets Initiative',
+      'meta.title': '{title}：总奖金 {prizes} 的广告比赛 | Green Streets Initiative',
       'meta.not_found': '未找到',
       'meta.enter': '提交你的广告 | Green Streets Initiative',
       'meta.rules': '官方规则 | {name} | Green Streets Initiative',
@@ -1231,20 +1234,20 @@ export const creativeStrings = defineStrings(
       'form.says_placeholder': '坐公交，你还没找到停车位就已经到了。',
       'form.about': '主要主题',
       'form.last': '姓氏',
-      'form.last_hint': '用于发奖。只显示首字母。',
+      'form.last_hint': '用于确认你可以参赛和发奖。只显示首字母。',
       'form.town': '你所在的城镇',
-      'form.town_placeholder': 'Somerville',
+      'form.town_placeholder': 'Worcester',
       'form.credit': '署名',
-      'form.credit_hint': '和别人一起做的？写上团队名称。',
+      'form.credit_hint': '你自己的名字、团队名，或像 @yourname 这样的账号名。',
       'form.eligible': '我年满 18 岁，住在马萨诸塞州。',
       'form.rights': '这是我制作的，我拥有其中音乐和画面的使用权，出镜的每个人都同意出镜。',
-      'form.agree': '我同意{link}，包括 Green Streets 可以署名分享和投放我的广告。',
+      'form.agree': '我同意{link}，包括 Green Streets 可以署名展示和分享我的广告，如果它获奖，还可以在最长三年内把它作为付费广告投放。',
       'form.agree_link': '官方规则',
       'form.newsletter': '给我发送 Green Streets 简报，每月一次。（可选）',
       'form.uploading': '上传中… {pct}%',
       'form.checking': '正在检查视频…',
-      'form.submit': '提交我的广告',
-      'form.closes': '{date}截止投稿。',
+      'form.submit': '提交你的广告',
+      'form.closes': '{date}晚上 11:59 截止投稿。',
       'file.type': '请选择 MP4、MOV 或 WebM 视频。',
       'file.too_big': '这个文件有 {size} MB。视频最大 {max} MB：请导出为 1080p，或发布到 YouTube、Vimeo 或 TikTok 后粘贴链接。',
       'file.first': '请先选择视频文件。',
@@ -1275,6 +1278,7 @@ export const creativeStrings = defineStrings(
       'age.hint': '年满 13 岁才能参赛。如果你 13 到 17 岁，我们会发邮件请你的家长或监护人同意。',
       'parent.label': '家长或监护人的邮箱',
       'parent.hint': '我们会发给对方一个链接，看完你的广告后点一个按钮就能同意。对方同意后，广告会以你的名字和姓氏首字母（{name}）署名出现在作品墙上。如果获奖，礼品卡（125 到 500 美元）会发给对方。',
+      'parent.hint_still': '我们会发给对方一个链接，看到你的广告后点一个按钮就能同意。对方同意后，广告会以你的名字和姓氏首字母（{name}）署名出现在作品墙上。如果获奖，125 美元的礼品卡会发给对方。',
       'done.title_teen': '还差一步：家长同意。',
       'done.teen': '我们已发邮件给 {email}，请对方同意 {title} 参赛。对方同意后，广告就会出现在作品墙上。如果在{date}前没有得到同意，我们会撤下广告，请提醒对方留意我们的邮件。',
       'mine.waiting': '等待家长同意',
@@ -1318,6 +1322,8 @@ export const creativeRulesStrings = defineStrings(
     's3.results': 'Winners are announced on or about {date}.',
     's4.title': 'How to enter',
     's4.make': 'Make an ad of {min} to {max} seconds that promotes {cats} in Massachusetts.',
+    's4.still':
+      'Instead of a video, you may enter a still ad: one image (JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on its long side) that promotes {cats} in Massachusetts. Text on the image is allowed. A slideshow or animation counts as a video.',
     's4.upload':
       'Upload the video file (MP4, MOV or WebM, up to 100 MB), or post it publicly or as unlisted on YouTube, Vimeo or TikTok and keep it up until the winners are announced.',
     's4.enter':
@@ -1326,14 +1332,15 @@ export const creativeRulesStrings = defineStrings(
       'Your ad must be your own (or your team’s) original work. You must have the rights to everything in it, including music, footage and images, and everyone who can be recognized in it must have agreed to be in it.',
     's4.positive':
       'Keep it positive and safe. Ads that knock drivers or any group of people, show unsafe or illegal walking, biking or driving, or include nudity, hate or graphic violence can’t win.',
-    's4.ai': 'Ads may use AI tools, as long as the result is your own work and you have the rights to it.',
+    's4.ai':
+      'If you used AI tools to make your ad, you must say so when you enter and say what you used them for. Judges see your answer when they score, and your ad’s page shows what you used AI for. An ad that used AI and didn’t say so can’t win.',
     's4.check':
       'Every entry goes through an automatic check before it shows in the public gallery. You can take down any entry that didn’t win a prize, before or after the results: email info@gogreenstreets.org with a link to it or its title. Within a week, GSI takes it off its website and won’t put it in any new post or ad. If it’s a finalist in the public vote, it comes out of the vote. Ads that won a prize stay up.',
     's5.title': 'Your ad, and what GSI may do with it',
     's5.p1':
       'You keep the copyright in your ad. By entering, you give GSI a free, worldwide, non-exclusive and permanent license to show, share and publish it, including in its gallery and on its social media, and to shorten, caption, subtitle or translate it. GSI credits you by the name you enter where it practically can.',
     's5.p2':
-      'GSI runs only the prize-winning ads as paid ads, including boosted posts, and pays for the ad time itself. For those ads, your license also lets GSI run them as advertisements, on any platform, to promote walking, biking, transit and GSI’s programs. GSI may ask winners for the original video file so it can run the ad well.',
+      'GSI runs only the prize-winning ads as paid ads, including boosted posts, and pays for the ad time itself. GSI may run them as paid ads for up to three years from the day winners are announced. For those ads, your license also lets GSI run them as advertisements, on any platform, to promote walking, biking, transit and GSI’s programs. GSI may ask the winners of video prizes for the original video file so it can run the ad well.',
     's6.title': 'Judging and People’s Choice',
     's6.p1':
       'Judges chosen by GSI score each entry from 1 to 5 on four things: how well it gets its point across, how fresh the idea is, how much it makes you want to walk, bike or ride, and how well it’s made for what it set out to do. An entry’s score is the average of its judges’ totals. If half or more of the judges who scored it say it breaks a rule in section 4, it can’t place.',
@@ -1341,12 +1348,15 @@ export const creativeRulesStrings = defineStrings(
       'The finalists are the best-scoring entry in each category ({cats}), then the next best scores, up to {n}. Ties go to the entry received first.',
     's6.p3':
       'People’s Choice is decided by public vote among the finalists. Each person votes once, by confirming an email address, and can change their vote until voting closes. GSI may void votes from fake or throwaway addresses or cast by automated means, and may disqualify an entry that benefits from them.',
+    's6.still':
+      'Still ads are scored by the same judges in the same way. They are not finalists and are not part of the People’s Choice vote; they compete only for the still-ad prize in section 7.',
     's7.title': 'Prizes',
     's7.grand': ': the best judges’ score',
     's7.category': ': the best judges’ score in that category',
     's7.peoples': ': the most votes',
+    's7.still': ': the best judges’ score among still ads',
     's7.p1':
-      'Prizes are digital gift cards, sent by email through GSI’s gift card partner, Tremendous, where the winner picks from the cards offered. Total value: {total}.',
+      'Prizes are digital gift cards, sent by email. The winner picks one card: a gift card to one of the local Massachusetts businesses on GSI’s list, or an Amazon or Visa gift card through GSI’s gift card partner, Tremendous. Total value: {total}.',
     's7.p2':
       'Prizes are given in the order listed. Each entry can win one prize: when the entry that would win a prize has already won one, the prize goes to the next entry that qualifies. A prize with no qualifying entry (for example, People’s Choice when no finalist without a prize received a vote) is not given. Prizes have no cash value and can’t be transferred; GSI may substitute a prize of equal or greater value.',
     's8.title': 'Winners and results',
@@ -1361,7 +1371,7 @@ export const creativeRulesStrings = defineStrings(
       'Nothing here asks anyone to film or travel in a way that is unsafe. You are responsible for your own safety, for obeying traffic laws while making your ad, and for getting any permission a location needs.',
     's10.title': 'Privacy',
     's10.p1':
-      'GSI uses your email, name and town to run the contest and send prizes, as the {link} describes. Only your entry’s credit name, title and video are public. GSI doesn’t sell personal information and shares a winner’s name and email only with the gift card partner, to send the prize. You get GSI’s newsletter only if you tick the box for it.',
+      'GSI uses your email, name and town to run the contest and send prizes, as the {link} describes. Only your entry itself, its title and its credit name are public. GSI doesn’t sell personal information and shares a winner’s name and email only with the gift card partner, to send the prize. You get GSI’s newsletter only if you tick the box for it.',
     's10.link': 'GSI Privacy Policy',
     's2.p1_teen': 'Anyone 13 or older who lives in Massachusetts or goes to a college or university in Massachusetts. GSI’s employees and directors, the judges, and their immediate families can’t win. Teams can enter together; one person enters for the team, must be eligible, and receives any prize for it.',
     's2.p2_teen': 'Before a prize is sent, a winner confirms their age and that they live in Massachusetts or go to a college or university in Massachusetts. A winner who can’t forfeits the prize, and it goes to the next entry by the judging in section 6.',
@@ -1405,6 +1415,8 @@ export const creativeRulesStrings = defineStrings(
       's3.results': 'Los ganadores se anuncian alrededor del {date}.',
       's4.title': 'Cómo participar',
       's4.make': 'Haz un anuncio de {min} a {max} segundos que promueva {cats} en Massachusetts.',
+      's4.still':
+        'En lugar de un video, puedes participar con un anuncio en imagen: una sola imagen (JPEG, PNG, WebP o HEIC, de hasta 40 MB, con al menos 1,080 píxeles en su lado más largo) que promueva {cats} en Massachusetts. Se permite texto en la imagen. Una presentación de diapositivas o una animación cuenta como video.',
       's4.upload':
         'Sube el archivo de video (MP4, MOV o WebM, hasta 100 MB), o publícalo como público o no listado en YouTube, Vimeo o TikTok y mantenlo publicado hasta que se anuncien los ganadores.',
       's4.enter':
@@ -1414,14 +1426,14 @@ export const creativeRulesStrings = defineStrings(
       's4.positive':
         'Que sea positivo y seguro. No pueden ganar los anuncios que critiquen a los conductores o a cualquier grupo de personas, muestren formas inseguras o ilegales de caminar, andar en bici o manejar, o incluyan desnudos, odio o violencia explícita.',
       's4.ai':
-        'Los anuncios pueden usar herramientas de IA, siempre que el resultado sea tu propio trabajo y tengas los derechos.',
+        'Si usaste herramientas de IA para hacer tu anuncio, debes decirlo al participar y decir para qué las usaste. El jurado ve tu respuesta cuando califica, y la página de tu anuncio muestra para qué usaste la IA. Un anuncio que usó IA y no lo dijo no puede ganar.',
       's4.check':
         'Cada anuncio pasa por una revisión automática antes de aparecer en la galería pública. Puedes retirar cualquier anuncio que no haya ganado un premio, antes o después de los resultados: escribe a info@gogreenstreets.org con el enlace o el título. En una semana, GSI lo quita de su sitio web y no lo usa en ninguna publicación ni anuncio nuevo. Si es finalista en la votación pública, sale de la votación. Los anuncios que ganaron un premio se quedan publicados.',
       's5.title': 'Tu anuncio y lo que GSI puede hacer con él',
       's5.p1':
         'Conservas los derechos de autor de tu anuncio. Al participar, le das a GSI una licencia gratuita, mundial, no exclusiva y permanente para mostrarlo, compartirlo y publicarlo, también en su galería y en sus redes sociales, y para acortarlo, ponerle leyendas o subtítulos, o traducirlo. GSI te da crédito con el nombre que inscribas siempre que sea posible.',
       's5.p2':
-        'GSI usa en anuncios pagados, incluidas las publicaciones promocionadas, solo los anuncios que ganan un premio, y paga el espacio publicitario. Para esos anuncios, tu licencia también permite a GSI difundirlos como publicidad, en cualquier plataforma, para promover caminar, andar en bici, el transporte público y los programas de GSI. GSI puede pedir a quienes ganen el archivo de video original para difundir bien el anuncio.',
+        'GSI usa en anuncios pagados, incluidas las publicaciones promocionadas, solo los anuncios que ganan un premio, y paga el espacio publicitario. GSI puede usarlos en anuncios pagados durante un máximo de tres años a partir del día en que se anuncian los ganadores. Para esos anuncios, tu licencia también permite a GSI difundirlos como publicidad, en cualquier plataforma, para promover caminar, andar en bici, el transporte público y los programas de GSI. GSI puede pedir a quienes ganen premios de video el archivo de video original para difundir bien el anuncio.',
       's6.title': 'Evaluación y Premio del Público',
       's6.p1':
         'Un jurado elegido por GSI califica cada anuncio del 1 al 5 en cuatro aspectos: qué tan bien transmite su mensaje, qué tan original es la idea, cuántas ganas da de caminar, andar en bici o tomar el transporte público, y qué tan bien está hecho para lo que se propuso. La puntuación de un anuncio es el promedio de los totales de quienes lo calificaron. Si la mitad o más de quienes lo calificaron dicen que incumple una regla de la sección 4, no puede quedar entre los ganadores.',
@@ -1429,12 +1441,15 @@ export const creativeRulesStrings = defineStrings(
         'Los finalistas son el anuncio con mejor puntuación de cada categoría ({cats}) y luego los que siguen con mejor puntuación, hasta {n}. En caso de empate, gana el anuncio recibido primero.',
       's6.p3':
         'El Premio del Público se decide por votación pública entre los finalistas. Cada persona vota una vez, confirmando un correo electrónico, y puede cambiar su voto hasta que cierre la votación. GSI puede anular votos de correos falsos o desechables, o emitidos por medios automatizados, y puede descalificar un anuncio que se beneficie de ellos.',
+      's6.still':
+        'Los anuncios en imagen los califica el mismo jurado de la misma manera. No son finalistas ni forman parte de la votación del Premio del Público; solo compiten por el premio de anuncio en imagen de la sección 7.',
       's7.title': 'Premios',
       's7.grand': ': la mejor puntuación del jurado',
       's7.category': ': la mejor puntuación del jurado en esa categoría',
       's7.peoples': ': la mayor cantidad de votos',
+      's7.still': ': la mejor puntuación del jurado entre los anuncios en imagen',
       's7.p1':
-        'Los premios son tarjetas de regalo digitales, enviadas por correo a través de Tremendous, el socio de tarjetas de regalo de GSI, donde quien gana elige entre las tarjetas disponibles. Valor total: {total}.',
+        'Los premios son tarjetas de regalo digitales, enviadas por correo. Quien gana elige una tarjeta: una tarjeta de regalo de uno de los negocios locales de Massachusetts de la lista de GSI, o una tarjeta de regalo de Amazon o Visa a través de Tremendous, el socio de tarjetas de regalo de GSI. Valor total: {total}.',
       's7.p2':
         'Los premios se otorgan en el orden indicado. Cada anuncio puede ganar un premio: si el anuncio que ganaría un premio ya ganó otro, el premio pasa al siguiente anuncio que califique. Un premio sin un anuncio que califique (por ejemplo, el Premio del Público si ningún finalista sin premio recibió votos) no se entrega. Los premios no tienen valor en efectivo y no se pueden transferir; GSI puede sustituir un premio por otro de igual o mayor valor.',
       's8.title': 'Ganadores y resultados',
@@ -1449,7 +1464,7 @@ export const creativeRulesStrings = defineStrings(
         'Nada de esto pide a nadie grabar ni desplazarse de forma insegura. Eres responsable de tu propia seguridad, de respetar las leyes de tránsito mientras haces tu anuncio y de conseguir cualquier permiso que necesite un lugar.',
       's10.title': 'Privacidad',
       's10.p1':
-        'GSI usa tu correo, nombre y ciudad para organizar el concurso y enviar los premios, como se describe en la {link}. Solo son públicos el nombre de crédito, el título y el video de tu anuncio. GSI no vende información personal y comparte el nombre y el correo de quien gana solo con el socio de tarjetas de regalo, para enviar el premio. Recibes el boletín de GSI solo si marcas la casilla.',
+        'GSI usa tu correo, nombre y ciudad para organizar el concurso y enviar los premios, como se describe en la {link}. Solo son públicos tu anuncio, su título y su nombre de crédito. GSI no vende información personal y comparte el nombre y el correo de quien gana solo con el socio de tarjetas de regalo, para enviar el premio. Recibes el boletín de GSI solo si marcas la casilla.',
       's10.link': 'Política de privacidad de GSI',
       's2.p1_teen': 'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en un college o una universidad de Massachusetts. Los empleados y directores de GSI, los miembros del jurado y sus familiares directos no pueden ganar. Se puede participar en equipo; una persona inscribe al equipo, debe cumplir los requisitos y recibe cualquier premio en su nombre.',
       's2.p2_teen': 'Antes de recibir un premio, quien gane confirma su edad y que vive en Massachusetts o estudia en un college o una universidad de Massachusetts. Si no puede hacerlo, pierde el premio, que pasa al siguiente anuncio según la evaluación de la sección 6.',
@@ -1492,6 +1507,8 @@ export const creativeRulesStrings = defineStrings(
       's3.results': 'Os vencedores são anunciados por volta de {date}.',
       's4.title': 'Como participar',
       's4.make': 'Faça um anúncio de {min} a {max} segundos que promova {cats} em Massachusetts.',
+      's4.still':
+        'Em vez de um vídeo, você pode inscrever um anúncio em imagem: uma única imagem (JPEG, PNG, WebP ou HEIC, de até 40 MB, com pelo menos 1.080 pixels no lado maior) que promova {cats} em Massachusetts. É permitido ter texto na imagem. Uma apresentação de slides ou animação conta como vídeo.',
       's4.upload':
         'Envie o arquivo de vídeo (MP4, MOV ou WebM, até 100 MB), ou publique como público ou não listado no YouTube, Vimeo ou TikTok e mantenha no ar até o anúncio dos vencedores.',
       's4.enter':
@@ -1501,14 +1518,14 @@ export const creativeRulesStrings = defineStrings(
       's4.positive':
         'Seja positivo e seguro. Não podem ganhar anúncios que critiquem motoristas ou qualquer grupo de pessoas, mostrem jeitos inseguros ou ilegais de caminhar, pedalar ou dirigir, ou tenham nudez, ódio ou violência explícita.',
       's4.ai':
-        'Os anúncios podem usar ferramentas de IA, desde que o resultado seja trabalho seu e você tenha os direitos sobre ele.',
+        'Se você usou ferramentas de IA para fazer seu anúncio, precisa dizer isso ao se inscrever e dizer para que as usou. Os jurados veem sua resposta quando avaliam, e a página do seu anúncio mostra para que você usou IA. Um anúncio que usou IA e não informou isso não pode ganhar.',
       's4.check':
         'Cada anúncio passa por uma verificação automática antes de aparecer na galeria pública. Você pode retirar qualquer anúncio que não tenha ganhado prêmio, antes ou depois dos resultados: escreva para info@gogreenstreets.org com o link ou o título. Em uma semana, a GSI tira o anúncio do site dela e não o usa em nenhum post ou anúncio novo. Se ele for finalista na votação pública, sai da votação. Os anúncios premiados continuam no ar.',
       's5.title': 'Seu anúncio e o que a GSI pode fazer com ele',
       's5.p1':
         'Você mantém os direitos autorais do seu anúncio. Ao participar, você dá à GSI uma licença gratuita, mundial, não exclusiva e permanente para exibir, compartilhar e publicar o anúncio, inclusive na galeria e nas redes sociais dela, e para encurtá-lo, colocar legendas ou traduzi-lo. A GSI dá crédito a você pelo nome inscrito sempre que for possível.',
       's5.p2':
-        'A GSI veicula em anúncios pagos, inclusive posts impulsionados, só os anúncios premiados, e paga pelo espaço publicitário. Para esses anúncios, sua licença também permite que a GSI os veicule como publicidade, em qualquer plataforma, para promover a caminhada, a bike, o transporte público e os programas da GSI. A GSI pode pedir aos vencedores o arquivo de vídeo original para veicular bem o anúncio.',
+        'A GSI veicula em anúncios pagos, inclusive posts impulsionados, só os anúncios premiados, e paga pelo espaço publicitário. A GSI pode veiculá-los como anúncios pagos por até três anos a partir do dia em que os vencedores são anunciados. Para esses anúncios, sua licença também permite que a GSI os veicule como publicidade, em qualquer plataforma, para promover a caminhada, a bike, o transporte público e os programas da GSI. A GSI pode pedir aos vencedores dos prêmios de vídeo o arquivo de vídeo original para veicular bem o anúncio.',
       's6.title': 'Avaliação e Escolha do Público',
       's6.p1':
         'Jurados escolhidos pela GSI dão a cada anúncio uma nota de 1 a 5 em quatro pontos: quão bem passa a mensagem, quão original é a ideia, quanta vontade dá de caminhar, pedalar ou andar de transporte público, e quão bem é feito para o que se propôs. A nota de um anúncio é a média dos totais dos jurados. Se metade ou mais dos jurados que o avaliaram disserem que ele descumpre uma regra da seção 4, ele não pode ser premiado.',
@@ -1516,12 +1533,15 @@ export const creativeRulesStrings = defineStrings(
         'Os finalistas são o anúncio com melhor nota em cada categoria ({cats}) e depois as próximas melhores notas, até {n}. Em caso de empate, vale o anúncio recebido primeiro.',
       's6.p3':
         'A Escolha do Público é decidida por votação pública entre os finalistas. Cada pessoa vota uma vez, confirmando um e-mail, e pode mudar o voto até a votação encerrar. A GSI pode anular votos de e-mails falsos ou descartáveis, ou feitos por meios automatizados, e pode desclassificar um anúncio que se beneficie deles.',
+      's6.still':
+        'Os anúncios em imagem são avaliados pelos mesmos jurados, do mesmo jeito. Eles não são finalistas e não entram na votação da Escolha do Público; concorrem só ao prêmio de anúncio em imagem da seção 7.',
       's7.title': 'Prêmios',
       's7.grand': ': a melhor nota dos jurados',
       's7.category': ': a melhor nota dos jurados nessa categoria',
       's7.peoples': ': o maior número de votos',
+      's7.still': ': a melhor nota dos jurados entre os anúncios em imagem',
       's7.p1':
-        'Os prêmios são vales-presente digitais, enviados por e-mail pela Tremendous, parceira de vales-presente da GSI, onde quem ganha escolhe entre os cartões oferecidos. Valor total: {total}.',
+        'Os prêmios são vales-presente digitais, enviados por e-mail. Quem ganha escolhe um cartão: um vale-presente de um dos comércios locais de Massachusetts da lista da GSI, ou um vale-presente Amazon ou Visa pela Tremendous, parceira de vales-presente da GSI. Valor total: {total}.',
       's7.p2':
         'Os prêmios são dados na ordem listada. Cada anúncio pode ganhar um prêmio: quando o anúncio que ganharia um prêmio já ganhou outro, o prêmio vai para o próximo anúncio que se qualifique. Um prêmio sem anúncio qualificado (por exemplo, a Escolha do Público quando nenhum finalista sem prêmio recebeu voto) não é entregue. Os prêmios não têm valor em dinheiro e não podem ser transferidos; a GSI pode substituir um prêmio por outro de valor igual ou maior.',
       's8.title': 'Vencedores e resultados',
@@ -1536,7 +1556,7 @@ export const creativeRulesStrings = defineStrings(
         'Nada aqui pede que alguém filme ou se desloque de forma insegura. Você é responsável pela sua própria segurança, por respeitar as leis de trânsito enquanto faz seu anúncio e por conseguir qualquer autorização que um local exija.',
       's10.title': 'Privacidade',
       's10.p1':
-        'A GSI usa seu e-mail, nome e cidade para organizar o concurso e enviar os prêmios, como descreve a {link}. Só o nome de crédito, o título e o vídeo do seu anúncio são públicos. A GSI não vende informações pessoais e só compartilha o nome e o e-mail de quem ganha com a parceira de vales-presente, para enviar o prêmio. Você só recebe a newsletter da GSI se marcar a caixa.',
+        'A GSI usa seu e-mail, nome e cidade para organizar o concurso e enviar os prêmios, como descreve a {link}. Só o seu anúncio, o título e o nome de crédito dele são públicos. A GSI não vende informações pessoais e só compartilha o nome e o e-mail de quem ganha com a parceira de vales-presente, para enviar o prêmio. Você só recebe a newsletter da GSI se marcar a caixa.',
       's10.link': 'Política de Privacidade da GSI',
       's2.p1_teen': 'Qualquer pessoa com 13 anos ou mais que more em Massachusetts ou estude numa faculdade ou universidade de Massachusetts. Funcionários e diretores da GSI, os jurados e seus familiares diretos não podem ganhar. Equipes podem participar juntas; uma pessoa inscreve a equipe, precisa cumprir os requisitos e recebe qualquer prêmio em nome dela.',
       's2.p2_teen': 'Antes do envio do prêmio, quem ganhar confirma a idade e que mora em Massachusetts ou estuda numa faculdade ou universidade de Massachusetts. Quem não puder confirmar perde o prêmio, que passa para o próximo anúncio conforme a avaliação da seção 6.',
@@ -1578,6 +1598,7 @@ export const creativeRulesStrings = defineStrings(
       's3.results': '获奖名单将于{date}前后公布。',
       's4.title': '参赛方式',
       's4.make': '制作一则 {min} 到 {max} 秒的广告，宣传在马萨诸塞州{cats}。',
+      's4.still': '除了视频，你也可以提交一则图片广告：一张图片（JPEG、PNG、WebP 或 HEIC 格式，最大 40 MB，长边至少 1,080 像素），宣传在马萨诸塞州{cats}。图片上可以有文字。幻灯片或动画算作视频。',
       's4.upload':
         '上传视频文件（MP4、MOV 或 WebM，最大 100 MB），或在 YouTube、Vimeo 或 TikTok 上公开或以不公开列出方式发布，并保留到获奖名单公布。',
       's4.enter': '在挑战页面用你的邮箱、姓名和城镇提交。每人最多 {n} 个作品，每个须是不同的广告。',
@@ -1585,24 +1606,26 @@ export const creativeRulesStrings = defineStrings(
         '你的广告必须是你（或你的团队）的原创作品。你必须拥有其中所有内容的权利，包括音乐、影像和图片，且片中任何可被认出的人都必须同意出镜。',
       's4.positive':
         '内容要积极、安全。贬低司机或任何群体、展示不安全或违法的步行、骑车或驾驶行为，或含有裸露、仇恨或血腥暴力内容的广告不能获奖。',
-      's4.ai': '广告可以使用 AI 工具，前提是成品是你自己的作品，且你拥有其权利。',
+      's4.ai': '如果你做广告时用了 AI 工具，参赛时必须说明，并写清楚用来做什么。评委打分时会看到你的回答，你的广告页面也会显示你用 AI 做了什么。用了 AI 却没有说明的广告不能获奖。',
       's4.check': '每个作品在公开展示前都会经过自动审核。没有获奖的作品，无论在公布结果之前还是之后，你都可以撤下：发邮件至 info@gogreenstreets.org，附上作品链接或标题。GSI 会在一周内把它从网站上撤下，也不会再把它用在任何新的帖子或广告里。如果它是公众投票中的入围作品，会退出投票。获奖的广告会保留。',
       's5.title': '你的广告，以及 GSI 可以如何使用',
       's5.p1':
         '你保留广告的著作权。参赛即表示你授予 GSI 一项免费、全球范围、非独占且永久的许可，可以展示、分享和发布你的广告（包括在作品展示区和社交媒体上），并可以剪短、加字幕或翻译。GSI 会在可行的情况下以你报名时填写的名字为你署名。',
-      's5.p2': 'GSI 只会把获奖的广告用于付费广告（包括付费推广的帖子），广告费由 GSI 支付。对于这些广告，你的许可也允许 GSI 在任何平台上将其作为广告投放，用于宣传步行、骑车、公共交通和 GSI 的项目。GSI 可能会请获奖者提供原始视频文件，以便更好地投放广告。',
+      's5.p2': 'GSI 只会把获奖的广告用于付费广告（包括付费推广的帖子），广告费由 GSI 支付。自公布获奖作品之日起三年内，GSI 可以把它们作为付费广告投放。对于这些广告，你的许可也允许 GSI 在任何平台上将其作为广告投放，用于宣传步行、骑车、公共交通和 GSI 的项目。GSI 可能会请视频奖的获奖者提供原始视频文件，以便更好地投放广告。',
       's6.title': '评审与人气奖',
       's6.p1':
         '由 GSI 选出的评委从四个方面给每个作品打 1 到 5 分：表达是否清楚、创意是否新颖、是否让人想步行、骑车或乘坐公共交通，以及就其目标而言制作得如何。作品得分为各评委总分的平均值。如果打分的评委中有一半或以上认为它违反了第 4 条的规定，该作品不能获奖。',
       's6.p2': '入围作品为每个类别（{cats}）中得分最高的作品，其余按得分高低递补，最多 {n} 个。同分时，先收到的作品优先。',
       's6.p3':
         '人气奖由公众在入围作品中投票决定。每人通过确认一个邮箱地址投一票，并可在投票截止前更改。对于来自虚假或一次性邮箱、或通过自动化手段投出的票，GSI 可以宣布无效，并可以取消从中获益的作品的资格。',
+      's6.still': '图片广告由同一批评委按同样的方式打分。它们不是入围作品，也不参加人气奖投票；只角逐第 7 条中的图片广告奖。',
       's7.title': '奖品',
       's7.grand': '：评委评分最高',
       's7.category': '：该类别中评委评分最高',
       's7.peoples': '：得票最多',
+      's7.still': '：图片广告中评委评分最高',
       's7.p1':
-        '奖品为电子礼品卡，通过 GSI 的礼品卡合作伙伴 Tremendous 以电子邮件发送，获奖者可在其中挑选提供的礼品卡。总价值：{total}。',
+        '奖品为电子礼品卡，以电子邮件发送。获奖者挑选一张卡：GSI 名单上某家马萨诸塞州本地商家的礼品卡，或通过 GSI 的礼品卡合作伙伴 Tremendous 发放的 Amazon 或 Visa 礼品卡。总价值：{total}。',
       's7.p2':
         '奖品按所列顺序颁发。每个作品只能获得一个奖：如果应获某奖的作品已获得其他奖项，该奖顺延给下一个符合条件的作品。没有符合条件作品的奖项（例如没有未获奖的入围作品得到选票时的人气奖）不予颁发。奖品不能兑换现金，也不能转让；GSI 可以用价值相同或更高的奖品替换。',
       's8.title': '获奖者与结果',
@@ -1616,7 +1639,7 @@ export const creativeRulesStrings = defineStrings(
       's9.p2': '本规则不要求任何人以不安全的方式拍摄或出行。你须对自己的安全负责，在制作广告时遵守交通法规，并取得拍摄地点所需的任何许可。',
       's10.title': '隐私',
       's10.p1':
-        'GSI 使用你的邮箱、姓名和城镇来举办比赛和发送奖品，详见{link}。只有你作品的署名、标题和视频是公开的。GSI 不出售个人信息，只会把获奖者的姓名和邮箱提供给礼品卡合作伙伴，用于发送奖品。只有勾选相应方框，你才会收到 GSI 的简报。',
+        'GSI 使用你的邮箱、姓名和城镇来举办比赛和发送奖品，详见{link}。只有你的作品本身、标题和署名是公开的。GSI 不出售个人信息，只会把获奖者的姓名和邮箱提供给礼品卡合作伙伴，用于发送奖品。只有勾选相应方框，你才会收到 GSI 的简报。',
       's10.link': 'GSI 隐私政策',
       's2.p1_teen': '凡年满 13 岁、居住在马萨诸塞州或在马萨诸塞州的学院或大学就读的人均可参赛。GSI 的员工和董事、评委及其直系亲属不能获奖。可以组队参赛；由一人代表团队报名，此人须符合资格，并代表团队领取奖品。',
       's2.p2_teen': '获奖者须在奖品发出前确认年龄，并确认居住在马萨诸塞州或在马萨诸塞州的学院或大学就读。无法确认者将失去奖品，奖品按第 6 条的评审结果顺延给下一个作品。',

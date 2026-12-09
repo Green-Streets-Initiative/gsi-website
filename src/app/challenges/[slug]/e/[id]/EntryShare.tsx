@@ -12,6 +12,7 @@ import ShareButton from '../../_components/ShareButton'
 import { track } from '../../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings } from '@/lib/site-strings/challenges'
+import { breakStrings } from '@/lib/site-strings/commercial-break'
 
 /**
  * One entry's page: the link an entrant sends around. The video first; then
@@ -71,6 +72,9 @@ export default function EntryShare({ initial, preview, locale = 'en' }: { initia
 
       <div className="mt-6"><Player entry={e} locale={locale} /></div>
       <p className="mt-5 text-[1.125rem] leading-relaxed text-navy">&ldquo;{e.says}&rdquo;</p>
+      {e.ai_used && e.ai_note && (
+        <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">{translator(breakStrings, locale)('entry.ai_made', { what: e.ai_note })}</p>
+      )}
 
       {e.mine && e.waiting_parent ? (
         <p className="mt-5 rounded-[14px] bg-white px-4 py-3 text-[15px] text-navy">
@@ -86,7 +90,7 @@ export default function EntryShare({ initial, preview, locale = 'en' }: { initia
             <p className="text-[16px] font-bold text-forest">{t('entry.voted')}</p>
           ) : gate ? (
             <>
-              <EmailGate slug={c.slug} preview={preview} intro={t('entry.gate_intro')} locale={locale}
+              <EmailGate slug={c.slug} preview={preview} intro={t('entry.gate_intro')} locale={locale} voteOnly
                 onVerified={(p) => { setPerson(p); vote(p) }} onCancel={() => setGate(false)} />
               <label className="mt-5 flex items-start gap-3 text-[15px] text-navy">
                 <input type="checkbox" checked={newsletter} onChange={(ev) => setNewsletter(ev.target.checked)} className="mt-1 h-5 w-5 accent-forest" />

@@ -61,6 +61,7 @@ export function StreetSection({
   tone = 'cream',
   width = 'wide',
   closing = false,
+  roomy = false,
   id,
   className = '',
 }: {
@@ -70,12 +71,17 @@ export function StreetSection({
   width?: 'wide' | 'read'
   /** The page's last section: a deeper bottom before the footer. */
   closing?: boolean
+  /** More air above and below on wide screens (the Commercial Break page). */
+  roomy?: boolean
   id?: string
   className?: string
 }) {
+  const pad = closing
+    ? roomy ? 'pb-20 pt-12 lg:pb-28 lg:pt-20' : 'pb-20 pt-10 lg:pb-24 lg:pt-12'
+    : roomy ? 'py-12 lg:py-20' : 'py-10 lg:py-12'
   return (
     <section id={id} className={`scroll-mt-[60px] ${tone === 'white' ? 'bg-white' : 'bg-cream'} ${className}`}>
-      <div className={`${CONTAINER} ${closing ? 'pb-20 pt-10 lg:pb-24 lg:pt-12' : 'py-10 lg:py-12'}`}>
+      <div className={`${CONTAINER} ${pad}`}>
         <div className={width === 'read' ? 'max-w-[900px]' : ''}>{children}</div>
       </div>
     </section>
@@ -108,7 +114,7 @@ export function StreetHeading({
 }
 
 /** A smaller headline: card titles, list items, step names. */
-export const H3 = 'font-headline text-[1.375rem] font-extrabold leading-[1.15] text-navy'
+export const H3 = 'font-headline text-[1.375rem] font-extrabold leading-[1.15] text-navy [overflow-wrap:anywhere]'
 
 /** Big numbers in forest Overpass over a Trebuchet label, between two rules. */
 export function Stats({

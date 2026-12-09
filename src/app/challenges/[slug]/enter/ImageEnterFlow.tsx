@@ -1,5 +1,6 @@
 'use client'
 
+import FormSkeleton from '../_components/FormSkeleton'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
@@ -12,7 +13,7 @@ import { track } from '../_lib/track'
 import { sendFile } from '../_lib/upload'
 import { IMAGE_ACCEPT, IMAGE_MAX_MB, imageTypeOf, readImage, type ImageRead } from '../_lib/image'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
-import { rich } from '@/lib/site-strings/challenges'
+import { creativeStrings, rich } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 
 /**
@@ -117,7 +118,7 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
     )
   }
 
-  if (!ready) return <Panel title={title}><div className="h-40" /></Panel>
+  if (!ready) return <Panel title={title}><FormSkeleton label={translator(creativeStrings, locale)('gate.checking')} /></Panel>
 
   if (!person) {
     return (
@@ -179,6 +180,10 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   const [title, setTitle] = useState('')
   const [says, setSays] = useState('')
   const [category, setCategory] = useState('')
+  // Someone who signed in to vote gave only an email: the entry asks for the first name.
+  const needFirst = !person.first_name
+  const [firstName, setFirstName] = useState('')
+  const first = person.first_name || firstName.trim()
   const [lastName, setLastName] = useState(person.last_name ?? '')
   const [credit, setCredit] = useState('')
   const [adult, setAdult] = useState(false)
@@ -194,7 +199,7 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const defaultCredit = `${person.first_name}${lastName.trim() ? ` ${lastName.trim()[0].toUpperCase()}.` : ''}`
+  const defaultCredit = `${first}${lastName.trim() ? ` ${lastName.trim()[0].toUpperCase()}.` : ''}`
   const teen = teenTrack && age === 'teen'
   const ageDone = teenTrack ? age === 'adult' || (teen && parentEmail.trim().length > 0) : adult
   const allTicked = ageDone && made && people && license && rules
@@ -243,13 +248,14 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
       const r = await post<{ entry: EntryView; share_url: string }>({
         action: 'enter', slug: c.slug, preview, title, says, category,
         image: { path: start.path, width: read.width, height: read.height, display: read.display },
+        ...(needFirst ? { first_name: firstName.trim() } : {}),
         last_name: lastName, credit_name: teen ? defaultCredit : credit.trim() || defaultCredit,
         confirm: teenTrack ? { age, rights: made, people, license, rules } : { adult, rights: made, people, license, rules },
         ...(teen ? { parent_email: parentEmail.trim() } : {}),
         locale,
       }, person.token)
-      writePerson({ ...person, last_name: lastName.trim() })
-      if (newsletter) joinNewsletter(person.email, person.first_name)
+      writePerson({ ...person, first_name: first, last_name: lastName.trim() })
+      if (newsletter) joinNewsletter(person.email, first)
       track('creative_entry_submitted', { slug: c.slug, category, platform: 'image', newsletter })
       onDone(r)
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -265,7 +271,7 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   return (
     <form onSubmit={submit} className="space-y-6">
       <p className="text-[15px] text-ink-soft">
-        {rich(t('form.as'), { name: <span className="font-bold text-navy">{person.first_name}</span>, email: person.email })}{' '}
+        {needFirst ? <span>{person.email}</span> : rich(t('form.as'), { name: <span className="font-bold text-navy">{person.first_name}</span>, email: person.email })}{' '}
         <button type="button" onClick={onSignOut} className="font-bold text-forest underline-offset-4 hover:underline">{t('form.not_you')}</button>
       </p>
 
@@ -340,6 +346,12 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
       )}
 
       <div className={teen ? '' : 'grid gap-6 sm:grid-cols-2'}>
+        {needFirst && (
+          <label className="block">
+            <span className={LABEL}>{translator(creativeStrings, locale)('gate.first_name')}</span>
+            <input required value={firstName} onChange={(e) => setFirstName(e.target.value)} maxLength={40} autoComplete="given-name" className={INPUT} />
+          </label>
+        )}
         <label className="block">
           <span className={LABEL}>{t('form.last')}</span>
           <input required value={lastName} onChange={(e) => setLastName(e.target.value)} maxLength={40} autoComplete="family-name" className={INPUT} />

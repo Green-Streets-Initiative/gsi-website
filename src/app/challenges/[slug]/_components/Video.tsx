@@ -12,6 +12,16 @@ export const tall = (e: EntryView) => e.platform === 'tiktok'
 /** The platform's own player, or ours for an uploaded file. */
 export function Player({ entry, autoPlay = false, locale = 'en' }: { entry: EntryView; autoPlay?: boolean; locale?: SiteLocale }) {
   if (entry.platform === 'upload') return <FilePlayer entry={entry} autoPlay={autoPlay} locale={locale} />
+  // A still ad (Commercial Break): its one image, shown whole.
+  if (entry.platform === 'image') {
+    const src = entry.image_url ?? entry.thumbnail_url
+    if (!src) return null
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={src} alt={entry.says} width={entry.image_width ?? undefined} height={entry.image_height ?? undefined}
+        className="mx-auto block max-h-[78vh] w-auto max-w-full rounded-[16px] bg-white" />
+    )
+  }
   if (!entry.embed_url) return null
   const src = autoPlay && entry.platform !== 'tiktok'
     ? `${entry.embed_url}${entry.embed_url.includes('?') ? '&' : '?'}autoplay=1`
@@ -87,7 +97,7 @@ export function EntryCard({ c, entry, onOpen, footer, locale = 'en' }: {
         type="button"
         onClick={() => onOpen(entry)}
         className="group relative block aspect-video w-full overflow-hidden rounded-[14px] bg-navy text-left"
-        aria-label={t('card.play', { title: entry.title })}
+        aria-label={entry.platform === 'image' ? entry.title : t('card.play', { title: entry.title })}
       >
         {entry.thumbnail_url ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -95,11 +105,13 @@ export function EntryCard({ c, entry, onOpen, footer, locale = 'en' }: {
         ) : (
           <span className="flex h-full w-full items-center justify-center font-headline text-[1.25rem] font-extrabold text-white">{entry.title}</span>
         )}
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-110">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="#191A2E" /></svg>
+        {entry.platform !== 'image' && (
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-110">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="#191A2E" /></svg>
+            </span>
           </span>
-        </span>
+        )}
       </button>
       <div className="mt-3 flex-1">
         <p className="font-headline text-[1.125rem] font-extrabold leading-snug text-navy">{entry.title}</p>

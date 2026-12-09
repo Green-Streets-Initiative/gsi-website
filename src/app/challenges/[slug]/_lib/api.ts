@@ -7,6 +7,7 @@
  */
 import { siteDate, translator, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings } from '@/lib/site-strings/challenges'
+import { breakStrings } from '@/lib/site-strings/commercial-break'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -49,6 +50,8 @@ export interface ChallengeView {
   kind?: 'season' | 'monthly'
   license?: 'maker_keeps' | 'cc_by' | 'cc_by_nc'
   min_long_side?: number | null
+  /** Commercial Break takes still ads too (a prize with category 'still'). */
+  takes_stills?: boolean
   /** A monthly call's current month, 'YYYY-MM' in Boston time, and its prompt. */
   round?: string | null
   prompt?: string | null
@@ -81,7 +84,13 @@ export const byKind = <T extends string>(kind: CallKind, o: Record<CallKind, T>)
  */
 export const TEEN_OPENS_AT = process.env.NEXT_PUBLIC_CREATIVE_TEEN_OPENS_AT || '2027-03-01T14:55:00Z'
 export const CB_TEEN_OPENS_AT = process.env.NEXT_PUBLIC_CREATIVE_CB_TEEN_OPENS_AT || '2026-12-08T14:55:00Z'
-const TEEN_OPENS_BY_SLUG: Record<string, string> = { 'commercial-break': CB_TEEN_OPENS_AT }
+// The hidden test copies follow the real contest, so its teen path can be tried end to end (gate review 9).
+// Same list as the creative-challenges function's teen.ts.
+const TEEN_OPENS_BY_SLUG: Record<string, string> = {
+  'commercial-break': CB_TEEN_OPENS_AT,
+  'test-commercial-break': CB_TEEN_OPENS_AT,
+  'test-vote-commercial-break': CB_TEEN_OPENS_AT,
+}
 export const teenOpensAt = (slug: string) => TEEN_OPENS_BY_SLUG[slug] ?? TEEN_OPENS_AT
 export const teenOpen = (slug: string, now: Date = new Date()) => now.getTime() >= Date.parse(teenOpensAt(slug))
 /** Has any contest switched on yet? (The parent's OK page exists from then.) */
@@ -97,6 +106,9 @@ export interface EntryView {
   says: string
   category: string
   credit_name: string
+  /** Commercial Break: the maker's answer to "Did you use AI tools?" (null: not asked), and what for. */
+  ai_used?: boolean | null
+  ai_note?: string | null
   platform: 'youtube' | 'vimeo' | 'tiktok' | 'upload' | 'image'
   /** Null for an uploaded file. */
   link_url: string | null
@@ -220,7 +232,7 @@ async function getJson<T>(q: Record<string, string>, token?: string | null, init
 }
 
 /** The challenge page's data, or null when it isn't there for this visitor. */
-export function fetchChallenge(slug: string, preview: string, token?: string | null) {
+export async function fetchChallenge(slug: string, preview: string, token?: string | null) {
   return getJson<ChallengeResponse>({ slug, ...(preview ? { preview } : {}) }, token)
 }
 
@@ -327,6 +339,8 @@ export function withPreview(path: string, preview: string): string {
 }
 
 export function categoryLabel(c: ChallengeView, key: string, locale: SiteLocale = 'en'): string {
+  // A Commercial Break still ad has no walking/biking/transit pick; its label says what it is.
+  if (key === 'still') return translator(breakStrings, locale)('entry.still')
   if (locale !== 'en' && isKnownCategory(key)) return translator(creativeStrings, locale)(`cat.${key}`)
   return c.categories.find((x) => x.key === key)?.label ?? key
 }
