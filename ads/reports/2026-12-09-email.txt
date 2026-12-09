@@ -1,0 +1,9 @@
+On track: December is at 8.58% CTR (501 clicks / 5,841 impressions, Dec 1-9) with 40 conversions; today's script email items were already fixed this afternoon.
+
+1. Build the winter Local Events ad groups you approved Nov 3 (still not built; the grant is on pace for about $7,500 of $10,000 in December).
+2. From Dec 10, add a third ad to Breakheart (1 click on 78 views; "breakheart reservation" 0 on 46) that names the place and what the trail page answers.
+3. On Dec 16, if Shift Together - Start Biking is still near 0 impressions, target all of Massachusetts instead of the seven instructor towns.
+
+To do any of these, open Claude Code and say "do ad grants item N".
+
+Report: https://claude.ai/artifact/UuoYJsktAySt3HY5KinrbF
