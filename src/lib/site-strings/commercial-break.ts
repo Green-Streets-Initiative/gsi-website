@@ -133,6 +133,7 @@ export const breakEn = {
   'judge.friend': 'Interim Executive Director',
   'judge.katzchristy': 'Founder Emeritus',
   'judge.doyle': 'Director of Brand & Channel Marketing',
+  'judge.schmitt': 'Board member',
   'judges.score': 'Each judge scores every ad from 1 to 5 on the same four things:',
   'score.1': 'Gets its point across',
   'score.2': 'A fresh idea',

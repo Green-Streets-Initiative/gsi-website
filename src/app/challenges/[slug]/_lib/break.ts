@@ -95,6 +95,8 @@ export const JUDGE_META: Record<string, { title: BreakKey; logo: string; logoW: 
   'Pablo Torroella': { title: 'judge.torroella', logo: `${IMG}/logo-smc.png`, logoW: 480, logoH: 243 },
   'Chris Friend': { title: 'judge.friend', logo: `${IMG}/logo-transitmatters.png`, logoW: 480, logoH: 138 },
   'Janie Katz-Christy': { title: 'judge.katzchristy', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68 },
+  // GSI board member, added as a judge by Keith 2026-12-09.
+  'Sophie Schmitt': { title: 'judge.schmitt', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68 },
   'Courtney Doyle': { title: 'judge.doyle', logo: `${IMG}/logo-adclub.svg`, logoW: 480, logoH: 480 },
 }
 
