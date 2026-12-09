@@ -196,7 +196,7 @@ function LogPic({ p, t }: { p: { key: string; category: string | null }; t: Tb }
   return (
     <span className="block h-[84px] w-[84px] shrink-0 overflow-hidden md:h-[88px] md:w-[132px]">
       {p.key === 'grand' ? <Bars /> : p.key === 'peoples_choice' ? (
-        <span className="cb-d flex h-full w-full items-center justify-center bg-navy px-1 text-center text-[1.25rem] leading-[0.9] text-white md:text-[1.375rem]">{t('log.vote_tile')}</span>
+        <span className="cb-d flex h-full w-full items-center justify-center bg-navy px-1 text-center text-[20px] leading-[0.9] text-white [-webkit-text-size-adjust:none] [text-size-adjust:none] md:text-[22px]">{t('log.vote_tile')}</span>
       ) : photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={photo.src} width={photo.width} height={photo.height} alt="" loading="lazy" className={`h-full w-full object-cover ${'crop' in photo ? photo.crop ?? '' : ''}`} />
