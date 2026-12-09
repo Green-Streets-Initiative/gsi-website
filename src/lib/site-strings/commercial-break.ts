@@ -12,16 +12,16 @@ import { breakEs, breakPtBR, breakZhHans } from './commercial-break.translations
 
 export const breakEn = {
   'meta.description':
-    'Make a 30 to 60 second video ad or a still ad that gets people in Massachusetts to walk, bike, or take a bus or train. $1,125 in gift card prizes. Enter by January 17.',
+    'Make a 30 to 60 second video ad or an image ad that gets people in Massachusetts to walk, bike, or take a bus or train. $1,125 in gift card prizes. Enter by January 17.',
 
   // First screen
   'hero.lede':
-    'Make a video or still ad that gets people in Massachusetts to walk, bike, or take a bus or train. The six winning ads run on Facebook and Instagram during Super Bowl week, and the best video wins a $500 gift card.',
+    'Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The six winning ads run on Facebook and Instagram during Super Bowl week, and the best video wins a $500 gift card.',
   'hero.photo_alt':
     'A hand holds up a phone showing TV color bars on the Medford/Tufts Green Line platform. A green trolley waits beside the platform on snowy tracks.',
   // The picture shown when the page link is pasted in a post or message.
   'og.alt':
-    'A hand holds up a phone showing TV color bars on the Medford/Tufts Green Line platform, with the words "Make an ad that gets people walking, biking or taking transit. Send a video or a still image. Six ads win gift cards, $500 for the best video, and all six run on Instagram and Facebook with the maker’s name. Enter by January 17."',
+    'A hand holds up a phone showing TV color bars on the Medford/Tufts Green Line platform, with the words "Make an ad that gets people walking, biking or taking transit. Send a video or an image. Six ads win gift cards, $500 for the best video, and all six run on Instagram and Facebook with the maker’s name. Enter by January 17."',
   'hero.photo_place': 'Medford/Tufts station, Medford',
   'hero.rec': 'REC',
   'facts.top': 'top prize gift card',
@@ -66,8 +66,8 @@ export const breakEn = {
   'for.p2':
     'It isn’t an ad for Green Streets. We want more people out walking, biking and riding, so leave our name and logo out of it. If your ad wins, we add one line after it: “Brought to you by Green Streets Initiative.” That line doesn’t count toward your 60 seconds.',
   'for.still':
-    'You can also enter a still ad: one image, like an ad you’d see in your Facebook or Instagram feed. Photos, drawings, design and collage all count. Still ads compete for their own prize, Best still ad ({still}), picked by the judges.',
-  'for.credit_still': 'For a still ad, that line and your name go in the post text above your image, and nothing is added to the image itself.',
+    'You can also enter an image ad: one picture, like an ad you’d see in your Facebook or Instagram feed. Photos, drawings, design and collage all count. Image ads compete for their own prize, Best image ad ({still}), picked by the judges.',
+  'for.credit_still': 'For an image ad, that line and your name go in the post text above your image, and nothing is added to the image itself.',
   'card.walking': 'Walking',
   'card.biking': 'Biking',
   'card.transit': 'Bus or train',
@@ -87,9 +87,9 @@ export const breakEn = {
   'prize.biking': 'Best biking ad',
   'prize.transit': 'Best transit ad',
   'prize.peoples_choice': 'People’s Choice',
-  'prize.still': 'Best still ad',
+  'prize.still': 'Best image ad',
   'group.video': 'Video ads',
-  'group.still': 'Still ads',
+  'group.still': 'Image ads',
   'group.all': 'Every ad',
   'prizes.note':
     'Each prize is a digital gift card sent to your email. You pick the card: one from over 100 local Massachusetts shops, such as Tatte, Cambridge Bicycle or Somerville Theatre, or an Amazon or Visa card. One ad can win one prize. If you enter two ads, each of them can win one.',
@@ -97,7 +97,7 @@ export const breakEn = {
   // Where the winning ads run
   'run.title': 'Where the winning ads run',
   'run.p':
-    'We buy ad space to run the six winning ads (five videos and one still ad) on Facebook and Instagram across Massachusetts from {range}, Super Bowl week, each with its maker’s name on it. After that, we may use the winning ads in our own ads for up to three years from February 9, on any platform, always with your name on them. You keep the copyright and can post your ad anywhere.',
+    'We buy ad space to run the six winning ads (five videos and one image ad) on Facebook and Instagram across Massachusetts from {range}, Super Bowl week, each with its maker’s name on it. After that, we may use the winning ads in our own ads for up to three years from February 9, on any platform, always with your name on them. You keep the copyright and can post your ad anywhere.',
   'run.caption': 'How a winning ad looks in a feed',
   'feed.sponsored': 'Sponsored',
   'feed.adby': 'Ad by',
@@ -145,7 +145,7 @@ export const breakEn = {
   'allowed.7': 'Ads that show unsafe or illegal walking, biking or driving can’t win, like biking through a red light or holding a phone while driving.',
   'allowed.8': 'Up to {n} different ads per person.',
   'allowed.still':
-    'A still ad is one image: JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on its long side. Square or a little taller than wide (like 1,080 × 1,350 pixels) shows best in Facebook and Instagram feeds, and other shapes are accepted. Words on the image are fine.',
+    'An image ad is a single picture: JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on its long side. Square or a little taller than wide (like 1,080 × 1,350 pixels) shows best in Facebook and Instagram feeds, and other shapes are accepted. Words on the image are fine.',
   'allowed.9':
     'Teams can enter. One person enters for the team and receives the gift card, and the team decides how to share it.',
 
@@ -185,7 +185,7 @@ export const breakEn = {
   'faq.examples_a': 'Watch people who already make videos for walking, biking and transit, such as {sam}, {utc}, {rovelo}, {pd}, {njb} and {otu}. They aren’t part of the contest.',
   'faq.win_q': 'How are winners picked?',
   'faq.win_a':
-    'The judges score every ad and pick up to {n} finalists from the video ads. The best score wins {grand}, and the best walking, biking and transit ads win {category} each. People’s Choice, also {category}, goes to the finalist with the most public votes. Still ads aren’t in the vote: the still ad with the best judges’ score wins {still}.',
+    'The judges score every ad and pick up to {n} finalists from the video ads. The best score wins {grand}, and the best walking, biking and transit ads win {category} each. People’s Choice, also {category}, goes to the finalist with the most public votes. Image ads aren’t in the vote: the image ad with the best judges’ score wins {still}.',
   'faq.vote_q': 'How does the vote work?',
   'faq.vote_a':
     'From {range}, anyone can vote for one finalist on this page. You confirm an email address, with no account, and you can change your vote until voting closes.',
@@ -217,7 +217,7 @@ export const breakEn = {
   // The entry form's AI question, and the line on an ad's page
   // The email step says what comes next, so nobody confirms an email without knowing what the form asks.
   'enter.intro':
-    'First, your email. We’ll send a code to confirm it, and we’ll email you the results when they’re in. Then you add your video or still image and fill in one short form: a title, one line on what your ad says, whether you used AI, and your name and town.',
+    'First, your email. We’ll send a code to confirm it, and we’ll email you the results when they’re in. Then you add your video or image and fill in one short form: a title, one line on what your ad says, whether you used AI, and your name and town.',
   'form.ai_q': 'Did you use AI tools to make this ad?',
   'form.ai_no': 'No',
   'form.ai_yes': 'Yes',
@@ -227,12 +227,12 @@ export const breakEn = {
   'form.ai_what_err': 'Say what you used AI for.',
   'form.confirm_err': 'Check the first three boxes to enter.',
   'entry.ai_made': 'AI used for: {what}',
-  'entry.still': 'Still ad',
+  'entry.still': 'Image ad',
 
   // The entry form's video-or-still choice (Keith 2026-12-08: a still-ad category with its own prize)
   'form.kind_q': 'What are you entering?',
   'form.kind_video': 'A video ad, {min} to {max} seconds',
-  'form.kind_still': 'A still ad, one image',
+  'form.kind_still': 'An image ad, one picture',
   'form.still_label': 'Your image',
   'form.still_choose': 'Choose your image',
   // After a reload: the browser drops a chosen file, the rest of the form is kept.
@@ -240,8 +240,8 @@ export const breakEn = {
   'form.checking_still': 'Checking your image…',
   'form.file_again': 'Your answers are saved, but the file you chose ({name}) isn’t, because the page reloaded. Please choose it again.',
   'form.still_hint': 'JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on the long side. Square or a little taller than wide (like 1,080 × 1,350) shows best in the feed. Words on the image are fine.',
-  'form.still_small': 'This image is {px} pixels on its long side. Still ads need at least {min}. Choose a larger file.',
-  'done.send_still': 'The judges pick the best still ad, and we’ll email you when the results are in. Your ad has its own page, so friends can see it if you share it.',
+  'form.still_small': 'This image is {px} pixels on its long side. Image ads need at least {min}. Choose a larger file.',
+  'done.send_still': 'The judges pick the best image ad, and we’ll email you when the results are in. Your ad has its own page, so friends can see it if you share it.',
 } as const
 
 export type BreakKey = keyof typeof breakEn

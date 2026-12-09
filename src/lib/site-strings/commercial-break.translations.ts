@@ -17,7 +17,7 @@ export const breakEs: Dict = {
     'Una mano sostiene un teléfono que muestra las barras de color de la televisión en el andén de la Línea Verde en Medford/Tufts. Un tranvía verde espera junto al andén, sobre vías con nieve.',
   // The picture shown when the page link is pasted in a post or message.
   'og.alt':
-    'Una mano sostiene un teléfono que muestra las barras de color de la televisión en el andén de la Línea Verde en Medford/Tufts, con las palabras "Haz un anuncio que anime a caminar, ir en bici o usar el transporte público. Envía un video o una imagen fija. Seis anuncios ganan tarjetas de regalo, $500 al mejor video, y los seis salen en Instagram y Facebook con el nombre de su autor. Hasta el 17 de enero."',
+    'Una mano sostiene un teléfono que muestra las barras de color de la televisión en el andén de la Línea Verde en Medford/Tufts, con las palabras "Haz un anuncio que anime a caminar, ir en bici o usar el transporte público. Envía un video o una imagen. Seis anuncios ganan tarjetas de regalo, $500 al mejor video, y los seis salen en Instagram y Facebook con el nombre de su autor. Hasta el 17 de enero."',
   'hero.photo_place': 'Estación Medford/Tufts, Medford',
   'hero.rec': 'REC',
   'facts.top': 'premio mayor en tarjeta de regalo',
@@ -219,7 +219,7 @@ export const breakEs: Dict = {
   // The entry form's AI question, and the line on an ad's page
   // The email step says what comes next, so nobody confirms an email without knowing what the form asks.
   'enter.intro':
-    'Primero, tu correo electrónico. Te enviaremos un código para confirmarlo, y te escribiremos con los resultados cuando estén listos. Luego agregas tu video o tu imagen fija y llenas un solo formulario corto: un título, una línea sobre lo que dice tu anuncio, si usaste IA, y tu nombre y tu ciudad o pueblo.',
+    'Primero, tu correo electrónico. Te enviaremos un código para confirmarlo, y te escribiremos con los resultados cuando estén listos. Luego agregas tu video o tu imagen y llenas un solo formulario corto: un título, una línea sobre lo que dice tu anuncio, si usaste IA, y tu nombre y tu ciudad o pueblo.',
   'form.ai_q': '¿Usaste herramientas de IA para hacer este anuncio?',
   'form.ai_no': 'No',
   'form.ai_yes': 'Sí',
@@ -259,7 +259,7 @@ export const breakPtBR: Dict = {
     'Uma mão segura um celular mostrando as barras coloridas da TV na plataforma da Linha Verde em Medford/Tufts. Um bonde verde espera ao lado da plataforma, nos trilhos cobertos de neve.',
   // The picture shown when the page link is pasted in a post or message.
   'og.alt':
-    'Uma mão segura um celular mostrando as barras coloridas da TV na plataforma da Linha Verde em Medford/Tufts, com as palavras "Faça um anúncio que leve a caminhar, pedalar ou usar transporte público. Envie um vídeo ou uma imagem estática. Seis anúncios ganham vales-presente, US$ 500 para o melhor vídeo, e os seis vão ao ar no Instagram e no Facebook com o nome de quem fez. Até 17 de janeiro."',
+    'Uma mão segura um celular mostrando as barras coloridas da TV na plataforma da Linha Verde em Medford/Tufts, com as palavras "Faça um anúncio que leve a caminhar, pedalar ou usar transporte público. Envie um vídeo ou uma imagem. Seis anúncios ganham vales-presente, US$ 500 para o melhor vídeo, e os seis vão ao ar no Instagram e no Facebook com o nome de quem fez. Até 17 de janeiro."',
   'hero.photo_place': 'Estação Medford/Tufts, Medford',
   'hero.rec': 'REC',
   'facts.top': 'prêmio principal em vale-presente',
@@ -461,7 +461,7 @@ export const breakPtBR: Dict = {
   // The entry form's AI question, and the line on an ad's page
   // The email step says what comes next, so nobody confirms an email without knowing what the form asks.
   'enter.intro':
-    'Primeiro, seu e-mail. Vamos mandar um código para confirmar, e mandamos os resultados por e-mail quando saírem. Depois você adiciona seu vídeo ou sua imagem estática e preenche um único formulário curto: um título, uma linha sobre o que seu anúncio diz, se você usou IA, e seu nome e sua cidade.',
+    'Primeiro, seu e-mail. Vamos mandar um código para confirmar, e mandamos os resultados por e-mail quando saírem. Depois você adiciona seu vídeo ou sua imagem e preenche um único formulário curto: um título, uma linha sobre o que seu anúncio diz, se você usou IA, e seu nome e sua cidade.',
   'form.ai_q': 'Você usou ferramentas de IA para fazer este anúncio?',
   'form.ai_no': 'Não',
   'form.ai_yes': 'Sim',
@@ -499,7 +499,7 @@ export const breakZhHans: Dict = {
   'hero.photo_alt': '在 Medford/Tufts 站的绿线站台上，一只手举着手机，屏幕上是电视彩条。一辆绿色电车停在站台旁积雪的轨道上。',
   // The picture shown when the page link is pasted in a post or message.
   'og.alt':
-    '在 Medford/Tufts 站的绿线站台上，一只手举着手机，屏幕上是电视彩条，图上写着“做一则广告，让人们去步行、骑车或乘坐公共交通。提交一段视频或一张静态图片。六则广告赢得礼品卡，最佳视频得 500 美元，六则获奖广告都会署上作者的名字，在 Instagram 和 Facebook 上投放。1月17日前报名。”',
+    '在 Medford/Tufts 站的绿线站台上，一只手举着手机，屏幕上是电视彩条，图上写着“做一则广告，让人们去步行、骑车或乘坐公共交通。提交一段视频或一张图片。六则广告赢得礼品卡，最佳视频得 500 美元，六则获奖广告都会署上作者的名字，在 Instagram 和 Facebook 上投放。1月17日前报名。”',
   'hero.photo_place': 'Medford/Tufts 站，Medford',
   'hero.rec': 'REC',
   'facts.top': '最高奖礼品卡',
@@ -692,7 +692,7 @@ export const breakZhHans: Dict = {
   // The entry form's AI question, and the line on an ad's page
   // The email step says what comes next, so nobody confirms an email without knowing what the form asks.
   'enter.intro':
-    '先填你的邮箱。我们会发一个验证码让你确认，结果出来后也会发邮件通知你。然后你添加视频或静态图片，再填一张简短的表：标题、一句话说明你的广告讲什么、有没有用 AI，以及你的姓名和城镇。',
+    '先填你的邮箱。我们会发一个验证码让你确认，结果出来后也会发邮件通知你。然后你添加视频或图片，再填一张简短的表：标题、一句话说明你的广告讲什么、有没有用 AI，以及你的姓名和城镇。',
   'form.ai_q': '你做这支广告时用了 AI 工具吗？',
   'form.ai_no': '没用',
   'form.ai_yes': '用了',

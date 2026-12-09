@@ -1,6 +1,7 @@
 'use client'
 
 import FormSkeleton from '../_components/FormSkeleton'
+import { FormatIcon } from '../_components/FormatIcon'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
@@ -436,8 +437,9 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
           <legend className={LABEL}>{tb('form.kind_q')}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {(['video', 'still'] as const).map((k) => (
-              <label key={k} className={`inline-flex min-h-[46px] cursor-pointer items-center rounded-full border-2 px-5 text-[16px] font-bold ${kind === k ? 'border-navy bg-navy text-white' : 'border-navy/[0.16] bg-white text-navy hover:border-navy/40'}`}>
+              <label key={k} className={`inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border-2 px-5 text-[16px] font-bold ${kind === k ? 'border-navy bg-navy text-white' : 'border-navy/[0.16] bg-white text-navy hover:border-navy/40'}`}>
                 <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => { setKind(k); setError(null); setFileError(null); clear('video') }} className="sr-only" />
+                <FormatIcon kind={k} className={kind === k ? '!text-white' : ''} />
                 {k === 'video' ? tb('form.kind_video', { min: minS, max: maxS }) : tb('form.kind_still')}
               </label>
             ))}

@@ -21,6 +21,10 @@ From gate review 9 (docs/gate/2026-12-09-commercial-break-3.md, `## Next`):
 - Fri Dec 11 · /challenges/commercial-break · name the still ad's own $125 prize after the $500 in the first paragraph; label the People's Choice picture "Public vote"; say under the feed drawing that the post runs from our account · review 12, Next 2 and 3
 - Thu Dec 10 · /challenges/[slug] vote code box · keep the period with a long email address, or drop it · review 12, Next 4
 - Fri Dec 11 · /challenges/commercial-break · a three-line "what to make" brief near the Enter button, and "or a Visa card" higher up: the last blind reader's two asks · reader test 2026-12-09
+- Thu Dec 10 · /challenges/commercial-break gallery and /e/[id] · put the video and picture icons on the gallery cards and each ad's own page, as on the contest page (video cards say nothing about being video today) · review 13, Next 2
+- Fri Dec 11 · /challenges/commercial-break · give the format icons a look made for this page instead of the pale rounded squares the blind judge read as stock icons · review 13, Next 3
+- Thu Dec 10 · /challenges/commercial-break/enter and "What's allowed" · one plain line on size, through the copy skill: exporting at full size from a phone, Procreate or Canva is fine (the pixel and HEIC wording lost a reader who draws on an iPad) · review 13, Next 4
+- Fri Dec 11 · Commercial Break prizes · Keith's call, put to him 2026-12-09: a designer reader said one image prize out of six makes it "a video contest with one image slot"; a second image prize or image ads in the public vote · reader test 2026-12-09
 - Done Dec 9 · emails · the sample winner email said choose by March 11; it now says February 23, the 14 days the rules and the server use · review 9, Next 4
 From gate review 10 (docs/gate/2026-12-09-commercial-break-4.md, PASS WITH NOTES, `## Next`):
 - Thu Dec 10 · /challenges/commercial-break/ok and the parent-ask email · say a winning ad can run in paid ads "for up to three years from February 9", as the rules and the teen's box do (Shift copy.ts and the site's ok strings, through the copy skill) · review 10, Next 1

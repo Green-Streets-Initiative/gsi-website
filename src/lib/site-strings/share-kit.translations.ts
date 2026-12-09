@@ -25,10 +25,10 @@ export const kitEs: Dict = {
   'pics.save_story': 'Guardar para una historia',
   'card.contest': 'Tarjeta del concurso',
   'card.contest_alt':
-    'Una mano sostiene un teléfono que muestra las barras de color de la televisión en el andén de la Línea Verde en Medford/Tufts, con las palabras "Haz un anuncio que anime a caminar, ir en bici o usar el transporte público. Envía un video o una imagen fija. Seis anuncios ganan tarjetas de regalo, $500 al mejor video, y los seis salen en Instagram y Facebook con el nombre de su autor. Hasta el 17 de enero."',
+    'Una mano sostiene un teléfono que muestra las barras de color de la televisión en el andén de la Línea Verde en Medford/Tufts, con las palabras "Haz un anuncio que anime a caminar, ir en bici o usar el transporte público. Envía un video o una imagen. Seis anuncios ganan tarjetas de regalo, $500 al mejor video, y los seis salen en Instagram y Facebook con el nombre de su autor. Hasta el 17 de enero."',
   'card.judge': 'Tu tarjeta de jurado',
   'card.judge_alt':
-    'Una tarjeta que dice "Soy jurado de un concurso de anuncios, {name}, {org}", con el logo de {org}, y "Haz un anuncio en video o imagen fija sobre caminar, la bici o el transporte público. El mejor video gana $500 en tarjeta de regalo. Hasta el 17 de enero."',
+    'Una tarjeta que dice "Soy jurado de un concurso de anuncios, {name}, {org}", con el logo de {org}, y "Haz un anuncio en video o en imagen sobre caminar, la bici o el transporte público. El mejor video gana $500 en tarjeta de regalo. Hasta el 17 de enero."',
 
   'words.title': 'Textos para publicar',
   'words.lede': 'Copia uno y cambia lo que quieras. Tu enlace ya está incluido.',
@@ -70,7 +70,7 @@ export const kitEs: Dict = {
     'Green Streets paga para publicar los seis anuncios ganadores en Facebook e Instagram en todo Massachusetts durante la semana del Super Bowl, con el nombre de quien lo hizo. Los derechos de cada anuncio siguen siendo de quien lo hizo.',
   'facts.dates_k': 'Fechas',
   'facts.dates_v':
-    'Las inscripciones cierran el 17 de enero. El jurado elige hasta 10 videos para una votación pública, del 27 de enero al 7 de febrero, y elige por su cuenta la mejor imagen fija. Los ganadores se anuncian el 9 de febrero.',
+    'Las inscripciones cierran el 17 de enero. El jurado elige hasta 10 videos para una votación pública, del 27 de enero al 7 de febrero, y elige por su cuenta el mejor anuncio en imagen. Los ganadores se anuncian el 9 de febrero.',
 
   'end.rules': 'Lee las reglas completas',
   'end.questions': '¿Preguntas? Escribe a {email}.',
@@ -95,10 +95,10 @@ export const kitPtBR: Dict = {
   'pics.save_story': 'Salvar para um story',
   'card.contest': 'Card do concurso',
   'card.contest_alt':
-    'Uma mão segura um celular mostrando as barras coloridas da TV na plataforma da Linha Verde em Medford/Tufts, com as palavras "Faça um anúncio que leve a caminhar, pedalar ou usar transporte público. Envie um vídeo ou uma imagem estática. Seis anúncios ganham vales-presente, US$ 500 para o melhor vídeo, e os seis vão ao ar no Instagram e no Facebook com o nome de quem fez. Até 17 de janeiro."',
+    'Uma mão segura um celular mostrando as barras coloridas da TV na plataforma da Linha Verde em Medford/Tufts, com as palavras "Faça um anúncio que leve a caminhar, pedalar ou usar transporte público. Envie um vídeo ou uma imagem. Seis anúncios ganham vales-presente, US$ 500 para o melhor vídeo, e os seis vão ao ar no Instagram e no Facebook com o nome de quem fez. Até 17 de janeiro."',
   'card.judge': 'Seu card de jurado',
   'card.judge_alt':
-    'Um card com o texto "Estou no júri de um concurso de anúncios, {name}, {org}", com o logo de {org}, e "Faça um anúncio em vídeo ou imagem estática sobre caminhar, pedalar ou transporte público. O melhor vídeo ganha US$ 500 em vale-presente. Até 17 de janeiro."',
+    'Um card com o texto "Estou no júri de um concurso de anúncios, {name}, {org}", com o logo de {org}, e "Faça um anúncio em vídeo ou em imagem sobre caminhar, pedalar ou transporte público. O melhor vídeo ganha US$ 500 em vale-presente. Até 17 de janeiro."',
 
   'words.title': 'Textos para postar',
   'words.lede': 'Copie um e mude o que quiser. Seu link já está nele.',
@@ -139,7 +139,7 @@ export const kitPtBR: Dict = {
     'A Green Streets paga para veicular os seis anúncios vencedores no Facebook e no Instagram em todo Massachusetts na semana do Super Bowl, com o nome de quem fez. Os direitos do anúncio continuam sendo de quem fez.',
   'facts.dates_k': 'Datas',
   'facts.dates_v':
-    'As inscrições fecham em 17 de janeiro. Os jurados escolhem até 10 vídeos para uma votação pública, de 27 de janeiro a 7 de fevereiro, e eles mesmos escolhem a melhor imagem estática. Vencedores anunciados em 9 de fevereiro.',
+    'As inscrições fecham em 17 de janeiro. Os jurados escolhem até 10 vídeos para uma votação pública, de 27 de janeiro a 7 de fevereiro, e eles mesmos escolhem o melhor anúncio em imagem. Vencedores anunciados em 9 de fevereiro.',
 
   'end.rules': 'Leia as regras completas',
   'end.questions': 'Dúvidas? Escreva para {email}.',
@@ -163,15 +163,15 @@ export const kitZhHans: Dict = {
   'pics.save_story': '保存为快拍图',
   'card.contest': '比赛卡片',
   'card.contest_alt':
-    '在 Medford/Tufts 站的绿线站台上，一只手举着手机，屏幕上是电视彩条，图上写着“做一则广告，让人们去步行、骑车或乘坐公共交通。提交一段视频或一张静态图片。六则广告赢得礼品卡，最佳视频得 500 美元，六则获奖广告都会署上作者的名字，在 Instagram 和 Facebook 上投放。1月17日前报名。”',
+    '在 Medford/Tufts 站的绿线站台上，一只手举着手机，屏幕上是电视彩条，图上写着“做一则广告，让人们去步行、骑车或乘坐公共交通。提交一段视频或一张图片。六则广告赢得礼品卡，最佳视频得 500 美元，六则获奖广告都会署上作者的名字，在 Instagram 和 Facebook 上投放。1月17日前报名。”',
   'card.judge': '你的评委卡片',
-  'card.judge_alt': '一张写着“我是一个广告比赛的评委，{name}，{org}”的卡片，带有 {org} 的标志，还写着“做一则视频或静态图片广告，宣传步行、骑车或公共交通。最佳视频赢得 500 美元礼品卡。1月17日前报名。”',
+  'card.judge_alt': '一张写着“我是一个广告比赛的评委，{name}，{org}”的卡片，带有 {org} 的标志，还写着“做一则视频或图片广告，宣传步行、骑车或公共交通。最佳视频赢得 500 美元礼品卡。1月17日前报名。”',
 
   'words.title': '可以直接发的文字',
   'words.lede': '复制一段，想改哪里都可以。你的链接已经放在里面了。',
   'post.short_label': '短帖（Bluesky、X、Threads）',
   'post.short':
-    '拍一支 30‑60 秒的视频，或做一则静态图片广告，让马萨诸塞州的人去步行、骑车或乘坐公共交通。最佳视频赢得 500 美元礼品卡，获奖作品会在超级碗那一周作为广告在 Instagram 和 Facebook 上投放。1月17日截止：{link}',
+    '拍一支 30‑60 秒的视频，或做一则图片广告，让马萨诸塞州的人去步行、骑车或乘坐公共交通。最佳视频赢得 500 美元礼品卡，获奖作品会在超级碗那一周作为广告在 Instagram 和 Facebook 上投放。1月17日截止：{link}',
   'post.news_label': '简报段落',
   'post.news':
     'Green Streets Initiative 是萨默维尔的一家非营利组织，帮助大家步行、骑车和乘坐公共交通。它正在举办 Commercial Break 广告大赛，征集能让马萨诸塞州的人去步行、骑车，或者乘公交或火车的广告。可以拍一支 30 到 60 秒的视频，也可以做一则图片广告：一张图片，就像信息流里的一条帖子。凡是年满 13 岁、住在马萨诸塞州或在这里上大学的人都可以免费参加，13 到 17 岁的需要家长同意。在比赛页面就能报名，不需要注册账号。六则广告会获奖：最佳广告 500 美元，最佳步行、骑车和公共交通广告各 125 美元，人气奖 125 美元，最佳图片广告 125 美元。Green Streets 会出钱，在超级碗那一周把六则获奖广告投放到马萨诸塞州各地的 Facebook 和 Instagram 上，并署上作者的名字，版权仍归作者所有。',
@@ -199,7 +199,7 @@ export const kitZhHans: Dict = {
   'facts.run_k': '广告投放',
   'facts.run_v': 'Green Streets 会出钱，在超级碗那一周把六则获奖广告投放到马萨诸塞州各地的 Facebook 和 Instagram 上，并署上作者的名字。广告的权利仍归作者所有。',
   'facts.dates_k': '日期',
-  'facts.dates_v': '报名 1月17日截止。评委选出最多 10 支视频进入公众投票（1月27日至 2月7日），最佳静态图片则由评委直接选出。2月9日公布获奖名单。',
+  'facts.dates_v': '报名 1月17日截止。评委选出最多 10 支视频进入公众投票（1月27日至 2月7日），最佳图片广告则由评委直接选出。2月9日公布获奖名单。',
 
   'end.rules': '阅读完整规则',
   'end.questions': '有问题？发邮件至 {email}。',

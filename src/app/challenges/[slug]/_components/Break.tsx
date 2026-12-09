@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { Check, Play, X } from '@phosphor-icons/react'
+import { FormatIcon } from './FormatIcon'
 import PhotoCredit from '@/components/PhotoCredit'
 import type { SiteLocale, T } from '@/lib/site-i18n'
 import type { BreakKey } from '@/lib/site-strings/commercial-break'
@@ -55,6 +56,16 @@ export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale
             </h1>
           <div className="order-3 md:order-none md:col-start-1 md:row-start-2 md:self-start">
             <p className="max-w-[560px] text-[1.0625rem] leading-[1.55] text-navy md:text-[1.25rem] md:leading-[1.5]">{t('hero.lede')}</p>
+            {c.takes_stills && (
+              <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                {(['video', 'still'] as const).map((k) => (
+                  <li key={k} className="inline-flex items-center gap-3 text-[17px] font-bold text-navy">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-forest/10"><FormatIcon kind={k} size={26} /></span>
+                    {k === 'video' ? t('form.kind_video', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60 }) : t('form.kind_still')}
+                  </li>
+                ))}
+              </ul>
+            )}
             {/* BreakClient watches this row: the Enter button follows the reader once it has scrolled away. */}
             <div id="hero-cta" className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               {cta}
@@ -214,10 +225,10 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
                   <th scope="row" className="hyphens-auto py-3 pr-3 align-middle text-[16px] font-bold leading-snug text-navy [overflow-wrap:anywhere] md:py-4 md:pr-4 md:text-[17px]">
                     {prizeName(t, p)}
                     {/* Phone: who picks it and the length sit under the name, since their columns are hidden. */}
-                    <span className="mt-0.5 block text-[14px] font-normal text-ink-soft md:hidden">{who(p.key)}<span aria-hidden="true"> · </span><span className="whitespace-nowrap">{p.category === 'still' ? t('log.len_still') : len}</span></span>
+                    <span className="mt-0.5 block text-[14px] font-normal text-ink-soft md:hidden">{who(p.key)}<span className="mt-0.5 flex items-center gap-1 whitespace-nowrap"><FormatIcon kind={p.category === 'still' ? 'still' : 'video'} size={14} />{p.category === 'still' ? t('log.len_still') : len}</span></span>
                   </th>
                   <td className="py-4 pr-4 align-middle text-[16px] leading-snug text-navy max-md:hidden">{who(p.key)}</td>
-                  <td className="py-4 pr-4 align-middle text-[15px] text-ink-soft max-md:hidden">{p.category === 'still' ? t('log.len_still') : len}</td>
+                  <td className="py-4 pr-4 align-middle text-[15px] text-ink-soft max-md:hidden"><span className="inline-flex items-center gap-1.5 whitespace-nowrap"><FormatIcon kind={p.category === 'still' ? 'still' : 'video'} size={18} />{p.category === 'still' ? t('log.len_still') : len}</span></td>
                   <td className={`[-webkit-text-size-adjust:none] [text-size-adjust:none] whitespace-nowrap py-3 pr-4 text-right align-middle font-headline font-extrabold leading-none tracking-[-0.02em] md:py-4 md:pr-8 ${top ? 'text-[2rem] text-forest md:text-[2.75rem]' : 'text-[1.5rem] text-navy md:text-[2rem]'}`}>{p.amount}</td>
                 </tr>
               )
@@ -385,7 +396,12 @@ export function AllowedSection({ c, t }: { c: ChallengeView; t: Tb }) {
           <h2 className={H2}>{t('allowed.title')}</h2>
           {groups.map((g, i) => (
             <div key={g.head ?? 'all'}>
-              {g.head && <h3 className={`${i ? 'mt-8' : 'mt-6'} ${H3}`}>{t(g.head)}</h3>}
+              {g.head && (
+                <h3 className={`${i ? 'mt-8' : 'mt-6'} ${H3} flex items-center gap-2`}>
+                  {g.head !== 'group.all' && <FormatIcon kind={g.head === 'group.still' ? 'still' : 'video'} size={24} />}
+                  {t(g.head)}
+                </h3>
+              )}
               <ul className={`${g.head ? 'mt-3' : 'mt-6'} space-y-3.5`}>
                 {g.lines.map((k) => (
                   <li key={k} className="flex gap-3 text-[1.0625rem] leading-[1.55] text-navy">

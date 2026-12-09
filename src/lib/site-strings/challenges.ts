@@ -1323,7 +1323,7 @@ export const creativeRulesStrings = defineStrings(
     's4.title': 'How to enter',
     's4.make': 'Make an ad of {min} to {max} seconds that promotes {cats} in Massachusetts.',
     's4.still':
-      'Instead of a video, you may enter a still ad: one image (JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on its long side) that promotes {cats} in Massachusetts. Text on the image is allowed. A slideshow or animation counts as a video.',
+      'Instead of a video, you may enter an image ad: one image (JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on its long side) that promotes {cats} in Massachusetts. Text on the image is allowed. A slideshow or animation counts as a video.',
     's4.upload':
       'Upload the video file (MP4, MOV or WebM, up to 100 MB), or post it publicly or as unlisted on YouTube, Vimeo or TikTok and keep it up until the winners are announced.',
     's4.enter':
@@ -1349,12 +1349,12 @@ export const creativeRulesStrings = defineStrings(
     's6.p3':
       'People’s Choice is decided by public vote among the finalists. Each person votes once, by confirming an email address, and can change their vote until voting closes. GSI may void votes from fake or throwaway addresses or cast by automated means, and may disqualify an entry that benefits from them.',
     's6.still':
-      'Still ads are scored by the same judges in the same way. They are not finalists and are not part of the People’s Choice vote; they compete only for the still-ad prize in section 7.',
+      'Image ads are scored by the same judges in the same way. They are not finalists and are not part of the People’s Choice vote; they compete only for the image-ad prize in section 7.',
     's7.title': 'Prizes',
     's7.grand': ': the best judges’ score',
     's7.category': ': the best judges’ score in that category',
     's7.peoples': ': the most votes',
-    's7.still': ': the best judges’ score among still ads',
+    's7.still': ': the best judges’ score among image ads',
     's7.p1':
       'Prizes are digital gift cards, sent by email. The winner picks one card: a gift card to one of the local Massachusetts businesses on GSI’s list, or an Amazon or Visa gift card through GSI’s gift card partner, Tremendous. Total value: {total}.',
     's7.p2':

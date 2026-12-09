@@ -32,31 +32,31 @@ export const kitEn = {
   'pics.save_story': 'Save for a story',
   'card.contest': 'Contest card',
   'card.contest_alt':
-    'A hand holds up a phone showing TV color bars on the Medford/Tufts Green Line platform, with the words "Make an ad that gets people walking, biking or taking transit. Send a video or a still image. Six ads win gift cards, $500 for the best video, and all six run on Instagram and Facebook with the maker’s name. Enter by January 17."',
+    'A hand holds up a phone showing TV color bars on the Medford/Tufts Green Line platform, with the words "Make an ad that gets people walking, biking or taking transit. Send a video or an image. Six ads win gift cards, $500 for the best video, and all six run on Instagram and Facebook with the maker’s name. Enter by January 17."',
   'card.judge': 'Your judge card',
-  'card.judge_alt': 'A card reading "I’m judging an ad contest, {name}, {org}", with the {org} logo, and "Make a video or still image ad for walking, biking or transit. The best video wins a $500 gift card. Enter by January 17."',
+  'card.judge_alt': 'A card reading "I’m judging an ad contest, {name}, {org}", with the {org} logo, and "Make a video or image ad for walking, biking or transit. The best video wins a $500 gift card. Enter by January 17."',
 
   'words.title': 'Words to post',
   'words.lede': 'Copy one and change anything you like. Your link is already in it.',
   'post.short_label': 'Short post (Bluesky, X, Threads)',
   'post.short':
-    'Make a 30‑60 second video or a still image ad that gets people walking, biking or taking transit in Massachusetts. Best video wins a $500 gift card, and the winners run as ads on Instagram and Facebook in Super Bowl week. By Jan 17: {link}',
+    'Make a 30‑60 second video or an image ad that gets people walking, biking or taking transit in Massachusetts. Best video wins a $500 gift card, and the winners run as ads on Instagram and Facebook in Super Bowl week. By Jan 17: {link}',
   'post.news_label': 'Newsletter paragraph',
   'post.news':
-    'Green Streets Initiative, a Somerville nonprofit that helps people walk, bike and take transit, is running Commercial Break, a contest for ads that get people walking, biking or taking a bus or train in Massachusetts. You can make a 30 to 60 second video, or a still ad: one image, like a post in your feed. It’s free for anyone 13 or older who lives or goes to college in Massachusetts, and 13 to 17 need a parent’s OK. You enter on the contest page, with no account needed. Six ads win prizes: $500 for the best ad, $125 each for the best walking, biking and transit ads, $125 for People’s Choice and $125 for the best still ad. Green Streets pays to run all six on Facebook and Instagram across Massachusetts during Super Bowl week with the maker’s name on them, and makers keep the copyright.',
+    'Green Streets Initiative, a Somerville nonprofit that helps people walk, bike and take transit, is running Commercial Break, a contest for ads that get people walking, biking or taking a bus or train in Massachusetts. You can make a 30 to 60 second video, or an image ad: one picture, like a post in your feed. It’s free for anyone 13 or older who lives or goes to college in Massachusetts, and 13 to 17 need a parent’s OK. You enter on the contest page, with no account needed. Six ads win prizes: $500 for the best ad, $125 each for the best walking, biking and transit ads, $125 for People’s Choice and $125 for the best image ad. Green Streets pays to run all six on Facebook and Instagram across Massachusetts during Super Bowl week with the maker’s name on them, and makers keep the copyright.',
   'post.news_end_judge': '{name} from {org} is one of the judges, and entries close January 17: {link}',
   'post.news_end': 'Entries close January 17: {link}',
   'post.own_label': 'For your own account',
   'post.own':
-    'I’m judging an ad contest, and I’d love to see what you make. Commercial Break wants 30 to 60 second videos, or still ads, that get people walking, biking or taking a bus or train. A phone is fine, and it’s free for anyone 13 or older who lives or goes to college in Massachusetts. Six ads win prizes, $500 for the best video, and Green Streets Initiative pays to run all six on Facebook and Instagram during Super Bowl week with your name on them. Your ad stays yours. Enter by January 17: {link}',
+    'I’m judging an ad contest, and I’d love to see what you make. Commercial Break wants 30 to 60 second videos, or image ads, that get people walking, biking or taking a bus or train. A phone is fine, and it’s free for anyone 13 or older who lives or goes to college in Massachusetts. Six ads win prizes, $500 for the best video, and Green Streets Initiative pays to run all six on Facebook and Instagram during Super Bowl week with your name on them. Your ad stays yours. Enter by January 17: {link}',
   'post.org_label': 'For your organization’s account',
   'post.org':
-    'Know someone who makes videos or graphics? Our own {name} is one of the judges for Commercial Break, an ad contest from Green Streets Initiative, a Massachusetts nonprofit. Make a 30 to 60 second video or a still image that gets people walking, biking or taking a bus or train. Your phone is enough. The best video wins a $500 gift card, five more ads win $125 each, and all six run on Facebook and Instagram in Super Bowl week with your name on them. You keep the rights to your ad. It’s free for anyone 13 or older in Massachusetts. Enter by January 17: {link}',
+    'Know someone who makes videos or graphics? Our own {name} is one of the judges for Commercial Break, an ad contest from Green Streets Initiative, a Massachusetts nonprofit. Make a 30 to 60 second video or an image ad that gets people walking, biking or taking a bus or train. Your phone is enough. The best video wins a $500 gift card, five more ads win $125 each, and all six run on Facebook and Instagram in Super Bowl week with your name on them. You keep the rights to your ad. It’s free for anyone 13 or older in Massachusetts. Enter by January 17: {link}',
 
   'facts.title': 'Writing your own?',
   'facts.lede': 'These are the facts to get right.',
   'facts.make_k': 'What to make',
-  'facts.make_v': 'A 30 to 60 second video ad, or a still ad (one image), that gets people walking, biking or taking a bus or train in Massachusetts. A phone is fine.',
+  'facts.make_v': 'A 30 to 60 second video ad, or an image ad (one picture), that gets people walking, biking or taking a bus or train in Massachusetts. A phone is fine.',
   'facts.wins_k': 'What wins',
   'facts.wins_v': 'Funny, moving, or it just makes people want to go. Show something true about the trip, the place or the people, and keep it kind to everyone, drivers included.',
   'facts.who_k': 'Who can enter',
@@ -64,11 +64,11 @@ export const kitEn = {
   'facts.how_k': 'How to enter',
   'facts.how_v': 'Upload the video or image, or paste a YouTube, Vimeo or TikTok link, on the contest page. No account needed.',
   'facts.prizes_k': 'Prizes',
-  'facts.prizes_v': '$500 for the best video ad. $125 each for the best walking, biking and transit ads. $125 People’s Choice, from a public vote. $125 for the best still ad, picked by the judges.',
+  'facts.prizes_v': '$500 for the best video ad. $125 each for the best walking, biking and transit ads. $125 People’s Choice, from a public vote. $125 for the best image ad, picked by the judges.',
   'facts.run_k': 'The ad run',
   'facts.run_v': 'Green Streets pays to run the six winning ads on Facebook and Instagram across Massachusetts during Super Bowl week, with the maker’s name. Makers keep the rights to their ad.',
   'facts.dates_k': 'Dates',
-  'facts.dates_v': 'Entries close January 17. The judges pick up to 10 videos for a public vote, January 27 to February 7, and choose the best still image themselves. Winners are named February 9.',
+  'facts.dates_v': 'Entries close January 17. The judges pick up to 10 videos for a public vote, January 27 to February 7, and choose the best image ad themselves. Winners are named February 9.',
 
   'end.rules': 'Read the full rules',
   'end.questions': 'Questions? Email {email}.',
