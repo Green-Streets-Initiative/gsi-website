@@ -90,14 +90,15 @@ export const FEED_PHOTO = {
  * Courtney Doyle: theadclub.org/about (read 2026-12-09); logo from that page.
  * A judge who isn't listed here shows with name and organization only.
  */
-export const JUDGE_META: Record<string, { title: BreakKey; logo: string; logoW: number; logoH: number }> = {
-  'Emma Itri': { title: 'judge.itri', logo: `${IMG}/logo-walkmass.png`, logoW: 480, logoH: 139 },
-  'Pablo Torroella': { title: 'judge.torroella', logo: `${IMG}/logo-smc.png`, logoW: 480, logoH: 243 },
-  'Chris Friend': { title: 'judge.friend', logo: `${IMG}/logo-transitmatters.png`, logoW: 480, logoH: 138 },
-  'Janie Katz-Christy': { title: 'judge.katzchristy', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68 },
+/** Each judge's organization site: the logo and the organization's name link there (Keith 2026-12-09). */
+export const JUDGE_META: Record<string, { title: BreakKey; logo: string; logoW: number; logoH: number; url: string }> = {
+  'Emma Itri': { title: 'judge.itri', logo: `${IMG}/logo-walkmass.png`, logoW: 480, logoH: 139, url: 'https://walkmass.org/' },
+  'Pablo Torroella': { title: 'judge.torroella', logo: `${IMG}/logo-smc.png`, logoW: 480, logoH: 243, url: 'https://www.somervillemedia.org/' },
+  'Chris Friend': { title: 'judge.friend', logo: `${IMG}/logo-transitmatters.png`, logoW: 480, logoH: 138, url: 'https://transitmatters.org/' },
+  'Janie Katz-Christy': { title: 'judge.katzchristy', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68, url: '/about' },
   // GSI board member, added as a judge by Keith 2026-12-09.
-  'Sophie Schmitt': { title: 'judge.schmitt', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68 },
-  'Courtney Doyle': { title: 'judge.doyle', logo: `${IMG}/logo-adclub.svg`, logoW: 480, logoH: 480 },
+  'Sophie Schmitt': { title: 'judge.schmitt', logo: `${IMG}/logo-gsi.png`, logoW: 480, logoH: 68, url: '/about' },
+  'Courtney Doyle': { title: 'judge.doyle', logo: `${IMG}/logo-adclub.svg`, logoW: 480, logoH: 480, url: 'https://www.theadclub.org/' },
 }
 
 const ET = 'America/New_York'

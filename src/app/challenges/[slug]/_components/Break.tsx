@@ -49,6 +49,9 @@ export function RecDot() {
 }
 
 /** The seven bars of a broadcast test card, then its castellation row. */
+/** Outside sites open in a new tab; our own pages don't. */
+const ext = (url: string) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
+
 const BAR_COLORS = ['#BFBFBF', '#C4C400', '#00C0C0', '#00BF00', '#BF00BF', '#C00000', '#0000C0']
 const CAST_COLORS = ['#0000C0', '#131313', '#BF00BF', '#131313', '#00C0C0', '#131313', '#BFBFBF']
 
@@ -353,15 +356,16 @@ export function JudgesSection({ judges, t }: { judges: ChallengeResponse['judges
               return (
                 <li key={j.name} className="flex flex-wrap items-center gap-5">
                   {meta && (
-                    <span className="flex h-[76px] w-[124px] shrink-0 items-center justify-center rounded-[14px] border-2 border-navy/[0.1] bg-white p-3 sm:w-[148px]">
+                    // The logo is a second link to the same site, so it stays out of the tab order and screen readers.
+                    <a href={meta.url} {...ext(meta.url)} tabIndex={-1} aria-hidden className="flex h-[76px] w-[124px] shrink-0 items-center justify-center rounded-[14px] border-2 border-navy/[0.1] bg-white p-3 transition-colors hover:border-navy/40 sm:w-[148px]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={meta.logo} width={meta.logoW} height={meta.logoH} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain" />
-                    </span>
+                    </a>
                   )}
                   <div className="min-w-[min(100%,12rem)] flex-1">
                     <h3 className={H3}>{j.name}</h3>
                     <p className="mt-1 text-[1.0625rem] leading-snug text-navy">
-                      {meta ? <>{t(meta.title)}{j.affiliation ? `, ${j.affiliation}` : ''}</> : j.affiliation}
+                      {meta ? <>{t(meta.title)}{j.affiliation ? <>, <a href={meta.url} {...ext(meta.url)} className="underline decoration-navy/40 underline-offset-[3px] hover:decoration-navy">{j.affiliation}</a></> : ''}</> : j.affiliation}
                     </p>
                   </div>
                 </li>
