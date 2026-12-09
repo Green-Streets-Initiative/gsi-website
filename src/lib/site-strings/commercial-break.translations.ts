@@ -51,7 +51,7 @@ export const breakEs: Dict = {
   'hero.enter_by': 'Participa hasta el {date}',
   'hero.open_to': 'Abierto a personas de 13 años o más:',
   'hero.rules_link': 'consulta las reglas oficiales',
-  'hero.keep': 'Es gratis para cualquier persona de 13 años o más que viva o estudie en la universidad en Massachusetts. Los premios son tarjetas de regalo de tiendas locales, Amazon o Visa. Los derechos de autor siguen siendo tuyos y puedes publicar tu anuncio donde quieras.',
+  'hero.keep': 'Puede participar cualquier persona de 13 años o más que viva o estudie en la universidad en Massachusetts. Participar no cuesta nada. Los premios son tarjetas de regalo de tiendas locales, Amazon o Visa. Los derechos de autor siguen siendo tuyos y puedes publicar tu anuncio donde quieras.',
   'hero.brief_1': 'Haz que trate de caminar, la bici, o el autobús o el tren.',
   'hero.brief_2': 'Que den ganas de probarlo. Puede ser divertido o serio.',
   'hero.brief_3': 'Hazlo en tu teléfono o computadora y súbelo aquí. No necesitas cuenta.',
@@ -172,7 +172,7 @@ export const breakEs: Dict = {
   'faq.down_a':
     'Sí, aunque haya ganado un premio. Escribe a info@gogreenstreets.org. En una semana desde tu correo, lo quitamos de nuestro sitio web, se detiene cualquier anuncio pagado que lo use y no lo usamos en nada nuevo.\n\nSi es finalista, las otras organizaciones que pueden compartirlo también detienen sus anuncios pagados con él y no lo usan en nada nuevo. Si ganó, conservas tu premio.',
   'faq.enter_q': '¿Quién puede participar?',
-  'faq.enter_a': 'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en la universidad aquí. Eso incluye a estudiantes que viven en Massachusetts y estudian en otro estado. Si tienes de 13 a 17 años, primero un padre, una madre o un tutor da su permiso por correo. El personal puede inscribir a un equipo de una escuela o un programa juvenil, y la tarjeta de regalo sale a nombre del programa.',
+  'faq.enter_a': 'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en la universidad aquí. Participar no cuesta nada. Eso incluye a estudiantes que viven en Massachusetts y estudian en otro estado. Si tienes de 13 a 17 años, primero un padre, una madre o un tutor da su permiso por correo. El personal puede inscribir a un equipo de una escuela o un programa juvenil, y la tarjeta de regalo sale a nombre del programa.',
   'faq.where_q': 'No estoy cerca de Boston. ¿Esto es para mí?',
   'faq.where_a':
     'Sí. El concurso es para todo Massachusetts. Autobús o tren quiere decir cualquiera que sea público: la WRTA en Worcester, la PVTA en el Pioneer Valley, el tren de cercanías, el T.',
@@ -293,7 +293,7 @@ export const breakPtBR: Dict = {
   'hero.enter_by': 'Participe até {date}',
   'hero.open_to': 'Aberto a quem tem 13 anos ou mais:',
   'hero.rules_link': 'veja o regulamento oficial',
-  'hero.keep': 'É grátis para qualquer pessoa de 13 anos ou mais que more ou faça faculdade em Massachusetts. Os prêmios são vale-presentes de lojas locais, Amazon ou Visa. Os direitos autorais continuam sendo seus, e você pode publicar seu anúncio onde quiser.',
+  'hero.keep': 'Pode participar qualquer pessoa de 13 anos ou mais que more ou faça faculdade em Massachusetts. Participar não custa nada. Os prêmios são vale-presentes de lojas locais, Amazon ou Visa. Os direitos autorais continuam sendo seus, e você pode publicar seu anúncio onde quiser.',
   'hero.brief_1': 'Faça sobre caminhada, bicicleta, ou ônibus ou trem.',
   'hero.brief_2': 'Dê vontade de experimentar. Pode ser engraçado ou sério.',
   'hero.brief_3': 'Faça no celular ou no computador e envie aqui. Não precisa de conta.',
@@ -413,7 +413,7 @@ export const breakPtBR: Dict = {
   'faq.down_a':
     'Sim, mesmo que ele tenha ganhado prêmio. Escreva para info@gogreenstreets.org. Em uma semana a partir do seu e-mail, tiramos o anúncio do nosso site, qualquer anúncio pago com ele para e ele não entra em nada novo.\n\nSe ele for finalista, as outras organizações que podem compartilhá-lo também param os anúncios pagos com ele e não o usam em nada novo. Se ele ganhou, você fica com o prêmio.',
   'faq.enter_q': 'Quem pode participar?',
-  'faq.enter_a': 'Qualquer pessoa de 13 anos ou mais que more em Massachusetts ou faça faculdade aqui. Isso inclui estudantes que moram em Massachusetts e estudam em outro estado. Se você tem de 13 a 17 anos, antes um responsável dá o OK por e-mail. A equipe de uma escola ou programa para jovens pode inscrever um time, e o vale-presente sai em nome do programa.',
+  'faq.enter_a': 'Qualquer pessoa de 13 anos ou mais que more em Massachusetts ou faça faculdade aqui. Participar não custa nada. Isso inclui estudantes que moram em Massachusetts e estudam em outro estado. Se você tem de 13 a 17 anos, antes um responsável dá o OK por e-mail. A equipe de uma escola ou programa para jovens pode inscrever um time, e o vale-presente sai em nome do programa.',
   'faq.where_q': 'Não estou perto de Boston. Isso é para mim?',
   'faq.where_a':
     'Sim. O concurso é para todo Massachusetts. Ônibus ou trem quer dizer qualquer um que seja público: a WRTA em Worcester, a PVTA no Pioneer Valley, o trem suburbano, o T.',
@@ -533,7 +533,7 @@ export const breakZhHans: Dict = {
   'hero.enter_by': '截止日期：{date}',
   'hero.open_to': '13 岁及以上均可参加：',
   'hero.rules_link': '查看正式规则',
-  'hero.keep': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以免费参加。奖品是本地商店、Amazon 或 Visa 的礼品卡。版权归你所有，你可以把广告发到任何地方。',
+  'hero.keep': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以参加。参赛不收任何费用。奖品是本地商店、Amazon 或 Visa 的礼品卡。版权归你所有，你可以把广告发到任何地方。',
   'hero.brief_1': '主题是步行、骑车，或公交、火车。',
   'hero.brief_2': '让人想去试试。搞笑或严肃都行。',
   'hero.brief_3': '用手机或电脑做，然后在这里上传。不需要注册账号。',
@@ -649,7 +649,7 @@ export const breakZhHans: Dict = {
   'faq.down_a':
     '可以，获奖了也行。发邮件至 info@gogreenstreets.org。收到邮件后一周内，我们会把它从网站上撤下，停止使用它的付费广告，也不会再把它用在任何新的内容里。\n\n如果它是决选作品，可以分享它的其他非营利组织也会停止使用它的付费广告，不再把它用在任何新的内容里。如果它获了奖，奖品仍归你。',
   'faq.enter_q': '谁可以参加？',
-  'faq.enter_a': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以参加，包括家住马萨诸塞州、在外州上学的学生。如果你 13 到 17 岁，需要先由父母或监护人通过邮件同意。工作人员可以代表学校或青少年项目的团队报名，礼品卡会以项目名义开出。',
+  'faq.enter_a': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以参加，包括家住马萨诸塞州、在外州上学的学生。参赛不收任何费用。如果你 13 到 17 岁，需要先由父母或监护人通过邮件同意。工作人员可以代表学校或青少年项目的团队报名，礼品卡会以项目名义开出。',
   'faq.where_q': '我不在波士顿附近。这个比赛也是为我办的吗？',
   'faq.where_a':
     '是的。比赛面向整个马萨诸塞州。只要是公共的公交或火车都算：Worcester 的 WRTA、Pioneer Valley 的 PVTA、通勤铁路、T。',

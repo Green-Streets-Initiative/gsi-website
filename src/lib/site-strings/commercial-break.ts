@@ -56,7 +56,7 @@ export const breakEn = {
   'hero.enter_by': 'Enter by {date}',
   'hero.open_to': 'Open to those 13 and older:',
   'hero.rules_link': 'see official rules',
-  'hero.keep': 'Free for anyone 13 or older who lives or goes to college in Massachusetts. Prizes are gift cards for local shops, Amazon or Visa. You keep the copyright and can post your ad anywhere.',
+  'hero.keep': 'Anyone 13 or older who lives or goes to college in Massachusetts can enter. No cost to enter. Prizes are gift cards for local shops, Amazon or Visa. You keep the copyright and can post your ad anywhere.',
   'hero.brief_1': 'Make it about walking, biking, or a bus or train.',
   'hero.brief_2': 'Make people want to try it. Funny or serious both work.',
   'hero.brief_3': 'Make it on your phone or computer and upload it here. No account needed.',
@@ -173,7 +173,7 @@ export const breakEn = {
   'faq.down_a':
     'Yes, even if it won a prize. Email info@gogreenstreets.org. Within a week of your email, it’s off our website, any paid ad with it stops, and it won’t go in anything new.\n\nIf it’s a finalist, the other nonprofits that can share it stop their paid ads with it and leave it out of anything new too. If it won, you keep your prize.',
   'faq.enter_q': 'Who can enter?',
-  'faq.enter_a': 'Anyone 13 or older who lives in Massachusetts or goes to college here. That includes students whose home is in Massachusetts and whose school is in another state. If you’re 13 to 17, a parent or guardian OKs it by email first. Staff can enter for a school or youth program team, and the gift card is made out to the program.',
+  'faq.enter_a': 'Anyone 13 or older who lives in Massachusetts or goes to college here. No cost to enter. That includes students whose home is in Massachusetts and whose school is in another state. If you’re 13 to 17, a parent or guardian OKs it by email first. Staff can enter for a school or youth program team, and the gift card is made out to the program.',
   'faq.where_q': 'I’m not near Boston. Is this for me?',
   'faq.where_a':
     'Yes. The contest is for all of Massachusetts. A bus or train means any public one: the WRTA in Worcester, the PVTA in the Pioneer Valley, commuter rail, the T.',
