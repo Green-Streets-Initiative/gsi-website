@@ -135,6 +135,8 @@ export default async function Page({ params, searchParams }: { params: Params; s
           <S n={5} title={t('s5.title')}>
             <P>{t('s5.p1')}</P>
             <P>{t('s5.p2')}</P>
+            {/* Peer nonprofits get the same rights to the winning ads (Keith 2026-12-09). */}
+            <P>{t('s5.peers')}</P>
           </S>
 
           <S n={6} title={t('s6.title')}>

@@ -317,7 +317,7 @@ export const creativeStrings = defineStrings(
     'faq.who_q': 'Who is behind this?',
     'faq.who_a': 'Green Streets Initiative, a nonprofit in Somerville that helps people across Massachusetts walk, bike and ride the T and buses. We make the free Shift app, how-to guides and group rides.',
     'faq.rights_q': 'Who owns my ad?',
-    'faq.rights_a': 'You do. Entering lets Green Streets show and share your ad, with your name on it. Only the prize-winning ads run as paid ads: Green Streets, a nonprofit, pays for the ad time, and the ads promote walking, biking and transit. You can still use your ad however you like.',
+    'faq.rights_a': 'You do. Entering lets Green Streets show and share your ad, with your name on it. Only the prize-winning ads run as paid ads: Green Streets, a nonprofit, pays for the ad time, and the ads promote walking, biking and transit. Other Massachusetts nonprofits that promote walking, biking or transit, like WalkMass and MassBike, may share and run the winning ads too, with your name on them. You can still use your ad however you like.',
     'faq.takedown_q': 'Can I take my ad down later?',
     'faq.takedown_a': 'Yes, before or after the results, as long as it didn’t win a prize. Email info@gogreenstreets.org with a link to it or its title. Within a week we take it off our website and won’t put it in any new post or ad. Ads that won a prize stay up.',
     'faq.enter_q': 'Who can enter?',
@@ -563,7 +563,7 @@ export const creativeStrings = defineStrings(
       'faq.who_q': '¿Quién está detrás de esto?',
       'faq.who_a': 'Green Streets Initiative, una organización sin fines de lucro de Somerville que ayuda a la gente de todo Massachusetts a caminar, ir en bici y viajar en el T y el autobús. Hacemos la app gratuita Shift, guías prácticas y paseos en grupo.',
       'faq.rights_q': '¿De quién es mi anuncio?',
-      'faq.rights_a': 'Tuyo. Al participar, permites que Green Streets muestre y comparta tu anuncio, con tu nombre. Solo los anuncios que ganan un premio se usan en anuncios pagados: Green Streets, una organización sin fines de lucro, paga el espacio publicitario, y los anuncios promueven caminar, andar en bici y el transporte público. Tú puedes seguir usándolo como quieras.',
+      'faq.rights_a': 'Tuyo. Al participar, permites que Green Streets muestre y comparta tu anuncio, con tu nombre. Solo los anuncios que ganan un premio se usan en anuncios pagados: Green Streets, una organización sin fines de lucro, paga el espacio publicitario, y los anuncios promueven caminar, andar en bici y el transporte público. Otras organizaciones sin fines de lucro de Massachusetts que promueven caminar, andar en bici o el transporte público, como WalkMass y MassBike, también pueden compartir y difundir los anuncios ganadores, con tu nombre. Tú puedes seguir usándolo como quieras.',
       'faq.takedown_q': '¿Puedo retirar mi anuncio después?',
       'faq.takedown_a': 'Sí, antes o después de los resultados, siempre que no haya ganado un premio. Escribe a info@gogreenstreets.org con el enlace o el título. En una semana lo quitamos de nuestro sitio web y no lo usamos en ninguna publicación ni anuncio nuevo. Los anuncios que ganaron un premio se quedan publicados.',
       'faq.enter_q': '¿Quién puede participar?',
@@ -815,7 +815,7 @@ export const creativeStrings = defineStrings(
       'faq.who_q': 'Quem está por trás disso?',
       'faq.who_a': 'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville que ajuda as pessoas em todo Massachusetts a caminhar, pedalar e andar de T e ônibus. Fazemos o app gratuito Shift, guias práticos e passeios em grupo.',
       'faq.rights_q': 'De quem é o meu anúncio?',
-      'faq.rights_a': 'Seu. Ao participar, você permite que a Green Streets mostre e compartilhe seu anúncio, com o seu nome. Só os anúncios premiados são veiculados em anúncios pagos: a Green Streets, uma organização sem fins lucrativos, paga pelo espaço publicitário, e os anúncios promovem a caminhada, a bike e o transporte público. Você continua podendo usá-lo como quiser.',
+      'faq.rights_a': 'Seu. Ao participar, você permite que a Green Streets mostre e compartilhe seu anúncio, com o seu nome. Só os anúncios premiados são veiculados em anúncios pagos: a Green Streets, uma organização sem fins lucrativos, paga pelo espaço publicitário, e os anúncios promovem a caminhada, a bike e o transporte público. Outras organizações sem fins lucrativos de Massachusetts que promovem a caminhada, a bike ou o transporte público, como WalkMass e MassBike, também podem compartilhar e veicular os anúncios premiados, com o seu nome. Você continua podendo usá-lo como quiser.',
       'faq.takedown_q': 'Posso tirar meu anúncio do ar depois?',
       'faq.takedown_a': 'Sim, antes ou depois dos resultados, desde que ele não tenha ganhado prêmio. Escreva para info@gogreenstreets.org com o link ou o título. Em uma semana tiramos o anúncio do nosso site e não o usamos em nenhum post ou anúncio novo. Os anúncios premiados continuam no ar.',
       'faq.enter_q': 'Quem pode participar?',
@@ -1067,7 +1067,7 @@ export const creativeStrings = defineStrings(
       'faq.who_q': '这是谁发起的？',
       'faq.who_a': 'Green Streets Initiative，萨默维尔的一家非营利组织，帮助马萨诸塞州各地的人步行、骑车和乘坐地铁、公交。我们制作免费的 Shift 应用、实用指南，并组织集体骑行。',
       'faq.rights_q': '我的广告归谁所有？',
-      'faq.rights_a': '归你。参赛即表示你允许 Green Streets 展示和分享你的广告，并署上你的名字。只有获奖的广告才会用于付费广告：广告费由非营利组织 Green Streets 支付，广告宣传的是步行、骑车和公共交通。你自己仍可以随意使用。',
+      'faq.rights_a': '归你。参赛即表示你允许 Green Streets 展示和分享你的广告，并署上你的名字。只有获奖的广告才会用于付费广告：广告费由非营利组织 Green Streets 支付，广告宣传的是步行、骑车和公共交通。马萨诸塞州其他推广步行、骑车或公共交通的非营利组织（如 WalkMass 和 MassBike）也可以分享和投放获奖广告，并署上你的名字。你自己仍可以随意使用。',
       'faq.takedown_q': '以后可以撤下我的广告吗？',
       'faq.takedown_a': '可以，只要它没有获奖，公布结果之前或之后都行。发邮件至 info@gogreenstreets.org，附上作品链接或标题。我们会在一周内把它从网站上撤下，也不会再把它用在任何新的帖子或广告里。获奖的广告会保留。',
       'faq.enter_q': '谁可以参加？',
@@ -1338,6 +1338,8 @@ export const creativeRulesStrings = defineStrings(
       'You keep the copyright in your ad. By entering, you give GSI a free, worldwide, non-exclusive and permanent license to show, share and publish it, including in its gallery and on its social media, and to shorten, caption, subtitle or translate it. GSI credits you by the name you enter where it practically can.',
     's5.p2':
       'GSI runs only the prize-winning ads as paid ads, including boosted posts, and pays for the ad time itself. GSI may run them as paid ads for up to three years from the day winners are announced. For those ads, your license also lets GSI run them as advertisements, on any platform, to promote walking, biking, transit and GSI’s programs. GSI may ask the winners of video prizes for the original video file so it can run the ad well.',
+    's5.peers':
+      'Your license for the prize-winning ads also covers any other Massachusetts nonprofit that promotes walking, biking or transit, including WalkMass, MassBike, LivableStreets Alliance and the Boston Cyclists Union. Each of them may use a winning ad in every way this section lets GSI use it, including running it as a paid ad for up to three years from the day winners are announced, to promote walking, biking, transit and its own programs. They credit you the same way GSI does.',
     's6.title': 'Judging and People’s Choice',
     's6.p1':
       'Judges chosen by GSI score each entry from 1 to 5 on four things: how well it gets its point across, how fresh the idea is, how much it makes you want to walk, bike or ride, and how well it’s made for what it set out to do. An entry’s score is the average of its judges’ totals. If half or more of the judges who scored it say it breaks a rule in section 4, it can’t place.',
@@ -1430,6 +1432,8 @@ export const creativeRulesStrings = defineStrings(
         'Conservas los derechos de autor de tu anuncio. Al participar, le das a GSI una licencia gratuita, mundial, no exclusiva y permanente para mostrarlo, compartirlo y publicarlo, también en su galería y en sus redes sociales, y para acortarlo, ponerle leyendas o subtítulos, o traducirlo. GSI te da crédito con el nombre que inscribas siempre que sea posible.',
       's5.p2':
         'GSI usa en anuncios pagados, incluidas las publicaciones promocionadas, solo los anuncios que ganan un premio, y paga el espacio publicitario. GSI puede usarlos en anuncios pagados durante un máximo de tres años a partir del día en que se anuncian los ganadores. Para esos anuncios, tu licencia también permite a GSI difundirlos como publicidad, en cualquier plataforma, para promover caminar, andar en bici, el transporte público y los programas de GSI. GSI puede pedir a quienes ganen premios de video el archivo de video original para difundir bien el anuncio.',
+      's5.peers':
+        'Tu licencia para los anuncios ganadores también cubre a cualquier otra organización sin fines de lucro de Massachusetts que promueva caminar, andar en bici o el transporte público, incluidas WalkMass, MassBike, LivableStreets Alliance y la Boston Cyclists Union. Cada una puede usar un anuncio ganador de todas las formas en que esta sección permite a GSI usarlo, incluso en anuncios pagados durante un máximo de tres años a partir del día en que se anuncian los ganadores, para promover caminar, andar en bici, el transporte público y sus propios programas. Te dan crédito de la misma forma que GSI.',
       's6.title': 'Evaluación y Premio del Público',
       's6.p1':
         'Un jurado elegido por GSI califica cada anuncio del 1 al 5 en cuatro aspectos: qué tan bien transmite su mensaje, qué tan original es la idea, cuántas ganas da de caminar, andar en bici o tomar el transporte público, y qué tan bien está hecho para lo que se propuso. La puntuación de un anuncio es el promedio de los totales de quienes lo calificaron. Si la mitad o más de quienes lo calificaron dicen que incumple una regla de la sección 4, no puede quedar entre los ganadores.',
@@ -1521,6 +1525,8 @@ export const creativeRulesStrings = defineStrings(
         'Você mantém os direitos autorais do seu anúncio. Ao participar, você dá à GSI uma licença gratuita, mundial, não exclusiva e permanente para exibir, compartilhar e publicar o anúncio, inclusive na galeria e nas redes sociais dela, e para encurtá-lo, colocar legendas ou traduzi-lo. A GSI dá crédito a você pelo nome inscrito sempre que for possível.',
       's5.p2':
         'A GSI veicula em anúncios pagos, inclusive posts impulsionados, só os anúncios premiados, e paga pelo espaço publicitário. A GSI pode veiculá-los como anúncios pagos por até três anos a partir do dia em que os vencedores são anunciados. Para esses anúncios, sua licença também permite que a GSI os veicule como publicidade, em qualquer plataforma, para promover a caminhada, a bike, o transporte público e os programas da GSI. A GSI pode pedir aos vencedores dos prêmios de vídeo o arquivo de vídeo original para veicular bem o anúncio.',
+      's5.peers':
+        'Sua licença para os anúncios premiados também vale para qualquer outra organização sem fins lucrativos de Massachusetts que promova a caminhada, a bike ou o transporte público, inclusive WalkMass, MassBike, LivableStreets Alliance e Boston Cyclists Union. Cada uma pode usar um anúncio premiado de todas as formas que esta seção permite à GSI, inclusive veiculá-lo como anúncio pago por até três anos a partir do dia em que os vencedores são anunciados, para promover a caminhada, a bike, o transporte público e os próprios programas. Elas dão crédito a você da mesma forma que a GSI.',
       's6.title': 'Avaliação e Escolha do Público',
       's6.p1':
         'Jurados escolhidos pela GSI dão a cada anúncio uma nota de 1 a 5 em quatro pontos: quão bem passa a mensagem, quão original é a ideia, quanta vontade dá de caminhar, pedalar ou andar de transporte público, e quão bem é feito para o que se propôs. A nota de um anúncio é a média dos totais dos jurados. Se metade ou mais dos jurados que o avaliaram disserem que ele descumpre uma regra da seção 4, ele não pode ser premiado.',
@@ -1606,6 +1612,8 @@ export const creativeRulesStrings = defineStrings(
       's5.p1':
         '你保留广告的著作权。参赛即表示你授予 GSI 一项免费、全球范围、非独占且永久的许可，可以展示、分享和发布你的广告（包括在作品展示区和社交媒体上），并可以剪短、加字幕或翻译。GSI 会在可行的情况下以你报名时填写的名字为你署名。',
       's5.p2': 'GSI 只会把获奖的广告用于付费广告（包括付费推广的帖子），广告费由 GSI 支付。自公布获奖作品之日起三年内，GSI 可以把它们作为付费广告投放。对于这些广告，你的许可也允许 GSI 在任何平台上将其作为广告投放，用于宣传步行、骑车、公共交通和 GSI 的项目。GSI 可能会请视频奖的获奖者提供原始视频文件，以便更好地投放广告。',
+      's5.peers':
+        '你对获奖广告的授权同样适用于马萨诸塞州任何其他推广步行、骑车或公共交通的非营利组织，包括 WalkMass、MassBike、LivableStreets Alliance 和 Boston Cyclists Union。它们都可以按本节允许 GSI 使用的所有方式使用获奖广告，包括自获奖者公布之日起最多三年内将其作为付费广告投放，用于推广步行、骑车、公共交通和它们自己的项目。它们会像 GSI 一样为你署名。',
       's6.title': '评审与人气奖',
       's6.p1':
         '由 GSI 选出的评委从四个方面给每个作品打 1 到 5 分：表达是否清楚、创意是否新颖、是否让人想步行、骑车或乘坐公共交通，以及就其目标而言制作得如何。作品得分为各评委总分的平均值。如果打分的评委中有一半或以上认为它违反了第 4 条的规定，该作品不能获奖。',
