@@ -12,7 +12,7 @@ import { track } from '../_lib/track'
 
 type Tb = T<BreakKey>
 
-const SOFT = 'inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-navy px-6 text-[16px] font-bold text-navy hover:bg-navy/[0.06]'
+const SOFT = 'inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-navy px-6 text-[1rem] font-bold text-navy hover:bg-navy/[0.06]'
 
 function CopyButton({ text, label, done, what }: { text: string; label: string; done: string; what: string }) {
   const [copied, setCopied] = useState(false)
@@ -134,8 +134,8 @@ export function EnterBar({ href, label, note }: { href: string; label: string; n
         inert={!show}
       >
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <p className="text-[15px] font-bold leading-tight text-navy">{note}</p>
-          <Link href={href} className="inline-flex min-h-[48px] max-w-full items-center justify-center rounded-full bg-navy px-7 text-[16px] font-bold text-white">{label}</Link>
+          <p className="text-[0.9375rem] font-bold leading-tight text-navy">{note}</p>
+          <Link href={href} className="inline-flex min-h-[48px] max-w-full items-center justify-center rounded-full bg-navy px-7 py-2 text-center text-[1rem] font-bold leading-tight text-white">{label}</Link>
         </div>
       </div>
     </>
@@ -147,7 +147,7 @@ export function NavEnter({ href, label }: { href: string; label: string }) {
   const hero = useOnScreen('hero-cta')
   return (
     <Link href={href} inert={hero}
-      className={`inline-flex min-h-[44px] items-center justify-center rounded-full bg-navy px-6 text-[15px] font-bold text-white transition-opacity duration-200 hover:opacity-90 ${hero ? 'opacity-0' : 'opacity-100'}`}>
+      className={`inline-flex min-h-[44px] items-center justify-center rounded-full bg-navy px-6 text-[0.9375rem] font-bold text-white transition-opacity duration-200 hover:opacity-90 ${hero ? 'opacity-0' : 'opacity-100'}`}>
       {label}
     </Link>
   )

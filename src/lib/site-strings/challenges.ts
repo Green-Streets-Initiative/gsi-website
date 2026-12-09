@@ -347,7 +347,7 @@ export const creativeStrings = defineStrings(
     'mine.title': 'Your entries',
     'mine.lede': "You can enter up to {n}. Share your ad's page so people see it.",
     'mine.pending': 'Being checked. It shows in the gallery in a few minutes.',
-    'mine.in_gallery': 'In the gallery · {category}',
+    'mine.in_gallery': 'In the gallery',
     'mine.its_page': 'Its page',
     'mine.another': 'Enter another ad',
     'winners.title': 'The winners',
@@ -465,7 +465,7 @@ export const creativeStrings = defineStrings(
     'done.title': 'Your ad is in.',
     'done.pending': '{title} is entered. It shows in the gallery once our quick check finishes, usually within minutes.',
     'done.ok': '{title} is entered. It’s in the gallery now.',
-    'done.send': 'Send it around now. If it makes the final {n}, the people who’ve seen it are the ones who’ll vote.',
+    'done.send': 'Send it around now. If it’s picked as a finalist, the people who’ve seen it are the ones who’ll vote.',
     'done.see_page': 'See its page',
     'form.as': 'Entering as {name} ({email}).',
     'form.not_you': 'Not you?',
@@ -502,8 +502,7 @@ export const creativeStrings = defineStrings(
     'file.too_big':
       'That file is {size} MB. Videos can be up to {max} MB: export it at 1080p, or post it on YouTube, Vimeo or TikTok and paste the link.',
     'file.first': 'Choose your video file first.',
-    'file.cant_read':
-      'This browser can’t open that video. Try another browser or your phone, export it as MP4, or paste a link instead.',
+    'file.cant_read': 'We can’t tell how long this video is. Export it as MP4, or paste a link.',
     'upload.over': 'That file is over {mb} MB.',
     'upload.unfinished': 'The upload didn’t finish. Check your connection and try again.',
 
@@ -594,7 +593,7 @@ export const creativeStrings = defineStrings(
       'mine.title': 'Tus anuncios',
       'mine.lede': 'Puedes enviar hasta {n}. Comparte la página de tu anuncio para que la gente lo vea.',
       'mine.pending': 'En revisión. Aparecerá en la galería en unos minutos.',
-      'mine.in_gallery': 'En la galería · {category}',
+      'mine.in_gallery': 'En la galería',
       'mine.its_page': 'Su página',
       'mine.another': 'Envía otro anuncio',
       'winners.title': 'Los ganadores',
@@ -716,7 +715,7 @@ export const creativeStrings = defineStrings(
       'done.pending':
         '{title} ya está inscrito. Aparecerá en la galería cuando termine nuestra revisión rápida, por lo general en unos minutos.',
       'done.ok': '{title} ya está inscrito. Ya aparece en la galería.',
-      'done.send': 'Compártelo ya. Si queda entre los {n} finalistas, quienes lo hayan visto serán los que voten.',
+      'done.send': 'Compártelo ya. Si queda entre los finalistas, quienes lo hayan visto serán los que voten.',
       'done.see_page': 'Ver su página',
       'form.as': 'Participas como {name} ({email}).',
       'form.not_you': '¿No eres tú?',
@@ -755,8 +754,7 @@ export const creativeStrings = defineStrings(
       'file.too_big':
         'Ese archivo pesa {size} MB. Los videos pueden pesar hasta {max} MB: expórtalo en 1080p, o publícalo en YouTube, Vimeo o TikTok y pega el enlace.',
       'file.first': 'Primero elige tu archivo de video.',
-      'file.cant_read':
-        'Este navegador no puede abrir ese video. Prueba con otro navegador o con tu teléfono, expórtalo como MP4 o pega un enlace.',
+      'file.cant_read': 'No podemos saber cuánto dura este video. Expórtalo como MP4 o pega un enlace.',
       'upload.over': 'Ese archivo pesa más de {mb} MB.',
       'upload.unfinished': 'La subida no terminó. Revisa tu conexión e inténtalo de nuevo.',
 
@@ -847,7 +845,7 @@ export const creativeStrings = defineStrings(
       'mine.title': 'Seus anúncios',
       'mine.lede': 'Você pode enviar até {n}. Compartilhe a página do seu anúncio para as pessoas verem.',
       'mine.pending': 'Em análise. Aparece na galeria em alguns minutos.',
-      'mine.in_gallery': 'Na galeria · {category}',
+      'mine.in_gallery': 'Na galeria',
       'mine.its_page': 'Página do anúncio',
       'mine.another': 'Envie outro anúncio',
       'winners.title': 'Os vencedores',
@@ -969,7 +967,7 @@ export const creativeStrings = defineStrings(
       'done.pending':
         '{title} foi inscrito. Ele aparece na galeria quando nossa verificação rápida terminar, geralmente em poucos minutos.',
       'done.ok': '{title} foi inscrito. Já está na galeria.',
-      'done.send': 'Compartilhe agora. Se ele ficar entre os {n} finalistas, quem já viu é quem vai votar.',
+      'done.send': 'Compartilhe agora. Se ele ficar entre os finalistas, quem já viu é quem vai votar.',
       'done.see_page': 'Ver a página',
       'form.as': 'Participando como {name} ({email}).',
       'form.not_you': 'Não é você?',
@@ -1007,8 +1005,7 @@ export const creativeStrings = defineStrings(
       'file.too_big':
         'Esse arquivo tem {size} MB. Os vídeos podem ter até {max} MB: exporte em 1080p, ou publique no YouTube, Vimeo ou TikTok e cole o link.',
       'file.first': 'Primeiro escolha seu arquivo de vídeo.',
-      'file.cant_read':
-        'Este navegador não consegue abrir esse vídeo. Tente outro navegador ou o celular, exporte como MP4 ou cole um link.',
+      'file.cant_read': 'Não conseguimos saber quanto tempo este vídeo dura. Exporte como MP4 ou cole um link.',
       'upload.over': 'Esse arquivo tem mais de {mb} MB.',
       'upload.unfinished': 'O envio não terminou. Confira sua conexão e tente de novo.',
 
@@ -1100,7 +1097,7 @@ export const creativeStrings = defineStrings(
       'mine.title': '你的作品',
       'mine.lede': '你最多可以提交 {n} 个。分享你的广告页面，让更多人看到。',
       'mine.pending': '审核中。几分钟后会出现在作品展示区。',
-      'mine.in_gallery': '已展示 · {category}',
+      'mine.in_gallery': '已展示',
       'mine.its_page': '作品页面',
       'mine.another': '再提交一个广告',
       'winners.title': '获奖作品',
@@ -1215,7 +1212,7 @@ export const creativeStrings = defineStrings(
       'done.title': '你的广告已提交。',
       'done.pending': '{title}已提交。我们快速审核完后（通常几分钟内），它就会出现在作品展示区。',
       'done.ok': '{title}已提交，现在已在作品展示区。',
-      'done.send': '现在就分享出去吧。如果它进入前 {n} 名，看过它的人就是会投票的人。',
+      'done.send': '现在就分享出去吧。如果它入围，看过它的人就是会投票的人。',
       'done.see_page': '查看作品页面',
       'form.as': '参赛身份：{name}（{email}）。',
       'form.not_you': '不是你？',
@@ -1251,7 +1248,7 @@ export const creativeStrings = defineStrings(
       'file.type': '请选择 MP4、MOV 或 WebM 视频。',
       'file.too_big': '这个文件有 {size} MB。视频最大 {max} MB：请导出为 1080p，或发布到 YouTube、Vimeo 或 TikTok 后粘贴链接。',
       'file.first': '请先选择视频文件。',
-      'file.cant_read': '此浏览器无法打开这个视频。请换个浏览器或用手机试试，导出为 MP4，或者改为粘贴链接。',
+      'file.cant_read': '我们读不出这个视频的时长。请导出为 MP4，或者粘贴链接。',
       'upload.over': '这个文件超过了 {mb} MB。',
       'upload.unfinished': '上传没有完成。请检查网络连接后重试。',
 
@@ -1348,8 +1345,7 @@ export const creativeRulesStrings = defineStrings(
       'The finalists are the best-scoring entry in each category ({cats}), then the next best scores, up to {n}. Ties go to the entry received first.',
     's6.p3':
       'People’s Choice is decided by public vote among the finalists. Each person votes once, by confirming an email address, and can change their vote until voting closes. GSI may void votes from fake or throwaway addresses or cast by automated means, and may disqualify an entry that benefits from them.',
-    's6.still':
-      'Image ads are scored by the same judges in the same way. They are not finalists and are not part of the People’s Choice vote; they compete only for the image-ad prize in section 7.',
+    's6.still': 'Image ads are scored by the same judges in the same way. They can be finalists and win People’s Choice, and the best-scoring image ad is always a finalist. An image ad can’t win the top prize; the image-ad prize in section 7 goes to the best judges’ score among image ads.',
     's7.title': 'Prizes',
     's7.grand': ': the best judges’ score',
     's7.category': ': the best judges’ score in that category',
@@ -1441,8 +1437,7 @@ export const creativeRulesStrings = defineStrings(
         'Los finalistas son el anuncio con mejor puntuación de cada categoría ({cats}) y luego los que siguen con mejor puntuación, hasta {n}. En caso de empate, gana el anuncio recibido primero.',
       's6.p3':
         'El Premio del Público se decide por votación pública entre los finalistas. Cada persona vota una vez, confirmando un correo electrónico, y puede cambiar su voto hasta que cierre la votación. GSI puede anular votos de correos falsos o desechables, o emitidos por medios automatizados, y puede descalificar un anuncio que se beneficie de ellos.',
-      's6.still':
-        'Los anuncios en imagen los califica el mismo jurado de la misma manera. No son finalistas ni forman parte de la votación del Premio del Público; solo compiten por el premio de anuncio en imagen de la sección 7.',
+      's6.still': 'Los anuncios en imagen los califica el mismo jurado de la misma manera. Pueden ser finalistas y ganar el Premio del Público, y el anuncio en imagen con mejor puntuación siempre es finalista. Un anuncio en imagen no puede ganar el premio principal; el premio de anuncio en imagen de la sección 7 es para la mejor puntuación del jurado entre los anuncios en imagen.',
       's7.title': 'Premios',
       's7.grand': ': la mejor puntuación del jurado',
       's7.category': ': la mejor puntuación del jurado en esa categoría',
@@ -1533,8 +1528,7 @@ export const creativeRulesStrings = defineStrings(
         'Os finalistas são o anúncio com melhor nota em cada categoria ({cats}) e depois as próximas melhores notas, até {n}. Em caso de empate, vale o anúncio recebido primeiro.',
       's6.p3':
         'A Escolha do Público é decidida por votação pública entre os finalistas. Cada pessoa vota uma vez, confirmando um e-mail, e pode mudar o voto até a votação encerrar. A GSI pode anular votos de e-mails falsos ou descartáveis, ou feitos por meios automatizados, e pode desclassificar um anúncio que se beneficie deles.',
-      's6.still':
-        'Os anúncios em imagem são avaliados pelos mesmos jurados, do mesmo jeito. Eles não são finalistas e não entram na votação da Escolha do Público; concorrem só ao prêmio de anúncio em imagem da seção 7.',
+      's6.still': 'Os anúncios em imagem são avaliados pelos mesmos jurados, do mesmo jeito. Eles podem ser finalistas e ganhar a Escolha do Público, e o anúncio em imagem com a melhor nota sempre é finalista. Um anúncio em imagem não pode ganhar o prêmio principal; o prêmio de anúncio em imagem da seção 7 vai para a melhor nota dos jurados entre os anúncios em imagem.',
       's7.title': 'Prêmios',
       's7.grand': ': a melhor nota dos jurados',
       's7.category': ': a melhor nota dos jurados nessa categoria',
@@ -1618,7 +1612,7 @@ export const creativeRulesStrings = defineStrings(
       's6.p2': '入围作品为每个类别（{cats}）中得分最高的作品，其余按得分高低递补，最多 {n} 个。同分时，先收到的作品优先。',
       's6.p3':
         '人气奖由公众在入围作品中投票决定。每人通过确认一个邮箱地址投一票，并可在投票截止前更改。对于来自虚假或一次性邮箱、或通过自动化手段投出的票，GSI 可以宣布无效，并可以取消从中获益的作品的资格。',
-      's6.still': '图片广告由同一批评委按同样的方式打分。它们不是入围作品，也不参加人气奖投票；只角逐第 7 条中的图片广告奖。',
+      's6.still': '图片广告由同一批评委按同样的方式打分。图片广告可以入围并赢得人气奖，得分最高的图片广告一定入围。图片广告不能赢得头奖；第 7 条中的图片广告奖归评委打分最高的图片广告。',
       's7.title': '奖品',
       's7.grand': '：评委评分最高',
       's7.category': '：该类别中评委评分最高',

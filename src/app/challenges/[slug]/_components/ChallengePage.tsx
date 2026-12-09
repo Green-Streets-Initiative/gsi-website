@@ -19,6 +19,8 @@ import { breakStrings } from '@/lib/site-strings/commercial-break'
 import { AllowedSection, BreakHero, BreakSmallPrint, ClosingSection, DatesSection, ForSection, JudgesSection, PageNav, PrizesSection } from './Break'
 import { EnterBar, NavEnter, SharePanel } from './BreakClient'
 import { dayRange, isBreak, lastMinute, monthDay } from '../_lib/break'
+import { FormatIcon } from './FormatIcon'
+
 
 export default function ChallengePage({ initial, preview, locale = 'en' }: { initial: ChallengeResponse; preview: string; locale?: SiteLocale }) {
   const t = translator(creativeStrings, locale)
@@ -183,8 +185,10 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
             {data.me.entries.map((e) => (
               <li key={e.id} className="rounded-[16px] border-2 border-navy/[0.12] bg-cream p-4">
                 <p className="font-headline text-[1.125rem] font-extrabold text-navy">{e.title}</p>
-                <p className="mt-1 text-[15px] text-ink-soft">
-                  {e.waiting_parent ? t('mine.waiting') : e.status === 'pending' ? t('mine.pending') : t('mine.in_gallery', { category: categoryLabel(c, e.category, locale) })}
+                {/* The format on its own line with its mark, then where the ad stands (gate review 16: no dot-separated strip). */}
+                <p className="mt-1 flex items-center gap-1.5 text-[15px] text-ink-soft"><FormatIcon kind={e.platform === 'image' || e.category === 'still' ? 'still' : 'video'} size={16} />{categoryLabel(c, e.category, locale)}</p>
+                <p className="mt-0.5 text-[15px] text-ink-soft">
+                  {e.waiting_parent ? t('mine.waiting') : e.status === 'pending' ? t('mine.pending') : t('mine.in_gallery')}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-4">
                   <Link href={link(`/challenges/${c.slug}/e/${e.id}`)} className="inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline">

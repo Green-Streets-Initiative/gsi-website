@@ -60,8 +60,9 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
   const ad = view.video && view.entry.platform ? (
     <figure className="mb-6 rounded-[16px] bg-white p-3">
       <Player entry={{ ...e, category: '', created_at: '', finalist_rank: null, award: null, vote_count: null } as unknown as EntryView} locale={locale} />
-      <figcaption className="mt-3 px-1 text-[16px] leading-snug text-navy">
-        <span className="font-bold">{e.title}</span> · {e.says}
+      <figcaption className="mt-3 px-1 text-[1rem] leading-snug text-navy">
+        <span className="block font-bold">{e.title}</span>
+        <span className="mt-0.5 block">{e.says}</span>
       </figcaption>
     </figure>
   ) : null
@@ -70,8 +71,9 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={e.image_url} alt={e.says} width={e.image_width ?? undefined} height={e.image_height ?? undefined}
         className="mx-auto h-auto max-h-[280px] sm:max-h-[340px] w-auto max-w-full rounded-[10px]" />
-      <figcaption className="mt-3 px-1 text-[16px] leading-snug text-navy">
-        <span className="font-bold">{e.title}</span> · {e.says}
+      <figcaption className="mt-3 px-1 text-[1rem] leading-snug text-navy">
+        <span className="block font-bold">{e.title}</span>
+        <span className="mt-0.5 block">{e.says}</span>
       </figcaption>
     </figure>
   ))

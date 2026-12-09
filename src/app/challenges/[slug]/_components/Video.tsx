@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChallengeView, EntryView } from '../_lib/api'
 import { categoryLabel, prizeFor } from '../_lib/api'
+import { FormatIcon } from './FormatIcon'
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings } from '@/lib/site-strings/challenges'
 
@@ -101,7 +102,7 @@ export function EntryCard({ c, entry, onOpen, footer, locale = 'en' }: {
       >
         {entry.thumbnail_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={entry.thumbnail_url} alt="" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />
+          <img src={entry.thumbnail_url} alt="" className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${entry.platform === 'image' ? 'object-contain' : 'object-cover'}`} loading="lazy" />
         ) : (
           <span className="flex h-full w-full items-center justify-center font-headline text-[1.25rem] font-extrabold text-white">{entry.title}</span>
         )}
@@ -115,9 +116,9 @@ export function EntryCard({ c, entry, onOpen, footer, locale = 'en' }: {
       </button>
       <div className="mt-3 flex-1">
         <p className="font-headline text-[1.125rem] font-extrabold leading-snug text-navy">{entry.title}</p>
-        <p className="mt-1 text-[15px] text-ink-soft">
-          {entry.credit_name} · {categoryLabel(c, entry.category, locale)}
-        </p>
+        <p className="mt-1 text-[15px] text-ink-soft">{entry.credit_name}</p>
+        {/* The format on its own line with its mark (gate review 15: no dot-separated strip). */}
+        <p className="mt-0.5 flex items-center gap-1.5 text-[15px] text-ink-soft"><FormatIcon kind={entry.platform === 'image' || entry.category === 'still' ? 'still' : 'video'} size={16} />{categoryLabel(c, entry.category, locale)}</p>
         {/* Under the title, off the picture (no labels on photos, no eyebrows: Keith 2026-11-30). */}
         {prize && <p className="mt-2"><span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{prize.label}</span></p>}
         {!prize && entry.finalist_rank && <p className="mt-2"><span className="rounded-full bg-lime px-3 py-1 text-[14px] font-bold text-navy">{t('card.finalist')}</span></p>}
@@ -155,7 +156,7 @@ export function PlayerDialog({ c, entry, onClose, children, locale = 'en' }: {
           <div className="mb-4 flex items-start justify-between gap-4">
             <div>
               <p className="font-headline text-[1.375rem] font-extrabold leading-tight text-navy">{entry.title}</p>
-              <p className="mt-1 text-[15px] text-ink-soft">{entry.credit_name} · {categoryLabel(c, entry.category, locale)}</p>
+              <p className="mt-1 text-[15px] text-ink-soft">{entry.credit_name}</p><p className="mt-0.5 flex items-center gap-1.5 text-[15px] text-ink-soft"><FormatIcon kind={entry.platform === 'image' || entry.category === 'still' ? 'still' : 'video'} size={16} />{categoryLabel(c, entry.category, locale)}</p>
             </div>
             <button type="button" onClick={onClose} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-navy hover:bg-navy/[0.06]" aria-label={t('dialog.close')}>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>

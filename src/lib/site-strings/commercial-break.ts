@@ -15,8 +15,7 @@ export const breakEn = {
     'Make a 30 to 60 second video ad or an image ad that gets people in Massachusetts to walk, bike, or take a bus or train. $1,125 in gift card prizes. Enter by January 17.',
 
   // First screen
-  'hero.lede':
-    'Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The six winning ads run on Facebook and Instagram during Super Bowl week, and the best video wins a $500 gift card.',
+  'hero.lede': 'Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The best video wins $500. Image ads can win Best image ad or People’s Choice, $125 each. The six winning ads run on Facebook and Instagram during Super Bowl week.',
   'hero.photo_alt':
     'A hand holds up a phone showing TV color bars on the Medford/Tufts Green Line platform. A green trolley waits beside the platform on snowy tracks.',
   // The picture shown when the page link is pasted in a post or message.
@@ -37,18 +36,21 @@ export const breakEn = {
   'log.col_who': 'Picked by',
   'log.col_length': 'Length',
   'log.col_card': 'Gift card',
-  'log.who_grand': 'The judges pick the best video',
-  'log.who_judges': 'The judges',
+  'log.who_grand': 'Judges’ pick',
+  'log.who_judges': 'Judges’ pick',
   'log.who_vote': 'Public vote, {range}',
   'log.len_video': '{min} to {max} sec',
   'log.len_still': 'One image',
-  'log.vote_tile': 'Your vote',
-  'log.foot': 'Each ad runs under the name you choose when you enter. We announce the winners {date}.',
+  'log.len_any': 'Video or image',
+  'log.vote_tile': 'Public vote',
+  'log.foot': 'Each ad can win one prize. It runs with its maker’s first name and last initial, or, if you’re 18 or older, a different name you pick when you enter. We announce the winners {date}.',
   'log.total': '{total} in all',
   // Under the Enter button: the first thing a maker asks (blind reader, 2026-12-09).
-  'hero.keep': 'Free for anyone 13 or older who lives or goes to college in Massachusetts. You keep the copyright and can post your ad anywhere.',
-  'hero.runby':
-    'Run by Green Streets Initiative, a nonprofit in Somerville that helps people in Massachusetts walk, bike and take transit. We buy the ad space for the winning ads.',
+  'hero.keep': 'Free for anyone 13 or older who lives or goes to college in Massachusetts. Prizes are gift cards for local shops, Amazon or Visa. You keep the copyright and can post your ad anywhere.',
+  'hero.brief_1': 'Make it about walking, biking, or a bus or train.',
+  'hero.brief_2': 'Make people want to try it. Funny or serious both work.',
+  'hero.brief_3': 'Make it on your phone or computer and upload it here. No account needed.',
+  'hero.runby': 'Green Streets Initiative, a nonprofit in Somerville that helps people walk, bike and take transit, runs the contest and pays for the ad space.',
 
   // Links down the page
   'nav.aria': 'On this page',
@@ -63,10 +65,8 @@ export const breakEn = {
   'for.title': 'What your ad should advertise',
   'for.p1':
     'Your ad is for one of three things: walking, biking, or riding a bus or train in Massachusetts. For a video ad, you choose one on the entry form. If it shows more than one, pick the one it’s mostly about. It can be funny or serious, and it can end however you like.',
-  'for.p2':
-    'It isn’t an ad for Green Streets. We want more people out walking, biking and riding, so leave our name and logo out of it. If your ad wins, we add one line after it: “Brought to you by Green Streets Initiative.” That line doesn’t count toward your 60 seconds.',
-  'for.still':
-    'You can also enter an image ad: one picture, like an ad you’d see in your Facebook or Instagram feed. Photos, drawings, design and collage all count. Image ads compete for their own prize, Best image ad ({still}), picked by the judges.',
+  'for.p2': 'Make the ad about walking, biking or riding, and leave Green Streets’ name and logo out of it. Our name goes in the post around your ad. For a winning video, we also add one line after it ends: “Brought to you by Green Streets Initiative.” That line doesn’t count toward your 60 seconds.',
+  'for.still': 'You can also enter an image ad: one picture, like an ad you’d see in your Facebook or Instagram feed. Photos, drawings, design and collage all count. Image ads have their own prize, Best image ad ({still}), picked by the judges, and they can be finalists in the public vote for People’s Choice too.',
   'for.credit_still': 'For an image ad, that line and your name go in the post text above your image, and nothing is added to the image itself.',
   'card.walking': 'Walking',
   'card.biking': 'Biking',
@@ -82,7 +82,7 @@ export const breakEn = {
   // Prizes
   'prizes.title': 'Prizes',
   // The prize names as the challenge row has them, so they can be shown in each language.
-  'prize.grand': 'Best ad',
+  'prize.grand': 'Best video ad',
   'prize.walking': 'Best walking ad',
   'prize.biking': 'Best biking ad',
   'prize.transit': 'Best transit ad',
@@ -91,14 +91,12 @@ export const breakEn = {
   'group.video': 'Video ads',
   'group.still': 'Image ads',
   'group.all': 'Every ad',
-  'prizes.note':
-    'Each prize is a digital gift card sent to your email. You pick the card: one from over 100 local Massachusetts shops, such as Tatte, Cambridge Bicycle or Somerville Theatre, or an Amazon or Visa card. One ad can win one prize. If you enter two ads, each of them can win one.',
+  'prizes.note': 'Each prize is a digital gift card sent to your email. You pick the card: one from over 150 local shops across Massachusetts, such as BirchTree Bread in Worcester, The Student Prince in Springfield, Moby Dick Brewing in New Bedford or Tatte in Boston, or an Amazon or Visa card, which work anywhere. If you enter two ads, each of them can win a prize.',
 
   // Where the winning ads run
   'run.title': 'Where the winning ads run',
-  'run.p':
-    'We buy ad space to run the six winning ads (five videos and one image ad) on Facebook and Instagram across Massachusetts from {range}, Super Bowl week, each with its maker’s name on it. After that, we may use the winning ads in our own ads for up to three years from February 9, on any platform, always with your name on them. You keep the copyright and can post your ad anywhere.',
-  'run.caption': 'How a winning ad looks in a feed',
+  'run.p': 'We buy ad space to run the six winning ads on Facebook and Instagram across Massachusetts from {range}, Super Bowl week. They run from our account, each with the name its maker entered it under. We may also use the winning ads in our own ads for up to three years after February 9, anywhere we post, with the same name on them.',
+  'run.caption': 'How a winning ad looks in a feed, posted from our account',
   'feed.sponsored': 'Sponsored',
   'feed.adby': 'Ad by',
   'feed.yourname': 'your name',
@@ -129,7 +127,7 @@ export const breakEn = {
   'score.1': 'Gets its point across',
   'score.2': 'A fresh idea',
   'score.3': 'Makes you want to walk, bike or ride',
-  'score.4': 'Well made, whatever you shot it on',
+  'score.4': 'Well made, whatever you made it with',
   'judges.note':
     'Judges don’t score how much an ad cost to make. A judge skips any ad from their own school, program or employer.',
 
@@ -144,10 +142,8 @@ export const breakEn = {
   'allowed.6': 'Jokes about traffic or parking are fine. Ads that put down drivers or any group of people can’t win.',
   'allowed.7': 'Ads that show unsafe or illegal walking, biking or driving can’t win, like biking through a red light or holding a phone while driving.',
   'allowed.8': 'Up to {n} different ads per person.',
-  'allowed.still':
-    'An image ad is a single picture: JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on its long side. Square or a little taller than wide (like 1,080 × 1,350 pixels) shows best in Facebook and Instagram feeds, and other shapes are accepted. Words on the image are fine.',
-  'allowed.9':
-    'Teams can enter. One person enters for the team and receives the gift card, and the team decides how to share it.',
+  'allowed.still': 'An image ad is a single picture: JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on its long side. A full-size export from your phone, Procreate or Canva works. Square or a little taller than wide (like 1,080 × 1,350 pixels) shows best in Facebook and Instagram feeds, and other shapes are accepted. Words on the image are fine.',
+  'allowed.9': 'Teams can enter. One person enters for the team and receives the gift card, and the team decides how to share it. For a school or youth program team, a staff member enters and the gift card goes to the program.',
 
   // AI: disclosure only, judges judge (Keith 2026-12-08: no lists of allowed and banned uses).
   'ai.title': 'Did you use AI?',
@@ -166,26 +162,22 @@ export const breakEn = {
   'faq.down_a':
     'If it didn’t win a prize, yes. Email info@gogreenstreets.org, and within a week it’s off our website and won’t be used again.\n\nA winning ad stays up, and we may keep using it in our ads for up to three years from February 9.',
   'faq.enter_q': 'Who can enter?',
-  'faq.enter_a':
-    'Anyone 13 or older who lives in Massachusetts or goes to college here. That includes students whose home is in Massachusetts and whose school is in another state. If you’re 13 to 17, a parent or guardian OKs it by email first. Entering is free.',
+  'faq.enter_a': 'Anyone 13 or older who lives in Massachusetts or goes to college here. That includes students whose home is in Massachusetts and whose school is in another state. If you’re 13 to 17, a parent or guardian OKs it by email first. Staff can enter for a school or youth program team, and the gift card is made out to the program. Entering is free.',
   'faq.where_q': 'I’m not near Boston. Is this for me?',
   'faq.where_a':
     'Yes. The contest is for all of Massachusetts. A bus or train means any public one: the WRTA in Worcester, the PVTA in the Pioneer Valley, commuter rail, the T.',
   'faq.need_q': 'What do I need to enter?',
   'faq.need_a':
-    'Your video or image and an email address. We send a code to confirm your email, then you fill in one short form: a title, one line on what your ad says, whether it’s about walking, biking or transit, your name and town, and whether you used AI. You don’t need an account.\n\nYour email, town and full last name stay private. We use them to check you can enter and to send a prize.\n\nYour ad is credited to your first name and last initial, like Sam R. If you’re 18 or older, you can change that in the “Credit it as” box to any name, such as your full name, a team name or your Instagram handle.',
+    'Your video or image and an email address. We send a code to confirm your email, then you fill in one short form: a title, one line on what your ad says, for a video, whether it’s about walking, biking or transit, your name and town, and whether you used AI. You don’t need an account.\n\nYour email, town and full last name stay private. We use them to check you can enter and to send a prize.\n\nYour ad is credited to your first name and last initial, like Sam R. If you’re 18 or older, you can change that in the “Credit it as” box to any name, such as your full name, a team name or your Instagram handle.',
   'faq.gear_q': 'Do I need a camera or editing skills?',
-  'faq.gear_a':
-    'No. A phone is enough to shoot it, and the judges score it on being “well made, whatever you shot it on.”',
+  'faq.gear_a': 'No. A phone is enough to make it, and the judges score it on being “well made, whatever you made it with.”',
   'faq.music_q': 'Can I use a trending sound or CapCut music?',
-  'faq.music_a':
-    'Only music that’s licensed for ads. Trending sounds on Instagram and TikTok aren’t. In CapCut, use tracks marked for commercial use. Free tracks on Pixabay Music work, and so does music you made.',
+  'faq.music_a': 'Only music that’s licensed for ads. Trending sounds on Instagram and TikTok aren’t. A TikTok link is fine when the music in it is licensed for ads. In CapCut, use tracks marked for commercial use. Free tracks on Pixabay Music work, and so does music you made.',
   'faq.examples_q': 'Where can I get ideas?',
   // Each {slot} becomes a link to that creator's Instagram or YouTube page (Keith 2026-12-08).
   'faq.examples_a': 'Watch people who already make videos for walking, biking and transit, such as {sam}, {utc}, {rovelo}, {pd}, {njb} and {otu}. They aren’t part of the contest.',
   'faq.win_q': 'How are winners picked?',
-  'faq.win_a':
-    'The judges score every ad and pick up to {n} finalists from the video ads. The best score wins {grand}, and the best walking, biking and transit ads win {category} each. People’s Choice, also {category}, goes to the finalist with the most public votes. Image ads aren’t in the vote: the image ad with the best judges’ score wins {still}.',
+  'faq.win_a': 'The judges score every ad and pick up to {n} finalists for the public vote, videos and image ads. The top-scoring image ad is always a finalist, and other image ads can be too. The best-scoring video wins {grand}, the best walking, biking and transit videos win {category} each, and the image ad with the best judges’ score wins {still}. People’s Choice, also {category}, goes to the finalist with the most public votes, video or image.',
   'faq.vote_q': 'How does the vote work?',
   'faq.vote_a':
     'From {range}, anyone can vote for one finalist on this page. You confirm an email address, with no account, and you can change your vote until voting closes.',
@@ -239,9 +231,9 @@ export const breakEn = {
   // The submit button while a still image entry is sent and checked (the video one is form.checking in challenges.ts).
   'form.checking_still': 'Checking your image…',
   'form.file_again': 'Your answers are saved, but the file you chose ({name}) isn’t, because the page reloaded. Please choose it again.',
-  'form.still_hint': 'JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on the long side. Square or a little taller than wide (like 1,080 × 1,350) shows best in the feed. Words on the image are fine.',
+  'form.still_hint': 'A full-size export from your phone, Procreate or Canva works: JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on the long side. Square or a little taller than wide (like 1,080 × 1,350) shows best in the feed. Words on the image are fine.',
   'form.still_small': 'This image is {px} pixels on its long side. Image ads need at least {min}. Choose a larger file.',
-  'done.send_still': 'The judges pick the best image ad, and we’ll email you when the results are in. Your ad has its own page, so friends can see it if you share it.',
+  'done.send_still': 'Send it around now. If it’s picked as a finalist, the people who’ve seen it are the ones who’ll vote. The judges also pick the best image ad, and we’ll email you when the results are in.',
 } as const
 
 export type BreakKey = keyof typeof breakEn

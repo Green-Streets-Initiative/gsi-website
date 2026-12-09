@@ -85,7 +85,7 @@ export default function EnterFlow({ c, preview, locale = 'en' }: { c: ChallengeV
           })}
         </p>
         <p className="mt-3 text-[16px] leading-relaxed text-navy">
-          {done.entry.platform === 'image' ? translator(breakStrings, locale)('done.send_still') : t('done.send', { n: c.finalist_count })}
+          {done.entry.platform === 'image' ? translator(breakStrings, locale)('done.send_still', { n: c.finalist_count }) : t('done.send', { n: c.finalist_count })}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <ShareButton url={done.share_url} title={done.entry.title} locale={locale} />

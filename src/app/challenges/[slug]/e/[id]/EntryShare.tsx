@@ -13,6 +13,8 @@ import { track } from '../../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings } from '@/lib/site-strings/challenges'
 import { breakStrings } from '@/lib/site-strings/commercial-break'
+import { FormatIcon } from '../../_components/FormatIcon'
+
 
 /**
  * One entry's page: the link an entrant sends around. The video first; then
@@ -65,7 +67,7 @@ export default function EntryShare({ initial, preview, locale = 'en' }: { initia
       {/* Title first; the prize and the category sit with the byline under it (no eyebrow: Keith 2026-11-30). */}
       <h1 className="mt-3 font-headline text-[clamp(2rem,4.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-navy">{e.title}</h1>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-ink-soft">
-        <span>{t('entry.by', { name: e.credit_name })} · {categoryLabel(c, e.category, locale)}</span>
+        <span>{t('entry.by', { name: e.credit_name })}</span><span className="inline-flex items-center gap-1.5 rounded-full bg-navy/[0.07] px-3 py-1 text-[14px] font-bold text-navy"><FormatIcon kind={e.platform === 'image' || e.category === 'still' ? 'still' : 'video'} size={16} />{categoryLabel(c, e.category, locale)}</span>
         {prize && <span className="rounded-full bg-gold px-3 py-1 text-[14px] font-bold text-navy">{prize.label}</span>}
         {!prize && e.finalist_rank && <span className="rounded-full bg-lime px-3 py-1 text-[14px] font-bold text-navy">{t('card.finalist')}</span>}
       </p>

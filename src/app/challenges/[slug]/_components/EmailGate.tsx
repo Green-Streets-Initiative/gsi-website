@@ -103,7 +103,7 @@ export default function EmailGate({ slug, preview, intro, onVerified, onCancel, 
   return (
     <form onSubmit={verify} className="space-y-4">
       <p className="text-[16px] leading-relaxed text-navy">
-        {rich(t('gate.sent'), { email: <span className="font-bold">{email.trim()}</span> })}
+        {rich(t('gate.sent'), { email: <span className="font-bold [overflow-wrap:anywhere]">{email.trim()}</span> })}
       </p>
       <label className="block">
         <span className={LABEL}>{t('gate.code')}</span>

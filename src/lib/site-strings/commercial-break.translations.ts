@@ -11,8 +11,7 @@ export const breakEs: Dict = {
     'Haz un anuncio en video de 30 a 60 segundos o un anuncio en imagen que convenza a la gente de Massachusetts de caminar, ir en bici o tomar el autobús o el tren. $1,125 en premios en tarjetas de regalo. Participa hasta el 17 de enero.',
 
   // First screen
-  'hero.lede':
-    'Haz un anuncio en video o en imagen que convenza a la gente de Massachusetts de caminar, ir en bici o tomar el autobús o el tren. Los seis anuncios ganadores se publican en Facebook e Instagram durante la semana del Super Bowl, y el mejor video gana una tarjeta de regalo de $500.',
+  'hero.lede': 'Haz un anuncio en video o en imagen que convenza a la gente de Massachusetts de caminar, ir en bici o tomar el autobús o el tren. El mejor video gana $500. Los anuncios en imagen pueden ganar Mejor anuncio en imagen o el Premio del Público, $125 cada uno. Los seis anuncios ganadores se publican en Facebook e Instagram durante la semana del Super Bowl.',
   'hero.photo_alt':
     'Una mano sostiene un teléfono que muestra las barras de color de la televisión en el andén de la Línea Verde en Medford/Tufts. Un tranvía verde espera junto al andén, sobre vías con nieve.',
   // The picture shown when the page link is pasted in a post or message.
@@ -33,17 +32,20 @@ export const breakEs: Dict = {
   'log.col_who': 'Lo elige',
   'log.col_length': 'Duración',
   'log.col_card': 'Tarjeta de regalo',
-  'log.who_grand': 'El jurado elige el mejor video',
-  'log.who_judges': 'El jurado',
+  'log.who_grand': 'Elige el jurado',
+  'log.who_judges': 'Elige el jurado',
   'log.who_vote': 'Voto del público, {range}',
   'log.len_video': 'de {min} a {max} seg',
   'log.len_still': 'Una imagen',
-  'log.vote_tile': 'Tu voto',
-  'log.foot': 'Cada anuncio se publica con el nombre que elijas al participar. Anunciamos a los ganadores el {date}.',
+  'log.len_any': 'Video o imagen',
+  'log.vote_tile': 'Voto del público',
+  'log.foot': 'Cada anuncio puede ganar un premio. Sale con el nombre de pila y la inicial del apellido de quien lo hizo o, si tienes 18 años o más, con otro nombre que elijas al participar. Anunciamos a los ganadores el {date}.',
   'log.total': '{total} en total',
-  'hero.keep': 'Es gratis para cualquier persona de 13 años o más que viva o estudie en la universidad en Massachusetts. Los derechos de autor siguen siendo tuyos y puedes publicar tu anuncio donde quieras.',
-  'hero.runby':
-    'Lo organiza Green Streets Initiative, una organización sin fines de lucro de Somerville que ayuda a la gente de Massachusetts a caminar, andar en bici y usar el transporte público. Nosotros pagamos para publicar los anuncios ganadores.',
+  'hero.keep': 'Es gratis para cualquier persona de 13 años o más que viva o estudie en la universidad en Massachusetts. Los premios son tarjetas de regalo de tiendas locales, Amazon o Visa. Los derechos de autor siguen siendo tuyos y puedes publicar tu anuncio donde quieras.',
+  'hero.brief_1': 'Haz que trate de caminar, la bici, o el autobús o el tren.',
+  'hero.brief_2': 'Que den ganas de probarlo. Puede ser divertido o serio.',
+  'hero.brief_3': 'Hazlo en tu teléfono o computadora y súbelo aquí. No necesitas cuenta.',
+  'hero.runby': 'Green Streets Initiative, una organización sin fines de lucro de Somerville que ayuda a la gente a caminar, andar en bici y usar el transporte público, organiza el concurso y paga el espacio publicitario.',
 
   // Links down the page
   'nav.aria': 'En esta página',
@@ -58,10 +60,8 @@ export const breakEs: Dict = {
   'for.title': 'Qué debe promover tu anuncio',
   'for.p1':
     'Tu anuncio promueve una de tres cosas: caminar, andar en bici o viajar en autobús o tren en Massachusetts. Si es un anuncio en video, eliges una en el formulario de inscripción. Si muestra más de una, elige aquella de la que trata sobre todo. Puede ser gracioso o serio, y puede terminar como tú quieras.',
-  'for.p2':
-    'No es un anuncio de Green Streets. Queremos que más gente salga a caminar, a andar en bici y a usar el transporte público, así que deja fuera nuestro nombre y nuestro logo. Si tu anuncio gana, le agregamos una línea después: «Brought to you by Green Streets Initiative.» Esa línea no cuenta para tus 60 segundos.',
-  'for.still':
-    'También puedes participar con un anuncio en imagen: una sola imagen, como un anuncio que verías en tu feed de Facebook o Instagram. Valen fotos, dibujos, diseños y collages. Los anuncios en imagen compiten por su propio premio, Mejor anuncio en imagen ({still}), que elige el jurado.',
+  'for.p2': 'Haz el anuncio sobre caminar, andar en bici o viajar en transporte público, y deja fuera el nombre y el logo de Green Streets. Nuestro nombre va en la publicación alrededor de tu anuncio. A un video ganador también le agregamos una línea al final: “Brought to you by Green Streets Initiative.”. Esa línea no cuenta para tus 60 segundos.',
+  'for.still': 'También puedes participar con un anuncio en imagen: una sola imagen, como un anuncio que verías en tu feed de Facebook o Instagram. Valen fotos, dibujos, diseño y collage. Los anuncios en imagen tienen su propio premio, Mejor anuncio en imagen ({still}), que elige el jurado, y también pueden ser finalistas en la votación pública del Premio del Público.',
   'for.credit_still':
     'En un anuncio en imagen, esa línea y tu nombre van en el texto de la publicación, encima de tu imagen, y a la imagen no se le agrega nada.',
   'card.walking': 'Caminar',
@@ -78,7 +78,7 @@ export const breakEs: Dict = {
   // Prizes
   'prizes.title': 'Premios',
   // The prize names as the challenge row has them, so they can be shown in each language.
-  'prize.grand': 'Mejor anuncio',
+  'prize.grand': 'Mejor anuncio en video',
   'prize.walking': 'Mejor anuncio de caminar',
   'prize.biking': 'Mejor anuncio de bici',
   'prize.transit': 'Mejor anuncio de transporte público',
@@ -87,14 +87,12 @@ export const breakEs: Dict = {
   'group.video': 'Anuncios en video',
   'group.still': 'Anuncios en imagen',
   'group.all': 'Todos los anuncios',
-  'prizes.note':
-    'Cada premio es una tarjeta de regalo digital que se envía a tu correo. Tú eliges la tarjeta: una de más de 100 negocios locales de Massachusetts, como Tatte, Cambridge Bicycle o Somerville Theatre, o una tarjeta de Amazon o Visa. Un anuncio puede ganar un premio. Si envías dos anuncios, cada uno puede ganar uno.',
+  'prizes.note': 'Cada premio es una tarjeta de regalo digital que te llega por correo. Tú eliges la tarjeta: una de más de 150 tiendas locales de todo Massachusetts, como BirchTree Bread en Worcester, The Student Prince en Springfield, Moby Dick Brewing en New Bedford o Tatte en Boston, o una tarjeta de Amazon o Visa, que sirven en cualquier lugar. Si participas con dos anuncios, cada uno puede ganar un premio.',
 
   // Where the winning ads run
   'run.title': 'Dónde se publican los anuncios ganadores',
-  'run.p':
-    'Compramos espacio publicitario para publicar los seis anuncios ganadores (cinco videos y un anuncio en imagen) en Facebook e Instagram en todo Massachusetts del {range}, la semana del Super Bowl, cada uno con el nombre de quien lo hizo. Después, es posible que usemos los anuncios ganadores en nuestros propios anuncios hasta por tres años a partir del 9 de febrero, en cualquier plataforma, siempre con tu nombre. Los derechos de autor siguen siendo tuyos y puedes publicar tu anuncio donde quieras.',
-  'run.caption': 'Así se ve un anuncio ganador en un feed',
+  'run.p': 'Compramos espacio publicitario para publicar los seis anuncios ganadores en Facebook e Instagram en todo Massachusetts del {range}, la semana del Super Bowl. Salen desde nuestra cuenta, cada uno con el nombre con el que lo inscribió quien lo hizo. También podemos usar los anuncios ganadores en nuestros propios anuncios hasta tres años después del 9 de febrero, donde publiquemos, con ese mismo nombre.',
+  'run.caption': 'Así se ve un anuncio ganador en un feed, publicado desde nuestra cuenta',
   'feed.sponsored': 'Publicidad',
   'feed.adby': 'Anuncio de',
   'feed.yourname': 'tu nombre',
@@ -127,7 +125,7 @@ export const breakEs: Dict = {
   'score.1': 'Transmite su mensaje',
   'score.2': 'Una idea original',
   'score.3': 'Da ganas de caminar, andar en bici o tomar el transporte público',
-  'score.4': 'Bien hecho, lo hayas grabado con lo que sea',
+  'score.4': 'Bien hecho, lo hayas hecho con lo que sea',
   'judges.note':
     'Los jueces no califican cuánto costó hacer un anuncio. Un juez no califica ningún anuncio de su propia escuela, programa o empleador.',
 
@@ -144,10 +142,8 @@ export const breakEs: Dict = {
   'allowed.7':
     'Los anuncios que muestren formas inseguras o ilegales de caminar, andar en bici o manejar no pueden ganar, como pasarse un semáforo en rojo en bici o manejar con el teléfono en la mano.',
   'allowed.8': 'Hasta {n} anuncios distintos por persona.',
-  'allowed.still':
-    'Un anuncio en imagen es una sola imagen: JPEG, PNG, WebP o HEIC, de hasta 40 MB, con al menos 1,080 píxeles en su lado más largo. Las imágenes cuadradas o un poco más altas que anchas (como 1,080 × 1,350 píxeles) se ven mejor en los feeds de Facebook e Instagram, y se aceptan otras formas. Se puede poner texto en la imagen.',
-  'allowed.9':
-    'Se puede participar en equipo. Una persona inscribe al equipo y recibe la tarjeta de regalo, y el equipo decide cómo compartirla.',
+  'allowed.still': 'Un anuncio en imagen es una sola imagen: JPEG, PNG, WebP o HEIC, de hasta 40 MB y de al menos 1,080 píxeles en su lado más largo. Sirve exportarla en tamaño completo desde tu teléfono, Procreate o Canva. Cuadrada o un poco más alta que ancha (como 1,080 × 1,350 píxeles) se ve mejor en los feeds de Facebook e Instagram, y se aceptan otras formas. Se vale poner texto en la imagen.',
+  'allowed.9': 'Se puede participar en equipo. Una persona inscribe al equipo y recibe la tarjeta de regalo, y el equipo decide cómo repartirla. Si es un equipo de una escuela o de un programa juvenil, lo inscribe alguien del personal y la tarjeta de regalo es para el programa.',
 
   // Using AI
   'ai.title': '¿Usaste IA?',
@@ -166,27 +162,23 @@ export const breakEs: Dict = {
   'faq.down_a':
     'Si no ganó un premio, sí. Escribe a info@gogreenstreets.org, y en una semana lo quitamos de nuestro sitio web y no lo volvemos a usar.\n\nUn anuncio ganador se queda publicado, y es posible que lo sigamos usando en nuestros anuncios hasta por tres años a partir del 9 de febrero.',
   'faq.enter_q': '¿Quién puede participar?',
-  'faq.enter_a':
-    'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en una universidad de aquí. Eso incluye a estudiantes cuyo hogar está en Massachusetts y cuya escuela está en otro estado. Si tienes de 13 a 17 años, primero tu padre, madre o tutor da su permiso por correo. Participar es gratis.',
+  'faq.enter_a': 'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en la universidad aquí. Eso incluye a estudiantes que viven en Massachusetts y estudian en otro estado. Si tienes de 13 a 17 años, primero un padre, una madre o un tutor da su permiso por correo. El personal puede inscribir a un equipo de una escuela o un programa juvenil, y la tarjeta de regalo sale a nombre del programa. Participar es gratis.',
   'faq.where_q': 'No estoy cerca de Boston. ¿Esto es para mí?',
   'faq.where_a':
     'Sí. El concurso es para todo Massachusetts. Autobús o tren quiere decir cualquiera que sea público: la WRTA en Worcester, la PVTA en el Pioneer Valley, el tren de cercanías, el T.',
   'faq.need_q': '¿Qué necesito para participar?',
   'faq.need_a':
-    'Tu video o tu imagen y un correo electrónico. Te enviamos un código para confirmar tu correo y luego llenas un solo formulario corto: un título, una línea sobre lo que dice tu anuncio, si trata de caminar, de andar en bici o del transporte público, tu nombre y tu ciudad o pueblo, y si usaste IA. No necesitas una cuenta.\n\nTu correo, tu ciudad o pueblo y tu apellido completo quedan en privado. Los usamos para comprobar que puedes participar y para enviar un premio.\n\nTu anuncio sale con tu nombre y la inicial de tu apellido, como Sam R. Si tienes 18 años o más, puedes cambiarlo en el campo «Crédito a nombre de» por el nombre que quieras, como tu nombre completo, el de tu equipo o tu usuario de Instagram.',
+    'Tu video o tu imagen y un correo electrónico. Te enviamos un código para confirmar tu correo y luego llenas un solo formulario corto: un título, una línea sobre lo que dice tu anuncio, si es un video, si trata de caminar, de andar en bici o del transporte público, tu nombre y tu ciudad o pueblo, y si usaste IA. No necesitas una cuenta.\n\nTu correo, tu ciudad o pueblo y tu apellido completo quedan en privado. Los usamos para comprobar que puedes participar y para enviar un premio.\n\nTu anuncio sale con tu nombre y la inicial de tu apellido, como Sam R. Si tienes 18 años o más, puedes cambiarlo en el campo «Crédito a nombre de» por el nombre que quieras, como tu nombre completo, el de tu equipo o tu usuario de Instagram.',
   'faq.gear_q': '¿Necesito una cámara o saber editar?',
-  'faq.gear_a':
-    'No. Basta con un teléfono para grabarlo, y los jueces lo califican por estar «bien hecho, lo hayas grabado con lo que sea».',
+  'faq.gear_a': 'No. Basta con un teléfono para hacerlo, y los jueces lo califican por estar «bien hecho, lo hayas hecho con lo que sea».',
   'faq.music_q': '¿Puedo usar un sonido de moda o música de CapCut?',
-  'faq.music_a':
-    'Solo música con licencia para anuncios. Los sonidos de moda de Instagram y TikTok no la tienen. En CapCut, usa canciones marcadas para uso comercial. Las canciones gratis de Pixabay Music sirven, y también la música que hiciste tú.',
+  'faq.music_a': 'Solo música con licencia para anuncios. Los sonidos de moda en Instagram y TikTok no la tienen. Un enlace de TikTok sirve si la música que lleva tiene licencia para anuncios. En CapCut, usa pistas marcadas para uso comercial. Las pistas gratis de Pixabay Music sirven, y también la música que hagas tú.',
   'faq.examples_q': '¿Dónde puedo sacar ideas?',
   // {sam}, {utc} and {rovelo} become links to their Instagram pages.
   'faq.examples_a':
     'Mira a gente que ya hace videos sobre caminar, andar en bici y el transporte público, como {sam}, {utc}, {rovelo}, {pd}, {njb} y {otu}. No forman parte del concurso.',
   'faq.win_q': '¿Cómo se eligen los ganadores?',
-  'faq.win_a':
-    'El jurado califica cada anuncio y elige hasta {n} finalistas entre los anuncios en video. La mejor puntuación gana {grand}, y los mejores anuncios de caminar, de bici y de transporte público ganan {category} cada uno. El Premio del Público, también de {category}, es para el finalista con más votos del público. Los anuncios en imagen no entran en la votación: el anuncio en imagen con la mejor puntuación del jurado gana {still}.',
+  'faq.win_a': 'El jurado califica cada anuncio y elige hasta {n} finalistas para la votación pública, entre videos y anuncios en imagen. El anuncio en imagen con mejor puntuación siempre es finalista, y otros anuncios en imagen también pueden serlo. El video con mejor puntuación gana {grand}, los mejores videos de caminar, bici y transporte público ganan {category} cada uno, y el anuncio en imagen con mejor puntuación del jurado gana {still}. El Premio del Público, también de {category}, es para el finalista con más votos del público, sea video o imagen.',
   'faq.vote_q': '¿Cómo funciona la votación?',
   'faq.vote_a':
     'Del {range}, cualquiera puede votar por un finalista en esta página. Confirmas un correo electrónico, sin necesidad de una cuenta, y puedes cambiar tu voto hasta que cierre la votación.',
@@ -240,12 +232,10 @@ export const breakEs: Dict = {
   'form.checking_still': 'Revisando tu imagen…',
   'form.file_again':
     'Tus respuestas están guardadas, pero el archivo que elegiste ({name}) no, porque la página se recargó. Vuelve a elegirlo, por favor.',
-  'form.still_hint':
-    'JPEG, PNG, WebP o HEIC, de hasta 40 MB, con al menos 1,080 píxeles en el lado más largo. Las cuadradas o un poco más altas que anchas (como 1,080 × 1,350) se ven mejor en el feed. Se puede poner texto en la imagen.',
+  'form.still_hint': 'Sirve exportarla en tamaño completo desde tu teléfono, Procreate o Canva: JPEG, PNG, WebP o HEIC, de hasta 40 MB y de al menos 1,080 píxeles en el lado más largo. Cuadrada o un poco más alta que ancha (como 1,080 × 1,350) se ve mejor en el feed. Se vale poner texto en la imagen.',
   'form.still_small':
     'Esta imagen tiene {px} píxeles en su lado más largo. Los anuncios en imagen necesitan al menos {min}. Elige un archivo más grande.',
-  'done.send_still':
-    'El jurado elige el mejor anuncio en imagen, y te escribiremos cuando estén los resultados. Tu anuncio tiene su propia página, así que tus amigos pueden verlo si la compartes.',
+  'done.send_still': 'Compártelo ya. Si queda entre los finalistas, quienes lo hayan visto serán los que voten. El jurado también elige el mejor anuncio en imagen, y te escribiremos cuando estén los resultados.',
 }
 
 export const breakPtBR: Dict = {
@@ -253,8 +243,7 @@ export const breakPtBR: Dict = {
     'Faça um anúncio em vídeo de 30 a 60 segundos ou um anúncio em imagem que convença as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. US$ 1.125 em prêmios em vale-presente. Participe até 17 de janeiro.',
 
   // First screen
-  'hero.lede':
-    'Faça um anúncio em vídeo ou em imagem que convença as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. Os seis anúncios vencedores são veiculados no Facebook e no Instagram na semana do Super Bowl, e o melhor vídeo ganha um vale-presente de US$ 500.',
+  'hero.lede': 'Faça um anúncio em vídeo ou em imagem que convença as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. O melhor vídeo ganha $500. Os anúncios em imagem podem ganhar Melhor anúncio em imagem ou a Escolha do Público, $125 cada. Os seis anúncios vencedores rodam no Facebook e no Instagram na semana do Super Bowl.',
   'hero.photo_alt':
     'Uma mão segura um celular mostrando as barras coloridas da TV na plataforma da Linha Verde em Medford/Tufts. Um bonde verde espera ao lado da plataforma, nos trilhos cobertos de neve.',
   // The picture shown when the page link is pasted in a post or message.
@@ -275,17 +264,20 @@ export const breakPtBR: Dict = {
   'log.col_who': 'Quem escolhe',
   'log.col_length': 'Duração',
   'log.col_card': 'Vale-presente',
-  'log.who_grand': 'Os jurados escolhem o melhor vídeo',
-  'log.who_judges': 'Os jurados',
+  'log.who_grand': 'Escolha dos jurados',
+  'log.who_judges': 'Escolha dos jurados',
   'log.who_vote': 'Voto do público, {range}',
   'log.len_video': 'de {min} a {max} seg',
   'log.len_still': 'Uma imagem',
-  'log.vote_tile': 'Seu voto',
-  'log.foot': 'Cada anúncio é veiculado com o nome que você escolher ao participar. Anunciamos os vencedores em {date}.',
+  'log.len_any': 'Vídeo ou imagem',
+  'log.vote_tile': 'Voto do público',
+  'log.foot': 'Cada anúncio pode ganhar um prêmio. Ele sai com o primeiro nome e a inicial do sobrenome de quem fez ou, se você tem 18 anos ou mais, com outro nome que você escolher na inscrição. Anunciamos os vencedores em {date}.',
   'log.total': '{total} no total',
-  'hero.keep': 'É grátis para qualquer pessoa de 13 anos ou mais que more ou faça faculdade em Massachusetts. Os direitos autorais continuam sendo seus, e você pode postar seu anúncio onde quiser.',
-  'hero.runby':
-    'Organizado pela Green Streets Initiative, uma organização sem fins lucrativos de Somerville que ajuda as pessoas em Massachusetts a caminhar, pedalar e usar o transporte público. Nós pagamos para veicular os anúncios vencedores.',
+  'hero.keep': 'É grátis para qualquer pessoa de 13 anos ou mais que more ou faça faculdade em Massachusetts. Os prêmios são vale-presentes de lojas locais, Amazon ou Visa. Os direitos autorais continuam sendo seus, e você pode publicar seu anúncio onde quiser.',
+  'hero.brief_1': 'Faça sobre caminhada, bicicleta, ou ônibus ou trem.',
+  'hero.brief_2': 'Dê vontade de experimentar. Pode ser engraçado ou sério.',
+  'hero.brief_3': 'Faça no celular ou no computador e envie aqui. Não precisa de conta.',
+  'hero.runby': 'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville que ajuda as pessoas a caminhar, pedalar e usar o transporte público, organiza o concurso e paga o espaço publicitário.',
 
   // Links down the page
   'nav.aria': 'Nesta página',
@@ -300,10 +292,8 @@ export const breakPtBR: Dict = {
   'for.title': 'O que seu anúncio deve promover',
   'for.p1':
     'Seu anúncio promove uma de três coisas: caminhar, pedalar ou andar de ônibus ou trem em Massachusetts. Num anúncio em vídeo, você escolhe uma no formulário de inscrição. Se ele mostrar mais de uma, escolha aquela de que ele mais fala. Pode ser engraçado ou sério, e pode terminar como você quiser.',
-  'for.p2':
-    'Não é um anúncio da Green Streets. Queremos mais gente caminhando, pedalando e andando de ônibus e trem, então deixe nosso nome e nosso logo de fora. Se o seu anúncio ganhar, colocamos uma frase depois dele: “Brought to you by Green Streets Initiative.” Essa frase não conta nos seus 60 segundos.',
-  'for.still':
-    'Você também pode participar com um anúncio em imagem: uma única imagem, como um anúncio que você veria no seu feed do Facebook ou do Instagram. Fotos, desenhos, design e colagem, tudo vale. Os anúncios em imagem concorrem a um prêmio só deles, Melhor anúncio em imagem ({still}), escolhido pelos jurados.',
+  'for.p2': 'Faça o anúncio sobre caminhar, pedalar ou andar de transporte público, e deixe de fora o nome e o logo da Green Streets. Nosso nome vai no post em volta do seu anúncio. Num vídeo vencedor, também colocamos uma linha no final: “Brought to you by Green Streets Initiative.”. Essa linha não conta nos seus 60 segundos.',
+  'for.still': 'Você também pode participar com um anúncio em imagem: uma única imagem, como um anúncio que você veria no feed do Facebook ou do Instagram. Valem fotos, desenhos, design e colagem. Os anúncios em imagem têm prêmio próprio, Melhor anúncio em imagem ({still}), escolhido pelos jurados, e também podem ser finalistas na votação pública da Escolha do Público.',
   'for.credit_still':
     'Num anúncio em imagem, essa frase e o seu nome vão no texto do post, acima da imagem, e nada é acrescentado à imagem em si.',
   'card.walking': 'Caminhada',
@@ -320,7 +310,7 @@ export const breakPtBR: Dict = {
   // Prizes
   'prizes.title': 'Prêmios',
   // The prize names as the challenge row has them, so they can be shown in each language.
-  'prize.grand': 'Melhor anúncio',
+  'prize.grand': 'Melhor anúncio em vídeo',
   'prize.walking': 'Melhor anúncio de caminhada',
   'prize.biking': 'Melhor anúncio de bike',
   'prize.transit': 'Melhor anúncio de transporte público',
@@ -329,14 +319,12 @@ export const breakPtBR: Dict = {
   'group.video': 'Anúncios em vídeo',
   'group.still': 'Anúncios em imagem',
   'group.all': 'Todos os anúncios',
-  'prizes.note':
-    'Cada prêmio é um vale-presente digital enviado para o seu e-mail. Você escolhe o cartão: um de mais de 100 comércios locais de Massachusetts, como Tatte, Cambridge Bicycle ou Somerville Theatre, ou um cartão Amazon ou Visa. Um anúncio pode ganhar um prêmio. Se você enviar dois anúncios, cada um deles pode ganhar um.',
+  'prizes.note': 'Cada prêmio é um vale-presente digital enviado para o seu e-mail. Você escolhe o vale: um de mais de 150 lojas locais de todo Massachusetts, como BirchTree Bread em Worcester, The Student Prince em Springfield, Moby Dick Brewing em New Bedford ou Tatte em Boston, ou um cartão Amazon ou Visa, que valem em qualquer lugar. Se você inscrever dois anúncios, cada um pode ganhar um prêmio.',
 
   // Where the winning ads run
   'run.title': 'Onde os anúncios vencedores são veiculados',
-  'run.p':
-    'Compramos espaço publicitário para veicular os seis anúncios vencedores (cinco vídeos e um anúncio em imagem) no Facebook e no Instagram em todo Massachusetts de {range}, a semana do Super Bowl, cada um com o nome de quem fez. Depois disso, podemos usar os anúncios vencedores nos nossos próprios anúncios por até três anos a partir de 9 de fevereiro, em qualquer plataforma, sempre com o seu nome. Os direitos autorais continuam sendo seus, e você pode postar seu anúncio onde quiser.',
-  'run.caption': 'Como um anúncio vencedor aparece num feed',
+  'run.p': 'Compramos espaço publicitário para veicular os seis anúncios vencedores no Facebook e no Instagram em todo Massachusetts de {range}, a semana do Super Bowl. Eles rodam na nossa conta, cada um com o nome usado na inscrição por quem fez. Também podemos usar os anúncios vencedores nos nossos próprios anúncios por até três anos depois de 9 de fevereiro, onde publicarmos, com o mesmo nome.',
+  'run.caption': 'Como um anúncio vencedor aparece num feed, publicado na nossa conta',
   'feed.sponsored': 'Patrocinado',
   'feed.adby': 'Anúncio de',
   'feed.yourname': 'seu nome',
@@ -369,7 +357,7 @@ export const breakPtBR: Dict = {
   'score.1': 'Passa a mensagem',
   'score.2': 'Uma ideia original',
   'score.3': 'Dá vontade de caminhar, pedalar ou andar de transporte público',
-  'score.4': 'Bem feito, não importa com o que você gravou',
+  'score.4': 'Bem feito, não importa com o que você fez',
   'judges.note':
     'Os jurados não avaliam quanto custou fazer um anúncio. Um jurado não avalia nenhum anúncio da própria escola, programa ou empregador.',
 
@@ -385,10 +373,8 @@ export const breakPtBR: Dict = {
     'Piadas sobre trânsito ou estacionamento, tudo bem. Anúncios que rebaixem motoristas ou qualquer grupo de pessoas não podem ganhar.',
   'allowed.7': 'Anúncios que mostrem jeitos inseguros ou ilegais de caminhar, pedalar ou dirigir não podem ganhar, como furar o sinal vermelho de bike ou dirigir com o celular na mão.',
   'allowed.8': 'Até {n} anúncios diferentes por pessoa.',
-  'allowed.still':
-    'Um anúncio em imagem é uma única imagem: JPEG, PNG, WebP ou HEIC, de até 40 MB, com pelo menos 1.080 pixels no lado maior. Quadrada ou um pouco mais alta do que larga (tipo 1.080 × 1.350 pixels) aparece melhor nos feeds do Facebook e do Instagram, e outros formatos são aceitos. Pode ter texto na imagem.',
-  'allowed.9':
-    'Equipes podem participar. Uma pessoa inscreve a equipe e recebe o vale-presente, e a equipe decide como dividi-lo.',
+  'allowed.still': 'Um anúncio em imagem é uma única imagem: JPEG, PNG, WebP ou HEIC, de até 40 MB e com pelo menos 1.080 pixels no lado mais longo. Exportar em tamanho cheio do celular, do Procreate ou do Canva serve. Quadrada ou um pouco mais alta do que larga (como 1.080 × 1.350 pixels) fica melhor nos feeds do Facebook e do Instagram, e outros formatos são aceitos. Pode ter texto na imagem.',
+  'allowed.9': 'Equipes podem participar. Uma pessoa inscreve a equipe e recebe o vale-presente, e a equipe decide como dividir. Se for uma equipe de escola ou de programa para jovens, alguém da equipe do programa faz a inscrição e o vale-presente vai para o programa.',
 
   // Using AI
   'ai.title': 'Você usou IA?',
@@ -407,27 +393,23 @@ export const breakPtBR: Dict = {
   'faq.down_a':
     'Se ele não tiver ganhado prêmio, sim. Escreva para info@gogreenstreets.org, e em uma semana tiramos o anúncio do nosso site e não o usamos mais.\n\nUm anúncio vencedor continua no ar, e podemos continuar usando-o nos nossos anúncios por até três anos a partir de 9 de fevereiro.',
   'faq.enter_q': 'Quem pode participar?',
-  'faq.enter_a':
-    'Qualquer pessoa com 13 anos ou mais que more em Massachusetts ou estude numa faculdade daqui. Isso inclui estudantes com casa em Massachusetts e escola em outro estado. Se você tem de 13 a 17 anos, seu pai, mãe ou responsável autoriza por e-mail primeiro. Participar é grátis.',
+  'faq.enter_a': 'Qualquer pessoa de 13 anos ou mais que more em Massachusetts ou faça faculdade aqui. Isso inclui estudantes que moram em Massachusetts e estudam em outro estado. Se você tem de 13 a 17 anos, antes um responsável dá o OK por e-mail. A equipe de uma escola ou programa para jovens pode inscrever um time, e o vale-presente sai em nome do programa. Participar é grátis.',
   'faq.where_q': 'Não estou perto de Boston. Isso é para mim?',
   'faq.where_a':
     'Sim. O concurso é para todo Massachusetts. Ônibus ou trem quer dizer qualquer um que seja público: a WRTA em Worcester, a PVTA no Pioneer Valley, o trem suburbano, o T.',
   'faq.need_q': 'O que eu preciso para participar?',
   'faq.need_a':
-    'Seu vídeo ou sua imagem e um e-mail. Mandamos um código para confirmar seu e-mail, e depois você preenche um único formulário curto: um título, uma linha sobre o que seu anúncio diz, se ele é sobre caminhada, bike ou transporte público, seu nome e sua cidade, e se você usou IA. Você não precisa de conta.\n\nSeu e-mail, sua cidade e seu sobrenome completo ficam privados. Usamos esses dados para conferir se você pode participar e para enviar um prêmio.\n\nO crédito do seu anúncio leva seu primeiro nome e a inicial do sobrenome, tipo Sam R. Se você tem 18 anos ou mais, pode trocar isso no campo “Crédito para” por qualquer nome, como seu nome completo, o nome da sua equipe ou seu @ do Instagram.',
+    'Seu vídeo ou sua imagem e um e-mail. Mandamos um código para confirmar seu e-mail, e depois você preenche um único formulário curto: um título, uma linha sobre o que seu anúncio diz, se for um vídeo, se ele é sobre caminhada, bike ou transporte público, seu nome e sua cidade, e se você usou IA. Você não precisa de conta.\n\nSeu e-mail, sua cidade e seu sobrenome completo ficam privados. Usamos esses dados para conferir se você pode participar e para enviar um prêmio.\n\nO crédito do seu anúncio leva seu primeiro nome e a inicial do sobrenome, tipo Sam R. Se você tem 18 anos ou mais, pode trocar isso no campo “Crédito para” por qualquer nome, como seu nome completo, o nome da sua equipe ou seu @ do Instagram.',
   'faq.gear_q': 'Preciso de câmera ou saber editar?',
-  'faq.gear_a':
-    'Não. Um celular basta para gravar, e os jurados avaliam se ficou “bem feito, não importa com o que você gravou”.',
+  'faq.gear_a': 'Não. Um celular basta para fazer, e os jurados avaliam se ficou “bem feito, não importa com o que você fez”.',
   'faq.music_q': 'Posso usar um som em alta ou música do CapCut?',
-  'faq.music_a':
-    'Só música com licença para anúncios. Os sons em alta no Instagram e no TikTok não têm. No CapCut, use faixas marcadas para uso comercial. As faixas gratuitas do Pixabay Music servem, e música que você fez também.',
+  'faq.music_a': 'Só música licenciada para anúncios. Os sons em alta no Instagram e no TikTok não são. Um link do TikTok serve se a música nele for licenciada para anúncios. No CapCut, use faixas marcadas para uso comercial. As faixas grátis do Pixabay Music servem, e a música que você mesmo fez também.',
   'faq.examples_q': 'Onde posso tirar ideias?',
   // {sam}, {utc} and {rovelo} become links to their Instagram pages.
   'faq.examples_a':
     'Veja quem já faz vídeos sobre caminhar, pedalar e transporte público, como {sam}, {utc}, {rovelo}, {pd}, {njb} e {otu}. Eles não fazem parte do concurso.',
   'faq.win_q': 'Como os vencedores são escolhidos?',
-  'faq.win_a':
-    'Os jurados avaliam cada anúncio e escolhem até {n} finalistas entre os anúncios em vídeo. A melhor nota ganha {grand}, e os melhores anúncios de caminhada, de bike e de transporte público ganham {category} cada um. A Escolha do Público, também de {category}, vai para o finalista com mais votos do público. Os anúncios em imagem não entram na votação: o anúncio em imagem com a melhor nota dos jurados ganha {still}.',
+  'faq.win_a': 'Os jurados avaliam cada anúncio e escolhem até {n} finalistas para a votação pública, entre vídeos e anúncios em imagem. O anúncio em imagem com a melhor nota é sempre finalista, e outros anúncios em imagem também podem ser. O vídeo com a melhor nota ganha {grand}, os melhores vídeos de caminhada, bicicleta e transporte público ganham {category} cada, e o anúncio em imagem com a melhor nota dos jurados ganha {still}. A Escolha do Público, também de {category}, vai para o finalista com mais votos do público, seja vídeo ou imagem.',
   'faq.vote_q': 'Como funciona a votação?',
   'faq.vote_a':
     'De {range}, qualquer pessoa pode votar em um finalista nesta página. Você confirma um e-mail, sem precisar de conta, e pode mudar seu voto até a votação encerrar.',
@@ -481,12 +463,10 @@ export const breakPtBR: Dict = {
   'form.checking_still': 'Verificando sua imagem…',
   'form.file_again':
     'Suas respostas estão salvas, mas o arquivo que você escolheu ({name}) não, porque a página recarregou. Escolha o arquivo de novo, por favor.',
-  'form.still_hint':
-    'JPEG, PNG, WebP ou HEIC, de até 40 MB, com pelo menos 1.080 pixels no lado maior. Quadrada ou um pouco mais alta do que larga (tipo 1.080 × 1.350) aparece melhor no feed. Pode ter texto na imagem.',
+  'form.still_hint': 'Exportar em tamanho cheio do celular, do Procreate ou do Canva serve: JPEG, PNG, WebP ou HEIC, de até 40 MB e com pelo menos 1.080 pixels no lado mais longo. Quadrada ou um pouco mais alta do que larga (como 1.080 × 1.350) fica melhor no feed. Pode ter texto na imagem.',
   'form.still_small':
     'Esta imagem tem {px} pixels no lado maior. Anúncios em imagem precisam de pelo menos {min}. Escolha um arquivo maior.',
-  'done.send_still':
-    'Os jurados escolhem o melhor anúncio em imagem, e mandamos um e-mail quando saírem os resultados. Seu anúncio tem uma página própria, então seus amigos podem ver se você compartilhar.',
+  'done.send_still': 'Compartilhe agora. Se ele ficar entre os finalistas, quem já viu é quem vai votar. Os jurados também escolhem o melhor anúncio em imagem, e vamos te mandar um e-mail quando saírem os resultados.',
 }
 
 export const breakZhHans: Dict = {
@@ -494,8 +474,7 @@ export const breakZhHans: Dict = {
     '拍一支 30 到 60 秒的视频广告，或做一则图片广告，让马萨诸塞州的人去步行、骑车，或者乘公交或火车。礼品卡奖品共 1,125 美元。1月17日前提交。',
 
   // First screen
-  'hero.lede':
-    '拍一支视频广告或做一则图片广告，让马萨诸塞州的人去步行、骑车，或者乘公交或火车。六则获奖广告会在超级碗那一周投放到 Facebook 和 Instagram 上，最佳视频赢得 $500 礼品卡。',
+  'hero.lede': '做一个视频或图片广告，让马萨诸塞州的人去步行、骑车或坐公交、火车。最佳视频赢得 500 美元。图片广告可以赢最佳图片广告或人气奖，各 125 美元。六个获奖广告会在超级碗那一周投放到 Facebook 和 Instagram。',
   'hero.photo_alt': '在 Medford/Tufts 站的绿线站台上，一只手举着手机，屏幕上是电视彩条。一辆绿色电车停在站台旁积雪的轨道上。',
   // The picture shown when the page link is pasted in a post or message.
   'og.alt':
@@ -515,17 +494,20 @@ export const breakZhHans: Dict = {
   'log.col_who': '评选方式',
   'log.col_length': '时长',
   'log.col_card': '礼品卡',
-  'log.who_grand': '评委选出最佳视频',
-  'log.who_judges': '评委',
+  'log.who_grand': '评委评选',
+  'log.who_judges': '评委评选',
   'log.who_vote': '公众投票，{range}',
   'log.len_video': '{min} 到 {max} 秒',
   'log.len_still': '一张图片',
-  'log.vote_tile': '你的投票',
-  'log.foot': '每则广告都署上你参赛时选的名字。我们在 {date} 公布获奖者。',
+  'log.len_any': '视频或图片',
+  'log.vote_tile': '公众投票',
+  'log.foot': '每个广告最多赢一个奖。广告署上作者的名字和姓氏首字母；如果你年满 18 岁，也可以用报名时选的别的名字。我们在{date}公布获奖者。',
   'log.total': '共 {total}',
-  'hero.keep': '凡是 13 岁或以上、住在马萨诸塞州或在这里上大学的人都可以免费参加。版权仍然归你，你也可以把广告发到任何地方。',
-  'hero.runby':
-    '主办方是 Green Streets Initiative，萨默维尔的一家非营利组织，帮助马萨诸塞州的人步行、骑车和乘坐公共交通。获奖广告的投放费用由我们来出。',
+  'hero.keep': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以免费参加。奖品是本地商店、Amazon 或 Visa 的礼品卡。版权归你所有，你可以把广告发到任何地方。',
+  'hero.brief_1': '主题是步行、骑车，或公交、火车。',
+  'hero.brief_2': '让人想去试试。搞笑或严肃都行。',
+  'hero.brief_3': '用手机或电脑做，然后在这里上传。不需要注册账号。',
+  'hero.runby': '比赛由 Green Streets Initiative 主办并出钱购买广告位。它是萨默维尔的一家非营利组织，帮助人们步行、骑车和乘坐公共交通。',
 
   // Links down the page
   'nav.aria': '本页内容',
@@ -540,10 +522,8 @@ export const breakZhHans: Dict = {
   'for.title': '你的广告该宣传什么',
   'for.p1':
     '你的广告宣传三件事中的一件：在马萨诸塞州步行、骑车，或者乘公交或火车。如果是视频广告，你在参赛表上选一件。如果广告里不止一件，就选它主要讲的那件。可以搞笑，也可以严肃，结尾怎么拍都行。',
-  'for.p2':
-    '它不是给 Green Streets 做的广告。我们希望更多人出门步行、骑车和乘坐公共交通，所以不要出现我们的名字和标志。如果你的广告获奖，我们会在它后面加一句：“Brought to you by Green Streets Initiative.”这一句不算在你的 60 秒里。',
-  'for.still':
-    '你也可以提交一则图片广告：一张图片，就像你在 Facebook 或 Instagram 信息流里看到的那种广告。照片、绘画、设计和拼贴都可以。图片广告单独评一个奖：最佳图片广告（{still}），由评委选出。',
+  'for.p2': '广告的主题是步行、骑车或乘坐公共交通，不要放 Green Streets 的名字和标志。我们的名字会写在你广告周围的帖子文字里。获奖视频结尾还会加一行字：“Brought to you by Green Streets Initiative.”。这一行不算在你的 60 秒里。',
+  'for.still': '你也可以提交图片广告：一张图片，就像你在 Facebook 或 Instagram 信息流里看到的广告。照片、绘画、设计和拼贴都可以。图片广告有自己的奖项：最佳图片广告（{still}），由评委选出。图片广告也可以入围人气奖的公众投票。',
   'for.credit_still': '如果是图片广告，这句话和你的名字会放在图片上方的帖子文字里，图片本身不会加任何东西。',
   'card.walking': '步行',
   'card.biking': '骑车',
@@ -559,7 +539,7 @@ export const breakZhHans: Dict = {
   // Prizes
   'prizes.title': '奖品',
   // The prize names as the challenge row has them, so they can be shown in each language.
-  'prize.grand': '最佳广告',
+  'prize.grand': '最佳视频广告',
   'prize.walking': '最佳步行广告',
   'prize.biking': '最佳骑车广告',
   'prize.transit': '最佳公共交通广告',
@@ -568,14 +548,12 @@ export const breakZhHans: Dict = {
   'group.video': '视频广告',
   'group.still': '图片广告',
   'group.all': '全部广告',
-  'prizes.note':
-    '每个奖品都是一张电子礼品卡，发到你的邮箱。卡由你来选：可以从马萨诸塞州 100 多家本地商家里选一家的卡，比如 Tatte、Cambridge Bicycle 或 Somerville Theatre，也可以选 Amazon 或 Visa 卡。一支广告可以得一个奖。如果你提交两支广告，每支都可以得一个。',
+  'prizes.note': '每个奖项都是一张发到你邮箱的电子礼品卡。卡由你来选：马萨诸塞州各地 150 多家本地商店之一，比如伍斯特的 BirchTree Bread、斯普林菲尔德的 The Student Prince、新贝德福德的 Moby Dick Brewing 或波士顿的 Tatte，或者在哪里都能用的 Amazon 或 Visa 卡。如果你提交两个广告，每个都可以赢一个奖。',
 
   // Where the winning ads run
   'run.title': '获奖广告在哪里投放',
-  'run.p':
-    '我们会购买广告位，在{range}（超级碗那一周）把六则获奖广告（五支视频和一则图片广告）投放到马萨诸塞州各地的 Facebook 和 Instagram 上，每则都署上作者的名字。之后，从 2月9日起的三年内，我们可能会在任何平台上把获奖广告用在我们自己的广告里，每次都署上你的名字。版权仍然归你，你也可以把广告发到任何地方。',
-  'run.caption': '获奖广告在信息流里的样子',
+  'run.p': '我们购买广告位，在{range}（超级碗那一周）把六个获奖广告投放到马萨诸塞州各地的 Facebook 和 Instagram。广告从我们的账号发布，每个都署上作者报名时用的名字。2月9日之后最多三年内，我们也可能在自己发布广告的任何地方使用获奖广告，并署上同样的名字。',
+  'run.caption': '获奖广告在信息流里的样子，从我们的账号发布',
   'feed.sponsored': '赞助内容',
   'feed.adby': '广告作者：',
   'feed.yourname': '你的名字',
@@ -606,7 +584,7 @@ export const breakZhHans: Dict = {
   'score.1': '表达清楚',
   'score.2': '创意新颖',
   'score.3': '让人想步行、骑车或乘坐公共交通',
-  'score.4': '做得好，不管是用什么拍的',
+  'score.4': '做得好，不管是用什么做的',
   'judges.note': '评委不看一支广告花了多少钱制作。评委不为来自自己学校、项目或雇主的任何广告打分。',
 
   // What's allowed
@@ -620,9 +598,8 @@ export const breakZhHans: Dict = {
   'allowed.6': '拿堵车或停车开玩笑没问题。贬低司机或任何群体的广告不能获奖。',
   'allowed.7': '展示不安全或违法的步行、骑车或驾驶行为的广告不能获奖，比如骑车闯红灯，或开车时手里拿着手机。',
   'allowed.8': '每人最多 {n} 支不同的广告。',
-  'allowed.still':
-    '图片广告就是一张图片：JPEG、PNG、WebP 或 HEIC 格式，最大 40 MB，长边至少 1,080 像素。方形或略高于宽（比如 1,080 × 1,350 像素）的图片在 Facebook 和 Instagram 信息流里效果最好，其他比例也可以。图片上可以有文字。',
-  'allowed.9': '可以组队参赛。由一人代表团队报名并领取礼品卡，团队自己决定怎么分。',
+  'allowed.still': '图片广告就是一张图片：JPEG、PNG、WebP 或 HEIC，最大 40 MB，长边至少 1,080 像素。从手机、Procreate 或 Canva 以原尺寸导出就可以。正方形或稍微竖一点（比如 1,080 × 1,350 像素）在 Facebook 和 Instagram 信息流里显示效果最好，其他比例也接受。图片上可以有文字。',
+  'allowed.9': '可以组队参加。由一人代表团队报名并收取礼品卡，团队自己决定怎么分。如果是学校或青少年项目的团队，由项目工作人员报名，礼品卡归项目所有。',
 
   // Using AI
   'ai.title': '你用了 AI 吗？',
@@ -641,26 +618,23 @@ export const breakZhHans: Dict = {
   'faq.down_a':
     '没有获奖的话，可以。发邮件至 info@gogreenstreets.org，我们会在一周内把它从网站上撤下，以后也不会再用。\n\n获奖广告会保留，从 2月9日起的三年内，我们可能会继续把它用在我们的广告里。',
   'faq.enter_q': '谁可以参加？',
-  'faq.enter_a':
-    '年满 13 岁、住在马萨诸塞州或在这里上大学的任何人。这包括家在马萨诸塞州、学校在外州的学生。13 到 17 岁的参赛者，要先由家长或监护人通过邮件同意。参赛免费。',
+  'faq.enter_a': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以参加，包括家住马萨诸塞州、在外州上学的学生。如果你 13 到 17 岁，需要先由父母或监护人通过邮件同意。工作人员可以代表学校或青少年项目的团队报名，礼品卡会以项目名义开出。参加免费。',
   'faq.where_q': '我不在波士顿附近。这个比赛也是为我办的吗？',
   'faq.where_a':
     '是的。比赛面向整个马萨诸塞州。只要是公共的公交或火车都算：Worcester 的 WRTA、Pioneer Valley 的 PVTA、通勤铁路、T。',
   'faq.need_q': '参赛需要什么？',
   'faq.need_a':
-    '你的视频或图片，和一个邮箱地址。我们会发一个验证码确认你的邮箱，然后你只需填一张简短的表：标题、一句话说明你的广告讲什么、它讲的是步行、骑车还是公共交通、你的姓名和城镇，以及有没有用 AI。你不需要账号。\n\n你的邮箱、城镇和完整姓氏不会公开。我们只用它们来确认你可以参赛，以及发放奖品。\n\n你的广告署名是你的名字加姓氏首字母，比如 Sam R.。如果你年满 18 岁，可以在“署名”一栏把它改成任何名字，比如你的全名、团队名或你的 Instagram 账号。',
+    '你的视频或图片，和一个邮箱地址。我们会发一个验证码确认你的邮箱，然后你只需填一张简短的表：标题、一句话说明你的广告讲什么、视频还要选它讲的是步行、骑车还是公共交通、你的姓名和城镇，以及有没有用 AI。你不需要账号。\n\n你的邮箱、城镇和完整姓氏不会公开。我们只用它们来确认你可以参赛，以及发放奖品。\n\n你的广告署名是你的名字加姓氏首字母，比如 Sam R.。如果你年满 18 岁，可以在“署名”一栏把它改成任何名字，比如你的全名、团队名或你的 Instagram 账号。',
   'faq.gear_q': '需要相机或剪辑技术吗？',
-  'faq.gear_a': '不需要。用手机拍就够了，评委打分看的是“做得好，不管是用什么拍的”。',
+  'faq.gear_a': '不需要。用手机做就够了，评委打分看的是“做得好，不管是用什么做的”。',
   'faq.music_q': '我可以用热门音乐或 CapCut 里的音乐吗？',
-  'faq.music_a':
-    '只能用有广告授权的音乐。Instagram 和 TikTok 上的热门音乐没有这种授权。在 CapCut 里，请用标明可商用的曲目。Pixabay Music 上的免费曲目可以用，你自己做的音乐也可以。',
+  'faq.music_a': '只能用有广告使用授权的音乐。Instagram 和 TikTok 上的热门音效没有这种授权。TikTok 链接可以用，前提是里面的音乐有广告使用授权。在 CapCut 里，请用标注可商用的曲目。Pixabay Music 的免费曲目可以用，你自己做的音乐也可以。',
   'faq.examples_q': '去哪里找灵感？',
   // {sam}, {utc} and {rovelo} become links to their Instagram pages.
   'faq.examples_a':
     '看看已经在拍步行、骑车和公共交通视频的人，比如 {sam}、{utc}、{rovelo}、{pd}、{njb} 和 {otu}。他们和这次比赛无关。',
   'faq.win_q': '获奖者怎么选出？',
-  'faq.win_a':
-    '评委为每则广告打分，并从视频广告中选出最多 {n} 个入围作品。得分最高的广告获得 {grand}，步行、骑车和公共交通类最好的广告各获得 {category}。人气奖同样是 {category}，给公众投票得票最多的入围作品。图片广告不参加投票：评委打分最高的图片广告获得 {still}。',
+  'faq.win_a': '评委为每个广告打分，从视频和图片广告中选出最多 {n} 个入围作品进入公众投票。得分最高的图片广告一定入围，其他图片广告也有机会。得分最高的视频赢得 {grand}，步行、骑车和公共交通的最佳视频各赢得 {category}，评委打分最高的图片广告赢得 {still}。人气奖同为 {category}，归公众投票最多的入围作品，视频或图片都可以。',
   'faq.vote_q': '投票怎么进行？',
   'faq.vote_a':
     '{range}期间，任何人都可以在本页为一个入围作品投票。你确认一个邮箱地址就行，不需要账号，投票截止前可以更改你的投票。',
@@ -712,8 +686,7 @@ export const breakZhHans: Dict = {
   'form.checking_still': '正在检查你的图片…',
   'form.file_again':
     '你填的内容都保存了，但因为页面重新加载，你选的文件（{name}）没有保存。请重新选择。',
-  'form.still_hint':
-    'JPEG、PNG、WebP 或 HEIC 格式，最大 40 MB，长边至少 1,080 像素。方形或略高于宽（比如 1,080 × 1,350）的图片在信息流里效果最好。图片上可以有文字。',
+  'form.still_hint': '从手机、Procreate 或 Canva 以原尺寸导出就可以：JPEG、PNG、WebP 或 HEIC，最大 40 MB，长边至少 1,080 像素。正方形或稍微竖一点（比如 1,080 × 1,350）在信息流里显示效果最好。图片上可以有文字。',
   'form.still_small': '这张图片的长边是 {px} 像素。图片广告至少需要 {min} 像素。请换一个更大的文件。',
-  'done.send_still': '评委会选出最佳图片广告，结果出来后我们会发邮件通知你。你的广告有自己的页面，分享出去朋友就能看到。',
+  'done.send_still': '现在就分享吧。如果它入围，看过它的人就是会投票的人。评委还会选出最佳图片广告，结果出来后我们会发邮件告诉你。',
 }

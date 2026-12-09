@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { Check, Play, X } from '@phosphor-icons/react'
-import { FormatIcon } from './FormatIcon'
+import { Check, X } from '@phosphor-icons/react'
+import { FormatIcon, FormatScreen } from './FormatIcon'
 import PhotoCredit from '@/components/PhotoCredit'
 import type { SiteLocale, T } from '@/lib/site-i18n'
 import type { BreakKey } from '@/lib/site-strings/commercial-break'
@@ -26,7 +26,7 @@ type Tb = T<BreakKey>
 const ANCHOR = 'scroll-mt-[112px]'
 const H2 = 'text-balance font-headline text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-navy'
 const BODY = 'text-pretty text-[1.0625rem] leading-[1.6] text-navy'
-const CREDIT = 'text-pretty text-[12px] leading-snug text-ink-soft'
+const CREDIT = 'text-pretty text-[0.75rem] leading-snug text-ink-soft'
 
 function Credit({ photo, t }: { photo: Pick<Photo, 'credit' | 'creditUrl' | 'credit2' | 'creditUrl2'> & { place?: BreakKey }; t: Tb }) {
   return (
@@ -57,10 +57,10 @@ export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale
           <div className="order-3 md:order-none md:col-start-1 md:row-start-2 md:self-start">
             <p className="max-w-[560px] text-[1.0625rem] leading-[1.55] text-navy md:text-[1.25rem] md:leading-[1.5]">{t('hero.lede')}</p>
             {c.takes_stills && (
-              <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+              <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2.5">
                 {(['video', 'still'] as const).map((k) => (
-                  <li key={k} className="inline-flex items-center gap-3 text-[17px] font-bold text-navy">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-forest/10"><FormatIcon kind={k} size={26} /></span>
+                  <li key={k} className="inline-flex items-center gap-3 text-[1.0625rem] font-bold text-navy">
+                    <FormatScreen kind={k} />
                     {k === 'video' ? t('form.kind_video', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60 }) : t('form.kind_still')}
                   </li>
                 ))}
@@ -69,9 +69,16 @@ export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale
             {/* BreakClient watches this row: the Enter button follows the reader once it has scrolled away. */}
             <div id="hero-cta" className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               {cta}
-              {when && <p className="text-[16px] font-bold text-navy">{when}</p>}
+              {when && <p className="text-[1rem] font-bold text-navy">{when}</p>}
             </div>
-            <p className="mt-4 max-w-[560px] text-[15px] leading-[1.5] text-ink-soft">{t('hero.keep')}</p>
+            {/* What to make, in three short lines, right under the Enter button so the button stays on a phone's first screen (gate review 14). */}
+            {/* Only while entries are open: during the vote it would tell makers they can still upload (gate review 15). */}
+            {(c.phase === 'soon' || c.phase === 'open') && <ul className="mt-5 space-y-1.5 text-[1.0625rem] leading-[1.45] text-navy">
+              {(['hero.brief_1', 'hero.brief_2', 'hero.brief_3'] as const).map((k, i) => (
+                <li key={k} className="flex gap-3"><span aria-hidden className="w-4 shrink-0 font-headline font-extrabold text-forest">{i + 1}</span>{t(k)}</li>
+              ))}
+            </ul>}
+            <p className="mt-4 max-w-[560px] text-[1rem] leading-[1.5] text-ink-soft">{t('hero.keep')}</p>
           </div>
           <figure className="order-2 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
             {/* A phone held up on the Medford/Tufts platform, showing colour bars: the ad you make, where people will see it. */}
@@ -83,7 +90,7 @@ export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale
           </figure>
         </div>
 
-        <p className="mt-6 max-w-[760px] text-pretty text-[15px] leading-[1.55] text-ink-soft lg:mt-8">{t('hero.runby')}</p>
+        <p className="mt-6 max-w-[760px] text-pretty text-[1.0625rem] leading-[1.55] text-navy lg:mt-8">{t('hero.runby')}</p>
       </div>
     </section>
   )
@@ -101,7 +108,7 @@ export function PageNav({ t, cta }: { t: Tb; cta?: ReactNode }) {
         <ul className="-mx-3 flex min-w-0 flex-1 gap-1 overflow-x-auto whitespace-nowrap py-1 [scrollbar-width:none] max-md:pr-10 max-md:[mask-image:linear-gradient(to_right,#000_calc(100%-48px),transparent)] [&::-webkit-scrollbar]:hidden">
           {links.map(([href, key]) => (
             <li key={href}>
-              <a href={href} className="inline-flex min-h-[44px] items-center rounded-full px-3 text-[15px] font-bold text-navy hover:bg-navy/[0.06]">{t(key)}</a>
+              <a href={href} className="inline-flex min-h-[44px] items-center rounded-full px-3 text-[0.9375rem] font-bold text-navy hover:bg-navy/[0.06]">{t(key)}</a>
             </li>
           ))}
         </ul>
@@ -176,7 +183,7 @@ function LogPic({ p, t }: { p: { key: string; category: string | null }; t: Tb }
   return (
     <span className="block h-[52px] w-[72px] shrink-0 overflow-hidden rounded-[6px] md:h-[64px] md:w-[96px]">
       {p.key === 'grand' ? <Bars /> : p.key === 'peoples_choice' ? (
-        <span className="flex h-full w-full items-center justify-center bg-forest px-1 text-center font-headline text-[14px] font-extrabold leading-tight text-white">{t('log.vote_tile')}</span>
+        <span className="flex h-full w-full items-center justify-center bg-forest px-1 text-center font-headline text-[0.875rem] font-extrabold leading-tight text-white">{t('log.vote_tile')}</span>
       ) : photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={photo.src} width={photo.width} height={photo.height} alt="" loading="lazy" className={`h-full w-full object-cover ${'crop' in photo ? photo.crop ?? '' : ''}`} />
@@ -196,17 +203,22 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
   const rows = [...c.prizes].sort((a, b) => rank(a.key) - rank(b.key))
   const vote = dayRange(t, c.judging_close_at, lastMinute(c.voting_close_at), locale)
   const len = t('log.len_video', { min: c.min_seconds ?? 30, max: c.max_seconds ?? 60 })
+  // People's Choice takes videos and image ads alike (Keith 2026-12-09), so it shows both.
+  const format = (p: { key: string; category?: string | null }, size: number) =>
+    p.category === 'still' ? <><FormatIcon kind="still" size={size} />{t('log.len_still')}</>
+    : p.key === 'peoples_choice' && c.takes_stills ? <><FormatIcon kind="video" size={size} /><FormatIcon kind="still" size={size} />{t('log.len_any')}</>
+    : <><FormatIcon kind="video" size={size} />{len}</>
   const who = (k: string) => (k === 'grand' ? t('log.who_grand') : k === 'peoples_choice' ? t('log.who_vote', { range: vote }) : t('log.who_judges'))
   return (
     <StreetSection id="prizes" className={ANCHOR}>
       <div className="overflow-hidden rounded-[14px] bg-white shadow-[0_1px_0_rgba(25,26,46,0.08),0_24px_60px_-36px_rgba(25,26,46,0.45)]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 bg-navy px-5 py-5 md:px-8 md:py-6">
           <h2 className="min-w-0 hyphens-auto text-balance font-headline text-[clamp(1.625rem,3.2vw,2.375rem)] font-extrabold leading-[1.05] tracking-[-0.01em] text-white [overflow-wrap:anywhere]">{t('log.title')}</h2>
-          <p className="text-pretty text-[16px] leading-snug text-white/85">{t('log.where', { range: dayRange(t, c.results_at, runEnd(c.results_at), locale) })}</p>
+          <p className="text-pretty text-[1rem] leading-snug text-white/85">{t('log.where', { range: dayRange(t, c.results_at, runEnd(c.results_at), locale) })}</p>
         </div>
         <table className="w-full border-collapse text-left">
           <thead className="max-md:sr-only">
-            <tr className="border-b-2 border-navy text-[14px] font-bold text-ink-soft">
+            <tr className="border-b-2 border-navy text-[0.875rem] font-bold text-ink-soft">
               <th scope="col" className="w-[64px] py-3 pl-8 pr-2"><span className="sr-only">#</span></th>
               <th scope="col" className="w-[112px] py-3 pr-4"><span className="sr-only">{t('log.col_prize')}</span></th>
               <th scope="col" className="py-3 pr-4">{t('log.col_prize')}</th>
@@ -220,23 +232,25 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
               const top = p.key === 'grand'
               return (
                 <tr key={p.key} className={`border-b border-navy/[0.12] last:border-b-0 ${top ? 'bg-cream' : ''}`}>
-                  <td className="py-3 pl-4 pr-2 align-middle font-headline text-[1.5rem] font-extrabold leading-none text-forest md:py-4 md:pl-8 md:text-[1.75rem]">{i + 1}</td>
-                  <td className="py-3 pr-3 align-middle md:py-4 md:pr-4"><LogPic p={p} t={t} /></td>
-                  <th scope="row" className="hyphens-auto py-3 pr-3 align-middle text-[16px] font-bold leading-snug text-navy [overflow-wrap:anywhere] md:py-4 md:pr-4 md:text-[17px]">
+                  <td className="py-4 pl-8 pr-2 align-middle font-headline text-[1.75rem] font-extrabold leading-none text-forest max-md:hidden">{i + 1}</td>
+                  <td className="py-3 pl-4 pr-3 align-middle md:py-4 md:pl-0 md:pr-4"><LogPic p={p} t={t} /></td>
+                  <th scope="row" className="hyphens-auto py-3 pr-3 align-middle text-[1rem] font-bold leading-snug text-navy [overflow-wrap:anywhere] md:py-4 md:pr-4 md:text-[1.0625rem]">
                     {prizeName(t, p)}
                     {/* Phone: who picks it and the length sit under the name, since their columns are hidden. */}
-                    <span className="mt-0.5 block text-[14px] font-normal text-ink-soft md:hidden">{who(p.key)}<span className="mt-0.5 flex items-center gap-1 whitespace-nowrap"><FormatIcon kind={p.category === 'still' ? 'still' : 'video'} size={14} />{p.category === 'still' ? t('log.len_still') : len}</span></span>
+                    <span className="mt-0.5 block text-[0.875rem] font-normal text-ink-soft md:hidden">{who(p.key)}<span className="mt-0.5 flex flex-wrap items-center gap-1">{format(p, 14)}</span></span>
+                    {/* Phone: the amount goes under the name so the row fits from 360 px and at 200% text (gate review 14). */}
+                    <span className={`mt-1.5 block whitespace-nowrap font-headline font-extrabold leading-none tracking-[-0.02em] md:hidden ${top ? 'text-[1.75rem] text-forest' : 'text-[1.375rem] text-navy'}`}>{p.amount}</span>
                   </th>
-                  <td className="py-4 pr-4 align-middle text-[16px] leading-snug text-navy max-md:hidden">{who(p.key)}</td>
-                  <td className="py-4 pr-4 align-middle text-[15px] text-ink-soft max-md:hidden"><span className="inline-flex items-center gap-1.5 whitespace-nowrap"><FormatIcon kind={p.category === 'still' ? 'still' : 'video'} size={18} />{p.category === 'still' ? t('log.len_still') : len}</span></td>
-                  <td className={`[-webkit-text-size-adjust:none] [text-size-adjust:none] whitespace-nowrap py-3 pr-4 text-right align-middle font-headline font-extrabold leading-none tracking-[-0.02em] md:py-4 md:pr-8 ${top ? 'text-[2rem] text-forest md:text-[2.75rem]' : 'text-[1.5rem] text-navy md:text-[2rem]'}`}>{p.amount}</td>
+                  <td className="py-4 pr-4 align-middle text-[1rem] leading-snug text-navy max-md:hidden">{who(p.key)}</td>
+                  <td className="py-4 pr-4 align-middle text-[0.9375rem] text-ink-soft max-md:hidden"><span className="inline-flex items-center gap-1.5 whitespace-nowrap">{format(p, 18)}</span></td>
+                  <td className={`whitespace-nowrap py-3 pr-4 text-right max-md:hidden align-middle font-headline font-extrabold leading-none tracking-[-0.02em] md:py-4 md:pr-8 ${top ? 'text-[2rem] text-forest md:text-[2.75rem]' : 'text-[1.5rem] text-navy md:text-[2rem]'}`}>{p.amount}</td>
                 </tr>
               )
             })}
           </tbody>
         </table>
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t-2 border-navy bg-cream px-5 py-4 md:px-8">
-          <p className="text-pretty text-[15px] leading-snug text-navy">{t('log.foot', { date: longDay(c.results_at, locale) })}</p>
+          <p className="text-pretty text-[0.9375rem] leading-snug text-navy">{t('log.foot', { date: longDay(c.results_at, locale) })}</p>
           <p className="font-headline text-[1.375rem] font-extrabold text-navy">{t('log.total', { total: c.total_prizes })}</p>
         </div>
       </div>
@@ -250,7 +264,7 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
         <figure>
           <FeedAd t={t} />
           <figcaption className="mx-auto mt-4 max-w-[290px] text-center">
-            <p className="text-[15px] font-bold text-navy">{t('run.caption')}</p>
+            <p className="text-[0.9375rem] font-bold text-navy">{t('run.caption')}</p>
           </figcaption>
         </figure>
       </div>
@@ -262,28 +276,27 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
 // Where the winning ads run
 // ---------------------------------------------------------------------------
 
-/** A drawing of a winning ad in a phone's feed: the maker's name under it, our line after it. */
+/** A drawing of a winning image ad in a phone's feed, laid out the way it will run: the maker's name and our
+ *  line in the post text above the picture (gate review 17: no play button that does nothing, no bar under it). */
 function FeedAd({ t }: { t: Tb }) {
   return (
     <div className="mx-auto w-full max-w-[290px] rounded-[40px] border-[10px] border-navy bg-white p-3 pt-5">
       <div className="px-1">
-        <p className="text-[14px] font-bold leading-tight text-navy">Green Streets Initiative</p>
-        <p className="mt-0.5 text-[13px] leading-tight text-ink-soft">{t('feed.sponsored')}</p>
+        <p className="text-[0.875rem] font-bold leading-tight text-navy">Green Streets Initiative</p>
+        <p className="mt-0.5 text-[0.8125rem] leading-tight text-ink-soft">{t('feed.sponsored')}</p>
       </div>
-      {/* The still stands in for the ad's video. */}
-      <div className="relative mt-3 overflow-hidden rounded-[10px]">
+      <div className="mt-3 space-y-1.5 px-1 text-[0.875rem] leading-snug text-navy">
+        <p className="flex flex-wrap items-center gap-2 font-bold">
+          {t('feed.adby')}
+          <span className="rounded-[8px] border-2 border-dashed border-navy/50 px-2 py-0.5">{t('feed.yourname')}</span>
+        </p>
+        <p>{t('feed.endcard')}</p>
+      </div>
+      <div className="mt-3 overflow-hidden rounded-[10px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={FEED_PHOTO.src} width={FEED_PHOTO.width} height={FEED_PHOTO.height} alt={t('feed.alt')} loading="lazy"
-          className="aspect-[4/3] w-full object-cover" />
-        <span aria-hidden className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-navy text-white">
-          <Play size={24} weight="fill" />
-        </span>
+          className="aspect-square w-full object-cover" />
       </div>
-      <p className="mt-3 flex flex-wrap items-center gap-2 px-1 text-[15px] font-bold text-navy">
-        {t('feed.adby')}
-        <span className="rounded-[8px] border-2 border-dashed border-navy/50 px-2.5 py-1">{t('feed.yourname')}</span>
-      </p>
-      <p className="mt-3 text-balance rounded-[10px] bg-forest px-3 py-3 text-center font-headline text-[14px] font-extrabold leading-snug text-white">{t('feed.endcard')}</p>
     </div>
   )
 }
@@ -357,9 +370,9 @@ export function JudgesSection({ judges, t }: { judges: ChallengeResponse['judges
           <ol className="mt-4 divide-y-2 divide-navy/[0.08] rounded-[20px] border-2 border-navy/[0.14] bg-cream px-5 py-2 lg:px-6">
             {rows.map((k) => (
               <li key={k} className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                <span className="text-[16px] font-bold leading-snug text-navy">{t(k)}</span>
+                <span className="text-[1rem] font-bold leading-snug text-navy">{t(k)}</span>
                 {/* A flat 1-to-5 scale, drawn so it doesn't look like something to click. */}
-                <span aria-hidden className="flex w-[136px] shrink-0 justify-between border-b-2 border-navy/20 pb-1 text-[14px] font-bold tabular-nums text-ink-soft">
+                <span aria-hidden className="flex w-[136px] shrink-0 justify-between border-b-2 border-navy/20 pb-1 text-[0.875rem] font-bold tabular-nums text-ink-soft">
                   {[1, 2, 3, 4, 5].map((n) => <span key={n}>{n}</span>)}
                 </span>
               </li>
@@ -442,13 +455,13 @@ export function ClosingSection({ t, headline, action, rulesHref, rulesLabel, ton
         <div id="closing-cta" className="flex flex-col gap-6 rounded-[24px] bg-forest p-7 text-white md:flex-row md:items-center md:justify-between lg:p-12">
           <h2 className="text-balance font-headline text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.02em] text-white">{headline}</h2>
           {action && (
-            <Link href={action.href} className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full bg-white px-8 text-[17px] font-bold text-forest transition-opacity hover:opacity-90">
+            <Link href={action.href} className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full bg-white px-8 text-[1.0625rem] font-bold text-forest transition-opacity hover:opacity-90">
               {action.label}
             </Link>
           )}
         </div>
       )}
-      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-1 text-[16px]">
+      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-1 text-[1rem]">
         <Link href={rulesHref} className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4">{rulesLabel}</Link>
         <a href="mailto:info@gogreenstreets.org" className="inline-flex min-h-[44px] max-w-full items-center font-bold text-navy underline underline-offset-4 [overflow-wrap:anywhere]">{t('closing.email')}</a>
       </div>
