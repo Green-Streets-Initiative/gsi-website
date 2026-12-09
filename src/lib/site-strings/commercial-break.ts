@@ -168,7 +168,7 @@ export const breakEn = {
     'Green Streets Initiative, a nonprofit in Somerville. We make Shift, a free app for planning trips on foot, by bike, by bus and by train.',
   'faq.own_q': 'Who owns my ad?',
   'faq.own_a':
-    'You do, and you can use it however you like. Entering lets Green Streets show and share it on our website and social media with your name, and shorten, caption, subtitle or translate it. If your ad is one of the ten finalists, other Massachusetts nonprofits that promote walking, biking or transit, like WalkMass and MassBike, can show and share it too, with your name on it. If it wins, they can also run it as an ad for up to three years.',
+    'You do, and you can use it however you like. Entering lets Green Streets show and share it on our website and social media with your name, and shorten, caption, subtitle or translate it. If your ad is one of the ten finalists, other Massachusetts nonprofits that promote walking, biking or transit, like WalkMass and MassBike, and community TV stations can show and share it too, with your name on it. If it wins, the walking, biking and transit groups can also run it as an ad for up to three years.',
   'faq.down_q': 'Can I take my ad down later?',
   'faq.down_a':
     'Yes, even if it won a prize. Email info@gogreenstreets.org. Within a week of your email, it’s off our website, any paid ad with it stops, and it won’t go in anything new.\n\nIf it’s a finalist, the other nonprofits that can share it stop their paid ads with it and leave it out of anything new too. If it won, you keep your prize.',

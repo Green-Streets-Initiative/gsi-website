@@ -167,7 +167,7 @@ export const breakEs: Dict = {
     'Green Streets Initiative, una organización sin fines de lucro de Somerville. Hacemos Shift, una app gratuita para planear viajes a pie, en bici, en autobús y en tren.',
   'faq.own_q': '¿De quién es mi anuncio?',
   'faq.own_a':
-    'Tuyo, y puedes usarlo como quieras. Al participar, permites que Green Streets lo muestre y lo comparta en nuestro sitio web y en nuestras redes sociales con tu nombre, y que lo acorte, le ponga leyendas o subtítulos, o lo traduzca. Si tu anuncio es uno de los diez finalistas, otras organizaciones sin fines de lucro de Massachusetts que promueven caminar, andar en bici o el transporte público, como WalkMass y MassBike, también pueden mostrarlo y compartirlo, con tu nombre. Si gana, también pueden usarlo como anuncio hasta por tres años.',
+    'Tuyo, y puedes usarlo como quieras. Al participar, permites que Green Streets lo muestre y lo comparta en nuestro sitio web y en nuestras redes sociales con tu nombre, y que lo acorte, le ponga leyendas o subtítulos, o lo traduzca. Si tu anuncio es uno de los diez finalistas, otras organizaciones sin fines de lucro de Massachusetts que promueven caminar, andar en bici o el transporte público, como WalkMass y MassBike, y los canales de televisión comunitaria también pueden mostrarlo y compartirlo, con tu nombre. Si gana, los grupos de caminar, bici y transporte público también pueden usarlo como anuncio hasta por tres años.',
   'faq.down_q': '¿Puedo retirar mi anuncio después?',
   'faq.down_a':
     'Sí, aunque haya ganado un premio. Escribe a info@gogreenstreets.org. En una semana desde tu correo, lo quitamos de nuestro sitio web, se detiene cualquier anuncio pagado que lo use y no lo usamos en nada nuevo.\n\nSi es finalista, las otras organizaciones que pueden compartirlo también detienen sus anuncios pagados con él y no lo usan en nada nuevo. Si ganó, conservas tu premio.',
@@ -408,7 +408,7 @@ export const breakPtBR: Dict = {
     'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville. Fazemos o Shift, um app gratuito para planejar trajetos a pé, de bike, de ônibus e de trem.',
   'faq.own_q': 'De quem é o meu anúncio?',
   'faq.own_a':
-    'Seu, e você pode usá-lo como quiser. Ao participar, você permite que a Green Streets mostre e compartilhe o anúncio no nosso site e nas nossas redes sociais com o seu nome, e que o encurte, coloque legendas ou o traduza. Se o seu anúncio for um dos dez finalistas, outras organizações sem fins lucrativos de Massachusetts que promovem a caminhada, a bike ou o transporte público, como WalkMass e MassBike, também podem exibi-lo e compartilhá-lo, com o seu nome. Se ele ganhar, também podem veiculá-lo como anúncio por até três anos.',
+    'Seu, e você pode usá-lo como quiser. Ao participar, você permite que a Green Streets mostre e compartilhe o anúncio no nosso site e nas nossas redes sociais com o seu nome, e que o encurte, coloque legendas ou o traduza. Se o seu anúncio for um dos dez finalistas, outras organizações sem fins lucrativos de Massachusetts que promovem a caminhada, a bike ou o transporte público, como WalkMass e MassBike, e as TVs comunitárias também podem exibi-lo e compartilhá-lo, com o seu nome. Se ele ganhar, os grupos de caminhada, bike e transporte público também podem veiculá-lo como anúncio por até três anos.',
   'faq.down_q': 'Posso tirar meu anúncio do ar depois?',
   'faq.down_a':
     'Sim, mesmo que ele tenha ganhado prêmio. Escreva para info@gogreenstreets.org. Em uma semana a partir do seu e-mail, tiramos o anúncio do nosso site, qualquer anúncio pago com ele para e ele não entra em nada novo.\n\nSe ele for finalista, as outras organizações que podem compartilhá-lo também param os anúncios pagos com ele e não o usam em nada novo. Se ele ganhou, você fica com o prêmio.',
@@ -644,7 +644,7 @@ export const breakZhHans: Dict = {
     'Green Streets Initiative，萨默维尔的一家非营利组织。我们做了 Shift，一款免费应用，用来规划步行、骑车、乘公交和乘火车的行程。',
   'faq.own_q': '我的广告归谁所有？',
   'faq.own_a':
-    '归你，你想怎么用都行。参赛即表示你允许 Green Streets 在我们的网站和社交媒体上展示和分享它，并署上你的名字，也可以把它剪短、加字幕或翻译。如果你的广告进入十强决选，马萨诸塞州其他推广步行、骑车或公共交通的非营利组织（如 WalkMass 和 MassBike）也可以展示和分享它，同样署上你的名字。如果它获奖，它们还可以在最多三年内把它作为广告投放。',
+    '归你，你想怎么用都行。参赛即表示你允许 Green Streets 在我们的网站和社交媒体上展示和分享它，并署上你的名字，也可以把它剪短、加字幕或翻译。如果你的广告进入十强决选，马萨诸塞州其他推广步行、骑车或公共交通的非营利组织（如 WalkMass 和 MassBike）以及社区电视台也可以展示和分享它，同样署上你的名字。如果它获奖，推广步行、骑车和公共交通的组织还可以在最多三年内把它作为广告投放。',
   'faq.down_q': '以后可以撤下我的广告吗？',
   'faq.down_a':
     '可以，获奖了也行。发邮件至 info@gogreenstreets.org。收到邮件后一周内，我们会把它从网站上撤下，停止使用它的付费广告，也不会再把它用在任何新的内容里。\n\n如果它是决选作品，可以分享它的其他非营利组织也会停止使用它的付费广告，不再把它用在任何新的内容里。如果它获了奖，奖品仍归你。',
