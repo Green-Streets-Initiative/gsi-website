@@ -100,7 +100,7 @@ export const breakEs: Dict = {
 
   // Where the winning ads run
   'run.title': 'Dónde se publican los anuncios ganadores',
-  'run.p': 'Compramos espacio publicitario para publicar los seis anuncios ganadores en Facebook e Instagram en todo Massachusetts del {range}, la semana del Super Bowl. Salen desde nuestra cuenta, cada uno con el nombre con el que lo inscribió quien lo hizo. También podemos usar los anuncios ganadores en nuestros propios anuncios hasta tres años después del 9 de febrero, donde publiquemos, con ese mismo nombre.',
+  'run.p': 'Compramos espacio publicitario para publicar los seis anuncios ganadores en Facebook e Instagram en todo Massachusetts del {range}, la semana del Super Bowl. Salen desde nuestra cuenta, cada uno con el nombre con el que lo inscribió quien lo hizo. También podemos usar los anuncios ganadores en nuestros propios anuncios hasta tres años después del 9 de febrero, donde publiquemos, con ese mismo nombre. Otras organizaciones sin fines de lucro de Massachusetts que promueven caminar, andar en bici o el transporte público pueden hacer lo mismo, durante los mismos tres años.',
   'run.caption': 'Así se ve un anuncio ganador en un feed, publicado desde nuestra cuenta',
   'feed.sponsored': 'Publicidad',
   'feed.adby': 'Anuncio de',
@@ -167,10 +167,10 @@ export const breakEs: Dict = {
     'Green Streets Initiative, una organización sin fines de lucro de Somerville. Hacemos Shift, una app gratuita para planear viajes a pie, en bici, en autobús y en tren.',
   'faq.own_q': '¿De quién es mi anuncio?',
   'faq.own_a':
-    'Tuyo, y puedes usarlo como quieras. Al participar, permites que Green Streets lo muestre y lo comparta en nuestro sitio web y en nuestras redes sociales con tu nombre, y que lo acorte, le ponga leyendas o subtítulos, o lo traduzca.',
+    'Tuyo, y puedes usarlo como quieras. Al participar, permites que Green Streets lo muestre y lo comparta en nuestro sitio web y en nuestras redes sociales con tu nombre, y que lo acorte, le ponga leyendas o subtítulos, o lo traduzca. Si tu anuncio es uno de los diez finalistas, otras organizaciones sin fines de lucro de Massachusetts que promueven caminar, andar en bici o el transporte público, como WalkMass y MassBike, también pueden mostrarlo y compartirlo, con tu nombre. Si gana, también pueden usarlo como anuncio hasta por tres años.',
   'faq.down_q': '¿Puedo retirar mi anuncio después?',
   'faq.down_a':
-    'Si no ganó un premio, sí. Escribe a info@gogreenstreets.org, y en una semana lo quitamos de nuestro sitio web y no lo volvemos a usar.\n\nUn anuncio ganador se queda publicado, y es posible que lo sigamos usando en nuestros anuncios hasta por tres años a partir del 9 de febrero.',
+    'Sí, aunque haya ganado un premio. Escribe a info@gogreenstreets.org. En una semana desde tu correo, lo quitamos de nuestro sitio web, se detiene cualquier anuncio pagado que lo use y no lo usamos en nada nuevo.\n\nSi es finalista, las otras organizaciones que pueden compartirlo también detienen sus anuncios pagados con él y no lo usan en nada nuevo. Si ganó, conservas tu premio.',
   'faq.enter_q': '¿Quién puede participar?',
   'faq.enter_a': 'Cualquier persona de 13 años o más que viva en Massachusetts o estudie en la universidad aquí. Eso incluye a estudiantes que viven en Massachusetts y estudian en otro estado. Si tienes de 13 a 17 años, primero un padre, una madre o un tutor da su permiso por correo. El personal puede inscribir a un equipo de una escuela o un programa juvenil, y la tarjeta de regalo sale a nombre del programa.',
   'faq.where_q': 'No estoy cerca de Boston. ¿Esto es para mí?',
@@ -342,7 +342,7 @@ export const breakPtBR: Dict = {
 
   // Where the winning ads run
   'run.title': 'Onde os anúncios vencedores são veiculados',
-  'run.p': 'Compramos espaço publicitário para veicular os seis anúncios vencedores no Facebook e no Instagram em todo Massachusetts de {range}, a semana do Super Bowl. Eles rodam na nossa conta, cada um com o nome usado na inscrição por quem fez. Também podemos usar os anúncios vencedores nos nossos próprios anúncios por até três anos depois de 9 de fevereiro, onde publicarmos, com o mesmo nome.',
+  'run.p': 'Compramos espaço publicitário para veicular os seis anúncios vencedores no Facebook e no Instagram em todo Massachusetts de {range}, a semana do Super Bowl. Eles rodam na nossa conta, cada um com o nome usado na inscrição por quem fez. Também podemos usar os anúncios vencedores nos nossos próprios anúncios por até três anos depois de 9 de fevereiro, onde publicarmos, com o mesmo nome. Outras organizações sem fins lucrativos de Massachusetts que promovem a caminhada, a bike ou o transporte público podem fazer o mesmo, pelos mesmos três anos.',
   'run.caption': 'Como um anúncio vencedor aparece num feed, publicado na nossa conta',
   'feed.sponsored': 'Patrocinado',
   'feed.adby': 'Anúncio de',
@@ -408,10 +408,10 @@ export const breakPtBR: Dict = {
     'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville. Fazemos o Shift, um app gratuito para planejar trajetos a pé, de bike, de ônibus e de trem.',
   'faq.own_q': 'De quem é o meu anúncio?',
   'faq.own_a':
-    'Seu, e você pode usá-lo como quiser. Ao participar, você permite que a Green Streets mostre e compartilhe o anúncio no nosso site e nas nossas redes sociais com o seu nome, e que o encurte, coloque legendas ou o traduza.',
+    'Seu, e você pode usá-lo como quiser. Ao participar, você permite que a Green Streets mostre e compartilhe o anúncio no nosso site e nas nossas redes sociais com o seu nome, e que o encurte, coloque legendas ou o traduza. Se o seu anúncio for um dos dez finalistas, outras organizações sem fins lucrativos de Massachusetts que promovem a caminhada, a bike ou o transporte público, como WalkMass e MassBike, também podem exibi-lo e compartilhá-lo, com o seu nome. Se ele ganhar, também podem veiculá-lo como anúncio por até três anos.',
   'faq.down_q': 'Posso tirar meu anúncio do ar depois?',
   'faq.down_a':
-    'Se ele não tiver ganhado prêmio, sim. Escreva para info@gogreenstreets.org, e em uma semana tiramos o anúncio do nosso site e não o usamos mais.\n\nUm anúncio vencedor continua no ar, e podemos continuar usando-o nos nossos anúncios por até três anos a partir de 9 de fevereiro.',
+    'Sim, mesmo que ele tenha ganhado prêmio. Escreva para info@gogreenstreets.org. Em uma semana a partir do seu e-mail, tiramos o anúncio do nosso site, qualquer anúncio pago com ele para e ele não entra em nada novo.\n\nSe ele for finalista, as outras organizações que podem compartilhá-lo também param os anúncios pagos com ele e não o usam em nada novo. Se ele ganhou, você fica com o prêmio.',
   'faq.enter_q': 'Quem pode participar?',
   'faq.enter_a': 'Qualquer pessoa de 13 anos ou mais que more em Massachusetts ou faça faculdade aqui. Isso inclui estudantes que moram em Massachusetts e estudam em outro estado. Se você tem de 13 a 17 anos, antes um responsável dá o OK por e-mail. A equipe de uma escola ou programa para jovens pode inscrever um time, e o vale-presente sai em nome do programa.',
   'faq.where_q': 'Não estou perto de Boston. Isso é para mim?',
@@ -582,7 +582,7 @@ export const breakZhHans: Dict = {
 
   // Where the winning ads run
   'run.title': '获奖广告在哪里投放',
-  'run.p': '我们购买广告位，在{range}（超级碗那一周）把六个获奖广告投放到马萨诸塞州各地的 Facebook 和 Instagram。广告从我们的账号发布，每个都署上作者报名时用的名字。2月9日之后最多三年内，我们也可能在自己发布广告的任何地方使用获奖广告，并署上同样的名字。',
+  'run.p': '我们购买广告位，在{range}（超级碗那一周）把六个获奖广告投放到马萨诸塞州各地的 Facebook 和 Instagram。广告从我们的账号发布，每个都署上作者报名时用的名字。2月9日之后最多三年内，我们也可能在自己发布广告的任何地方使用获奖广告，并署上同样的名字。马萨诸塞州其他推广步行、骑车或公共交通的非营利组织也可以这样做，期限同样是三年。',
   'run.caption': '获奖广告在信息流里的样子，从我们的账号发布',
   'feed.sponsored': '赞助内容',
   'feed.adby': '广告作者：',
@@ -644,10 +644,10 @@ export const breakZhHans: Dict = {
     'Green Streets Initiative，萨默维尔的一家非营利组织。我们做了 Shift，一款免费应用，用来规划步行、骑车、乘公交和乘火车的行程。',
   'faq.own_q': '我的广告归谁所有？',
   'faq.own_a':
-    '归你，你想怎么用都行。参赛即表示你允许 Green Streets 在我们的网站和社交媒体上展示和分享它，并署上你的名字，也可以把它剪短、加字幕或翻译。',
+    '归你，你想怎么用都行。参赛即表示你允许 Green Streets 在我们的网站和社交媒体上展示和分享它，并署上你的名字，也可以把它剪短、加字幕或翻译。如果你的广告进入十强决选，马萨诸塞州其他推广步行、骑车或公共交通的非营利组织（如 WalkMass 和 MassBike）也可以展示和分享它，同样署上你的名字。如果它获奖，它们还可以在最多三年内把它作为广告投放。',
   'faq.down_q': '以后可以撤下我的广告吗？',
   'faq.down_a':
-    '没有获奖的话，可以。发邮件至 info@gogreenstreets.org，我们会在一周内把它从网站上撤下，以后也不会再用。\n\n获奖广告会保留，从 2月9日起的三年内，我们可能会继续把它用在我们的广告里。',
+    '可以，获奖了也行。发邮件至 info@gogreenstreets.org。收到邮件后一周内，我们会把它从网站上撤下，停止使用它的付费广告，也不会再把它用在任何新的内容里。\n\n如果它是决选作品，可以分享它的其他非营利组织也会停止使用它的付费广告，不再把它用在任何新的内容里。如果它获了奖，奖品仍归你。',
   'faq.enter_q': '谁可以参加？',
   'faq.enter_a': '凡是住在马萨诸塞州或在这里上大学、年满 13 岁的人都可以参加，包括家住马萨诸塞州、在外州上学的学生。如果你 13 到 17 岁，需要先由父母或监护人通过邮件同意。工作人员可以代表学校或青少年项目的团队报名，礼品卡会以项目名义开出。',
   'faq.where_q': '我不在波士顿附近。这个比赛也是为我办的吗？',

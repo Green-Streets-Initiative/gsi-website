@@ -105,7 +105,7 @@ export const breakEn = {
 
   // Where the winning ads run
   'run.title': 'Where the winning ads run',
-  'run.p': 'We buy ad space to run the six winning ads on Facebook and Instagram across Massachusetts from {range}, Super Bowl week. They run from our account, each with the name its maker entered it under. We may also use the winning ads in our own ads for up to three years after February 9, anywhere we post, with the same name on them.',
+  'run.p': 'We buy ad space to run the six winning ads on Facebook and Instagram across Massachusetts from {range}, Super Bowl week. They run from our account, each with the name its maker entered it under. We may also use the winning ads in our own ads for up to three years after February 9, anywhere we post, with the same name on them. Other Massachusetts nonprofits that promote walking, biking or transit can do the same, for the same three years.',
   'run.caption': 'How a winning ad looks in a feed, posted from our account',
   'feed.sponsored': 'Sponsored',
   'feed.adby': 'Ad by',
@@ -168,10 +168,10 @@ export const breakEn = {
     'Green Streets Initiative, a nonprofit in Somerville. We make Shift, a free app for planning trips on foot, by bike, by bus and by train.',
   'faq.own_q': 'Who owns my ad?',
   'faq.own_a':
-    'You do, and you can use it however you like. Entering lets Green Streets show and share it on our website and social media with your name, and shorten, caption, subtitle or translate it.',
+    'You do, and you can use it however you like. Entering lets Green Streets show and share it on our website and social media with your name, and shorten, caption, subtitle or translate it. If your ad is one of the ten finalists, other Massachusetts nonprofits that promote walking, biking or transit, like WalkMass and MassBike, can show and share it too, with your name on it. If it wins, they can also run it as an ad for up to three years.',
   'faq.down_q': 'Can I take my ad down later?',
   'faq.down_a':
-    'If it didn’t win a prize, yes. Email info@gogreenstreets.org, and within a week it’s off our website and won’t be used again.\n\nA winning ad stays up, and we may keep using it in our ads for up to three years from February 9.',
+    'Yes, even if it won a prize. Email info@gogreenstreets.org. Within a week of your email, it’s off our website, any paid ad with it stops, and it won’t go in anything new.\n\nIf it’s a finalist, the other nonprofits that can share it stop their paid ads with it and leave it out of anything new too. If it won, you keep your prize.',
   'faq.enter_q': 'Who can enter?',
   'faq.enter_a': 'Anyone 13 or older who lives in Massachusetts or goes to college here. That includes students whose home is in Massachusetts and whose school is in another state. If you’re 13 to 17, a parent or guardian OKs it by email first. Staff can enter for a school or youth program team, and the gift card is made out to the program.',
   'faq.where_q': 'I’m not near Boston. Is this for me?',

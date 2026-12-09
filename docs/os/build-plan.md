@@ -32,6 +32,12 @@ From gate review 10 (docs/gate/2026-12-09-commercial-break-4.md, PASS WITH NOTES
 - Fri Dec 11 · /challenges/commercial-break · copy skill and reader test: our name goes in the post around the ad, not in it; "with your name" says the name you choose (first name and last initial unless you change it); TikTok links are fine if the music is licensed for ads · review 10, Next 3
 - Fri Dec 11 · /challenges/commercial-break · the page's look, rebuilt in the direction Keith picks from the three directions (log, storyboard, car card) and its blind board · Keith, 9 Dec
 
+From gate reviews 13 and 14 (docs/gate/2026-12-09-commercial-break-13.md, -14.md, `## Next`):
+- Fri Dec 11 · /challenges/commercial-break · the blind judge's look notes: the hand-and-phone photo looks pasted in; the $1,125 box reads as small money (lead with "$500 for the best video" in a bigger prize band); the Enter button and body text lose to the headline; carry the test-card bars into the first screen's shape · review 13 Next 2, review 14 Next 2
+- Fri Dec 11 · /challenges/commercial-break/enter and /rules · the thin test-card stripe and the contest's button style, like the contest page · review 13 Next 3, review 14 Next 3
+- Thu Dec 10 · /challenges/commercial-break · through the copy skill and a reader test: lead with "$500 for the best video"; rewrite the "different name you pick" line; replace the "Medford/Tufts station" caption with one that tells the reader something; one line that makers can send their ad to festivals and use it in a reel (how many people the ads reach is unknown and stays off the page) · review 13 Next 4, review 14 Next 4
+- Thu Dec 10 · /challenges/commercial-break/rules section 5 · through the copy skill and a reader test: "permanent license" next to the three-year limit, "where it practically can", "any other Massachusetts nonprofit", "may ask … for the original video file"; the section title names only GSI · review 14 Next 1
+
 ## Free bike lessons release (/bike-lessons, /bike-lessons/release)
 
 From gate review 2026-12-09 (docs/gate/2026-12-09-lesson-release.md, must-fix 12):
