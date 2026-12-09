@@ -64,7 +64,7 @@ export const kitEn = {
   'facts.how_k': 'How to enter',
   'facts.how_v': 'Upload the video or image, or paste a YouTube, Vimeo or TikTok link, on the contest page. No account needed.',
   'facts.prizes_k': 'Prizes',
-  'facts.prizes_v': '$500 for the best video ad. $125 each for the best walking, biking and transit ads. $125 People’s Choice, from a public vote. $125 for the best image ad, picked by the judges.',
+  'facts.prizes_v': '$500 for the best video ad. $125 each for the best walking, biking and transit videos. $125 People’s Choice, from a public vote. $125 for the best image ad, picked by the judges.',
   'facts.run_k': 'The ad run',
   'facts.run_v': 'Green Streets pays to run the six winning ads on Facebook and Instagram across Massachusetts during Super Bowl week, with the maker’s name. Makers keep the rights to their ad.',
   'facts.dates_k': 'Dates',

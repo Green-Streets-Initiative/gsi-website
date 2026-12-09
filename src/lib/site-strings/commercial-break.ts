@@ -15,7 +15,10 @@ export const breakEn = {
     'Make a 30 to 60 second video ad or an image ad that gets people in Massachusetts to walk, bike, or take a bus or train. $1,125 in gift card prizes. Enter by January 17.',
 
   // First screen
-  'hero.lede': 'Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The best video wins $500. Image ads can win Best image ad or People’s Choice, $125 each. The six winning ads run on Facebook and Instagram during Super Bowl week.',
+  'hero.lede': 'Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The best video wins $500. The best walking, biking and transit videos win $125 each, and so do the best image ad and People’s Choice, picked by public vote. The six winning ads run on Facebook and Instagram during Super Bowl week.',
+  'hero.lede_judging': 'Entries are closed, and the judges are scoring every ad. Next, the public votes on the finalists for People’s Choice. The six winning ads run on Facebook and Instagram during Super Bowl week.',
+  'hero.lede_vote': 'The judges picked the finalists. Now you pick People’s Choice: watch the finalists below and vote for the ad you like best. The six winning ads run on Facebook and Instagram during Super Bowl week.',
+  'hero.lede_results': 'The winners are in. Here are the six ads that run on Facebook and Instagram during Super Bowl week, and the people who made them.',
   'hero.photo_alt':
     'A hand holds up a phone showing TV color bars on the Medford/Tufts Green Line platform. A green trolley waits beside the platform on snowy tracks.',
   // The picture shown when the page link is pasted in a post or message.
@@ -66,8 +69,8 @@ export const breakEn = {
   'for.p1':
     'Your ad is for one of three things: walking, biking, or riding a bus or train in Massachusetts. For a video ad, you choose one on the entry form. If it shows more than one, pick the one it’s mostly about. It can be funny or serious, and it can end however you like.',
   'for.p2': 'Make the ad about walking, biking or riding, and leave Green Streets’ name and logo out of it. Our name goes in the post around your ad. For a winning video, we also add one line after it ends: “Brought to you by Green Streets Initiative.” That line doesn’t count toward your 60 seconds.',
-  'for.still': 'You can also enter an image ad: one picture, like an ad you’d see in your Facebook or Instagram feed. Photos, drawings, design and collage all count. Image ads have their own prize, Best image ad ({still}), picked by the judges, and they can be finalists in the public vote for People’s Choice too.',
-  'for.credit_still': 'For an image ad, that line and your name go in the post text above your image, and nothing is added to the image itself.',
+  'for.still': 'You can also enter an image ad: one picture, like an ad you’d see in your Facebook or Instagram feed. A carousel of several pictures doesn’t count. Photos, drawings, design and collage all count. Image ads have their own prize, Best image ad ({still}), picked by the judges, and they can be finalists in the public vote for People’s Choice too.',
+  'for.credit_still': 'For an image ad, we write the post text above your image: your name and that line. Nothing is added to the image itself.',
   'card.walking': 'Walking',
   'card.biking': 'Biking',
   'card.transit': 'Bus or train',
@@ -83,15 +86,15 @@ export const breakEn = {
   'prizes.title': 'Prizes',
   // The prize names as the challenge row has them, so they can be shown in each language.
   'prize.grand': 'Best video ad',
-  'prize.walking': 'Best walking ad',
-  'prize.biking': 'Best biking ad',
-  'prize.transit': 'Best transit ad',
+  'prize.walking': 'Best walking video',
+  'prize.biking': 'Best biking video',
+  'prize.transit': 'Best transit video',
   'prize.peoples_choice': 'People’s Choice',
   'prize.still': 'Best image ad',
   'group.video': 'Video ads',
   'group.still': 'Image ads',
   'group.all': 'Every ad',
-  'prizes.note': 'Each prize is a digital gift card sent to your email. You pick the card: one from over 150 local shops across Massachusetts, such as BirchTree Bread in Worcester, The Student Prince in Springfield, Moby Dick Brewing in New Bedford or Tatte in Boston, or an Amazon or Visa card, which work anywhere. If you enter two ads, each of them can win a prize.',
+  'prizes.note': 'Each prize is a digital gift card sent to your email. You pick the card: Amazon or Visa, which work anywhere, or one of over 150 local shops across Massachusetts, such as BirchTree Bread in Worcester, The Student Prince in Springfield, Moby Dick Brewing in New Bedford or Tatte in Boston. If you enter two ads, each of them can win a prize.',
 
   // Where the winning ads run
   'run.title': 'Where the winning ads run',
@@ -185,8 +188,7 @@ export const breakEn = {
   'faq.change_a':
     'You can’t edit an ad once it’s in. To send a new version, email info@gogreenstreets.org and we’ll take the old one down, then enter the new one by {date} at 11:59 PM. An ad you took down doesn’t count toward your limit of {n} ads.',
   'faq.seen_q': 'Will people see my ad before the deadline?',
-  'faq.seen_a':
-    'Yes. A quick automatic check makes sure each ad follows the rules. Then it shows on this page with the other entries, usually within a few minutes. If you’re 13 to 17, it shows once your parent or guardian says OK.',
+  'faq.seen_a': 'Yes. A quick automatic check looks for nudity or sexual content, gore or violence, and hateful content. Then your ad shows on this page with the other entries, usually within a few minutes. If you’re 13 to 17, it shows once your parent or guardian says OK.',
   'faq.hear_q': 'How will I hear the results?',
   'faq.hear_a': 'Winners get an email. Everyone who entered gets an email on {date}, when the results are in.',
 
@@ -234,6 +236,7 @@ export const breakEn = {
   'form.still_hint': 'A full-size export from your phone, Procreate or Canva works: JPEG, PNG, WebP or HEIC, up to 40 MB, at least 1,080 pixels on the long side. Square or a little taller than wide (like 1,080 × 1,350) shows best in the feed. Words on the image are fine.',
   'form.still_small': 'This image is {px} pixels on its long side. Image ads need at least {min}. Choose a larger file.',
   'done.send_still': 'Send it around now. If it’s picked as a finalist, the people who’ve seen it are the ones who’ll vote. The judges also pick the best image ad, and we’ll email you when the results are in.',
+  'mine.full': 'That’s your {n} ads, the most one person can enter.',
 } as const
 
 export type BreakKey = keyof typeof breakEn

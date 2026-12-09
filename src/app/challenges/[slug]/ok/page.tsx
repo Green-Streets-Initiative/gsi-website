@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
-import { translator } from '@/lib/site-i18n'
+import { SITE_LOCALE_TAG, translator } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 import { anyTeenOpen } from '../_lib/api'
@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
   if (!anyTeenOpen()) notFound()
   const locale = await siteLocale((await searchParams).lang)
   return (
-    <div className="street">
+    <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
       <main className="min-h-[70vh] bg-cream">

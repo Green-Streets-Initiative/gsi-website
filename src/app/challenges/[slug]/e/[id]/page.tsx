@@ -7,7 +7,7 @@ import ImageEntry from './ImageEntry'
 import OwnEntry from './OwnEntry'
 import { fetchEntry, isMonthly } from '../../_lib/api'
 import HtmlLang from '@/components/HtmlLang'
-import { translator } from '@/lib/site-i18n'
+import { SITE_LOCALE_TAG, translator } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeStrings } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
@@ -70,7 +70,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
   if (!data) {
     // Not public (yet): its own entrant may still see it, signed in here.
     return (
-      <div className="street">
+      <div className="street" lang={SITE_LOCALE_TAG[locale]}>
         <HtmlLang locale={locale} />
         <Nav variant="light" street locale={locale} />
         <OwnEntry slug={slug} id={id} preview={preview} locale={locale} />
@@ -79,7 +79,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
     )
   }
   return (
-    <div className="street">
+    <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
       <main className="min-h-[70vh] bg-cream">

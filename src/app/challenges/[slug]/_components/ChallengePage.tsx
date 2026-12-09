@@ -248,7 +248,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
               <EntryCard key={e.id} c={c} entry={e} onOpen={setPlaying} locale={locale}
                 footer={c.phase === 'voting' ? (
                   <button type="button" disabled={voteBusy || voted === e.id} onClick={() => startVote(e)}
-                    className={`mt-3 inline-flex min-h-[46px] items-center justify-center rounded-full px-6 text-[16px] font-bold ${voted === e.id ? 'bg-accent-soft text-forest' : 'bg-navy text-white hover:opacity-90'} disabled:cursor-default`}>
+                    className={`mt-3 inline-flex min-h-[46px] items-center justify-center rounded-full px-6 text-[1rem] font-bold ${voted === e.id ? 'bg-accent-soft text-forest' : 'bg-navy text-white hover:opacity-90'} disabled:cursor-default`}>
                     {voted === e.id ? t('vote.yours') : voted ? t('vote.instead') : t('vote.vote')}
                   </button>
                 ) : c.results_ready && e.vote_count != null ? (

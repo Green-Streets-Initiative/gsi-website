@@ -5,7 +5,7 @@ import { FormatIcon } from '../_components/FormatIcon'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
-  ApiError, categoryLabel, errorText, joinNewsletter, lastDay, longDay, post, readPerson, teenOpen, withPreview, writePerson,
+  ApiError, categoryLabel, errorText, fetchChallenge, joinNewsletter, lastDay, longDay, post, readPerson, teenOpen, withPreview, writePerson,
   type ChallengeView, type EntryView, type Person,
 } from '../_lib/api'
 import EmailGate, { INPUT, LABEL, PRIMARY } from '../_components/EmailGate'
@@ -35,11 +35,26 @@ export default function EnterFlow({ c, preview, locale = 'en' }: { c: ChallengeV
   const [person, setPerson] = useState<Person | null>(null)
   const [ready, setReady] = useState(false)
   const [done, setDone] = useState<{ entry: EntryView; share_url: string } | null>(null)
+  /** How many ads this person has in, read once they're signed in, so the last one allowed ends the flow (gate reviews 16, 17). */
+  const [count, setCount] = useState<number | null>(null)
 
   useEffect(() => {
     setPerson(readPerson())
     setReady(true)
   }, [])
+
+  useEffect(() => {
+    if (!person) { setCount(null); return }
+    let live = true
+    fetchChallenge(c.slug, preview, person.token)
+      .then((r) => { if (live) setCount(r?.me?.entries.length ?? 0) })
+      .catch(() => { /* the server still refuses a fourth ad */ })
+    return () => { live = false }
+  }, [person, c.slug, preview])
+
+  const max = c.max_entries_per_person
+  const full = max != null && count != null && count >= max
+  const finished = (entry: { entry: EntryView; share_url: string }) => { setDone(entry); setCount((n) => (n ?? 0) + 1) }
 
   const link = (path: string) => withLang(withPreview(path, preview), locale)
   const back = link(`/challenges/${c.slug}`)
@@ -68,9 +83,10 @@ export default function EnterFlow({ c, preview, locale = 'en' }: { c: ChallengeV
           <Link href={link(`/challenges/${c.slug}/e/${done.entry.id}`)} className="inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline">
             {t('done.see_page')}
           </Link>
+          {full ? <p className="inline-flex min-h-[44px] items-center text-[1rem] text-navy">{translator(breakStrings, locale)('mine.full', { n: max ?? 3 })}</p> : (
           <button type="button" onClick={() => setDone(null)} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">
             {t('mine.another')}
-          </button>
+          </button>)}
         </div>
       </Panel>
     )
@@ -94,9 +110,10 @@ export default function EnterFlow({ c, preview, locale = 'en' }: { c: ChallengeV
           </Link>
         </div>
         <div className="mt-8 flex flex-wrap gap-x-6 border-t-2 border-navy/[0.1] pt-5">
+          {full ? <p className="inline-flex min-h-[44px] items-center text-[1rem] text-navy">{translator(breakStrings, locale)('mine.full', { n: max ?? 3 })}</p> : (
           <button type="button" onClick={() => setDone(null)} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">
             {t('mine.another')}
-          </button>
+          </button>)}
           <Link href={back} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">
             {t('enter.back', { title: c.title })}
           </Link>
@@ -121,13 +138,22 @@ export default function EnterFlow({ c, preview, locale = 'en' }: { c: ChallengeV
     )
   }
 
+  if (full) {
+    return (
+      <Panel title={t('enter.title', { title: c.title })}>
+        <p className="text-[1rem] leading-relaxed text-navy">{translator(breakStrings, locale)('mine.full', { n: max ?? 3 })}</p>
+        <Link href={back} className={`${PRIMARY} mt-5`}>{t('enter.back', { title: c.title })}</Link>
+      </Panel>
+    )
+  }
+
   return (
     <Panel title={t('enter.title', { title: c.title })}>
-      <EntryForm c={c} preview={preview} person={person} onDone={setDone} locale={locale}
+      <EntryForm c={c} preview={preview} person={person} onDone={finished} locale={locale}
         onSignOut={() => {
           // "Not you?" clears the saved draft too: on a shared family or school computer the next
           // person mustn't find someone else's half-written ad (gate review 11).
-          try { localStorage.removeItem(`gsi-creative-draft:${c.slug}`) } catch { /* private mode */ }
+          try { localStorage.removeItem(`gsi-creative-draft:${c.slug}`); localStorage.removeItem(`gsi-creative-age:${c.slug}`) } catch { /* private mode */ }
           writePerson(null); setPerson(null)
         }} />
     </Panel>
@@ -228,6 +254,11 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
         if (d.aiUsed === 'no' || d.aiUsed === 'yes') setAiUsed(d.aiUsed)
         if (d.aiNote) setAiNote(d.aiNote)
         if (d.fileName && (d.kind === 'still' ? c.takes_stills : d.source === 'upload')) setLostFile(d.fileName)
+      }
+      if (!d?.age) {
+        // The next ad after one just entered: same person, same age (gate review 16).
+        const a = localStorage.getItem(`gsi-creative-age:${c.slug}`)
+        if (a === 'adult' || a === 'teen') setAge(a)
       }
     } catch { /* nothing saved, or private mode */ }
     setRestored(true)
@@ -409,7 +440,7 @@ function EntryForm({ c, preview, person, onDone, onSignOut, locale }: {
       }, person.token)
       writePerson({ ...person, first_name: first, last_name: lastName.trim(), town: town.trim() })
       if (newsletter) joinNewsletter(person.email, first)
-      try { localStorage.removeItem(draftKey) } catch { /* private mode */ }
+      try { localStorage.removeItem(draftKey); if (age) localStorage.setItem(`gsi-creative-age:${c.slug}`, age) } catch { /* private mode */ }
       track('creative_entry_submitted', { slug: c.slug, category: still ? 'still' : category, platform: r.entry.platform, newsletter, ...(teenTrack ? { age } : {}), ...(askAi ? { ai_used: aiUsed === 'yes' } : {}) })
       onDone(r)
       window.scrollTo({ top: 0, behavior: 'smooth' })

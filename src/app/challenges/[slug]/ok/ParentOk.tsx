@@ -53,7 +53,21 @@ export default function ParentOk({ locale = 'en' }: { locale?: SiteLocale }) {
       </Panel>
     )
   }
-  if (!view) return <Panel title=""><div className="h-64" /></Panel>
+  // The card's shape while the ad loads, so the page never sits empty (gate review 16).
+  if (!view) {
+    const bar = 'rounded-[12px] bg-navy/[0.07] motion-safe:animate-pulse'
+    return (
+      <Panel title="">
+        <div role="status" aria-label={t('ok.loading')} className="space-y-4">
+          <div className={`${bar} h-8 w-3/4`} />
+          <div className={`${bar} aspect-[4/3] w-full max-h-[340px]`} />
+          <div className={`${bar} h-5 w-1/2`} />
+          <div className={`${bar} h-5 w-2/3`} />
+          <div className={`${bar} h-[52px] w-40 rounded-full`} />
+        </div>
+      </Panel>
+    )
+  }
 
   const e = view.entry
   const first = view.first_name

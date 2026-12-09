@@ -11,7 +11,10 @@ export const breakEs: Dict = {
     'Haz un anuncio en video de 30 a 60 segundos o un anuncio en imagen que convenza a la gente de Massachusetts de caminar, ir en bici o tomar el autobús o el tren. $1,125 en premios en tarjetas de regalo. Participa hasta el 17 de enero.',
 
   // First screen
-  'hero.lede': 'Haz un anuncio en video o en imagen que convenza a la gente de Massachusetts de caminar, ir en bici o tomar el autobús o el tren. El mejor video gana $500. Los anuncios en imagen pueden ganar Mejor anuncio en imagen o el Premio del Público, $125 cada uno. Los seis anuncios ganadores se publican en Facebook e Instagram durante la semana del Super Bowl.',
+  'hero.lede': 'Haz un anuncio en video o en imagen que anime a la gente de Massachusetts a caminar, ir en bici o tomar el autobús o el tren. El mejor video gana $500. Los mejores videos de caminar, de bici y de transporte público ganan $125 cada uno, igual que el mejor anuncio en imagen y el Premio del Público, que se elige por votación pública. Los seis anuncios ganadores salen en Facebook e Instagram durante la semana del Super Bowl.',
+  'hero.lede_judging': 'Ya no se aceptan anuncios y el jurado está calificando cada uno. Después, el público vota entre los finalistas por el Premio del Público. Los seis anuncios ganadores salen en Facebook e Instagram durante la semana del Super Bowl.',
+  'hero.lede_vote': 'El jurado eligió a los finalistas. Ahora tú eliges el Premio del Público: mira los finalistas abajo y vota por el anuncio que más te guste. Los seis anuncios ganadores salen en Facebook e Instagram durante la semana del Super Bowl.',
+  'hero.lede_results': 'Ya tenemos ganadores. Aquí están los seis anuncios que salen en Facebook e Instagram durante la semana del Super Bowl, y las personas que los hicieron.',
   'hero.photo_alt':
     'Una mano sostiene un teléfono que muestra las barras de color de la televisión en el andén de la Línea Verde en Medford/Tufts. Un tranvía verde espera junto al andén, sobre vías con nieve.',
   // The picture shown when the page link is pasted in a post or message.
@@ -61,9 +64,8 @@ export const breakEs: Dict = {
   'for.p1':
     'Tu anuncio promueve una de tres cosas: caminar, andar en bici o viajar en autobús o tren en Massachusetts. Si es un anuncio en video, eliges una en el formulario de inscripción. Si muestra más de una, elige aquella de la que trata sobre todo. Puede ser gracioso o serio, y puede terminar como tú quieras.',
   'for.p2': 'Haz el anuncio sobre caminar, andar en bici o viajar en transporte público, y deja fuera el nombre y el logo de Green Streets. Nuestro nombre va en la publicación alrededor de tu anuncio. A un video ganador también le agregamos una línea al final: “Brought to you by Green Streets Initiative.”. Esa línea no cuenta para tus 60 segundos.',
-  'for.still': 'También puedes participar con un anuncio en imagen: una sola imagen, como un anuncio que verías en tu feed de Facebook o Instagram. Valen fotos, dibujos, diseño y collage. Los anuncios en imagen tienen su propio premio, Mejor anuncio en imagen ({still}), que elige el jurado, y también pueden ser finalistas en la votación pública del Premio del Público.',
-  'for.credit_still':
-    'En un anuncio en imagen, esa línea y tu nombre van en el texto de la publicación, encima de tu imagen, y a la imagen no se le agrega nada.',
+  'for.still': 'También puedes participar con un anuncio en imagen: una sola imagen, como un anuncio que verías en tu feed de Facebook o Instagram. Un carrusel de varias imágenes no cuenta. Valen fotos, dibujos, diseño y collage. Los anuncios en imagen tienen su propio premio, Mejor anuncio en imagen ({still}), que elige el jurado, y también pueden ser finalistas en la votación pública del Premio del Público.',
+  'for.credit_still': 'En un anuncio en imagen, nosotros escribimos el texto de la publicación encima de tu imagen: tu nombre y esa frase. A la imagen no se le agrega nada.',
   'card.walking': 'Caminar',
   'card.biking': 'Bici',
   'card.transit': 'Autobús o tren',
@@ -79,15 +81,15 @@ export const breakEs: Dict = {
   'prizes.title': 'Premios',
   // The prize names as the challenge row has them, so they can be shown in each language.
   'prize.grand': 'Mejor anuncio en video',
-  'prize.walking': 'Mejor anuncio de caminar',
-  'prize.biking': 'Mejor anuncio de bici',
-  'prize.transit': 'Mejor anuncio de transporte público',
+  'prize.walking': 'Mejor video de caminar',
+  'prize.biking': 'Mejor video de bici',
+  'prize.transit': 'Mejor video de transporte público',
   'prize.peoples_choice': 'Premio del Público',
   'prize.still': 'Mejor anuncio en imagen',
   'group.video': 'Anuncios en video',
   'group.still': 'Anuncios en imagen',
   'group.all': 'Todos los anuncios',
-  'prizes.note': 'Cada premio es una tarjeta de regalo digital que te llega por correo. Tú eliges la tarjeta: una de más de 150 tiendas locales de todo Massachusetts, como BirchTree Bread en Worcester, The Student Prince en Springfield, Moby Dick Brewing en New Bedford o Tatte en Boston, o una tarjeta de Amazon o Visa, que sirven en cualquier lugar. Si participas con dos anuncios, cada uno puede ganar un premio.',
+  'prizes.note': 'Cada premio es una tarjeta de regalo digital que te llega por correo. Tú eliges la tarjeta: Amazon o Visa, que sirven en cualquier lugar, o una de más de 150 tiendas locales de todo Massachusetts, como BirchTree Bread en Worcester, The Student Prince en Springfield, Moby Dick Brewing en New Bedford o Tatte en Boston. Si participas con dos anuncios, cada uno puede ganar un premio.',
 
   // Where the winning ads run
   'run.title': 'Dónde se publican los anuncios ganadores',
@@ -186,8 +188,7 @@ export const breakEs: Dict = {
   'faq.change_a':
     'No puedes editar un anuncio una vez enviado. Para mandar una nueva versión, escribe a info@gogreenstreets.org y quitamos el anterior; luego envía el nuevo hasta el {date} a las 11:59 p. m. Un anuncio que retiraste no cuenta para tu límite de {n} anuncios.',
   'faq.seen_q': '¿La gente verá mi anuncio antes de la fecha límite?',
-  'faq.seen_a':
-    'Sí. Una revisión automática rápida comprueba que cada anuncio cumpla las reglas. Luego aparece en esta página junto con los demás anuncios, por lo general en unos minutos. Si tienes de 13 a 17 años, aparece cuando tu madre, padre o tutor da su permiso.',
+  'faq.seen_a': 'Sí. Una revisión automática rápida busca desnudos o contenido sexual, sangre o violencia, y contenido de odio. Luego tu anuncio aparece en esta página con los demás, normalmente en pocos minutos. Si tienes de 13 a 17 años, aparece cuando tu madre, padre o tutor dé su permiso.',
   'faq.hear_q': '¿Cómo me entero de los resultados?',
   'faq.hear_a':
     'Quienes ganen reciben un correo. Todos los que participaron reciben un correo el {date}, cuando estén los resultados.',
@@ -236,6 +237,7 @@ export const breakEs: Dict = {
   'form.still_small':
     'Esta imagen tiene {px} píxeles en su lado más largo. Los anuncios en imagen necesitan al menos {min}. Elige un archivo más grande.',
   'done.send_still': 'Compártelo ya. Si queda entre los finalistas, quienes lo hayan visto serán los que voten. El jurado también elige el mejor anuncio en imagen, y te escribiremos cuando estén los resultados.',
+  'mine.full': 'Ya enviaste tus {n} anuncios, el máximo por persona.',
 }
 
 export const breakPtBR: Dict = {
@@ -243,7 +245,10 @@ export const breakPtBR: Dict = {
     'Faça um anúncio em vídeo de 30 a 60 segundos ou um anúncio em imagem que convença as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. US$ 1.125 em prêmios em vale-presente. Participe até 17 de janeiro.',
 
   // First screen
-  'hero.lede': 'Faça um anúncio em vídeo ou em imagem que convença as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. O melhor vídeo ganha $500. Os anúncios em imagem podem ganhar Melhor anúncio em imagem ou a Escolha do Público, $125 cada. Os seis anúncios vencedores rodam no Facebook e no Instagram na semana do Super Bowl.',
+  'hero.lede': 'Faça um anúncio em vídeo ou em imagem que leve as pessoas em Massachusetts a caminhar, pedalar ou pegar ônibus ou trem. O melhor vídeo ganha $500. Os melhores vídeos de caminhada, de bike e de transporte público ganham $125 cada, assim como o melhor anúncio em imagem e o Escolha do Público, decidido por votação pública. Os seis anúncios vencedores passam no Facebook e no Instagram na semana do Super Bowl.',
+  'hero.lede_judging': 'As inscrições estão encerradas e os jurados estão avaliando cada anúncio. Depois, o público vota entre os finalistas no Escolha do Público. Os seis anúncios vencedores passam no Facebook e no Instagram na semana do Super Bowl.',
+  'hero.lede_vote': 'Os jurados escolheram os finalistas. Agora é você quem escolhe o Escolha do Público: veja os finalistas abaixo e vote no anúncio de que mais gostar. Os seis anúncios vencedores passam no Facebook e no Instagram na semana do Super Bowl.',
+  'hero.lede_results': 'Saíram os vencedores. Aqui estão os seis anúncios que passam no Facebook e no Instagram na semana do Super Bowl, e as pessoas que os fizeram.',
   'hero.photo_alt':
     'Uma mão segura um celular mostrando as barras coloridas da TV na plataforma da Linha Verde em Medford/Tufts. Um bonde verde espera ao lado da plataforma, nos trilhos cobertos de neve.',
   // The picture shown when the page link is pasted in a post or message.
@@ -293,9 +298,8 @@ export const breakPtBR: Dict = {
   'for.p1':
     'Seu anúncio promove uma de três coisas: caminhar, pedalar ou andar de ônibus ou trem em Massachusetts. Num anúncio em vídeo, você escolhe uma no formulário de inscrição. Se ele mostrar mais de uma, escolha aquela de que ele mais fala. Pode ser engraçado ou sério, e pode terminar como você quiser.',
   'for.p2': 'Faça o anúncio sobre caminhar, pedalar ou andar de transporte público, e deixe de fora o nome e o logo da Green Streets. Nosso nome vai no post em volta do seu anúncio. Num vídeo vencedor, também colocamos uma linha no final: “Brought to you by Green Streets Initiative.”. Essa linha não conta nos seus 60 segundos.',
-  'for.still': 'Você também pode participar com um anúncio em imagem: uma única imagem, como um anúncio que você veria no feed do Facebook ou do Instagram. Valem fotos, desenhos, design e colagem. Os anúncios em imagem têm prêmio próprio, Melhor anúncio em imagem ({still}), escolhido pelos jurados, e também podem ser finalistas na votação pública da Escolha do Público.',
-  'for.credit_still':
-    'Num anúncio em imagem, essa frase e o seu nome vão no texto do post, acima da imagem, e nada é acrescentado à imagem em si.',
+  'for.still': 'Você também pode inscrever um anúncio em imagem: uma única imagem, como um anúncio que você veria no seu feed do Facebook ou do Instagram. Um carrossel com várias imagens não vale. Valem fotos, desenhos, design e colagem. Os anúncios em imagem têm o seu próprio prêmio, Melhor anúncio em imagem ({still}), escolhido pelos jurados, e também podem ser finalistas na votação pública do Escolha do Público.',
+  'for.credit_still': 'Num anúncio em imagem, nós escrevemos o texto do post acima da sua imagem: o seu nome e essa frase. Nada é acrescentado à imagem.',
   'card.walking': 'Caminhada',
   'card.biking': 'Bike',
   'card.transit': 'Ônibus ou trem',
@@ -311,15 +315,15 @@ export const breakPtBR: Dict = {
   'prizes.title': 'Prêmios',
   // The prize names as the challenge row has them, so they can be shown in each language.
   'prize.grand': 'Melhor anúncio em vídeo',
-  'prize.walking': 'Melhor anúncio de caminhada',
-  'prize.biking': 'Melhor anúncio de bike',
-  'prize.transit': 'Melhor anúncio de transporte público',
+  'prize.walking': 'Melhor vídeo de caminhada',
+  'prize.biking': 'Melhor vídeo de bike',
+  'prize.transit': 'Melhor vídeo de transporte público',
   'prize.peoples_choice': 'Escolha do Público',
   'prize.still': 'Melhor anúncio em imagem',
   'group.video': 'Anúncios em vídeo',
   'group.still': 'Anúncios em imagem',
   'group.all': 'Todos os anúncios',
-  'prizes.note': 'Cada prêmio é um vale-presente digital enviado para o seu e-mail. Você escolhe o vale: um de mais de 150 lojas locais de todo Massachusetts, como BirchTree Bread em Worcester, The Student Prince em Springfield, Moby Dick Brewing em New Bedford ou Tatte em Boston, ou um cartão Amazon ou Visa, que valem em qualquer lugar. Se você inscrever dois anúncios, cada um pode ganhar um prêmio.',
+  'prizes.note': 'Cada prêmio é um vale-presente digital enviado para o seu e-mail. Você escolhe o vale: Amazon ou Visa, que valem em qualquer lugar, ou um de mais de 150 lojas locais de todo Massachusetts, como BirchTree Bread em Worcester, The Student Prince em Springfield, Moby Dick Brewing em New Bedford ou Tatte em Boston. Se você inscrever dois anúncios, cada um pode ganhar um prêmio.',
 
   // Where the winning ads run
   'run.title': 'Onde os anúncios vencedores são veiculados',
@@ -417,8 +421,7 @@ export const breakPtBR: Dict = {
   'faq.change_a':
     'Não dá para editar um anúncio depois de enviado. Para mandar uma nova versão, escreva para info@gogreenstreets.org e a gente tira o antigo do ar; depois inscreva o novo até {date}, às 23h59. Um anúncio que você tirou do ar não conta no seu limite de {n} anúncios.',
   'faq.seen_q': 'As pessoas vão ver meu anúncio antes do prazo?',
-  'faq.seen_a':
-    'Sim. Uma verificação automática rápida confere se cada anúncio segue as regras. Depois ele aparece nesta página junto com os outros anúncios, geralmente em poucos minutos. Se você tem de 13 a 17 anos, ele aparece quando seu pai, mãe ou responsável autorizar.',
+  'faq.seen_a': 'Sim. Uma verificação automática rápida procura nudez ou conteúdo sexual, sangue ou violência e conteúdo de ódio. Depois o seu anúncio aparece nesta página com os outros, geralmente em poucos minutos. Se você tem de 13 a 17 anos, ele aparece quando seu pai, mãe ou responsável autorizar.',
   'faq.hear_q': 'Como vou saber dos resultados?',
   'faq.hear_a':
     'Os vencedores recebem um e-mail. Todo mundo que participou recebe um e-mail em {date}, quando saírem os resultados.',
@@ -467,6 +470,7 @@ export const breakPtBR: Dict = {
   'form.still_small':
     'Esta imagem tem {px} pixels no lado maior. Anúncios em imagem precisam de pelo menos {min}. Escolha um arquivo maior.',
   'done.send_still': 'Compartilhe agora. Se ele ficar entre os finalistas, quem já viu é quem vai votar. Os jurados também escolhem o melhor anúncio em imagem, e vamos te mandar um e-mail quando saírem os resultados.',
+  'mine.full': 'Você já inscreveu os seus {n} anúncios, o máximo por pessoa.',
 }
 
 export const breakZhHans: Dict = {
@@ -474,7 +478,10 @@ export const breakZhHans: Dict = {
     '拍一支 30 到 60 秒的视频广告，或做一则图片广告，让马萨诸塞州的人去步行、骑车，或者乘公交或火车。礼品卡奖品共 1,125 美元。1月17日前提交。',
 
   // First screen
-  'hero.lede': '做一个视频或图片广告，让马萨诸塞州的人去步行、骑车或坐公交、火车。最佳视频赢得 500 美元。图片广告可以赢最佳图片广告或人气奖，各 125 美元。六个获奖广告会在超级碗那一周投放到 Facebook 和 Instagram。',
+  'hero.lede': '做一个视频广告或图片广告，让马萨诸塞州的人去步行、骑车，或者坐公交、坐火车。最佳视频奖 $500。最佳步行、骑车和公共交通视频各得 $125，最佳图片广告和由公众投票选出的观众选择奖也各得 $125。六个获奖广告会在超级碗那一周登上 Facebook 和 Instagram。',
+  'hero.lede_judging': '投稿已经截止，评委正在给每个广告打分。接下来，公众会在入围作品中投票选出观众选择奖。六个获奖广告会在超级碗那一周登上 Facebook 和 Instagram。',
+  'hero.lede_vote': '评委已经选出入围作品。现在由你来选观众选择奖：看看下面的入围作品，给你最喜欢的广告投一票。六个获奖广告会在超级碗那一周登上 Facebook 和 Instagram。',
+  'hero.lede_results': '获奖者出炉了。下面是在超级碗那一周登上 Facebook 和 Instagram 的六个广告，以及做出它们的人。',
   'hero.photo_alt': '在 Medford/Tufts 站的绿线站台上，一只手举着手机，屏幕上是电视彩条。一辆绿色电车停在站台旁积雪的轨道上。',
   // The picture shown when the page link is pasted in a post or message.
   'og.alt':
@@ -523,8 +530,8 @@ export const breakZhHans: Dict = {
   'for.p1':
     '你的广告宣传三件事中的一件：在马萨诸塞州步行、骑车，或者乘公交或火车。如果是视频广告，你在参赛表上选一件。如果广告里不止一件，就选它主要讲的那件。可以搞笑，也可以严肃，结尾怎么拍都行。',
   'for.p2': '广告的主题是步行、骑车或乘坐公共交通，不要放 Green Streets 的名字和标志。我们的名字会写在你广告周围的帖子文字里。获奖视频结尾还会加一行字：“Brought to you by Green Streets Initiative.”。这一行不算在你的 60 秒里。',
-  'for.still': '你也可以提交图片广告：一张图片，就像你在 Facebook 或 Instagram 信息流里看到的广告。照片、绘画、设计和拼贴都可以。图片广告有自己的奖项：最佳图片广告（{still}），由评委选出。图片广告也可以入围人气奖的公众投票。',
-  'for.credit_still': '如果是图片广告，这句话和你的名字会放在图片上方的帖子文字里，图片本身不会加任何东西。',
+  'for.still': '你也可以提交图片广告：一张图片，就像你在 Facebook 或 Instagram 信息流里看到的广告。多张图片的轮播不算。照片、绘画、设计和拼贴都可以。图片广告有自己的奖项——最佳图片广告（{still}），由评委选出；图片广告也可以入围观众选择奖的公众投票。',
+  'for.credit_still': '如果是图片广告，图片上方的帖子文字由我们来写：你的名字和那句话。图片本身不会加任何东西。',
   'card.walking': '步行',
   'card.biking': '骑车',
   'card.transit': '公交或火车',
@@ -540,15 +547,15 @@ export const breakZhHans: Dict = {
   'prizes.title': '奖品',
   // The prize names as the challenge row has them, so they can be shown in each language.
   'prize.grand': '最佳视频广告',
-  'prize.walking': '最佳步行广告',
-  'prize.biking': '最佳骑车广告',
-  'prize.transit': '最佳公共交通广告',
+  'prize.walking': '最佳步行视频',
+  'prize.biking': '最佳骑车视频',
+  'prize.transit': '最佳公共交通视频',
   'prize.peoples_choice': '人气奖',
   'prize.still': '最佳图片广告',
   'group.video': '视频广告',
   'group.still': '图片广告',
   'group.all': '全部广告',
-  'prizes.note': '每个奖项都是一张发到你邮箱的电子礼品卡。卡由你来选：马萨诸塞州各地 150 多家本地商店之一，比如伍斯特的 BirchTree Bread、斯普林菲尔德的 The Student Prince、新贝德福德的 Moby Dick Brewing 或波士顿的 Tatte，或者在哪里都能用的 Amazon 或 Visa 卡。如果你提交两个广告，每个都可以赢一个奖。',
+  'prizes.note': '每个奖项都是一张发到你邮箱的电子礼品卡。卡由你来选：在哪里都能用的 Amazon 或 Visa 卡，或者马萨诸塞州各地 150 多家本地商店之一，比如伍斯特的 BirchTree Bread、斯普林菲尔德的 The Student Prince、新贝德福德的 Moby Dick Brewing 或波士顿的 Tatte。如果你提交两个广告，每个都可以赢一个奖。',
 
   // Where the winning ads run
   'run.title': '获奖广告在哪里投放',
@@ -642,8 +649,7 @@ export const breakZhHans: Dict = {
   'faq.change_a':
     '广告提交后就不能再编辑了。想换一个新版本，请发邮件至 info@gogreenstreets.org，我们会撤下旧的，然后你在{date}晚上 11:59 前提交新的。撤下的广告不计入你最多 {n} 个作品的名额。',
   'faq.seen_q': '截止日期前别人能看到我的广告吗？',
-  'faq.seen_a':
-    '能。一个快速的自动审核会确认每则广告符合规则。之后它会和其他参赛作品一起出现在本页，通常在几分钟内。如果你是 13 到 17 岁，要等你的父母或监护人同意后才会显示。',
+  'faq.seen_a': '会。一个快速的自动检查会查看有没有裸露或色情内容、血腥或暴力内容，以及仇恨内容。之后你的广告就会和其他作品一起显示在这个页面上，通常几分钟之内。如果你 13 到 17 岁，要等你的父母或监护人同意后才会显示。',
   'faq.hear_q': '我怎么知道结果？',
   'faq.hear_a': '获奖者会收到邮件。所有参赛者都会在{date}结果出来时收到邮件。',
 
@@ -689,4 +695,5 @@ export const breakZhHans: Dict = {
   'form.still_hint': '从手机、Procreate 或 Canva 以原尺寸导出就可以：JPEG、PNG、WebP 或 HEIC，最大 40 MB，长边至少 1,080 像素。正方形或稍微竖一点（比如 1,080 × 1,350）在信息流里显示效果最好。图片上可以有文字。',
   'form.still_small': '这张图片的长边是 {px} 像素。图片广告至少需要 {min} 像素。请换一个更大的文件。',
   'done.send_still': '现在就分享吧。如果它入围，看过它的人就是会投票的人。评委还会选出最佳图片广告，结果出来后我们会发邮件告诉你。',
+  'mine.full': '你已经提交了 {n} 个广告，这是每人最多能提交的数量。',
 }

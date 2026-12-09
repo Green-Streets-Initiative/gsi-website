@@ -43,6 +43,7 @@ function Credit({ photo, t }: { photo: Pick<Photo, 'credit' | 'creditUrl' | 'cre
 // ---------------------------------------------------------------------------
 
 export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale: SiteLocale; cta: ReactNode; when: string | null }) {
+  const early = c.phase === 'soon' || c.phase === 'open'
   return (
     <section className="bg-cream pt-[60px]">
       <div className={`${CONTAINER} pb-8 pt-5 md:pt-10 lg:pb-10`}>
@@ -55,8 +56,9 @@ export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale
               {c.title.split(' ').map((w, i) => <span key={i} className="block">{w}{' '}</span>)}
             </h1>
           <div className="order-3 md:order-none md:col-start-1 md:row-start-2 md:self-start">
-            <p className="max-w-[560px] text-[1.0625rem] leading-[1.55] text-navy md:text-[1.25rem] md:leading-[1.5]">{t('hero.lede')}</p>
-            {c.takes_stills && (
+            {/* Once entries close, the first paragraph says where the contest is: judging, the vote, the winners (gate review 16). */}
+            <p className="max-w-[560px] text-[1.0625rem] leading-[1.55] text-navy md:text-[1.25rem] md:leading-[1.5]">{t(early ? 'hero.lede' : c.phase === 'voting' ? 'hero.lede_vote' : c.phase === 'results' ? 'hero.lede_results' : 'hero.lede_judging')}</p>
+            {early && c.takes_stills && (
               <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2.5">
                 {(['video', 'still'] as const).map((k) => (
                   <li key={k} className="inline-flex items-center gap-3 text-[1.0625rem] font-bold text-navy">
@@ -73,12 +75,12 @@ export function BreakHero({ c, t, cta, when }: { c: ChallengeView; t: Tb; locale
             </div>
             {/* What to make, in three short lines, right under the Enter button so the button stays on a phone's first screen (gate review 14). */}
             {/* Only while entries are open: during the vote it would tell makers they can still upload (gate review 15). */}
-            {(c.phase === 'soon' || c.phase === 'open') && <ul className="mt-5 space-y-1.5 text-[1.0625rem] leading-[1.45] text-navy">
+            {early && <ul className="mt-5 space-y-1.5 text-[1.0625rem] leading-[1.45] text-navy">
               {(['hero.brief_1', 'hero.brief_2', 'hero.brief_3'] as const).map((k, i) => (
                 <li key={k} className="flex gap-3"><span aria-hidden className="w-4 shrink-0 font-headline font-extrabold text-forest">{i + 1}</span>{t(k)}</li>
               ))}
             </ul>}
-            <p className="mt-4 max-w-[560px] text-[1rem] leading-[1.5] text-ink-soft">{t('hero.keep')}</p>
+            {early && <p className="mt-4 max-w-[560px] text-[1rem] leading-[1.5] text-ink-soft">{t('hero.keep')}</p>}
           </div>
           <figure className="order-2 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
             {/* A phone held up on the Medford/Tufts platform, showing colour bars: the ad you make, where people will see it. */}

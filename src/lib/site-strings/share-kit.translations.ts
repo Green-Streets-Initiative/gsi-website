@@ -64,7 +64,7 @@ export const kitEs: Dict = {
     'Sube el video o la imagen, o pega un enlace de YouTube, Vimeo o TikTok, en la página del concurso. No hace falta una cuenta.',
   'facts.prizes_k': 'Premios',
   'facts.prizes_v':
-    '$500 al mejor anuncio en video. $125 a cada uno de los mejores anuncios de caminar, de bici y de transporte público. $125 para el Premio del Público, por votación pública. $125 al mejor anuncio en imagen, elegido por el jurado.',
+    '$500 al mejor anuncio en video. $125 a cada uno de los mejores videos de caminar, de bici y de transporte público. $125 para el Premio del Público, por votación pública. $125 al mejor anuncio en imagen, elegido por el jurado.',
   'facts.run_k': 'La campaña',
   'facts.run_v':
     'Green Streets paga para publicar los seis anuncios ganadores en Facebook e Instagram en todo Massachusetts durante la semana del Super Bowl, con el nombre de quien lo hizo. Los derechos de cada anuncio siguen siendo de quien lo hizo.',
@@ -132,7 +132,7 @@ export const kitPtBR: Dict = {
     'Envie o vídeo ou a imagem, ou cole um link do YouTube, Vimeo ou TikTok, na página do concurso. Não precisa de conta.',
   'facts.prizes_k': 'Prêmios',
   'facts.prizes_v':
-    'US$ 500 para o melhor anúncio em vídeo. US$ 125 para cada um dos melhores anúncios de caminhada, de bike e de transporte público. US$ 125 para a Escolha do Público, por votação pública. US$ 125 para o melhor anúncio em imagem, escolhido pelos jurados.',
+    'US$ 500 para o melhor anúncio em vídeo. US$ 125 para cada um dos melhores vídeos de caminhada, de bike e de transporte público. US$ 125 para a Escolha do Público, por votação pública. US$ 125 para o melhor anúncio em imagem, escolhido pelos jurados.',
   'facts.run_k': 'A veiculação',
   'facts.run_v':
     'A Green Streets paga para veicular os seis anúncios vencedores no Facebook e no Instagram em todo Massachusetts na semana do Super Bowl, com o nome de quem fez. Os direitos do anúncio continuam sendo de quem fez.',
@@ -193,7 +193,7 @@ export const kitZhHans: Dict = {
   'facts.how_k': '怎么参赛',
   'facts.how_v': '在比赛页面上传视频或图片，或粘贴 YouTube、Vimeo 或 TikTok 链接。不需要账号。',
   'facts.prizes_k': '奖品',
-  'facts.prizes_v': '最佳视频广告 500 美元。最佳步行、骑车和公共交通广告各 125 美元。人气奖 125 美元，由公众投票选出。最佳图片广告 125 美元，由评委选出。',
+  'facts.prizes_v': '最佳视频广告 500 美元。最佳步行、骑车和公共交通视频各 125 美元。人气奖 125 美元，由公众投票选出。最佳图片广告 125 美元，由评委选出。',
   'facts.run_k': '广告投放',
   'facts.run_v': 'Green Streets 会出钱，在超级碗那一周把六则获奖广告投放到马萨诸塞州各地的 Facebook 和 Instagram 上，并署上作者的名字。广告的权利仍归作者所有。',
   'facts.dates_k': '日期',

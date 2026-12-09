@@ -27,7 +27,7 @@ export default function ShareButton({ url, title, compact = false, locale = 'en'
     <button type="button" onClick={share}
       className={compact
         ? 'inline-flex min-h-[44px] items-center font-bold text-forest underline-offset-4 hover:underline'
-        : 'inline-flex min-h-[48px] items-center rounded-full border-2 border-navy px-6 text-[16px] font-bold text-navy hover:bg-navy/[0.06]'}>
+        : 'inline-flex min-h-[48px] items-center rounded-full border-2 border-navy px-6 text-[1rem] font-bold text-navy hover:bg-navy/[0.06]'}>
       {copied ? t('share.copied') : t('share.share')}
     </button>
   )

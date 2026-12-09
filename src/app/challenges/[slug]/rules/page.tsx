@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
 import { categoryList, fetchChallenge, fullDay, isMonthly, teenOpen, withPreview } from '../_lib/api'
 import MonthlyRules from './MonthlyRules'
-import { siteTime, translator, withLang } from '@/lib/site-i18n'
+import { SITE_LOCALE_TAG, siteTime, translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
 import { creativeRulesStrings, creativeStrings, rich } from '@/lib/site-strings/challenges'
 import { callRulesStrings } from '@/lib/site-strings/creative-calls'
@@ -61,7 +61,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const english = `${here}${here.includes('?') ? '&' : '?'}lang=en`
 
   return (
-    <div className="street">
+    <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
       <Nav variant="light" street locale={locale} />
       <main className="bg-cream pt-[60px]">
