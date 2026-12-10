@@ -36,7 +36,7 @@ export interface Photo {
  *        https://commons.wikimedia.org/wiki/File:Hand_holding_smartphone_with_blank_white_screen.jpg.
  *        Share-alike: the combined picture is CC BY-SA 4.0 too, and the caption says so.
  *        The share cards in public/challenges/commercial-break/kit keep their approved Washington Street photo.
- * walk   Chloë Forbes-Kindlen, Unsplash license. https://unsplash.com/photos/people-walking-in-front-of-a-red-brick-building-FZn37u-nnsI
+ * walk   Chloë Forbes-Kindlen (@chloeforbesk), Unsplash License. https://unsplash.com/photos/people-walking-in-front-of-a-red-brick-building-FZn37u-nnsI
  *        The building is signed TOWN HALL: Old Town Hall on Derby Square, Salem.
  * bike   John Phelan, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Norwottuck_Rail_Trail_Bridge,_Northampton_MA.jpg
  * bus    4300streetcar, CC BY 4.0. https://commons.wikimedia.org/wiki/File:PVTA_route_G1_bus_on_Main_Street_in_Springfield,_MA_October_2026_2.jpg
@@ -60,7 +60,8 @@ export const CATEGORY_PHOTOS: Record<string, Photo & { name: BreakKey }> = {
   walking: {
     src: `${IMG}/walk-salem.jpg`, width: 960, height: 640,
     name: 'card.walking', alt: 'card.walking_alt', place: 'card.walking_place',
-    credit: 'Photo by Chloë Forbes-Kindlen on Unsplash', creditUrl: 'https://unsplash.com/photos/people-walking-in-front-of-a-red-brick-building-FZn37u-nnsI',
+    // Unsplash's credit: the name links to the photographer's profile, "Unsplash" to unsplash.com (PhotoCredit adds both).
+    credit: 'Photo by Chloë Forbes-Kindlen on Unsplash', creditUrl: 'https://unsplash.com/@chloeforbesk',
   },
   biking: {
     src: `${IMG}/bike-norwottuck.jpg`, width: 960, height: 640,

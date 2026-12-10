@@ -130,7 +130,7 @@ export const SHIFT_UPDATES: ShiftUpdate[] = [
     body: 'Pick the kinds of events and how far you\'ll go, and each Thursday we email what\'s coming up near you. One tap in the app\'s Events tab.',
     link: { href: '/events', label: 'Get the Thursday email' },
     // Unsplash, mood only (not a named place): "people riding bicycle on road
-    // during daytime", Leo_Visions.
+    // during daytime", Leo_Visions (@leo_visions_), unsplash.com/photos/O7EOZ-yd8qk.
     picture: {
       kind: 'photo',
       src: '/images/whats-new/group-ride.jpg',
@@ -138,7 +138,7 @@ export const SHIFT_UPDATES: ShiftUpdate[] = [
       height: 800,
       alt: 'A group of people riding bikes together down a city street',
       credit: 'Photo by Leo_Visions on Unsplash',
-      creditUrl: 'https://unsplash.com/photos/people-riding-bicycle-on-road-during-daytime-O7EOZ-yd8qk',
+      creditUrl: 'https://unsplash.com/@leo_visions_',
     },
   },
   {
