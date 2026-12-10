@@ -290,64 +290,6 @@
   ],
   "pulse_log": [
     {
-      "date": "2026-10-19",
-      "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-19",
-      "mtd": {
-        "window": "2026-10-01..2026-10-19",
-        "impressions": 2048,
-        "clicks": 144,
-        "ctr_pct": 7.03,
-        "cost": 916.49,
-        "conversions": 5
-      },
-      "by_campaign": {
-        "How-to Guides": {
-          "impressions": 1856,
-          "clicks": 137,
-          "conversions": 5
-        },
-        "Town Walking & Biking": {
-          "impressions": 150,
-          "clicks": 6
-        },
-        "GSI — Brand": {
-          "impressions": 8,
-          "clicks": 1
-        },
-        "New Routes — Movers": {
-          "impressions": 27,
-          "clicks": 0
-        },
-        "Shift App — Massachusetts": {
-          "impressions": 6,
-          "clicks": 0
-        },
-        "Shift Your Semester — Students": {
-          "impressions": 1,
-          "clicks": 0
-        }
-      },
-      "campaign_status": "How-to Guides now 'Eligible (Learning) Bid strategy learning' (new; expected after the 10-17 T closures ad group and the extra conversion actions; not serving-threatening). Others Eligible; Brand 'Eligible (Limited) Limited by search volume'. Budgets unchanged ($449.50/day).",
-      "banners": [
-        "Apply for financial products & services certification (since 10-12; no ad limited by policy; do not apply)",
-        "Protect your account from unauthorized activity",
-        "Recommendation card: Add broad match keywords (not applied)",
-        "Card: 'How-to Guides saw conversions decrease by 5 this week compared to last week' (Google's week comparison; MTD conversions rose 1 -> 5)"
-      ],
-      "ads": {
-        "total": 37,
-        "all_eligible": true,
-        "disapproved_seen": 0,
-        "limited_by_policy": 0,
-        "strength": "29 Average, 6 Good, 1 Excellent, 1 Poor (Walking School Bus Ideas, already known), 0 Pending",
-        "note": "New How-to Guides / T closures RSA Eligible, Average, 0 impressions (live 10-17, 2 days; not yet at the 5-day zero-impression alert; volume expected around the Oct 31 Green Line closure)"
-      },
-      "search_terms": "Named rows 80 clicks / 999 impr; 'Other search terms' 64 clicks. Top 30 by impressions all How-to Guides / Paying for the T transit lookups (boston public transportation 3/37, how to take the t in boston 1/20, how to pay for the t in boston 1/18 + 1/9, how to ride the t in boston 1/17, boston t 2/16, what is the t in boston 0/15, the t boston 0/13, charlie card 3/11, boston metro day pass 0/7). No term outside Paying for the T reached 2+ impressions. Nothing off-target; no negatives proposed.",
-      "month_end_math": "pace ~108 impr/day -> ~3,340 impr in October -> ~167 clicks needed for 5%; 23 more over 12 days (~1.9/day) vs ~7.6/day so far",
-      "alerts": [],
-      "emailed": false
-    },
-    {
       "date": "2026-10-20",
       "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-20",
       "mtd": {
@@ -1663,6 +1605,23 @@
       "by_campaign_note": "How-to Guides 3,053/284 (9.30%, 34 conv); Town 963/101 (10.49%); Parks and Paths 504/30 (5.95%); Venue Parking 342/19 (5.56%, 1 conv); Semester 6/0; Brand, Shift App, Shift Together 0 (Shift Together read 12-16, already known); New Routes paused. Statuses and $650.00/day budget unchanged. No new banner seen.",
       "ads_note": "94 ads. No disapproved, limited-by-policy or under-review ads; Not eligible only in the paused Movers campaign and paused ad groups. Poor: the known 11 (3 paused venue ads, Walk More Win More, Walking School Bus Ideas, Logan share-a-ride x2, Getting to Logan, Horn Pond x2, Belle Isle Marsh).",
       "search_terms_note": "1,003 terms; Total 2,719 impr / 289 clicks (10.63%). Top 25 all on target (mbta monthly pass 15/43, middlesex fells reservation 5/47, bruce freeman rail trail 5/32, boston transit 5/13, named trails, Logan Express). Zero-click 3+ impr terms are own keywords in groups added 11-26 (breakheart reservation 0/44, logan express braintree 0/18, mbta senior pass 0/17, horn pond 0/12, middlesex fells reservation photos 0/13) or general T lookups (boston t 0/19). 11-26 groups are 12 days old (14-day rule) and on the 12-10 weekly judge list; rose kennedy greenway now 1/48. No negatives proposed.",
+      "alerts": [],
+      "emailed": false
+    },
+    {
+      "date": "2026-12-10",
+      "source": "scheduled quick check (ad-grants-pulse), ~10:10 ET, live account via authuser=walkrideday%40gmail.com (resolved to 5). This month = Dec 1-10.",
+      "mtd": {
+        "window": "2026-12-01..2026-12-10",
+        "impressions": 6413,
+        "clicks": 549,
+        "ctr_pct": 8.56,
+        "cost": 2417.2,
+        "conversions": 46
+      },
+      "by_campaign_note": "How-to Guides 4,143/362 (8.72%, 44 conv); Town 1,242/124 (10.02%); Parks and Paths 601/39 (6.50%); Venue Parking 436/25 (5.73%, 1 conv); Brand 4/1 (1 conv); Semester 6/0; Shift App, Shift Together 0 (Shift Together read 12-16, already known); New Routes paused. Statuses and $650.00/day budget unchanged. Banners: known 'Protect your account' notice; new 'Upgrade your account security with passkeys' suggestion (sign-in security, does not affect serving); 'Add broad match keywords' card (not applied).",
+      "ads_note": "94 ads. 0 disapproved, 0 limited by policy, 0 under review; 12 Not eligible, same count as before (paused Movers campaign and paused ad groups).",
+      "search_terms_note": "1,244 terms; named rows 368 clicks / 3,595 impr (10.24%, 33 conv). Top 30 all on target (mbta monthly pass 19/63, rose kennedy greenway 4/57, middlesex fells reservation 5/52, charlie card 2/49, bruce freeman rail trail 5/47, cape cod rail trail 7/36, Logan Express and named-trail terms). Zero-click 3+ impr terms are own keywords already on the weekly's watch list (breakheart reservation 0/48, weekly item 2; mbta senior pass 0/18, horn pond 0/16, middlesex fells reservation photos 0/16, rail trail 0/15). No off-target terms; no negatives proposed.",
       "alerts": [],
       "emailed": false
     }
