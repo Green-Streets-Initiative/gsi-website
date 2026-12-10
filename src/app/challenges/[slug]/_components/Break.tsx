@@ -27,7 +27,8 @@ type Tb = T<BreakKey>
 const ANCHOR = 'scroll-mt-[112px]'
 const H2 = 'text-balance font-headline text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-navy'
 const BODY = 'text-pretty text-[1.0625rem] leading-[1.6] text-navy'
-const CREDIT = 'text-pretty text-[0.8125rem] leading-snug text-ink-soft'
+// One line height for the whole block, tall enough for the 26px tap-size links, so lines stay evenly spaced.
+const CREDIT = 'text-pretty text-[0.8125rem] leading-[1.625rem] text-ink-soft'
 
 function Credit({ photo, t }: { photo: Pick<Photo, 'credit' | 'creditUrl' | 'credit2' | 'creditUrl2'> & { place?: BreakKey }; t: Tb }) {
   return (
@@ -532,8 +533,8 @@ function HeroCredit({ t }: { t: Tb }) {
     <p className={CREDIT}>
       {HERO_PHOTO.place && <>{t(HERO_PHOTO.place)}. </>}
       Two photos combined by Green Streets Initiative: the platform by {a(HERO_PHOTO.creditUrl, 'Hutima')} and the hand and phone
-      by {a(HERO_PHOTO.creditUrl2 ?? HERO_PHOTO.creditUrl, 'Santeri Viinamäki')}, both from Wikimedia Commons, with color bars added to the screen.{' '}
-      {a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0', 'noopener noreferrer license')}.
+      by {a(HERO_PHOTO.creditUrl2 ?? HERO_PHOTO.creditUrl, 'Santeri Viinamäki')}, both from Wikimedia Commons, with color bars added to the screen.
+      The combined picture is {a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0', 'noopener noreferrer license')}.
     </p>
   )
 }
@@ -547,10 +548,10 @@ export function BreakSmallPrint({ t, tone }: { t: Tb; tone: 'cream' | 'white' })
   return (
     <div className={tone === 'white' ? 'bg-white' : 'bg-cream'}>
       <div className={`${CONTAINER} space-y-1 border-t-2 border-navy/[0.08] pb-10 pt-5`}>
+        {/* Not a photo credit: first, on its own, so it doesn't read as one (gate 2026-12-10-photo-credits-2). */}
+        <p className={`${CREDIT} pb-4`}>{t('closing.nfl')}</p>
         <HeroCredit t={t} />
         {[...Object.values(CATEGORY_PHOTOS), FEED_PHOTO].map((ph) => <Credit key={ph.src} photo={ph} t={t} />)}
-        {/* Not a photo credit: its own line, set apart (gate 2026-12-10-photo-credits). */}
-        <p className={`${CREDIT} pt-4`}>{t('closing.nfl')}</p>
       </div>
     </div>
   )

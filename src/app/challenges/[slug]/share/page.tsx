@@ -5,6 +5,13 @@ import Footer from '@/components/Footer'
 import ShareKit from './ShareKit'
 import { KIT_SLUG, judgeFor } from './kit'
 import { siteLocale } from '@/lib/site-locale'
+import { translator } from '@/lib/site-i18n'
+import { breakStrings } from '@/lib/site-strings/commercial-break'
+import { linkPreview } from '../_lib/break'
+
+// Shared, the kit's link shows the contest's own preview picture and words (gate 2026-12-10-photo-credits-2).
+const bt = translator(breakStrings, 'en')
+const card = linkPreview('en')
 
 /**
  * The share kit for Commercial Break: words to copy, cards to save and a
@@ -16,7 +23,13 @@ import { siteLocale } from '@/lib/site-locale'
  */
 export const metadata: Metadata = {
   title: 'Share Commercial Break | Green Streets Initiative',
+  description: bt('meta.description'),
   robots: { index: false, follow: false },
+  openGraph: {
+    title: 'Share Commercial Break', description: bt('meta.description'), siteName: 'Green Streets Initiative', type: 'website',
+    images: [{ url: card.src, width: card.width, height: card.height, alt: bt('og.alt') }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Share Commercial Break', description: bt('meta.description'), images: [card.src] },
 }
 
 type Params = Promise<{ slug: string }>

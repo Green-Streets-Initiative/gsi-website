@@ -72,14 +72,14 @@ export const CATEGORY_PHOTOS: Record<string, Photo & { name: BreakKey }> = {
   transit: {
     src: `${IMG}/bus-pvta-springfield.jpg`, width: 960, height: 640,
     name: 'card.transit', alt: 'card.transit_alt', place: 'card.transit_place', crop: 'md:object-[72%_50%]',
-    credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0',
+    credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0 (cropped)',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:PVTA_route_G1_bus_on_Main_Street_in_Springfield,_MA_October_2026_2.jpg',
   },
 }
 
 export const FEED_PHOTO = {
   src: `${IMG}/feed-worcester-train.jpg`, width: 960, height: 720, place: 'feed.photo_place' as BreakKey,
-  credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0',
+  credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0 (cropped)',
   creditUrl: 'https://commons.wikimedia.org/wiki/File:MBTA_HSP46_at_Worcester_Union_Station.jpg',
 }
 

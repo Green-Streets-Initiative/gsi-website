@@ -75,7 +75,7 @@ const title = `<div class="title" data-title><span>Commercial</span><br><span cl
 // Square and story: the photo, the test card, then the panel with the contest's name, the line, the maker or judge, the words.
 function card({ w, h, photo, photoH, photoPos = 'center', head, headSize, who, sub, credit, subSize = 38, pad = 72, barH = 30, urlSize = 22, markSize = 30 }) {
   return `<div class="card" style="width:${w}px;height:${h}px;flex-direction:column">
-  <div class="shot" style="height:${photoH}px"><img src="${photo}" style="object-position:${photoPos}"><div class="credit" style="font-size:18px;padding:8px 14px">${esc(credit)}</div></div>
+  <div class="shot" style="height:${photoH}px"><img src="${photo}" style="object-position:${photoPos}"><div class="credit" style="font-size:20px;padding:8px 14px">${esc(credit)}</div></div>
   ${bars(barH)}
   <div class="panel" data-panel style="padding:${Math.round(pad * 0.75)}px ${pad}px ${Math.round(pad * 0.6)}px">
     ${title}
@@ -132,7 +132,7 @@ for (const j of JUDGES.filter((x) => !process.env.ONLY || x.key === process.env.
   await shoot(`judge-${j.key}-story`, 1080, 1920, card({ ...ST, photoH: 860, photo: `file://${HERE}photos/${j.key}-story.jpg`, head: S.judge_head, headSize: S.judge_head_st ?? 80, who, sub: S.judge_sub, subSize: 42, credit: j.credit, markSize: 36, urlSize: 26 }))
 }
 await shoot('link-preview', 1200, 630, `<div class="card" style="width:1200px;height:630px;flex-direction:row">
-  <div class="shot" style="width:430px;height:630px"><img src="${HERO}" style="object-position:50% 70%"><div class="credit" style="font-size:13px;line-height:1.3;padding:6px 10px;right:0">${esc(HERO_CREDIT)}</div></div>
+  <div class="shot" style="width:430px;height:630px"><img src="${HERO}" style="object-position:50% 70%"><div class="credit" style="font-size:15px;line-height:1.3;padding:7px 12px;right:0">${esc(HERO_CREDIT)}</div></div>
   <div style="display:flex;flex-direction:column;width:22px"><div style="flex:1;display:grid;grid-template-rows:repeat(7,1fr)">${BARS.map((c) => `<span style="background:${c}"></span>`).join('')}</div></div>
   <div class="panel" data-panel style="padding:44px 52px 34px">
     ${title}
