@@ -2,25 +2,22 @@ import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import HtmlLang from '@/components/HtmlLang'
-import HomeHero from '@/components/home/HomeHero'
-import ImpactLedger from '@/components/home/ImpactLedger'
-import ShiftProductBlock from '@/components/home/ShiftProductBlock'
-import AudienceIndex from '@/components/home/AudienceIndex'
-import MissionBlock from '@/components/home/MissionBlock'
-import ClosingCta from '@/components/home/ClosingCta'
+import HomeLine from '@/components/home-line/HomeLine'
+import { loadHome } from '@/lib/home/load'
 import { SITE_URL } from '@/lib/seo'
 import { siteLocale } from '@/lib/site-locale'
 import { translator } from '@/lib/site-i18n'
 import { homeStrings } from '@/lib/site-strings/home'
 
 /**
- * The home page on the cream editorial system: the org's own voice first,
- * the Shift product as one navy block inside it. Impact numbers come from
- * the app and refresh hourly (ImpactLedger caches them).
+ * The home page, "the line" (Keith picked it 2026-12-10): who we are and
+ * what's on this week first, then a stop for each thing people come to us
+ * for (bike lessons, trails, route planning, organizations, who we are).
+ * This week's events, the trail count, the next Walk/Ride Day and whether
+ * Commercial Break is open all load live (src/lib/home/load.ts).
  *
  * In the visitor's language (?lang=, then the browser's language), with the
- * footer's language links, so someone who arrives here sees the site speaks
- * Spanish, Portuguese and Chinese (Keith 2026-11-08).
+ * footer's language links (Keith 2026-11-08).
  */
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -28,28 +25,22 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const locale = await siteLocale((await searchParams).lang)
   const alternates = { canonical: SITE_URL }
-  if (locale === 'en') return { alternates }
+  if (locale === 'en') return { title: 'Green Streets Initiative: walking, biking and transit in Massachusetts', alternates }
   const t = translator(homeStrings, locale)
-  return { title: t('home.meta_title'), description: t('home.meta_description'), alternates }
+  // The shared strings use a long dash; the page title takes a colon.
+  return { title: t('home.meta_title').replace(' — ', ': '), description: t('home.meta_description'), alternates }
 }
 
 const IOS_URL = process.env.NEXT_PUBLIC_IOS_URL || 'https://apps.apple.com/us/app/shift-by-gsi/id6761119037'
 const ANDROID_URL = process.env.NEXT_PUBLIC_ANDROID_URL || 'https://play.google.com/store/apps/details?id=org.greenstreets.shift'
 
 export default async function Home({ searchParams }: { searchParams: SearchParams }) {
-  const locale = await siteLocale((await searchParams).lang)
+  const [locale, data] = await Promise.all([searchParams.then((p) => siteLocale(p.lang)), loadHome()])
   return (
     <>
       <HtmlLang locale={locale} />
       <Nav variant="light" locale={locale} />
-      <main className="bg-cream">
-        <HomeHero iosUrl={IOS_URL} androidUrl={ANDROID_URL} locale={locale} />
-        <ImpactLedger locale={locale} />
-        <ShiftProductBlock iosUrl={IOS_URL} androidUrl={ANDROID_URL} locale={locale} />
-        <AudienceIndex locale={locale} />
-        <MissionBlock locale={locale} />
-        <ClosingCta iosUrl={IOS_URL} androidUrl={ANDROID_URL} locale={locale} />
-      </main>
+      <HomeLine data={data} locale={locale} iosUrl={IOS_URL} androidUrl={ANDROID_URL} />
       <Footer variant="light" locale={locale} />
     </>
   )
