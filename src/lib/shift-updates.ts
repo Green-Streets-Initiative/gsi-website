@@ -148,14 +148,14 @@ export const SHIFT_UPDATES: ShiftUpdate[] = [
     title: 'Check if a trail is open, what it\'s like, and which train gets you there',
     body: 'Each trail page says how long it is, what\'s underfoot, where to get on, and which train gets you there and home.',
     link: { href: '/trails', label: 'See the trails' },
-    // "Minuteman Bikeway - Arlington, MA - 01", Daderot, public domain; cropped.
+    // "Minuteman Bikeway - Arlington, MA - 01", Daderot, CC0 on Commons; cropped.
     picture: {
       kind: 'photo',
       src: '/images/whats-new/minuteman-bikeway.jpg',
       width: 1000,
       height: 667,
       alt: 'A rider on the Minuteman Bikeway in Arlington, under green trees',
-      credit: 'Photo: Daderot / Wikimedia Commons, public domain (cropped)',
+      credit: 'Photo: Daderot / Wikimedia Commons, CC0 (cropped)',
       creditUrl: 'https://commons.wikimedia.org/wiki/File:Minuteman_Bikeway_-_Arlington,_MA_-_01.jpg',
     },
   },

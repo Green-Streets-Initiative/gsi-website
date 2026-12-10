@@ -6,14 +6,32 @@
  * with Unsplash's referral tags. Their API guidelines require exactly this for
  * production access (Keith 2026-10-22); it matches the app's PhotoCredit.
  * Other credits (Wikimedia, MassDOT, partners) show as given, linked when a
- * URL is known.
+ * URL is known. A Creative Commons licence named at the end ("..., CC BY 4.0",
+ * "..., CC0") gets its own link to the licence's page, as the licences ask
+ * (CC BY 3.0 s4(a) wants the licence's address with the picture); the rest
+ * links to the source (gate 2026-12-10-photo-credits).
  */
+
+/** Credit links a thumb can hit: 24px or taller (gate 5). Pass as linkClassName where credits stand on their own. */
+export const TAPPABLE_CREDIT_LINK = 'inline-block py-1 underline underline-offset-2'
 
 const UTM = 'utm_source=shift&utm_medium=referral'
 
 export function withUnsplashUtm(url: string): string {
   if (/[?&]utm_source=/.test(url)) return url
   return `${url}${url.includes('?') ? '&' : '?'}${UTM}`
+}
+
+const CC_LICENSE = /^(.*?),\s*(CC BY(?:-SA)?(?:-NC)? (\d\.\d)|CC0)(.*)$/
+
+/** "Photo: X / Wikimedia Commons, CC BY-SA 4.0, edited" -> the source part, the licence, its page and what follows. */
+export function splitLicense(text: string): { source: string; license: string; licenseUrl: string; rest: string } | null {
+  const m = text.match(CC_LICENSE)
+  if (!m) return null
+  const [, source, license, version, rest] = m
+  if (license === 'CC0') return { source, license, licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', rest }
+  const kind = license.replace(/^CC /, '').replace(/ \d\.\d$/, '').toLowerCase()
+  return { source, license, licenseUrl: `https://creativecommons.org/licenses/${kind}/${version}/`, rest }
 }
 
 /** "Photo by Jane Doe on Unsplash" / "📷 Jane Doe / Unsplash" + a profile URL -> the name. */
@@ -47,6 +65,25 @@ export default function PhotoCredit({
         <a href={withUnsplashUtm('https://unsplash.com/')} target="_blank" rel="noopener noreferrer" className={linkClassName}>
           Unsplash
         </a>
+      </span>
+    )
+  }
+  const lic = splitLicense(text)
+  if (lic) {
+    return (
+      <span className={className}>
+        {url ? (
+          <a href={url} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+            {lic.source}
+          </a>
+        ) : (
+          lic.source
+        )}
+        ,{' '}
+        <a href={lic.licenseUrl} target="_blank" rel="noopener noreferrer license" className={linkClassName}>
+          {lic.license}
+        </a>
+        {lic.rest}
       </span>
     )
   }

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
-import PhotoCredit from '@/components/PhotoCredit'
+import PhotoCredit, { TAPPABLE_CREDIT_LINK } from '@/components/PhotoCredit'
 import StoreBadges from '@/components/StoreBadges'
 import { SHIFT_UPDATES, type ShiftUpdate, type ShiftUpdatePicture } from '@/lib/shift-updates'
 import Carousel from './Carousel'
@@ -174,7 +174,7 @@ function Card({ u, index }: { u: ShiftUpdate; index: number }) {
         </div>
         {p.kind === 'photo' && (
           <p className="mt-1 text-[13px] text-navy/75">
-            <PhotoCredit text={p.credit} url={p.creditUrl} />
+            <PhotoCredit text={p.credit} url={p.creditUrl} linkClassName={TAPPABLE_CREDIT_LINK} />
           </p>
         )}
       </div>

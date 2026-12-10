@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { Check, X } from '@phosphor-icons/react'
 import { FormatIcon } from './FormatIcon'
-import PhotoCredit from '@/components/PhotoCredit'
+import PhotoCredit, { TAPPABLE_CREDIT_LINK } from '@/components/PhotoCredit'
 import type { SiteLocale, T } from '@/lib/site-i18n'
 import type { BreakKey } from '@/lib/site-strings/commercial-break'
 import { CONTAINER, H3, StreetSection } from './street'
@@ -27,14 +27,14 @@ type Tb = T<BreakKey>
 const ANCHOR = 'scroll-mt-[112px]'
 const H2 = 'text-balance font-headline text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-navy'
 const BODY = 'text-pretty text-[1.0625rem] leading-[1.6] text-navy'
-const CREDIT = 'text-pretty text-[0.75rem] leading-snug text-ink-soft'
+const CREDIT = 'text-pretty text-[0.8125rem] leading-snug text-ink-soft'
 
 function Credit({ photo, t }: { photo: Pick<Photo, 'credit' | 'creditUrl' | 'credit2' | 'creditUrl2'> & { place?: BreakKey }; t: Tb }) {
   return (
     <p className={CREDIT}>
       {photo.place && <>{t(photo.place)}. </>}
-      <PhotoCredit text={photo.credit} url={photo.creditUrl} />
-      {photo.credit2 && <>, <PhotoCredit text={photo.credit2} url={photo.creditUrl2 ?? null} /></>}
+      <PhotoCredit text={photo.credit} url={photo.creditUrl} linkClassName={TAPPABLE_CREDIT_LINK} />
+      {photo.credit2 && <>, <PhotoCredit text={photo.credit2} url={photo.creditUrl2 ?? null} linkClassName={TAPPABLE_CREDIT_LINK} /></>}
     </p>
   )
 }
@@ -520,6 +520,25 @@ export function ClosingSection({ t, headline, action, rulesHref, rulesLabel, ton
 }
 
 /**
+ * The top picture is two CC BY-SA 4.0 photos combined, so the credit says who shot which part, what we
+ * changed, and that the combined picture is CC BY-SA 4.0 too, with a link to the licence (CC BY-SA 4.0 s3(b)).
+ * Wording from copywriting-kit:copy-edit (2026-12-10).
+ */
+function HeroCredit({ t }: { t: Tb }) {
+  const a = (href: string, text: string, rel = 'noopener noreferrer') => (
+    <a href={href} target="_blank" rel={rel} className={TAPPABLE_CREDIT_LINK}>{text}</a>
+  )
+  return (
+    <p className={CREDIT}>
+      {HERO_PHOTO.place && <>{t(HERO_PHOTO.place)}. </>}
+      Two photos combined by Green Streets Initiative: the platform by {a(HERO_PHOTO.creditUrl, 'Hutima')} and the hand and phone
+      by {a(HERO_PHOTO.creditUrl2 ?? HERO_PHOTO.creditUrl, 'Santeri Viinamäki')}, both from Wikimedia Commons, with color bars added to the screen.{' '}
+      {a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0', 'noopener noreferrer license')}.
+    </p>
+  )
+}
+
+/**
  * The page's small print, last before the site footer: the photo credits and the league line
  * (review 8: grey credits under each picture made the page look unbranded). Each one still
  * names its place and links its source.
@@ -528,8 +547,10 @@ export function BreakSmallPrint({ t, tone }: { t: Tb; tone: 'cream' | 'white' })
   return (
     <div className={tone === 'white' ? 'bg-white' : 'bg-cream'}>
       <div className={`${CONTAINER} space-y-1 border-t-2 border-navy/[0.08] pb-10 pt-5`}>
-        {[HERO_PHOTO, ...Object.values(CATEGORY_PHOTOS), FEED_PHOTO].map((ph) => <Credit key={ph.src} photo={ph} t={t} />)}
-        <p className={CREDIT}>{t('closing.nfl')}</p>
+        <HeroCredit t={t} />
+        {[...Object.values(CATEGORY_PHOTOS), FEED_PHOTO].map((ph) => <Credit key={ph.src} photo={ph} t={t} />)}
+        {/* Not a photo credit: its own line, set apart (gate 2026-12-10-photo-credits). */}
+        <p className={`${CREDIT} pt-4`}>{t('closing.nfl')}</p>
       </div>
     </div>
   )

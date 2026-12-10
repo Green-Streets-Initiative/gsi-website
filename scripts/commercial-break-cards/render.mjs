@@ -15,7 +15,7 @@ const PUB = new URL('../../public', import.meta.url).pathname
 const URL_SHOWN = 'gogreenstreets.org/challenges/commercial-break'
 
 const JUDGES = [
-  { key: 'walkmass', name: 'Emma Itri', org: 'WalkMass', credit: 'Photo: Madeline Berry / Unsplash' },
+  { key: 'walkmass', name: 'Emma Itri', org: 'WalkMass', credit: 'Photo by Madeline Berry on Unsplash' },
   { key: 'smc', name: 'Pablo Torroella', org: 'Somerville Media Center', credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0' },
   { key: 'transitmatters', name: 'Chris Friend', org: 'TransitMatters', credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0' },
   // Back Bay, Orange Line: commons.wikimedia.org/wiki/File:MBTA_Orange_Line_train_at_Back_Bay_February_2025.jpg
@@ -23,12 +23,14 @@ const JUDGES = [
   // Green Streets' own judges (Keith 2026-12-09): Norwottuck Rail Trail bridge, commons.wikimedia.org/wiki/File:Norwottuck_Rail_Trail_Bridge,_Northampton_MA.jpg
   { key: 'janie', name: 'Janie Katz-Christy', org: 'Green Streets Initiative', logo: 'gsi', credit: 'Photo: John Phelan / Wikimedia Commons, CC BY 3.0' },
   // Salem, unsplash.com/photos/people-walking-in-front-of-a-red-brick-building-FZn37u-nnsI
-  { key: 'sophie', name: 'Sophie Schmitt', org: 'Green Streets Initiative', logo: 'gsi', credit: 'Photo: Chloë Forbes-Kindlen / Unsplash' },
+  { key: 'sophie', name: 'Sophie Schmitt', org: 'Green Streets Initiative', logo: 'gsi', credit: 'Photo by Chloë Forbes-Kindlen on Unsplash' },
   // Midnight Marathon bike ride, Hopkinton, commons.wikimedia.org/wiki/File:Bicyclists_at_Boston_Marathon_start_line_for_%22Midnight_Marathon%22_bike_ride_2025_1.jpg
   { key: 'bcu', name: 'Tiffany Cogell', org: 'Boston Cyclists Union', credit: 'Photo: 4300streetcar / Wikimedia Commons, CC BY 4.0' },
 ]
 const HERO = `file://${PUB}/challenges/commercial-break/hero-medford-tufts.jpg`
-const HERO_CREDIT = 'Photos: Hutima and Santeri Viinamäki / Wikimedia Commons, CC BY-SA 4.0'
+// Unsplash credits read "Photo by <name> on Unsplash" (Unsplash's guideline). The hero is two CC BY-SA 4.0 photos
+// combined, so its credit says so wherever the picture goes, the link preview included (gate 2026-12-10-photo-credits).
+const HERO_CREDIT = 'Combined from photos by Hutima and Santeri Viinamäki / Wikimedia Commons, CC BY-SA 4.0'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
@@ -130,7 +132,7 @@ for (const j of JUDGES.filter((x) => !process.env.ONLY || x.key === process.env.
   await shoot(`judge-${j.key}-story`, 1080, 1920, card({ ...ST, photoH: 860, photo: `file://${HERE}photos/${j.key}-story.jpg`, head: S.judge_head, headSize: S.judge_head_st ?? 80, who, sub: S.judge_sub, subSize: 42, credit: j.credit, markSize: 36, urlSize: 26 }))
 }
 await shoot('link-preview', 1200, 630, `<div class="card" style="width:1200px;height:630px;flex-direction:row">
-  <div class="shot" style="width:430px;height:630px"><img src="${HERO}" style="object-position:50% 70%"></div>
+  <div class="shot" style="width:430px;height:630px"><img src="${HERO}" style="object-position:50% 70%"><div class="credit" style="font-size:13px;line-height:1.3;padding:6px 10px;right:0">${esc(HERO_CREDIT)}</div></div>
   <div style="display:flex;flex-direction:column;width:22px"><div style="flex:1;display:grid;grid-template-rows:repeat(7,1fr)">${BARS.map((c) => `<span style="background:${c}"></span>`).join('')}</div></div>
   <div class="panel" data-panel style="padding:44px 52px 34px">
     ${title}
