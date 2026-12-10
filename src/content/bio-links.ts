@@ -29,6 +29,13 @@ export type BioLink = {
 export const BIO_LINKS: BioLink[] = [
   // ── This week (dated) ──
   {
+    slug: 'commercialbreak',
+    label: 'Commercial Break: make an ad for walking, biking or transit',
+    sublabel: 'A 30 to 60 second video or one image ad. $500 for the best video. Enter by January 17',
+    url: 'https://www.gogreenstreets.org/challenges/commercial-break?utm_source=instagram&utm_campaign=commercial-break',
+    until: '2027-01-17T23:59:00-05:00',
+  },
+  {
     slug: 'biketowork',
     label: 'Start biking to work with someone who already does',
     sublabel: 'Shift Together: a volunteer who lives near you rides your route with you the first time. Free',
