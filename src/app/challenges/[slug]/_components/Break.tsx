@@ -547,9 +547,11 @@ function HeroCredit({ t }: { t: Tb }) {
 export function BreakSmallPrint({ t, tone }: { t: Tb; tone: 'cream' | 'white' }) {
   return (
     <div className={tone === 'white' ? 'bg-white' : 'bg-cream'}>
-      <div className={`${CONTAINER} space-y-1 border-t-2 border-navy/[0.08] pb-10 pt-5`}>
-        {/* Not a photo credit: first, on its own, so it doesn't read as one (gate 2026-12-10-photo-credits-2). */}
-        <p className={`${CREDIT} pb-4`}>{t('closing.nfl')}</p>
+      {/* Not a photo credit: its own block above the rule, so it doesn't read as one (gate 2026-12-10-photo-credits-3). */}
+      <div className={`${CONTAINER} pb-4 pt-5`}>
+        <p className={CREDIT}>{t('closing.nfl')}</p>
+      </div>
+      <div className={`${CONTAINER} space-y-1 border-t-2 border-navy/[0.08] pb-10 pt-4`}>
         <HeroCredit t={t} />
         {[...Object.values(CATEGORY_PHOTOS), FEED_PHOTO].map((ph) => <Credit key={ph.src} photo={ph} t={t} />)}
       </div>

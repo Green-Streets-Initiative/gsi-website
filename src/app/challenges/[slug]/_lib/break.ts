@@ -66,7 +66,7 @@ export const CATEGORY_PHOTOS: Record<string, Photo & { name: BreakKey }> = {
   biking: {
     src: `${IMG}/bike-norwottuck.jpg`, width: 960, height: 640,
     name: 'card.biking', alt: 'card.biking_alt', place: 'card.biking_place',
-    credit: 'Photo: John Phelan / Wikimedia Commons, CC BY 3.0',
+    credit: 'Photo: John Phelan / Wikimedia Commons, CC BY 3.0 (cropped)',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Norwottuck_Rail_Trail_Bridge,_Northampton_MA.jpg',
   },
   transit: {

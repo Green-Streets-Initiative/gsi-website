@@ -173,7 +173,7 @@ function Card({ u, index }: { u: ShiftUpdate; index: number }) {
           <StreetLink href={u.link.href}>{u.link.label}</StreetLink>
         </div>
         {p.kind === 'photo' && (
-          <p className="mt-1 text-[13px] text-navy/75">
+          <p className="mt-1 min-h-[3.25rem] text-[13px] leading-[1.625rem] text-navy/75">
             <PhotoCredit text={p.credit} url={p.creditUrl} linkClassName={TAPPABLE_CREDIT_LINK} />
           </p>
         )}

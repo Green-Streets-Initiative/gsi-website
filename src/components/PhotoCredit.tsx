@@ -13,7 +13,7 @@
  */
 
 /** Credit links a thumb can hit: 24px or taller (gate 5). Pass as linkClassName where credits stand on their own. */
-export const TAPPABLE_CREDIT_LINK = 'inline-block py-1 underline underline-offset-2'
+export const TAPPABLE_CREDIT_LINK = 'inline-block py-1 leading-[1.125rem] underline underline-offset-2'
 
 const UTM = 'utm_source=shift&utm_medium=referral'
 
@@ -72,18 +72,23 @@ export default function PhotoCredit({
   if (lic) {
     return (
       <span className={className}>
-        {url ? (
-          <a href={url} target="_blank" rel="noopener noreferrer" className={linkClassName}>
-            {lic.source}
+        {/* The comma stays with the source, and the licence with "(cropped)", so no line starts with ", CC0". */}
+        <span className="whitespace-nowrap">
+          {url ? (
+            <a href={url} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+              {lic.source}
+            </a>
+          ) : (
+            lic.source
+          )}
+          ,
+        </span>{' '}
+        <span className="whitespace-nowrap">
+          <a href={lic.licenseUrl} target="_blank" rel="noopener noreferrer license" className={linkClassName}>
+            {lic.license}
           </a>
-        ) : (
-          lic.source
-        )}
-        ,{' '}
-        <a href={lic.licenseUrl} target="_blank" rel="noopener noreferrer license" className={linkClassName}>
-          {lic.license}
-        </a>
-        {lic.rest}
+          {lic.rest}
+        </span>
       </span>
     )
   }
