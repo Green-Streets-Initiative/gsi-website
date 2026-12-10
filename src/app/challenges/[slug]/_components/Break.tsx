@@ -70,7 +70,7 @@ export function BreakHero({ c, t, locale, cta, when, rulesHref }: { c: Challenge
   const grand = c.prizes.find((p) => p.key === 'grand')
   return (
     <section className="cb bg-navy pt-[60px] text-white">
-      <div className="grid md:h-[calc(100svh-168px)] md:min-h-[600px] md:grid-cols-[1fr_44%]">
+      <div className="grid md:min-h-[max(600px,calc(100svh-168px))] md:grid-cols-[1fr_44%]">
         <div className="relative z-[2] flex min-w-0 flex-col justify-between px-4 pb-7 pt-5 md:pb-9 md:pl-8 md:pr-0 md:pt-8 lg:pl-10">
           {/* Display type keeps its size when a phone is set to large text; the body still scales. */}
           <h1 lang="en" className="cb-d text-[17.4vw] leading-[0.8] [-webkit-text-size-adjust:none] [text-size-adjust:none] md:mr-[-34%] md:text-[clamp(5.25rem,15.2vw,15.625rem)]">
