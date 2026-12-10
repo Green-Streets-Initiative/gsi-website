@@ -359,10 +359,10 @@ export const VENUE_TEXT: Record<string, Record<string, VenueText>> = {
       'zh-Hans': '开球前 4 小时开放',
     },
     'garages.0.facts.1': {
-      en: 'Close 2 hours after day games',
-      es: 'Cierran 2 horas después de los partidos de día',
-      'pt-BR': 'Fecham 2 horas depois dos jogos diurnos',
-      'zh-Hans': '日场比赛后 2 小时关闭',
+      en: 'Close 2 hours after day games, right after night games',
+      es: 'Cierran 2 horas después de los partidos de día y al terminar los de noche',
+      'pt-BR': 'Fecham 2 horas depois dos jogos diurnos e logo após os noturnos',
+      'zh-Hans': '日场比赛后 2 小时关闭，夜场比赛结束后立即关闭',
     },
     'garages.0.facts.2': {
       en: 'No re-entry',
@@ -375,6 +375,12 @@ export const VENUE_TEXT: Record<string, Record<string, VenueText>> = {
       es: 'Se permite el tailgating, sin fogatas',
       'pt-BR': 'Pode fazer tailgate, sem fogo aberto',
       'zh-Hans': '可以车尾野餐，禁止明火',
+    },
+    'garages.0.facts.4': {
+      en: 'Patriot Place lots: shoppers only, no game parking',
+      es: 'Lotes de Patriot Place: solo para clientes, no para el partido',
+      'pt-BR': 'Lotes de Patriot Place: só para clientes, não para o jogo',
+      'zh-Hans': 'Patriot Place 停车场：仅供购物顾客，比赛不可停',
     },
     'garages.1.name': {
       en: 'Be Paid to Park: Lots 45 and 55B',

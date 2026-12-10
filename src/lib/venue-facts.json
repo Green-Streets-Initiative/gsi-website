@@ -88,9 +88,10 @@
     ],
     "facts": [
       "Open 4 hours before kickoff",
-      "Close 2 hours after day games",
+      "Close 2 hours after day games, right after night games",
       "No re-entry",
-      "Tailgating OK, no open fires"
+      "Tailgating OK, no open fires",
+      "Patriot Place lots: shoppers only, no game parking"
     ],
     "notes": {
       "Be Paid to Park: Lots 45 and 55B": "$50 Visa card · leave 75 min after the game · full 30 min after kickoff",
@@ -115,7 +116,7 @@
           "General parking across Route 1 is free for Patriots, concerts and Revolution",
           "Be Paid to Park: Lots 45 and 55B, a $50 Visa gift card, 75-minute delayed exit, closed 30 minutes after kickoff",
           "Stadium-side prepaid passes for Patriots games are sold out for the season (update the note to the current season or a price if they are sold)",
-          "Lots open 4 hours before kickoff and close 2 hours after day games",
+          "Lots open 4 hours before kickoff, close 2 hours after day games and right after night games",
           "No re-entry; no open fires when tailgating"
         ]
       },
@@ -125,6 +126,12 @@
           "Event trains are $20 round trip, mTicket app only",
           "Every upcoming event with a train is in `trains.trips` with its date, Boston and Providence departure times and on-sale date; add any that are missing",
           "Trains leave Foxboro 30 minutes after the event ends"
+        ]
+      },
+      {
+        "url": "https://www.patriot-place.com/hours-directions-parking/",
+        "confirm": [
+          "On game and concert days the Patriot Place lots are for shoppers only: no event parking or tailgating, and shoppers get at least two hours free"
         ]
       }
     ]
