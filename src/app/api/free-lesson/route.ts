@@ -16,16 +16,26 @@
  *   teacher_cert   the instructor's League number, membership date and agreed terms (Shift 01954)
  *   pay_save       how the instructor is paid: Zelle or a mailed check (Shift 01940)
  *   payout_get / payout_paid / payout_w9   Green Streets' page for one payment (/bike-lessons/pay/[token])
+ *   offer_suggest  the instructor's suggested times, for the learner to pick one (Shift 01969)
+ *   time_get / time_pick / time_days / time_wait   the learner's lesson page (/bike-lessons/time/[token], Shift 01969)
  */
 const FN = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/free-lessons`
 
 const FIELDS: Record<string, string[]> = {
   match: ['place', 'lat', 'lng'],
   // test: the page's ?test=1 rehearsal; the function checks everything and saves and sends nothing.
-  claim: ['name', 'email', 'phone', 'place', 'cells', 'teacher', 'availability', 'note', 'source', 'website', 'release', 'test'],
+  // days: the days they could do (Shift 01969).
+  claim: ['name', 'email', 'phone', 'place', 'cells', 'days', 'teacher', 'availability', 'note', 'source', 'website', 'release', 'test'],
   // league: the page's ?league=1 preview of the League step while its switch is off.
-  offer_get: ['token', 'league'],
-  offer_answer: ['token', 'answer'],
+  // days: the page's ?days=1 preview of picking the day (Shift 01969) while its switch is off.
+  offer_get: ['token', 'league', 'days'],
+  // day, time, place: yes with one of the learner's days books the lesson (Shift 01969).
+  offer_answer: ['token', 'answer', 'day', 'time', 'place'],
+  offer_suggest: ['token', 'slots'],
+  time_get: ['token'],
+  time_pick: ['token', 'at'],
+  time_days: ['token', 'days'],
+  time_wait: ['token'],
   teacher_get: ['token'],
   teacher_save: ['token', 'hours', 'calls_first', 'paused'],
   teacher_cert: ['token', 'lci_number', 'lci_expires_on', 'terms'],
@@ -34,7 +44,7 @@ const FIELDS: Record<string, string[]> = {
   release_agree: ['token', 'release'],
   offer_report: ['token', 'day', 'next', 'minutes'],
   offer_no_show: ['token', 'day'],
-  offer_time: ['token', 'day', 'time', 'place', 'league'],
+  offer_time: ['token', 'day', 'time', 'place', 'league', 'book', 'days'],
   offer_league: ['token', 'url'],
   pay_save: ['token', 'manage', 'method', 'to', 'name'],
   payout_get: ['token'],

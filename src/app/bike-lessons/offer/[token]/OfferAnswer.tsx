@@ -5,6 +5,7 @@ import posthog from 'posthog-js'
 import WeekGrid from '../../WeekGrid'
 import PayDetails from '../../PayDetails'
 import { amountFor, etDay, lengthLabel, longDay, money, rate, type Pay } from '../../pay-words'
+import { DayPick, SuggestTimes, timeInWords, type LessonDay } from './PickDay'
 
 /*
  * An instructor's answer to one free lesson request (Shift 01750), from the
@@ -32,7 +33,19 @@ import { amountFor, etDay, lengthLabel, longDay, money, rate, type Pay } from '.
 type View = {
   ok: boolean
   state: 'open' | 'yes' | 'no' | 'expired' | 'closed' | 'not_found'
-  learner?: { first: string; place: string | null; cells: string[]; free: string; note: string | null }
+  learner?: {
+    first: string
+    place: string | null
+    cells: string[]
+    free: string
+    note: string | null
+    /** Shift 01969: the days they could do, the times the instructor suggested, and "write to me in April". */
+    days?: LessonDay[]
+    suggested?: string[]
+    wait_until?: string | null
+  }
+  /** Suggesting times (Shift 01969): on while its switch is, with ?days=1, or when the learner picked days. */
+  days_step?: boolean
   contact?: { name: string; email: string; phone: string | null; code: string | null } | null
   /** Whether the learner has agreed to the release (Shift 01954); null while no release is in force. */
   release?: { signed: boolean } | null
@@ -891,14 +904,24 @@ function PayReport({
   )
 }
 
-export default function OfferAnswer({ token, from, league = false }: { token: string; from: 'yes' | 'no' | 'after' | null; league?: boolean }) {
+export default function OfferAnswer({
+  token, from, league = false, daysPreview = false,
+}: { token: string; from: 'yes' | 'no' | 'after' | null; league?: boolean; daysPreview?: boolean }) {
   const [view, setView] = useState<View | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  // Suggesting their own times instead of one of the learner's days (Shift 01969).
+  const [suggesting, setSuggesting] = useState(false)
+  const [addTime, setAddTime] = useState(false)
 
   useEffect(() => {
-    call({ action: 'offer_get', token, ...(league ? { league: true } : {}) }).then(setView, () => setFailed(true))
-  }, [token, league])
+    call({ action: 'offer_get', token, ...(league ? { league: true } : {}), ...(daysPreview ? { days: true } : {}) }).then(setView, () => setFailed(true))
+  }, [token, league, daysPreview])
+  const saved = (v: View) => {
+    setView(v)
+    setSuggesting(false)
+    setAddTime(false)
+  }
 
   async function answer(a: 'yes' | 'no') {
     setBusy(true)
@@ -958,9 +981,58 @@ export default function OfferAnswer({ token, from, league = false }: { token: st
       <LessonReport token={token} first={l.first} report={{ day: view.report.day, next: view.report.next, at: view.report.at }} today={view.today} lead={lead} onSaved={setView} />
     ))
     // Before the lesson: when it is, for the evening-before reminder.
-    const when = view.report && view.today && (
+    const lessonTime = view.report && view.today && (
       <LessonTime key={`${view.report.at ?? ''}-${view.report.missed?.length ?? 0}`} token={token} first={l.first} report={view.report} today={view.today} onSaved={setView} />
     )
+    // Picking the day (Shift 01969), while no time is set: one of the learner's days, times they're
+    // choosing between, spring, or suggesting times.
+    const open = !!view.report && !view.report.at && !view.report.day && !view.report.ended
+    const pickDays = view.days_step && open ? (l.days ?? []) : []
+    const waiting = view.days_step && open ? (l.suggested ?? []) : []
+    const when = !view.days_step || !open || !view.today ? lessonTime
+      : l.wait_until ? (
+        <div className={CARD}>
+          <h2 className={`${HEAD} text-[1.375rem]`}>{l.first} would like to wait until spring</h2>
+          <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">We’ll write to {l.first} in April, and email you the days {l.first} picks then. You don’t need to do anything for now.</p>
+        </div>
+      )
+      : suggesting ? (
+        <div className={CARD}>
+          <SuggestTimes<View> token={token} first={l.first} today={view.today} answer={false} onSaved={saved} onCancel={() => setSuggesting(false)} />
+        </div>
+      )
+      : pickDays.length ? (
+        <div id="when" className={CARD}>
+          <h2 className={`${HEAD} mb-4 text-[1.375rem]`}>Pick a day for {l.first}’s lesson</h2>
+          <DayPick<View> token={token} first={l.first} days={pickDays} answer={false} preview={daysPreview} onSaved={saved} onSuggest={() => setSuggesting(true)} />
+        </div>
+      )
+      : waiting.length ? (
+        <div id="when" className="flex flex-col gap-4">
+          <div className={CARD}>
+            <h2 className={`${HEAD} text-[1.375rem]`}>Waiting for {l.first} to pick a time</h2>
+            <ul className="mt-3 flex flex-col gap-1 text-[1.0625rem] font-bold text-navy">
+              {waiting.map((x) => <li key={x}>{timeInWords(x)}</li>)}
+            </ul>
+            <p className="mt-3 text-[1.0625rem] leading-relaxed text-navy">We emailed {l.first} these times. When {l.first} picks one, we’ll email you.</p>
+            <div className="mt-3 flex flex-wrap gap-x-5">
+              <button type="button" onClick={() => setSuggesting(true)} className={`${LINK} min-h-[44px] text-[0.9375rem]`}>Suggest different times</button>
+              <button type="button" onClick={() => setAddTime((x) => !x)} className={`${LINK} min-h-[44px] text-[0.9375rem]`}>Add a time you and {l.first} agreed by email</button>
+            </div>
+          </div>
+          {addTime && lessonTime}
+        </div>
+      )
+      : (
+        <div className="flex flex-col gap-4">
+          {lessonTime}
+          <div className={CARD}>
+            <h2 className={`${HEAD} text-[1.375rem]`}>No time agreed yet?</h2>
+            <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">Suggest up to three times. {l.first} taps one and it’s booked.</p>
+            <button type="button" onClick={() => setSuggesting(true)} className={`${BTN} mt-5 border-2 border-navy/15 bg-white text-navy`}>Suggest times</button>
+          </div>
+        </div>
+      )
     // Once the time is set: post it on the League's site and send the learner its sign-up link.
     const post = view.report && (
       <LeagueStep key={view.report.league?.url ?? 'none'} token={token} first={l.first} report={view.report} onSaved={setView} />
@@ -1023,12 +1095,19 @@ export default function OfferAnswer({ token, from, league = false }: { token: st
           )}
         </dl>
         <p className="mt-5 text-[1.0625rem] leading-relaxed text-navy">
-          {t.calls_first && c.phone
-            ? `Give ${l.first} a call to pick a time.`
-            : c.phone
-              ? `Email ${l.first} to pick a time, or call if email isn’t reaching them.`
-              : `Email ${l.first} to pick a time.`} We’ve told them
-          you’ll be in touch, and emailed you these details too.{' '}
+          {/* Picking the day (Shift 01969): booked or times sent, so there's nothing to arrange by email. */}
+          {view.days_step && view.report?.at
+            ? `We’ve sent ${l.first} the day and time, and emailed you these details too.`
+            : view.days_step && (l.suggested?.length ?? 0) > 0
+              ? `We’ve sent ${l.first} your times, and emailed you these details too.`
+              : <>
+                  {t.calls_first && c.phone
+                    ? `Give ${l.first} a call to pick a time.`
+                    : c.phone
+                      ? `Email ${l.first} to pick a time, or call if email isn’t reaching them.`
+                      : `Email ${l.first} to pick a time.`} We’ve told them
+                  you’ll be in touch, and emailed you these details too.
+                </>}{' '}
           {pay
             ? lead
               ? ''
@@ -1056,6 +1135,47 @@ export default function OfferAnswer({ token, from, league = false }: { token: st
       <div className={CARD}>
         <h1 className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[1.75rem] font-extrabold leading-tight text-navy">{msg[0]}</h1>
         <p className="mt-3 text-[1.0625rem] leading-relaxed text-navy">{msg[1]}</p>
+        {hours}
+      </div>
+    )
+  }
+
+  // The learner picked days (Shift 01969): one tap books one, which is the Yes; or suggest other times.
+  const askDays = l.days ?? []
+  if (askDays.length || suggesting) {
+    return (
+      <div className={CARD}>
+        <h1 className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[2rem] font-extrabold leading-tight text-navy">
+          Can you teach {l.first}?
+        </h1>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+          A lesson on real streets{l.place ? `, near ${l.place}` : ''}, as long as you think it needs. Green Streets pays your usual rate.
+        </p>
+        {l.note && (
+          <blockquote className="mt-5 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">“{l.note}”</blockquote>
+        )}
+        <div className="mt-6">
+          {suggesting || !askDays.length ? (
+            <>
+              <SuggestTimes<View> token={token} first={l.first} today={view.today ?? ''} answer onSaved={saved} onCancel={askDays.length ? () => setSuggesting(false) : undefined} />
+              <p className="mt-4 text-[0.9375rem] leading-snug text-navy">{l.first} is usually free: {l.free}</p>
+            </>
+          ) : (
+            <DayPick<View> token={token} first={l.first} days={askDays} answer preview={daysPreview} onSaved={saved} onSuggest={() => setSuggesting(true)} />
+          )}
+        </div>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => answer('no')}
+          className={`${BTN} mt-3 border-2 border-navy/15 bg-white text-navy ${from === 'no' ? 'ring-4 ring-navy/10' : ''}`}
+        >
+          Can’t take this one
+        </button>
+        {retry}
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy/80">
+          If you don’t answer in two days, we’ll ask another instructor.
+        </p>
         {hours}
       </div>
     )

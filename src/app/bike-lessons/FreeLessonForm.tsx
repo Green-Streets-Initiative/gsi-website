@@ -5,10 +5,11 @@ import posthog from 'posthog-js'
 import { Check, NavigationArrow } from '@phosphor-icons/react'
 import { gaEvent } from '@/lib/ga'
 import { trackAdConversion } from '@/lib/ad-pixels'
-import { translator, type SiteLocale } from '@/lib/site-i18n'
+import { siteDate, translator, type SiteLocale } from '@/lib/site-i18n'
 import { bikeLessonsStrings } from '@/lib/site-strings/bike-lessons'
 import { emailSuggestion } from '@/lib/email-typo'
 import ReleaseText, { useLessonTerms } from './ReleaseText'
+import DayCalendar from './DayCalendar'
 
 /*
  * The free 1:1 street lesson, matched to an instructor (Shift 01750, Keith
@@ -36,7 +37,7 @@ const PARTS = ['am', 'pm', 'eve'] as const
 /** Which field a failed check is about, so its message shows there. */
 const FIELD_OF: Record<string, string> = {
   place: 'lesson-place', place_unknown: 'lesson-place', name: 'lesson-name',
-  email: 'lesson-email', email_typo: 'lesson-email', phone: 'lesson-phone', release: 'lesson-agree',
+  email: 'lesson-email', email_typo: 'lesson-email', phone: 'lesson-phone', release: 'lesson-agree', days: 'lesson-days',
 }
 const PART_KEY = { am: 'lessons.part_am', pm: 'lessons.part_pm', eve: 'lessons.part_eve' } as const
 /** Forest, the one accent on GSI pages (blue is Shift's; brown was retired 2026-10-12). */
@@ -44,7 +45,19 @@ const FOREST = '#2D6A4F'
 
 type Teacher = { id: string; name: string; org: string | null; area: string; hours: string[]; calls_first: boolean; league?: string | null }
 type Status = 'idle' | 'sending' | 'sent' | 'already' | 'far' | 'full' | 'error'
-type Look = { state: 'none' } | { state: 'looking' } | { state: 'bad' } | { state: 'ok'; place: string; teachers: Teacher[]; left: number }
+type Look = { state: 'none' } | { state: 'looking' } | { state: 'bad' } | { state: 'ok'; place: string; teachers: Teacher[]; left: number; days?: boolean }
+
+/** Days a learner can pick: from two days out, for three weeks (Shift 01969: the function checks the same window). */
+const WINDOW_FROM = 2
+const WINDOW_TO = 22
+const WEEKDAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const
+const etToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+const plusDays = (day: string, n: number) => {
+  const d = new Date(`${day}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + n)
+  return d.toISOString().slice(0, 10)
+}
+const weekdayOf = (day: string) => WEEKDAY[new Date(`${day}T12:00:00Z`).getUTCDay()]
 
 export default function FreeLessonForm({
   buttonClass,
@@ -92,6 +105,9 @@ export default function FreeLessonForm({
   // ?test=1: a rehearsal for reviewers. The function checks everything and saves nothing, emails no one,
   // and nothing is counted (the events print to the console instead).
   const [test, setTest] = useState(false)
+  // Picking days (Shift 01969): on while its switch is, or with ?days=1 for the gate reviewer.
+  const [daysPreview, setDaysPreview] = useState(false)
+  const [days, setDays] = useState<Set<string>>(new Set())
   const seq = useRef(0)
   // The ZIP a shared location turned into: already looked up, so typing it in doesn't look it up again.
   const resolved = useRef('')
@@ -114,6 +130,7 @@ export default function FreeLessonForm({
       const zip = params.get('zip')
       if (zip && /^\d{5}$/.test(zip)) setPlace(zip)
       if (params.get('test') === '1') setTest(true)
+      if (params.get('days') === '1') setDaysPreview(true)
       const raw = params.get('utm_source') || sessionStorage.getItem('gsi_lesson_src') || ''
       const clean = raw.toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 30)
       if (clean) {
@@ -138,7 +155,7 @@ export default function FreeLessonForm({
       const data = await res.json().catch(() => null)
       if (n !== seq.current) return
       if (!res.ok || !data?.ok) return setLook({ state: 'bad' })
-      setLook({ state: 'ok', place: q, teachers: data.teachers ?? [], left: data.left ?? 0 })
+      setLook({ state: 'ok', place: q, teachers: data.teachers ?? [], left: data.left ?? 0, days: data.days === true })
     } catch {
       if (n === seq.current) setLook({ state: 'bad' })
     }
@@ -191,7 +208,7 @@ export default function FreeLessonForm({
           resolved.current = data.place
           setPlace(data.place)
           clearError()
-          setLook({ state: 'ok', place: data.place, teachers: data.teachers ?? [], left: data.left ?? 0 })
+          setLook({ state: 'ok', place: data.place, teachers: data.teachers ?? [], left: data.left ?? 0, days: data.days === true })
         } catch {
           if (n === seq.current) {
             setLook({ state: 'none' })
@@ -222,6 +239,25 @@ export default function FreeLessonForm({
   // The best fit is picked until they pick someone themselves.
   const chosen = ranked.find((x) => x.id === picked) ?? ranked.find((x) => x.fits > 0) ?? null
   const teaches = (cell: string) => ranked.find((x) => x.hours.includes(cell))
+  // The days they can pick: in the window, on a weekday where a time they tapped is one the instructor teaches.
+  const askDays = look.state === 'ok' && (look.days === true || daysPreview)
+  const dayFrom = askDays ? plusDays(etToday(), WINDOW_FROM) : ''
+  const dayTo = askDays ? plusDays(etToday(), WINDOW_TO) : ''
+  const dayOpen = (day: string) => {
+    const wd = weekdayOf(day)
+    return !!chosen && PARTS.some((p) => cells.has(`${wd}-${p}`) && chosen.hours.includes(`${wd}-${p}`))
+  }
+  // Days picked for one instructor or set of times drop out when those change.
+  const pickedDays = [...days].filter((d) => d >= dayFrom && d <= dayTo && dayOpen(d)).sort()
+  const toggleDay = (day: string) => {
+    clearError()
+    setDays((prev) => {
+      const next = new Set(prev)
+      if (next.has(day)) next.delete(day)
+      else next.add(day)
+      return next
+    })
+  }
   // "Gray times have no instructor near you" only when some time is gray (gate 2026-12-09 #2).
   const anyGray = DAYS.some((d) => PARTS.some((p) => !teaches(`${d}-${p}`)))
 
@@ -264,6 +300,7 @@ export default function FreeLessonForm({
     if (look.state !== 'ok') return fail(t(look.state === 'bad' ? 'lessons.err_place_unknown' : 'lessons.err_place'), 'place')
     if (!cells.size) return fail(t('lessons.err_cells'), 'cells')
     if (!chosen) return fail(t('lessons.err_teacher'), 'teacher')
+    if (askDays && !pickedDays.length) return fail(t('lessons.err_days'), 'days')
     if (!name.trim()) return fail(t('lessons.err_name'), 'name')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return fail(t('lessons.err_email'), 'email')
     if (typo && keptEmail !== email.trim()) {
@@ -285,6 +322,7 @@ export default function FreeLessonForm({
           phone: phone.trim(),
           place: look.place,
           cells: [...cells],
+          ...(askDays ? { days: pickedDays } : {}),
           teacher: chosen.id,
           note: note.trim(),
           source,
@@ -343,7 +381,7 @@ export default function FreeLessonForm({
     return (
       <div role="status" ref={box}>
         <p className="text-[1.125rem] font-bold leading-snug text-forest">{t('lessons.sent_title', { name: name.trim().split(/\s+/)[0] })}</p>
-        <p className={`${NOTE} mt-2`}>{t('lessons.sent_asked', { teacher: askedName })}</p>
+        <p className={`${NOTE} mt-2`}>{t(askDays && pickedDays.length ? 'lessons.sent_days' : 'lessons.sent_asked', { teacher: askedName })}</p>
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/80">
           {test ? t('lessons.test_mode') : t('lessons.sent_code', { email: email.trim() })}
         </p>
@@ -565,6 +603,26 @@ export default function FreeLessonForm({
                   )
                 })}
               </div>
+            </fieldset>
+          )}
+
+          {askDays && chosen && cells.size > 0 && (
+            <fieldset id="lesson-days" tabIndex={-1} className="mt-6 outline-none" aria-describedby="lesson-days-hint">
+              <legend className={LABEL}>{t('lessons.days_label')}</legend>
+              <p id="lesson-days-hint" className="mb-2 text-[0.9375rem] leading-snug text-navy/80">
+                {t('lessons.days_hint', { name: chosen.name })} {t('lessons.days_gray', { name: chosen.name })}
+              </p>
+              <DayCalendar
+                from={dayFrom}
+                to={dayTo}
+                open={dayOpen}
+                picked={days}
+                onToggle={toggleDay}
+                dayLetters={dayShort}
+                month={(d) => siteDate(locale, `${d}T12:00:00Z`, { month: 'short', timeZone: 'UTC' })}
+                label={(d) => siteDate(locale, `${d}T12:00:00Z`, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+              />
+              {fieldErr('lesson-days')}
             </fieldset>
           )}
 

@@ -24,12 +24,14 @@ export default async function Page({ params, searchParams }: Props) {
   const from = a === 'yes' || a === 'no' || a === 'after' ? a : null
   // ?league=1: the League step while its switch is off (Shift 01960), for the gate reviewer.
   const league = (await searchParams).league === '1'
+  // ?days=1: picking the day while its switch is off (Shift 01969), for the gate reviewer.
+  const daysPreview = (await searchParams).days === '1'
   return (
     <>
       <Nav variant="light" />
       <main className="bg-cream px-4 pb-16" style={{ paddingTop: '84px' }}>
         <div className="mx-auto w-full max-w-[520px]">
-          <OfferAnswer token={token} from={from} league={league} />
+          <OfferAnswer token={token} from={from} league={league} daysPreview={daysPreview} />
         </div>
       </main>
       <Footer variant="light" />
