@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New home page: pick a layout</title>
+<meta name="claude:search" content="A decision board for redesigning the Green Streets Initiative home page. It shows three layout options as desktop and phone screenshots built on real events, the analytics behind the redesign, and outside reference sites to set the quality bar. The reader picks one layout and a reference.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a design studio's pick sheet for one client decision, plain and direct.
+   IDEA: a proof board pinned up for a crit: three prints side by side, notes under each.
+   PICTURE: the three mockups themselves, desktop and phone, large.
+   COLOUR and TYPE: GSI's own: white, ink #191A2E, green #2D6A4F, lime #BAF14D; Overpass headings, Trebuchet body.
+   LAYOUT: why (short), the three prints, the bar, what happens next. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121320);--ink:light-dark(#191A2E,#F1F2F6);--ink2:light-dark(#3A3D5C,#C9CBD8);--g:light-dark(#2D6A4F,#7FD3A4);--tint:light-dark(#F1F6EC,#1B2A22);--line:light-dark(rgba(25,26,46,.14),rgba(255,255,255,.16));--card:light-dark(#fff,#1A1B2B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Trebuchet MS','Lucida Grande',Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Overpass','Trebuchet MS',sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--g)}
+img{display:block;max-width:100%}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:20px}
+h1{font-size:clamp(34px,4.6vw,52px)}
+.lede{font-size:19px;color:var(--ink2);max-width:780px;margin:14px 0 0}
+.asks{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.asks span{background:var(--tint);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.why{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.facts{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.facts b{font-family:'Overpass';font-weight:900;font-size:34px;color:var(--g);line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-size:16.5px}
+.now figure{margin:0}
+.now img{border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+h2{font-size:clamp(28px,3vw,38px);margin-bottom:10px}
+.same{background:var(--tint)}
+.same ol{margin:14px 0 0;padding-left:22px;columns:2;column-gap:40px;font-size:16.5px}
+.same li{break-inside:avoid;margin-bottom:6px}
+.opt{border-top:1px solid var(--line)}
+.ohd{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.ohd .tag{font-family:'Overpass';font-weight:900;font-size:15px;background:#191A2E;color:#fff;border-radius:8px;padding:5px 10px}
+.ohd .rec{font-family:'Overpass';font-weight:800;font-size:15px;background:#BAF14D;color:#191A2E;border-radius:999px;padding:5px 12px}
+.odesc{font-size:18px;color:var(--ink2);max-width:820px;margin:0 0 20px}
+.pics{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.pics img{border:1px solid var(--line);border-radius:12px;width:100%}
+.pics .ph img{border-radius:18px}
+.fa{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.fa h3{font-size:18px;margin-bottom:6px}
+.fa ul{margin:0;padding-left:20px;font-size:16px}
+.fa li{margin-bottom:4px}
+details{margin-top:18px}
+summary{cursor:pointer;font-family:'Overpass';font-weight:800;color:var(--g);font-size:17px;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
+details img{border:1px solid var(--line);border-radius:10px;max-width:900px;width:100%;margin-top:10px}
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+.refs figure{margin:0}
+.refs img{border:1px solid var(--line);border-radius:10px;aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.refs b{display:block;font-family:'Overpass';font-size:17px;margin-top:10px}
+.refs span{font-size:15px;color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;max-width:860px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:baseline;font-size:16.5px}
+.steps li:before{content:counter(s);font-family:'Overpass';font-weight:900;font-size:20px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center}
+.note{font-size:15px;color:var(--ink2);max-width:860px}
+@media(max-width:820px){
+  .why{grid-template-columns:1fr}
+  .pics{grid-template-columns:minmax(0,1fr)}
+  .pics .ph{max-width:300px}
+  .fa{grid-template-columns:1fr}
+  .same ol{columns:1}
+  .refs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts li{grid-template-columns:78px 1fr}
+  .facts b{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<h1>New home page: three layouts, built on this week's real events</h1>
+<p class="lede">Every option leads with who we are and what's on this week, with Commercial Break in the "happening now" slot, as you picked. They differ in how the first screen shows it.</p>
+<div class="asks"><span>Your call 1: which layout</span><span>Your call 2: which site sets the bar</span></div>
+</div></header>
+
+<section class="band" style="padding-top:10px"><div class="in why">
+<div>
+<h2>Why change it</h2>
+<ul class="facts">
+<li><b>#1</b><span>Home is our top page from Google. 58 of its clicks in the last 90 days came from people searching "Green Streets Initiative": they want to know who we are.</span></li>
+<li><b>About</b><span>is where they click first today. Home visitors browse (2.2 pages a visit, 42% on a laptop), so the page has to point them somewhere.</span></li>
+<li><b>0</b><span>rides, walks, trails or people on today's first screen. It's an ad for the app, while our most-searched pages are trails, group rides, walking groups and guides.</span></li>
+</ul>
+</div>
+<div class="now"><figure><img src="live-d1.jpg" alt="Today's home page: an app headline, store buttons and a phone mock-up"><figcaption>Today's home page, first screen.</figcaption></figure></div>
+</div></section>
+
+<section class="band same"><div class="in">
+<h2>The same in all three</h2>
+<ol>
+<li>Header: What's on, Places, Plan a route, Learn to ride, For organizations, About, plus Donate and Get Shift.</li>
+<li>This week's rides, walks and classes, with hosts' own photos (credited). It updates itself every day.</li>
+<li>Commercial Break in its own look: $500 for the best video, enter by January 17.</li>
+<li>Places (78 trails and paths), Plan a route (a working From/To box), Learn to ride.</li>
+<li>For organizations: employers, schools, towns, event hosts.</li>
+<li>The Shift app with a real screen from it.</li>
+<li>Who we are: since 2006, Walk/Ride Day on December 18, our story, board and reports, Donate.</li>
+</ol>
+</div></section>
+
+<section class="band opt"><div class="in">
+<div class="ohd"><span class="tag">A</span><h2>The line</h2><span class="rec">My pick</span></div>
+<p class="odesc">A transit-line map across the top is the page's menu: This week, Commercial Break, Places, Plan a route, Learn to ride, For organizations, Since 2006. You start at "This week", with four photo cards of real rides and walks right under it.</p>
+<div class="pics"><img src="a-line-d1.jpg" alt="Option A on a laptop: headline, Commercial Break notice, the line map, and This week's photo cards"><div class="ph"><img src="a-line-p1.jpg" alt="Option A on a phone"></div></div>
+<div class="fa"><div><h3>For</h3><ul><li>Says who we are and shows people out riding and walking in the first screen.</li><li>The line is GSI's own picture, and it doubles as the way around the page.</li><li>Works best on a phone: photo cards swipe sideways, the line stays at the top.</li></ul></div>
+<div><h3>Against</h3><ul><li>The line map is new: it needs a careful build so it reads as a menu, not decoration.</li><li>Shows four events at a time; the rest is one tap away.</li></ul></div></div>
+<details><summary>See the whole page</summary><img src="a-line-full.jpg" alt="Option A, the whole page on a laptop" loading="lazy"></details>
+</div></section>
+
+<section class="band opt"><div class="in">
+<div class="ohd"><span class="tag">B</span><h2>The map</h2></div>
+<p class="odesc">Massachusetts fills the first screen, with a dot for each of the 163 rides, walks and classes in the next 30 days, and photo cards pinned where they happen, from Northampton to the Blue Hills. A "your town or zip" box finds what's near.</p>
+<div class="pics"><img src="b-map-d1.jpg" alt="Option B on a laptop: the state map with event dots and pinned photo cards"><div class="ph"><img src="b-map-p1.jpg" alt="Option B on a phone"></div></div>
+<div class="fa"><div><h3>For</h3><ul><li>Shows at a glance that we're statewide, not only Boston.</li><li>The strongest picture of the three on a laptop.</li></ul></div>
+<div><h3>Against</h3><ul><li>On a phone the map is small and the first screen has no people in it.</li><li>The dots crowd around Boston, where most events are.</li></ul></div></div>
+<details><summary>See the whole page</summary><img src="b-map-full.jpg" alt="Option B, the whole page on a laptop" loading="lazy"></details>
+</div></section>
+
+<section class="band opt"><div class="in">
+<div class="ohd"><span class="tag">C</span><h2>The week</h2></div>
+<p class="odesc">The first screen is the week ahead as a printed program: one column a day, Friday to Friday, each with its rides and walks. The last column is ours, in green: Walk/Ride Day, December 18.</p>
+<div class="pics"><img src="c-week-d1.jpg" alt="Option C on a laptop: eight day columns with photo listings, Walk/Ride Day in green"><div class="ph"><img src="c-week-p1.jpg" alt="Option C on a phone"></div></div>
+<div class="fa"><div><h3>For</h3><ul><li>The most to do on one screen: about 20 events, every day of the week.</li><li>Puts Walk/Ride Day, our own program, in the week next to everyone else's.</li></ul></div>
+<div><h3>Against</h3><ul><li>Busy on a laptop: lots of small pictures and type.</li><li>A quiet week leaves empty columns (Friday the 11th has 2 events).</li></ul></div></div>
+<details><summary>See the whole page</summary><img src="c-week-full.jpg" alt="Option C, the whole page on a laptop" loading="lazy"></details>
+</div></section>
+
+<section class="band opt"><div class="in">
+<h2>Which site sets the bar?</h2>
+<p class="odesc">Before building, we hold the page up against one or two outside sites, as pictures, until it looks as good. My pick: Rails to Trails Conservancy, a trail nonprofit whose home leads with real people on real paths, and Airbnb for the photo cards.</p>
+<div class="refs">
+<figure><img src="ref-rtc.jpg" alt="Rails to Trails Conservancy home page"><b>Rails to Trails Conservancy</b><span>Trail nonprofit. Real people on real paths.</span></figure>
+<figure><img src="ref-airbnb.jpg" alt="Airbnb home page"><b>Airbnb</b><span>Big photo cards, search first.</span></figure>
+<figure><img src="ref-bcu.jpg" alt="Boston Cyclists Union home page"><b>Boston Cyclists Union</b><span>Local peer. Crowd photo first.</span></figure>
+<figure><img src="ref-bnb.jpg" alt="Bikes Not Bombs home page"><b>Bikes Not Bombs</b><span>Local peer. One person, one mission line.</span></figure>
+</div>
+</div></section>
+
+<section class="band same"><div class="in">
+<h2>After you pick</h2>
+<ol class="steps">
+<li>Words go through the writing skill and a blind reader test. The headline and lines on these mockups are drafts.</li>
+<li>Build the picked layout on the real page: this week's events load live, and the Spanish, Portuguese and Chinese versions stay.</li>
+<li>Keep what Google uses: the page title, the Green Streets Initiative listing, and links to the group rides and walking groups pages.</li>
+<li>Polish pass, then an independent reviewer uses the page on a phone and a laptop next to the site you picked.</li>
+<li>It goes live. About a day of work after your pick.</li>
+</ol>
+<p class="note" style="margin-top:22px">Photos: the event photos are the hosts' own, credited on each card. The Walk/Ride Day photo is from 2014 (MassDOT); a current photo of one of our programs would replace it whenever you have one.</p>
+</div></section>
+
+</body>
+</html>

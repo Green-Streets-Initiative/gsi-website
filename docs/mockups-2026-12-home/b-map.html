@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home, option B: the map</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=Archivo:wdth,wght@62..100,700..900&display=swap" rel="stylesheet"><style>
+:root{--ink:#191A2E;--ink2:#3A3D5C;--ink3:#4A4D68;--g:#2D6A4F;--g2:#1B4332;--lime:#BAF14D;--tint:#F1F6EC;--line:rgba(25,26,46,.13);--line2:rgba(25,26,46,.24);--warm:#B4531E;
+--h:'Overpass','Trebuchet MS',sans-serif;--b:'Trebuchet MS','Lucida Grande',Verdana,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--b);color:var(--ink);background:#fff;font-size:16px;line-height:1.5}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+.fill{width:100%;height:100%;object-fit:cover}
+.cr{font-size:13px;color:var(--ink3);line-height:1.35}
+.cr-on{position:absolute;left:10px;bottom:8px;font-size:12px;color:#fff;background:rgba(25,26,46,.62);padding:2px 7px;border-radius:5px}
+/* header */
+.hd{border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:5}
+.hd .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.hd .wm{height:22px;width:auto}
+.hd nav{display:flex;gap:24px;font-family:var(--h);font-weight:700;font-size:15.5px;margin-left:12px}
+.hd nav a:hover{color:var(--g)}
+.hd .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--h);font-weight:800;font-size:16px;border-radius:12px;padding:12px 20px;line-height:1;white-space:nowrap}
+.btn.pri{background:var(--g);color:#fff}
+.btn.pri:hover{background:var(--g2)}
+.btn.ghost{border:1.5px solid var(--line2);color:var(--ink)}
+.btn.sm{font-size:15px;padding:10px 16px;border-radius:999px}
+.hd .burger{display:none}
+/* date tile */
+.dt{width:56px;height:56px;border:1px solid var(--line2);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;flex-shrink:0}
+.dt b{font-size:13px;color:var(--g);font-weight:700}
+.dt i{font-style:normal;font-family:var(--h);font-weight:800;font-size:22px;margin-top:4px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--g2)}
+/* event photo card */
+.ev{display:flex;flex-direction:column;gap:12px}
+.ev .ph{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#EEF0EA}
+.ev .ph .dt{position:absolute;left:12px;top:12px;box-shadow:0 4px 14px rgba(25,26,46,.18)}
+.ev h3{font-size:19px;line-height:1.2}
+.ev .meta{font-size:15px;color:var(--ink3)}
+.ev .meta b{color:var(--ink);font-weight:700}
+.ev .chips{display:flex;gap:6px;flex-wrap:wrap}
+/* contest slot (Commercial Break's own look) */
+.cb{font-family:'Archivo',sans-serif}
+.cb-d{font-family:'Archivo',sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em;line-height:.86}
+.bars{display:flex;height:10px}
+.bars i{flex:1}
+.bars i:nth-child(1){background:#E9E9E9}.bars i:nth-child(2){background:#F4D33D}.bars i:nth-child(3){background:#43C6DB}.bars i:nth-child(4){background:#4DB357}.bars i:nth-child(5){background:#C845B8}.bars i:nth-child(6){background:#E2402E}.bars i:nth-child(7){background:#2F4FB8}
+/* store buttons */
+.store{display:flex;gap:10px;flex-wrap:wrap}
+.store a{display:inline-flex;align-items:center;gap:9px;background:#000;color:#fff;border-radius:10px;padding:9px 15px;font-family:var(--h);font-weight:700;font-size:15px}
+/* footer stub */
+.ft{background:var(--ink);color:#fff;padding:40px 0;margin-top:0}
+.ft .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:15px;color:rgba(255,255,255,.8)}
+.ft b{color:#fff;font-family:var(--h);font-size:17px}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .hd .wrap{height:60px;gap:12px}
+  .hd nav,.hd .hide-m{display:none}
+  .hd .burger{display:block}
+  .hd .wm{height:18px}
+}
+
+.cbband{background:#111;color:#fff}
+.cbin{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding-top:56px;padding-bottom:56px}
+.cbpic{position:relative;aspect-ratio:5/4;border-radius:6px;overflow:hidden}
+.cbnow{font-weight:800;font-stretch:87%;color:#F4D33D;font-size:17px}
+.cbband h2{font-size:clamp(64px,8vw,112px);margin:10px 0 18px}
+.cblede{font-size:18px;line-height:1.5;color:rgba(255,255,255,.88);max-width:520px;font-family:var(--b)}
+.cbrow{display:flex;gap:36px;margin:24px 0 26px}
+.cbprize b{display:block;font-weight:900;font-stretch:75%;font-size:44px;line-height:1}
+.cbprize span{font-size:15px;color:rgba(255,255,255,.82)}
+.cbbtn{background:#F4D33D;color:#111;font-family:'Archivo';font-stretch:87%;font-size:18px;padding:15px 22px;border-radius:4px}
+@media (max-width:760px){.cbin{grid-template-columns:1fr;gap:24px;padding-top:28px;padding-bottom:32px}.cbpic{aspect-ratio:16/10}.cbrow{gap:24px}.cbprize b{font-size:36px}}
+
+.b-top{padding:34px 0 0}
+.b-row{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:12px}
+.b-top h1{font-size:56px;max-width:none}
+.b-top .lede{font-size:19px;color:var(--ink2);max-width:640px}
+.near{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line2);border-radius:14px;padding:6px 6px 6px 14px;width:400px;background:#fff;flex-shrink:0}
+.near span{color:var(--g);display:flex}
+.near input{border:0;font:inherit;font-size:17px;flex:1;outline:0;min-width:0}
+.near input::placeholder{color:#666984}
+.mapstage{position:relative;width:1000px;margin:14px auto 0}
+.mamap{width:100%;height:auto;display:block}
+.mamap .land path{fill:#E4EEDC;stroke:#B9CDB0;stroke-width:1.2}
+.mamap .dots circle{fill:var(--g);opacity:.85;stroke:#fff;stroke-width:1}
+.mamap .lab text{font-family:var(--h);font-weight:800;font-size:12px;fill:#3A3D5C;paint-order:stroke;stroke:#E4EEDC;stroke-width:4}
+.pin{position:absolute;width:0;height:0}
+.pin .card{position:absolute;left:calc(-110px + var(--dx));width:220px}
+.pin .card{display:flex;gap:10px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 28px rgba(25,26,46,.18);align-items:center}
+.pin .card img{width:62px;height:62px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.pin .card b{display:block;font-family:var(--h);font-weight:800;font-size:14.5px;line-height:1.15}
+.pin .card span{font-size:13px;color:var(--ink3);display:block;margin-top:2px}
+.pin .card em{font-style:normal;font-weight:700;color:var(--g)}
+.pin:after{content:"";position:absolute;left:-1px;width:2px;background:var(--ink);height:30px}
+.pin.up .card{bottom:30px}.pin.up:after{bottom:0}
+.pin.down .card{top:30px}.pin.down:after{top:0}
+.pin i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);z-index:1}
+.pin:hover .card{box-shadow:0 14px 34px rgba(25,26,46,.28)}
+.mapcap{position:absolute;left:0;bottom:24px;width:440px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.mapcap b{font-family:var(--h);font-weight:900;font-size:46px;color:var(--g2);line-height:1}
+.mapcap span{font-size:16px;color:var(--ink2);max-width:240px;line-height:1.35}
+.mapcap .btn{margin-top:8px}
+.wrdmap{position:absolute;right:0;top:-6px;display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px 10px 10px}
+.wrdmap .dt{border-color:var(--lime);background:var(--g2)}.wrdmap .dt b{color:var(--lime)}.wrdmap .dt i{color:#fff}
+.wrdmap .tx b{font-family:var(--h);font-size:16px;display:block}
+.wrdmap .tx span{font-size:14px;color:rgba(255,255,255,.85)}
+.doors{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+.door{border:1.5px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.door h2{font-size:28px;margin-bottom:6px}
+.door>p{font-size:16px;color:var(--ink3);margin-bottom:16px}
+.door.photo{padding:0;overflow:hidden;position:relative;min-height:340px;color:#fff;justify-content:flex-end;border:0}
+.door.photo img{position:absolute;inset:0}
+.door.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(25,26,46,.85))}
+.door.photo div{position:relative;z-index:1;padding:24px}
+.door.photo p{color:rgba(255,255,255,.9);font-size:16px}
+.door.photo .cr-on{z-index:2;top:10px;bottom:auto;left:auto;right:10px}
+.mlist{display:none}
+@media (max-width:760px){
+  .b-top{padding:22px 0 0}
+  .b-row{flex-direction:column;align-items:stretch;gap:14px}
+  .b-top h1{font-size:38px}
+  .b-top .lede{font-size:17px}
+  .near{width:auto}
+  .mapstage{width:auto;padding:0 8px;margin-top:6px}
+  .mapcap{width:auto}
+  .pin{display:none}
+  .mapcap{position:static;padding:0 12px;margin-top:4px}
+  .mapcap b{font-size:36px}
+  .mapcap .btn{display:none}
+  .wrdmap{position:static;margin:14px 12px 0}
+  .mlist{display:block;padding:20px 0 8px}
+  .mlist h2{font-size:24px;margin-bottom:12px}
+  .mrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .mrow img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+  .mrow b{display:block;font-family:var(--h);font-size:16px;line-height:1.2}
+  .mrow span{font-size:14px;color:var(--ink3)}
+  .doors{grid-template-columns:1fr}
+  .door.photo{min-height:260px}
+}
+
+.sec{padding:72px 0}
+.sec h2.big{font-size:40px;margin-bottom:8px}
+.sec .sub{font-size:18px;color:var(--ink3);margin-bottom:28px;max-width:640px}
+.plc{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pl .pp{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.pl h3{font-size:19px}.pl p{font-size:15px;color:var(--ink3)}
+.plan{display:grid;gap:10px}
+.plan label{display:block;border:1.5px solid var(--line2);border-radius:12px;padding:9px 14px;background:#fff;position:relative}
+.plan label span{display:block;font-size:13px;font-weight:700;color:var(--ink3)}
+.plan input{border:0;font:inherit;font-size:17px;width:100%;outline:0;padding:2px 0;color:var(--ink)}
+.plan input::placeholder{color:#666984}
+.plan em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;font-weight:700;color:var(--g);display:flex;gap:5px;align-items:center}
+.plan .btn{justify-content:center;padding:15px}
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.orgs a{border:1.5px solid var(--line2);border-radius:12px;padding:12px 14px;font-family:var(--h);font-weight:800;font-size:17px}
+.orgs a:hover{border-color:var(--g)}
+.orgs small{display:block;font-family:var(--b);font-weight:400;font-size:14px;color:var(--ink3);margin-top:2px}
+.shiftb{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;background:var(--ink);color:#fff;border-radius:24px;padding:0 48px 0 0;overflow:hidden}
+.shiftb .shot{padding:36px 0 36px 40px}
+.shiftb .shot img{border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.shiftb h2{font-size:34px;margin-bottom:10px}
+.shiftb p{font-size:17px;color:rgba(255,255,255,.85);max-width:520px;margin-bottom:22px}
+.shiftb .store a{background:#fff;color:var(--ink)}
+.who{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.who .wp{aspect-ratio:3/2;border-radius:18px;overflow:hidden;position:relative}
+.who .wp figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(25,26,46,.7));color:#fff;padding:26px 14px 10px;font-size:13px}
+.who h2{font-size:36px;margin-bottom:12px}
+.who .wt>p{font-size:17px;color:var(--ink2);max-width:520px}
+.wrd{display:flex;gap:14px;align-items:center;margin:22px 0;padding:14px;border-radius:14px;background:var(--tint)}
+.wrd b{display:block;font-family:var(--h);font-size:18px}
+.wrd span{font-size:15px;color:var(--ink2)}
+.wrd .dt{border-color:var(--g)}
+.wl{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:22px}
+.wl a{display:inline-flex;gap:6px;align-items:center;font-family:var(--h);font-weight:800;color:var(--g);font-size:16px}
+.btn.don{background:var(--warm);color:#fff}
+@media (max-width:760px){
+  .sec{padding:44px 0}
+  .sec h2.big{font-size:30px}
+  .sec .sub{font-size:16px}
+  .plc{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;gap:14px}
+  .pl{scroll-snap-align:start}
+  .shiftb{grid-template-columns:1fr;padding:28px 22px 0;gap:22px}
+  .shiftb .sbt{order:-1}
+  .shiftb .shot{padding:0 0 22px}
+  .shiftb h2{font-size:28px}
+  .who{grid-template-columns:1fr;gap:22px}
+  .who h2{font-size:28px}
+}
+</style></head><body><header class="hd"><div class="wrap"><img class="wm" src="img/gsi-wordmark.png" alt="Green Streets Initiative"><nav><a href="#">What's on</a><a href="#">Places</a><a href="#">Plan a route</a><a href="#">Learn to ride</a><a href="#">For organizations</a><a href="#">About</a></nav><span class="sp"></span><a class="btn ghost sm hide-m" href="#"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 7.5 6.6z"/></svg>Donate</a><a class="btn pri sm" href="#">Get Shift</a><span class="burger"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div></header>
+<section class="b-top"><div class="wrap"><h1>Try a new way around Massachusetts</h1><div class="b-row">
+<p class="lede">Group rides and walks, trail maps, free bike lessons and the Shift app, from a Somerville nonprofit since 2006.</p>
+<form class="near" onsubmit="return false"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><input placeholder="Your town or zip code"><button class="btn pri sm">Show what's near</button></form></div></div></section>
+<section class="mapstage"><svg class="mamap" viewBox="-12 -12 624 396.9" role="img" aria-label="Map of Massachusetts with a dot for each ride, walk and class in the next 30 days"><g class="land"><path d="M541.6,356.8 L566.9,360.5 L585.0,343.6 L594.0,369.8 L568.1,372.1 L541.6,356.8Z"/><path d="M448.3,347.1 L470.6,329.6 L493.5,320.8 L506.7,339.7 L512.1,348.2 L468.8,349.8 L448.3,347.1Z"/><path d="M40.9,31.9 L295.5,40.6 L377.3,34.0 L389.4,21.8 L409.8,18.3 L436.9,0.0 L450.8,3.3 L457.4,43.7 L479.6,44.7 L478.4,68.8 L441.7,77.0 L438.1,96.4 L430.9,106.2 L421.9,108.5 L420.7,120.9 L422.5,131.4 L427.9,139.4 L439.9,130.9 L459.8,145.4 L468.2,162.5 L480.2,190.3 L468.8,198.9 L483.2,213.5 L495.3,216.6 L497.1,242.5 L518.8,258.6 L544.6,265.4 L567.5,255.3 L587.4,244.0 L583.1,216.8 L575.3,204.0 L563.3,186.7 L554.9,195.6 L556.1,182.0 L582.5,196.8 L598.8,243.8 L591.0,295.5 L585.6,302.3 L588.6,276.1 L547.0,284.8 L524.8,288.7 L505.5,302.1 L465.2,316.9 L442.9,331.5 L432.7,329.4 L463.4,313.6 L480.8,296.3 L483.2,265.6 L467.6,272.0 L461.0,279.0 L453.8,284.6 L430.9,296.3 L428.5,310.5 L406.2,311.7 L398.4,277.6 L382.7,266.2 L365.3,250.4 L363.5,223.8 L356.3,196.4 L285.9,195.4 L151.1,193.7 L124.0,200.1 L116.1,192.5 L12.6,189.2 L0.0,181.2 L40.9,31.9Z"/></g><g class="dots"><circle cx="411.5" cy="119.2" r="3.4"/><circle cx="407.1" cy="121.7" r="3.4"/><circle cx="409.9" cy="120.2" r="3.4"/><circle cx="398.9" cy="133.6" r="3.4"/><circle cx="398.7" cy="133.5" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="145.3" cy="127.1" r="3.4"/><circle cx="145.3" cy="127.1" r="3.4"/><circle cx="399.8" cy="133.8" r="3.4"/><circle cx="376.6" cy="93.7" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="348.1" cy="137.2" r="3.4"/><circle cx="402.8" cy="129.5" r="3.4"/><circle cx="428.7" cy="56.5" r="3.4"/><circle cx="402.8" cy="129.5" r="3.4"/><circle cx="551.6" cy="272.1" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="403.9" cy="117.4" r="3.4"/><circle cx="400.5" cy="132.4" r="3.4"/><circle cx="400.5" cy="132.4" r="3.4"/><circle cx="401.2" cy="129.9" r="3.4"/><circle cx="400.5" cy="132.4" r="3.4"/><circle cx="407.5" cy="117.1" r="3.4"/><circle cx="285.9" cy="68.7" r="3.4"/><circle cx="401.0" cy="122.0" r="3.4"/><circle cx="400.5" cy="132.4" r="3.4"/><circle cx="400.4" cy="151.2" r="3.4"/><circle cx="286.2" cy="141.8" r="3.4"/><circle cx="421.8" cy="108.4" r="3.4"/><circle cx="140.2" cy="139.7" r="3.4"/><circle cx="410.7" cy="130.0" r="3.4"/><circle cx="401.2" cy="129.9" r="3.4"/><circle cx="403.9" cy="114.5" r="3.4"/><circle cx="140.2" cy="139.7" r="3.4"/><circle cx="400.6" cy="128.2" r="3.4"/><circle cx="396.0" cy="115.8" r="3.4"/><circle cx="411.1" cy="120.1" r="3.4"/><circle cx="384.5" cy="134.0" r="3.4"/><circle cx="348.1" cy="137.2" r="3.4"/><circle cx="304.0" cy="153.3" r="3.4"/><circle cx="146.6" cy="128.9" r="3.4"/><circle cx="551.6" cy="272.1" r="3.4"/><circle cx="569.8" cy="261.5" r="3.4"/><circle cx="409.1" cy="121.3" r="3.4"/><circle cx="376.3" cy="128.1" r="3.4"/><circle cx="352.3" cy="181.0" r="3.4"/><circle cx="352.3" cy="181.0" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="352.3" cy="181.0" r="3.4"/><circle cx="386.1" cy="132.9" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="352.3" cy="181.0" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="402.7" cy="114.1" r="3.4"/><circle cx="404.5" cy="153.6" r="3.4"/><circle cx="376.6" cy="93.7" r="3.4"/><circle cx="376.6" cy="93.7" r="3.4"/><circle cx="376.6" cy="93.7" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="153.6" cy="177.1" r="3.4"/><circle cx="412.3" cy="120.8" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="394.7" cy="106.9" r="3.4"/><circle cx="400.6" cy="128.2" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="384.5" cy="134.0" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="140.2" cy="139.7" r="3.4"/><circle cx="140.2" cy="139.7" r="3.4"/><circle cx="417.2" cy="297.8" r="3.4"/><circle cx="424.2" cy="296.6" r="3.4"/><circle cx="360.4" cy="115.1" r="3.4"/><circle cx="414.1" cy="150.7" r="3.4"/><circle cx="482.5" cy="300.8" r="3.4"/><circle cx="400.0" cy="120.9" r="3.4"/><circle cx="401.1" cy="130.9" r="3.4"/><circle cx="400.4" cy="151.2" r="3.4"/><circle cx="414.1" cy="150.6" r="3.4"/><circle cx="404.1" cy="122.7" r="3.4"/><circle cx="348.1" cy="137.2" r="3.4"/><circle cx="551.6" cy="272.1" r="3.4"/><circle cx="577.5" cy="216.9" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="400.0" cy="121.0" r="3.4"/><circle cx="400.5" cy="132.4" r="3.4"/><circle cx="183.3" cy="139.2" r="3.4"/><circle cx="400.1" cy="131.1" r="3.4"/><circle cx="159.6" cy="62.6" r="3.4"/><circle cx="404.9" cy="121.8" r="3.4"/><circle cx="404.6" cy="114.3" r="3.4"/><circle cx="502.6" cy="253.6" r="3.4"/><circle cx="159.6" cy="62.6" r="3.4"/><circle cx="404.9" cy="121.8" r="3.4"/><circle cx="404.9" cy="121.8" r="3.4"/><circle cx="398.8" cy="136.1" r="3.4"/><circle cx="159.6" cy="62.6" r="3.4"/><circle cx="159.6" cy="62.6" r="3.4"/><circle cx="465.6" cy="172.3" r="3.4"/><circle cx="461.2" cy="154.8" r="3.4"/><circle cx="385.3" cy="124.6" r="3.4"/><circle cx="397.3" cy="112.6" r="3.4"/><circle cx="397.3" cy="112.6" r="3.4"/><circle cx="397.3" cy="112.6" r="3.4"/><circle cx="397.3" cy="112.6" r="3.4"/><circle cx="408.4" cy="121.0" r="3.4"/><circle cx="397.3" cy="112.6" r="3.4"/><circle cx="483.4" cy="287.1" r="3.4"/><circle cx="408.4" cy="121.0" r="3.4"/><circle cx="411.7" cy="118.9" r="3.4"/><circle cx="400.6" cy="128.2" r="3.4"/><circle cx="384.5" cy="134.0" r="3.4"/><circle cx="348.1" cy="137.2" r="3.4"/><circle cx="408.4" cy="121.0" r="3.4"/><circle cx="408.4" cy="121.0" r="3.4"/><circle cx="551.6" cy="272.1" r="3.4"/><circle cx="591.8" cy="249.9" r="3.4"/><circle cx="422.9" cy="174.4" r="3.4"/><circle cx="400.6" cy="128.2" r="3.4"/><circle cx="384.5" cy="134.0" r="3.4"/><circle cx="406.5" cy="121.9" r="3.4"/><circle cx="348.1" cy="137.2" r="3.4"/><circle cx="551.6" cy="272.1" r="3.4"/><circle cx="400.6" cy="128.2" r="3.4"/><circle cx="384.5" cy="134.0" r="3.4"/><circle cx="428.7" cy="56.5" r="3.4"/><circle cx="568.0" cy="271.0" r="3.4"/><circle cx="471.9" cy="254.6" r="3.4"/><circle cx="398.9" cy="133.6" r="3.4"/><circle cx="159.6" cy="62.6" r="3.4"/><circle cx="407.4" cy="111.8" r="3.4"/><circle cx="411.2" cy="108.3" r="3.4"/><circle cx="404.5" cy="153.6" r="3.4"/><circle cx="404.5" cy="153.6" r="3.4"/><circle cx="361.9" cy="96.5" r="3.4"/><circle cx="159.6" cy="62.6" r="3.4"/><circle cx="568.5" cy="256.4" r="3.4"/><circle cx="561.7" cy="275.3" r="3.4"/><circle cx="409.3" cy="120.3" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="508.1" cy="280.0" r="3.4"/><circle cx="396.3" cy="111.0" r="3.4"/><circle cx="333.1" cy="168.5" r="3.4"/><circle cx="405.9" cy="118.7" r="3.4"/><circle cx="410.3" cy="132.5" r="3.4"/><circle cx="588.0" cy="269.4" r="3.4"/><circle cx="504.4" cy="255.4" r="3.4"/><circle cx="594.8" cy="278.2" r="3.4"/></g><g class="lab"><text x="51" y="103" text-anchor="start">Pittsfield</text><text x="154" y="194" text-anchor="middle">Springfield</text><text x="286" y="158" text-anchor="middle">Worcester</text><text x="367" y="72" text-anchor="middle">Lowell</text><text x="418" y="123" text-anchor="start">Boston</text><text x="541" y="296" text-anchor="middle">Hyannis</text></g></svg><a class="pin up" href="#" style="left:254px;top:226px;--dx:60px"><span class="card"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_ig_fntrails_d844771e9a44.jpg" alt=""><span><b>Wonderland Lights Ride</b><span><em>Thu 17</em> · 6 PM</span><span>Pulaski Park, Northampton</span></span></span><i></i></a><a class="pin down" href="#" style="left:478px;top:246px;--dx:-30px"><span class="card"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_massbike_bfecda501b99.png" alt=""><span><b>Winter Riding Workshop</b><span><em>Sat 19</em> · 10 AM</span><span>Worcester Public Library</span></span></span><i></i></a><a class="pin up" href="#" style="left:652px;top:190px;--dx:-40px"><span class="card"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_boston_bike_events_115b7c5ebcf0.jpg" alt=""><span><b>Jingle Ride, 30th year</b><span><em>Sun 13</em> · 11 AM</span><span>Kickstand Cafe, Arlington</span></span></span><i></i></a><a class="pin down" href="#" style="left:661px;top:262px;--dx:70px"><span class="card"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_walking_city_trail_5abbb573ac01.jpg" alt=""><span><b>A Blue Hills Bypass</b><span><em>Sat 12</em> · 10 AM</span><span>Blue Hills Trailside Museum</span></span></span><i></i></a>
+<div class="mapcap"><b>163</b><span>rides, walks and classes in the next 30 days, from 60 local groups</span><a class="btn pri" href="#">See what's on <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<a class="wrdmap" href="#"><span class="dt"><b>Fri</b><i>18</i></span><span class="tx"><b>Walk/Ride Day</b><span>Everywhere in Massachusetts</span></span></a>
+</section>
+<section class="mlist"><div class="wrap"><h2>This weekend</h2><a class="mrow" href="#"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_walking_city_trail_5abbb573ac01.jpg" alt=""><span><b>A Blue Hills Bypass</b><span>Sat 12 · 10 AM · Blue Hills Trailside Museum</span></span></a><a class="mrow" href="#"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_boston_bike_events_115b7c5ebcf0.jpg" alt=""><span><b>Jingle Ride, 30th year</b><span>Sun 13 · 11 AM · Kickstand Cafe, Arlington</span></span></a><a class="mrow" href="#"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_emerald_necklace_2eece1032323.png" alt=""><span><b>Tour of Charlesgate</b><span>Sat 12 · 2 PM · The Grove, Charlesgate</span></span></a><a class="mrow" href="#"><img src="https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/community-event-images/ce_sync_north_shore_cyclists_041ca2376d49.png" alt=""><span><b>Topsfield Hills Ride</b><span>Tue 15 · 11 AM · Topsfield</span></span></a><p style="padding-top:12px"><a class="btn pri" href="#">See all 163 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></section>
+<div style="height:48px"></div>
+<section class="cbband cb"><div class="wrap cbin">
+  <div class="cbpic"><img class="fill" src="img/hero-medford-tufts.jpg" alt="A phone held up on the Medford/Tufts platform, showing color bars"><span class="cr-on">Photos: Hutima; Santeri Viinamäki, CC BY-SA 4.0, edited</span></div>
+  <div class="cbtx">
+    <p class="cbnow">Open now · Enter by Sunday, January 17</p>
+    <h2 class="cb-d">Commercial<br>Break</h2>
+    <p class="cblede">Make a video or image ad that gets people in Massachusetts to walk, bike, or take a bus or train. The six winning ads run on Facebook and Instagram during Super Bowl week.</p>
+    <div class="cbrow"><p class="cbprize"><b>$500</b><span>for the best video</span></p><p class="cbprize"><b>$1,125</b><span>in gift cards, six prizes</span></p></div>
+    <a class="btn cbbtn" href="#">Enter your ad <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<section class="sec"><div class="wrap doors">
+<a class="door photo" href="#"><img class="fill" src="img/community-path.jpg" alt=""><span class="cr-on">Photo: 4300streetcar, CC BY 4.0</span><div><h2>Places</h2><p>78 trails and paths, with how to get there by T, bus or bike.</p></div></a>
+<a class="door photo" href="#"><img class="fill" src="img/hero-washington-st.jpg" alt=""><span class="cr-on">Photo: 4300streetcar, CC BY 4.0</span><div><h2>Learn to ride</h2><p>Free one-on-one lessons on your own streets.</p></div></a>
+<div class="door"><h2>Plan a route</h2><p>Walking, biking and transit, door to door.</p><form class="plan" onsubmit="return false"><label><span>From</span><input placeholder="Address or T stop"><em><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Use where I am</em></label>
+<label><span>To</span><input placeholder="Where to?"></label><button class="btn pri">Show me the ways</button></form></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap two-b"><div class="shiftb"><div class="shot"><img src="img/shift-around-you-card.jpg" alt="The Shift app's Around you card: the 85 bus at Ruggles in 2 minutes, the E train at Medford/Tufts in 6, and 8 bikes nearby"></div>
+<div class="sbt"><h2>Shift, our free app</h2><p>Live departures, bike share and every way to go, in one app. Try a new way and it counts toward Walk/Ride Day and challenges.</p>
+<div class="store"><a href="#"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3z"/></svg>App Store</a><a href="#"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4 3.5v17a1 1 0 0 0 1.5.9l14.6-8.5a1 1 0 0 0 0-1.8L5.5 2.6A1 1 0 0 0 4 3.5z"/></svg>Google Play</a></div></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="door" style="flex-direction:row;gap:40px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2>For organizations</h2><p style="font-size:16px;color:var(--ink3)">Programs that get more of your people walking, biking and taking transit.</p></div><div style="flex:1.4;min-width:280px"><div class="orgs"><a href="#">Employers<small>Run a team challenge</small></a><a href="#">Schools<small>Walk and bike to school</small></a><a href="#">Towns and cities<small>See how your town moves</small></a><a href="#">Event hosts<small>List your rides and walks</small></a></div></div></div></div></section>
+<section class="sec" style="background:var(--tint)"><div class="wrap"><div class="who"><figure class="wp"><img class="fill" src="img/walk-ride-day-2014.jpg" alt="People at a Walk/Ride Day table on City Hall Plaza, Boston"><figcaption class="cr">Walk/Ride Day on City Hall Plaza, 2014. Photo: MassDOT</figcaption></figure>
+<div class="wt"><h2>A Somerville nonprofit since 2006</h2><p>Janie Katz-Christy started Walk/Ride Day in Cambridge in 2006. Twenty years on, we help people all over Massachusetts walk, bike and take transit, one trip at a time.</p>
+<div class="wrd"><span class="dt"><b>Fri</b><i>18</i></span><div><b>Walk/Ride Day, December 18</b><span>Make one trip on foot, by bike or on transit, wherever you are.</span></div></div>
+<p class="wl"><a href="#">Our story <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#">Board and staff <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#">Reports <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+<a class="btn don" href="#"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 7.5 6.6z"/></svg>Donate</a></div></div></div></section>
+<footer class="ft"><div class="wrap"><div><b>Green Streets Initiative</b><p>519 Somerville Ave, Somerville · 501(c)(3) nonprofit since 2006</p></div><p>English · Español · Português · 中文</p></div></footer></body></html>
