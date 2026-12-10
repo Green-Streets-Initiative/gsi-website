@@ -120,7 +120,8 @@ export function EnterBar({ href, label, note }: { href: string; label: string; n
   const closing = useOnScreen('closing-cta')
   const [atEnd, setAtEnd] = useState(false)
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setAtEnd(e.isIntersecting))
+    // At the end or past it (the footer), the bar stays down: it must never cover the footer's links (gate review 15).
+    const io = new IntersectionObserver(([e]) => setAtEnd(e.isIntersecting || e.boundingClientRect.top < 0))
     if (end.current) io.observe(end.current)
     return () => io.disconnect()
   }, [])

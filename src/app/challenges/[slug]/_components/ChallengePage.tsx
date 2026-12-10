@@ -16,13 +16,14 @@ import { track } from '../_lib/track'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
 import { breakStrings } from '@/lib/site-strings/commercial-break'
+import type { BreakShop } from '../_lib/break-shops'
 import { AllowedSection, BREAK_BTN, BreakHero, BreakSmallPrint, ClosingSection, DatesSection, ForSection, JudgesSection, PageNav, PrizesSection, RecDot } from './Break'
 import { EnterBar, NavEnter, SharePanel } from './BreakClient'
-import { dayRange, isBreak, lastMinute, monthDay } from '../_lib/break'
+import { dayRange, isBreak, lastMinute } from '../_lib/break'
 import { FormatIcon } from './FormatIcon'
 
 
-export default function ChallengePage({ initial, preview, locale = 'en' }: { initial: ChallengeResponse; preview: string; locale?: SiteLocale }) {
+export default function ChallengePage({ initial, preview, locale = 'en', shops = [] }: { initial: ChallengeResponse; preview: string; locale?: SiteLocale; shops?: BreakShop[] }) {
   const t = translator(creativeStrings, locale)
   const tb = translator(breakStrings, locale)
   const shortDay = (iso: string) => shortDayEn(iso, locale)
@@ -212,7 +213,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
 
       {brk && early && (
         <>
-          <PrizesSection c={c} t={tb} locale={locale} />
+          <PrizesSection c={c} t={tb} locale={locale} shops={shops} />
           <ForSection c={c} t={tb} />
           <DatesSection c={c} t={tb} locale={locale} />
           <JudgesSection judges={data.judges} t={tb} />
@@ -343,7 +344,7 @@ export default function ChallengePage({ initial, preview, locale = 'en' }: { ini
             { q: tb('faq.vote_q'), a: tb('faq.vote_a', { range: dayRange(tb, c.judging_close_at, lastMinute(c.voting_close_at), locale) }) },
             { q: tb('faq.change_q'), a: tb('faq.change_a', { date: lastDay(c.entries_close_at), n: c.max_entries_per_person }) },
             { q: tb('faq.seen_q'), a: tb('faq.seen_a') },
-            { q: tb('faq.hear_q'), a: tb('faq.hear_a', { date: monthDay(c.results_at, locale) }) },
+            { q: tb('faq.hear_q'), a: tb('faq.hear_a', { date: longDay(c.results_at) }) },
           ]} />
           <ClosingSection
             t={tb}

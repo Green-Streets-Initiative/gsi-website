@@ -101,7 +101,14 @@ export const breakEn = {
   'group.video': 'Video ads',
   'group.still': 'Image ads',
   'group.all': 'Every ad',
-  'prizes.note': 'Each prize is a digital gift card sent to your email. You pick the card: Amazon or Visa, which work anywhere, or one of over 150 local shops across Massachusetts, such as BirchTree Bread in Worcester, The Student Prince in Springfield, Moby Dick Brewing in New Bedford or Tatte in Boston. If you enter two ads, each of them can win a prize.',
+  'prizes.note': 'Each prize is a digital gift card sent to your email. You pick the card: Amazon or Visa, which work anywhere, or one of over 120 local shops across Massachusetts. You can enter more than one ad, and each one can win.',
+  'prizes.shops_title': 'A few of the shops you can pick',
+  'prizes.shop_where': '{kind} in {town}',
+  'prizes.kind_bike': 'Bike shop',
+  'prizes.kind_bakery': 'Bakery and cafe',
+  'prizes.kind_cafe': 'Cafe',
+  'prizes.kind_restaurant': 'Restaurant',
+  'prizes.kind_books': 'Bookstore',
 
   // Where the winning ads run
   'run.title': 'Where the winning ads run',
@@ -199,7 +206,7 @@ export const breakEn = {
   'faq.seen_q': 'Will people see my ad before the deadline?',
   'faq.seen_a': 'Yes. A quick automatic check looks for nudity or sexual content, gore or violence, and hateful content. Then your ad shows on this page with the other entries, usually within a few minutes. If you’re 13 to 17, it shows once your parent or guardian says OK.',
   'faq.hear_q': 'How will I hear the results?',
-  'faq.hear_a': 'Winners get an email. Everyone who entered gets an email on {date}, when the results are in.',
+  'faq.hear_a': 'We email everyone who entered on the evening of {date}, when we announce the winners.',
 
   // Closing
   'closing.nfl': 'The ads run during Super Bowl week, but the contest isn’t connected to the NFL or any league.',

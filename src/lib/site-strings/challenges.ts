@@ -1359,9 +1359,9 @@ export const creativeRulesStrings = defineStrings(
       'Prizes are given in the order listed. Each entry can win one prize: when the entry that would win a prize has already won one, the prize goes to the next entry that qualifies. A prize with no qualifying entry (for example, People’s Choice when no finalist without a prize received a vote) is not given. Prizes have no cash value and can’t be transferred; GSI may substitute a prize of equal or greater value.',
     's8.title': 'Winners and results',
     's8.p1':
-      'Winners are told by email at the address they entered with, and have 14 days to confirm their eligibility; a winner who doesn’t forfeits the prize, and it goes to the next entry by the judging in section 6. GSI posts the finalists and winners on the challenge page, with each ad’s title and the name it was entered under, and emails everyone who entered when the results are in.',
+      'Winners are told by email at the address they entered with, on the day winners are announced, and have 14 days to confirm their eligibility; a winner who doesn’t forfeits the prize, and it goes to the next entry by the judging in section 6. GSI posts the finalists and winners on the challenge page, with each ad’s title and the name it was entered under, and emails everyone who entered on the day winners are announced.',
     's8.p2':
-      'Winners may be asked to take part in publicity, such as a post or a short interview. Accepting a prize allows GSI to use the winner’s name, town and ad to promote the contest and its programs, except where the law forbids it. Winners are responsible for any taxes on a prize.',
+      'Winners may be asked to take part in publicity, such as a post or a short interview. Accepting a prize allows GSI to use the ad, with the name shown on it, to promote the contest and its programs, except where the law forbids it. Winners are responsible for any taxes on a prize.',
     's9.title': 'General conditions',
     's9.p1':
       'By entering or voting, you agree to these rules. GSI’s decisions on eligibility, judging and votes are final. GSI may disqualify anyone who breaks these rules or tampers with entering, judging or voting, and may change, pause or cancel the contest if it can’t run as planned; if it is cancelled, GSI may award prizes from the entries received by then.',
@@ -1453,9 +1453,9 @@ export const creativeRulesStrings = defineStrings(
         'Los premios se otorgan en el orden indicado. Cada anuncio puede ganar un premio: si el anuncio que ganaría un premio ya ganó otro, el premio pasa al siguiente anuncio que califique. Un premio sin un anuncio que califique (por ejemplo, el Premio del Público si ningún finalista sin premio recibió votos) no se entrega. Los premios no tienen valor en efectivo y no se pueden transferir; GSI puede sustituir un premio por otro de igual o mayor valor.',
       's8.title': 'Ganadores y resultados',
       's8.p1':
-        'A quienes ganen se les avisa por correo, a la dirección con la que se inscribieron, y tienen 14 días para confirmar que cumplen los requisitos; si no lo hacen, pierden el premio, que pasa al siguiente anuncio según la evaluación de la sección 6. GSI publica los finalistas y ganadores en la página del desafío, con el título de cada anuncio y el nombre con el que se inscribió, y escribe a todos los participantes cuando estén los resultados.',
+        'A quienes ganen se les avisa por correo, a la dirección con la que se inscribieron, el día en que se anuncian los ganadores, y tienen 14 días para confirmar que cumplen los requisitos; si no lo hacen, pierden el premio, que pasa al siguiente anuncio según la evaluación de la sección 6. GSI publica los finalistas y ganadores en la página del desafío, con el título de cada anuncio y el nombre con el que se inscribió, y escribe a todos los participantes el día en que se anuncian los ganadores.',
       's8.p2':
-        'Se puede pedir a quienes ganen que participen en actividades de difusión, como una publicación o una entrevista breve. Al aceptar un premio, quien gana permite que GSI use su nombre, ciudad y anuncio para promover el concurso y sus programas, salvo donde la ley lo prohíba. Quienes ganen son responsables de los impuestos que correspondan al premio.',
+        'Se puede pedir a quienes ganen que participen en actividades de difusión, como una publicación o una entrevista breve. Al aceptar un premio, quien gana permite que GSI use el anuncio, con el nombre que aparece en él, para promover el concurso y sus programas, salvo donde la ley lo prohíba. Quienes ganen son responsables de los impuestos que correspondan al premio.',
       's9.title': 'Condiciones generales',
       's9.p1':
         'Al participar o votar, aceptas estas reglas. Las decisiones de GSI sobre requisitos, evaluación y votos son definitivas. GSI puede descalificar a quien incumpla estas reglas o manipule las inscripciones, la evaluación o la votación, y puede cambiar, pausar o cancelar el concurso si no puede realizarse como estaba previsto; si se cancela, GSI puede otorgar premios entre los anuncios recibidos hasta ese momento.',
@@ -1546,9 +1546,9 @@ export const creativeRulesStrings = defineStrings(
         'Os prêmios são dados na ordem listada. Cada anúncio pode ganhar um prêmio: quando o anúncio que ganharia um prêmio já ganhou outro, o prêmio vai para o próximo anúncio que se qualifique. Um prêmio sem anúncio qualificado (por exemplo, a Escolha do Público quando nenhum finalista sem prêmio recebeu voto) não é entregue. Os prêmios não têm valor em dinheiro e não podem ser transferidos; a GSI pode substituir um prêmio por outro de valor igual ou maior.',
       's8.title': 'Vencedores e resultados',
       's8.p1':
-        'Os vencedores são avisados por e-mail, no endereço usado na inscrição, e têm 14 dias para confirmar que cumprem os requisitos; quem não confirmar perde o prêmio, que passa para o próximo anúncio conforme a avaliação da seção 6. A GSI publica os finalistas e vencedores na página do desafio, com o título de cada anúncio e o nome usado na inscrição, e manda um e-mail a todos os participantes quando saírem os resultados.',
+        'Os vencedores são avisados por e-mail, no endereço usado na inscrição, no dia em que os vencedores são anunciados, e têm 14 dias para confirmar que cumprem os requisitos; quem não confirmar perde o prêmio, que passa para o próximo anúncio conforme a avaliação da seção 6. A GSI publica os finalistas e vencedores na página do desafio, com o título de cada anúncio e o nome usado na inscrição, e manda um e-mail a todos os participantes no dia em que os vencedores são anunciados.',
       's8.p2':
-        'Os vencedores podem ser convidados a participar de divulgação, como um post ou uma entrevista curta. Ao aceitar um prêmio, o vencedor permite que a GSI use seu nome, cidade e anúncio para promover o concurso e seus programas, exceto onde a lei proibir. Os vencedores são responsáveis por quaisquer impostos sobre o prêmio.',
+        'Os vencedores podem ser convidados a participar de divulgação, como um post ou uma entrevista curta. Ao aceitar um prêmio, o vencedor permite que a GSI use o anúncio, com o nome que aparece nele, para promover o concurso e seus programas, exceto onde a lei proibir. Os vencedores são responsáveis por quaisquer impostos sobre o prêmio.',
       's9.title': 'Condições gerais',
       's9.p1':
         'Ao participar ou votar, você concorda com estas regras. As decisões da GSI sobre requisitos, avaliação e votos são definitivas. A GSI pode desclassificar quem descumprir estas regras ou manipular as inscrições, a avaliação ou a votação, e pode mudar, pausar ou cancelar o concurso se ele não puder acontecer como planejado; se for cancelado, a GSI pode dar prêmios entre os anúncios recebidos até então.',
@@ -1632,9 +1632,9 @@ export const creativeRulesStrings = defineStrings(
         '奖品按所列顺序颁发。每个作品只能获得一个奖：如果应获某奖的作品已获得其他奖项，该奖顺延给下一个符合条件的作品。没有符合条件作品的奖项（例如没有未获奖的入围作品得到选票时的人气奖）不予颁发。奖品不能兑换现金，也不能转让；GSI 可以用价值相同或更高的奖品替换。',
       's8.title': '获奖者与结果',
       's8.p1':
-        '获奖者会通过报名邮箱收到通知，并须在 14 天内确认符合资格；未确认者将失去奖品，奖品按第 6 条的评审结果顺延给下一个作品。GSI 会在挑战页面公布入围作品和获奖作品，包括每个广告的标题和报名时使用的名字，并在结果出来后给所有参赛者发邮件。',
+        '获奖者会在宣布获奖者当天通过报名邮箱收到通知，并须在 14 天内确认符合资格；未确认者将失去奖品，奖品按第 6 条的评审结果顺延给下一个作品。GSI 会在挑战页面公布入围作品和获奖作品，包括每个广告的标题和报名时使用的名字，并在宣布获奖者当天给所有参赛者发邮件。',
       's8.p2':
-        '获奖者可能会被邀请参与宣传，例如一篇帖子或简短采访。接受奖品即表示允许 GSI 使用获奖者的名字、所在城镇和广告来宣传本比赛及其项目，法律禁止的情况除外。奖品涉及的任何税费由获奖者自行承担。',
+        '获奖者可能会被邀请参与宣传，例如一篇帖子或简短采访。接受奖品即表示允许 GSI 使用该广告（连同广告上显示的名字）来宣传本比赛及其项目，法律禁止的情况除外。奖品涉及的任何税费由获奖者自行承担。',
       's9.title': '一般条款',
       's9.p1':
         '参赛或投票即表示你同意本规则。GSI 对参赛资格、评审和投票的决定为最终决定。GSI 可以取消任何违反本规则或干扰报名、评审或投票的人的资格；如比赛无法按计划进行，GSI 可以更改、暂停或取消比赛；如比赛取消，GSI 可以从截至当时收到的作品中颁奖。',

@@ -7,6 +7,7 @@ import type { SiteLocale, T } from '@/lib/site-i18n'
 import type { BreakKey } from '@/lib/site-strings/commercial-break'
 import { CONTAINER, H3, StreetSection } from './street'
 import { fullDay, longDay, type ChallengeResponse, type ChallengeView } from '../_lib/api'
+import type { BreakShop } from '../_lib/break-shops'
 import {
   CATEGORY_PHOTOS, FEED_PHOTO, HERO_PHOTO, JUDGE_META, dayRange, lastMinute, runEnd, type Photo,
 } from '../_lib/break'
@@ -213,7 +214,7 @@ function LogPic({ p, t }: { p: { key: string; category: string | null }; t: Tb }
  * winning ad, marked with a colour from the test card, with its picture, who picks it, its length and its
  * gift card; the top prize's amount in the recording-light red.
  */
-export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; locale: SiteLocale }) {
+export function PrizesSection({ c, t, locale, shops = [] }: { c: ChallengeView; t: Tb; locale: SiteLocale; shops?: BreakShop[] }) {
   // The top prize first, the image ad last, as the rundown lists them.
   const rank = (k: string) => (k === 'grand' ? 0 : k === 'peoples_choice' ? 4 : k === 'still' ? 5 : 1)
   const rows = [...c.prizes].sort((a, b) => rank(a.key) - rank(b.key))
@@ -261,6 +262,7 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
     </section>
     <StreetSection>
       <p className={`max-w-[640px] ${BODY}`}>{t('prizes.note')}</p>
+      {shops.length > 0 && <ShopCards shops={shops} t={t} />}
       {/* Where the six run, with a drawing of one in a phone's feed (was its own section before the log). */}
       <div id="run" className={`mt-14 grid items-center gap-10 lg:mt-20 lg:grid-cols-[6fr_5fr] lg:gap-16 ${ANCHOR}`}>
         <div>
@@ -276,6 +278,44 @@ export function PrizesSection({ c, t, locale }: { c: ChallengeView; t: Tb; local
       </div>
     </StreetSection>
     </>
+  )
+}
+
+/** A few of the shops a winner can pick, each with its logo, name and town; the card opens the shop's own site. */
+function ShopCards({ shops, t }: { shops: BreakShop[]; t: Tb }) {
+  return (
+    <div className="mt-10">
+      <h3 className={H3}>{t('prizes.shops_title')}</h3>
+      <ul className="mt-5 grid grid-cols-1 gap-y-3 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-6">
+        {shops.map((s) => {
+          const inner = (
+            <>
+              <span className="flex aspect-[4/3] w-[104px] shrink-0 items-center justify-center border-2 border-navy/[0.14] bg-white p-1 transition-colors group-hover:border-navy sm:w-auto sm:p-1.5">
+                {s.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={s.logoUrl} alt="" loading="lazy" className="h-full w-full object-contain" />
+                ) : (
+                  <span aria-hidden className="cb-d text-[2.5rem] leading-none text-navy">{s.name.charAt(0)}</span>
+                )}
+              </span>
+              <span className="min-w-0 sm:mt-2 sm:block">
+                <span className="block text-[1rem] font-bold leading-snug text-navy group-hover:underline group-hover:underline-offset-4">{s.name}</span>
+                <span className="block text-[0.9375rem] leading-snug text-[#3C3D4A]">{t('prizes.shop_where', { kind: t(`prizes.kind_${s.kind}`), town: s.town })}</span>
+              </span>
+            </>
+          )
+          return (
+            <li key={s.slug} className="min-w-0">
+              {s.websiteUrl ? (
+                <a href={s.websiteUrl} {...ext(s.websiteUrl)} className="group flex items-center gap-4 sm:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">{inner}</a>
+              ) : (
+                <div className="flex items-center gap-4 sm:block">{inner}</div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 

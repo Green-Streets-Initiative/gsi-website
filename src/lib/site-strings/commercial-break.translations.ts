@@ -96,7 +96,14 @@ export const breakEs: Dict = {
   'group.video': 'Anuncios en video',
   'group.still': 'Anuncios en imagen',
   'group.all': 'Todos los anuncios',
-  'prizes.note': 'Cada premio es una tarjeta de regalo digital que te llega por correo. Tú eliges la tarjeta: Amazon o Visa, que sirven en cualquier lugar, o una de más de 150 tiendas locales de todo Massachusetts, como BirchTree Bread en Worcester, The Student Prince en Springfield, Moby Dick Brewing en New Bedford o Tatte en Boston. Si participas con dos anuncios, cada uno puede ganar un premio.',
+  'prizes.note': 'Cada premio es una tarjeta de regalo digital que te llega por correo. Tú eliges la tarjeta: Amazon o Visa, que sirven en cualquier lugar, o una de más de 120 tiendas locales de todo Massachusetts. Puedes participar con más de un anuncio, y cada uno puede ganar.',
+  'prizes.shops_title': 'Algunas de las tiendas que puedes elegir',
+  'prizes.shop_where': '{kind} en {town}',
+  'prizes.kind_bike': 'Tienda de bicicletas',
+  'prizes.kind_bakery': 'Panadería y café',
+  'prizes.kind_cafe': 'Café',
+  'prizes.kind_restaurant': 'Restaurante',
+  'prizes.kind_books': 'Librería',
 
   // Where the winning ads run
   'run.title': 'Dónde se publican los anuncios ganadores',
@@ -200,7 +207,7 @@ export const breakEs: Dict = {
   'faq.seen_a': 'Sí. Una revisión automática rápida busca desnudos o contenido sexual, sangre o violencia, y contenido de odio. Luego tu anuncio aparece en esta página con los demás, normalmente en pocos minutos. Si tienes de 13 a 17 años, aparece cuando tu madre, padre o tutor dé su permiso.',
   'faq.hear_q': '¿Cómo me entero de los resultados?',
   'faq.hear_a':
-    'Quienes ganen reciben un correo. Todos los que participaron reciben un correo el {date}, cuando estén los resultados.',
+    'Escribimos a todos los que participaron la noche del {date}, cuando anunciamos a los ganadores.',
 
   // Closing
   'closing.nfl': 'Los anuncios se publican durante la semana del Super Bowl, pero el concurso no tiene relación con la NFL ni con ninguna liga.',
@@ -339,7 +346,14 @@ export const breakPtBR: Dict = {
   'group.video': 'Anúncios em vídeo',
   'group.still': 'Anúncios em imagem',
   'group.all': 'Todos os anúncios',
-  'prizes.note': 'Cada prêmio é um vale-presente digital enviado para o seu e-mail. Você escolhe o vale: Amazon ou Visa, que valem em qualquer lugar, ou um de mais de 150 lojas locais de todo Massachusetts, como BirchTree Bread em Worcester, The Student Prince em Springfield, Moby Dick Brewing em New Bedford ou Tatte em Boston. Se você inscrever dois anúncios, cada um pode ganhar um prêmio.',
+  'prizes.note': 'Cada prêmio é um vale-presente digital enviado para o seu e-mail. Você escolhe o vale: Amazon ou Visa, que valem em qualquer lugar, ou um de mais de 120 lojas locais de todo Massachusetts. Você pode inscrever mais de um anúncio, e cada um pode ganhar.',
+  'prizes.shops_title': 'Algumas das lojas que você pode escolher',
+  'prizes.shop_where': '{kind} em {town}',
+  'prizes.kind_bike': 'Loja de bicicletas',
+  'prizes.kind_bakery': 'Padaria e café',
+  'prizes.kind_cafe': 'Café',
+  'prizes.kind_restaurant': 'Restaurante',
+  'prizes.kind_books': 'Livraria',
 
   // Where the winning ads run
   'run.title': 'Onde os anúncios vencedores são veiculados',
@@ -442,7 +456,7 @@ export const breakPtBR: Dict = {
   'faq.seen_a': 'Sim. Uma verificação automática rápida procura nudez ou conteúdo sexual, sangue ou violência e conteúdo de ódio. Depois o seu anúncio aparece nesta página com os outros, geralmente em poucos minutos. Se você tem de 13 a 17 anos, ele aparece quando seu pai, mãe ou responsável autorizar.',
   'faq.hear_q': 'Como vou saber dos resultados?',
   'faq.hear_a':
-    'Os vencedores recebem um e-mail. Todo mundo que participou recebe um e-mail em {date}, quando saírem os resultados.',
+    'Mandamos um e-mail a todo mundo que participou na noite de {date}, quando anunciamos os vencedores.',
 
   // Closing
   'closing.nfl': 'Os anúncios vão ao ar na semana do Super Bowl, mas o concurso não tem vínculo com a NFL nem com nenhuma liga.',
@@ -580,7 +594,14 @@ export const breakZhHans: Dict = {
   'group.video': '视频广告',
   'group.still': '图片广告',
   'group.all': '全部广告',
-  'prizes.note': '每个奖项都是一张发到你邮箱的电子礼品卡。卡由你来选：在哪里都能用的 Amazon 或 Visa 卡，或者马萨诸塞州各地 150 多家本地商店之一，比如伍斯特的 BirchTree Bread、斯普林菲尔德的 The Student Prince、新贝德福德的 Moby Dick Brewing 或波士顿的 Tatte。如果你提交两个广告，每个都可以赢一个奖。',
+  'prizes.note': '每个奖项都是一张发到你邮箱的电子礼品卡。卡由你来选：在哪里都能用的 Amazon 或 Visa 卡，或者马萨诸塞州各地 120 多家本地商店之一。你可以提交不止一个广告，每个都有机会获奖。',
+  'prizes.shops_title': '你可以选的部分商店',
+  'prizes.shop_where': '{town}的{kind}',
+  'prizes.kind_bike': '自行车店',
+  'prizes.kind_bakery': '面包店和咖啡馆',
+  'prizes.kind_cafe': '咖啡馆',
+  'prizes.kind_restaurant': '餐厅',
+  'prizes.kind_books': '书店',
 
   // Where the winning ads run
   'run.title': '获奖广告在哪里投放',
@@ -678,7 +699,7 @@ export const breakZhHans: Dict = {
   'faq.seen_q': '截止日期前别人能看到我的广告吗？',
   'faq.seen_a': '会。一个快速的自动检查会查看有没有裸露或色情内容、血腥或暴力内容，以及仇恨内容。之后你的广告就会和其他作品一起显示在这个页面上，通常几分钟之内。如果你 13 到 17 岁，要等你的父母或监护人同意后才会显示。',
   'faq.hear_q': '我怎么知道结果？',
-  'faq.hear_a': '获奖者会收到邮件。所有参赛者都会在{date}结果出来时收到邮件。',
+  'faq.hear_a': '{date}晚上我们宣布获奖者时，会给所有参赛者发邮件。',
 
   // Closing
   'closing.nfl': '广告会在超级碗那一周投放，但本比赛与 NFL 或任何联赛无关。',

@@ -12,6 +12,7 @@ import { creativeStrings } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
 import { breakStrings } from '@/lib/site-strings/commercial-break'
 import { linkPreview, isBreak } from './_lib/break'
+import { loadBreakShops } from './_lib/break-shops'
 
 /**
  * A creative challenge (Commercial Break first): the brief, the prizes, the
@@ -70,6 +71,8 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const locale = await siteLocale(sp.lang)
   const data = await fetchChallenge(slug, preview).catch(() => null)
   if (!data) notFound()
+  // Commercial Break shows a few of the shops winners can pick, live from the catalog.
+  const shops = isBreak(data.challenge.slug) ? await loadBreakShops(data.challenge.prizes.map((p) => p.amount_cents)) : []
   return (
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
       <HtmlLang locale={locale} />
@@ -78,7 +81,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
       <main className={`bg-cream${isBreak(slug) ? ' cb-page' : ''}`}>
         {isMonthly(data.challenge)
           ? <MonthlyPage initial={data} preview={preview} locale={locale} />
-          : <ChallengePage initial={data} preview={preview} locale={locale} />}
+          : <ChallengePage initial={data} preview={preview} locale={locale} shops={shops} />}
       </main>
       <Footer variant="light" locale={locale} />
     </div>
