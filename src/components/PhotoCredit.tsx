@@ -73,16 +73,31 @@ export default function PhotoCredit({
     return (
       <span className={className}>
         {/* The comma stays with the source, and the licence with "(cropped)", so no line starts with ", CC0". */}
-        <span className="whitespace-nowrap">
-          {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer" className={linkClassName}>
-              {lic.source}
-            </a>
+        {(() => {
+          // Only the photographer's name is a link (to the file page), like "Photo by <name> on Unsplash".
+          const m = lic.source.match(/^((?:Photos?:\s*)?)(.+?)(\s*\/\s*Wikimedia Commons)$/)
+          const link = (label: string) =>
+            url ? (
+              <a href={url} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+                {label}
+              </a>
+            ) : (
+              label
+            )
+          return m ? (
+            <>
+              {m[1]}
+              <span className="whitespace-nowrap">
+                {link(m[2])}
+                {m[3]},
+              </span>
+            </>
           ) : (
-            lic.source
-          )}
-          ,
-        </span>{' '}
+            <span className="whitespace-nowrap">
+              {link(lic.source)},
+            </span>
+          )
+        })()}{' '}
         <span className="whitespace-nowrap">
           <a href={lic.licenseUrl} target="_blank" rel="noopener noreferrer license" className={linkClassName}>
             {lic.license}

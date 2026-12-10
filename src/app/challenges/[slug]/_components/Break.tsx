@@ -93,12 +93,17 @@ export function BreakHero({ c, t, locale, cta, when, rulesHref }: { c: Challenge
             <p className="mt-6 max-w-[540px] text-pretty text-[0.9375rem] leading-[1.5] text-white/75">{t('hero.runby')}</p>
           </div>
         </div>
-        <figure className="relative h-[280px] overflow-hidden bg-[#222] md:h-auto">
+        <figure className="flex flex-col bg-navy">
           {/* A phone held up on the Medford/Tufts platform, showing colour bars: the ad you make, where people will see it. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={HERO_PHOTO.src} width={HERO_PHOTO.width} height={HERO_PHOTO.height} alt={t(HERO_PHOTO.alt)}
-            fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_58%]" />
-          {HERO_PHOTO.place && <figcaption className="absolute bottom-0 left-0 bg-navy px-3 py-2 text-[0.8125rem] text-white/80">{t(HERO_PHOTO.place)}</figcaption>}
+          <div className="relative h-[280px] overflow-hidden bg-[#222] md:h-auto md:flex-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={HERO_PHOTO.src} width={HERO_PHOTO.width} height={HERO_PHOTO.height} alt={t(HERO_PHOTO.alt)}
+              fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_58%]" />
+          </div>
+          {/* Its credit right under it (house rule: credit every photo next to it; Keith 2026-12-10). */}
+          <figcaption className="px-4 py-2 md:px-5">
+            <HeroCredit t={t} className="text-pretty text-[0.8125rem] leading-[1.625rem] text-white/80" />
+          </figcaption>
         </figure>
       </div>
       {/* The test card, with the prize money in its black box. */}
@@ -168,6 +173,7 @@ export function ForSection({ c, t }: { c: ChallengeView; t: Tb }) {
                   className={`aspect-[3/2] w-full rounded-[20px] object-cover md:aspect-square ${photo.crop ?? ''}`} />
                 <figcaption className="mt-4">
                   <h3 className={H3}>{t(photo.name)}</h3>
+                  <div className="mt-1"><Credit photo={photo} t={t} /></div>
                 </figcaption>
               </figure>
             </li>
@@ -274,6 +280,7 @@ export function PrizesSection({ c, t, locale, shops = [] }: { c: ChallengeView; 
           <FeedAd t={t} />
           <figcaption className="mx-auto mt-4 max-w-[290px] text-center">
             <p className="text-[0.9375rem] font-bold text-navy">{t('run.caption')}</p>
+            <div className="mt-1"><Credit photo={FEED_PHOTO} t={t} /></div>
           </figcaption>
         </figure>
       </div>
@@ -525,12 +532,12 @@ export function ClosingSection({ t, headline, action, rulesHref, rulesLabel, ton
  * changed, and that the combined picture is CC BY-SA 4.0 too, with a link to the licence (CC BY-SA 4.0 s3(b)).
  * Wording from copywriting-kit:copy-edit (2026-12-10).
  */
-function HeroCredit({ t }: { t: Tb }) {
+function HeroCredit({ t, className = CREDIT }: { t: Tb; className?: string }) {
   const a = (href: string, text: string, rel = 'noopener noreferrer') => (
     <a href={href} target="_blank" rel={rel} className={TAPPABLE_CREDIT_LINK}>{text}</a>
   )
   return (
-    <p className={CREDIT}>
+    <p className={className}>
       {HERO_PHOTO.place && <>{t(HERO_PHOTO.place)}. </>}
       Two photos combined by Green Streets Initiative: the platform by {a(HERO_PHOTO.creditUrl, 'Hutima')} and the hand and phone
       by {a(HERO_PHOTO.creditUrl2 ?? HERO_PHOTO.creditUrl, 'Santeri Viinamäki')}, both from Wikimedia Commons, with color bars added to the screen.
@@ -540,20 +547,15 @@ function HeroCredit({ t }: { t: Tb }) {
 }
 
 /**
- * The page's small print, last before the site footer: the photo credits and the league line
- * (review 8: grey credits under each picture made the page look unbranded). Each one still
- * names its place and links its source.
+ * The page's small print, last before the site footer: the league line. Photo credits moved
+ * back under each photo (Keith 2026-12-10, house rule "credit every photo next to it").
  */
 export function BreakSmallPrint({ t, tone }: { t: Tb; tone: 'cream' | 'white' }) {
   return (
     <div className={tone === 'white' ? 'bg-white' : 'bg-cream'}>
-      {/* Not a photo credit: its own block above the rule, so it doesn't read as one (gate 2026-12-10-photo-credits-3). */}
-      <div className={`${CONTAINER} pb-4 pt-5`}>
+      {/* The league line. The photo credits sit under their own photos (Keith 2026-12-10). */}
+      <div className={`${CONTAINER} border-t-2 border-navy/[0.08] pb-10 pt-5`}>
         <p className={CREDIT}>{t('closing.nfl')}</p>
-      </div>
-      <div className={`${CONTAINER} space-y-1 border-t-2 border-navy/[0.08] pb-10 pt-4`}>
-        <HeroCredit t={t} />
-        {[...Object.values(CATEGORY_PHOTOS), FEED_PHOTO].map((ph) => <Credit key={ph.src} photo={ph} t={t} />)}
       </div>
     </div>
   )
