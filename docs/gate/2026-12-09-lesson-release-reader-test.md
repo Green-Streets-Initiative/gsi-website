@@ -50,3 +50,12 @@ New: the learner's League email (leagueEmail), the reminder's League line, and t
 
 - Round 6a: understood (second waiver, before Saturday, so Jordan can teach). Acted on: lead with why it matters ("Jordan needs the League's waiver from you to teach you"), name the League page's "Register" button, one line on who the League is, the date once, "you're all set" cut; the listing now ends "this is your lesson: tap Register."
 - Round 6b: "it makes me confident I'm in the right place"; the League line and the deadline helped most. Acted on: the preview line no longer repeats the first sentence. Not answerable with facts we have, put on the build plan for Thu Dec 10: how long the League form takes, why it asks for a mailing address, what the League's confirm email asks.
+
+## Round 7: the two release lines (Keith asked to workshop them, 2026-12-09)
+
+Reader: Dana, 34, Somerville, nervous of traffic, matched with Mark, on the email page. Fresh agent each round. All three would agree "grudgingly".
+
+- 7a: opener "Please read this before you agree." + "You and your health insurance pay for any medical care, the same as if you were hurt on any other ride." Opener: "a lawyer-ish warning… a little stiff". Bill line: "'same as any other ride' sounds like downplaying… the line most likely to make me think 'so you're covered for nothing'"; "assumes I have insurance".
+- 7b: same opener, bill sentence removed. Opener: "what every legal form says". Bill: "The page never mentions a medical bill… The silence is what's making me suspicious"; asked for "You'd use your own health insurance; we don't pay medical bills".
+- 7c: opener cut (release starts "When you agree, you give up your right to sue…") + "Green Streets doesn't pay medical bills. You pay for your own care, through your health insurance if you have it." First sentence: "clear and honest, and I appreciated that it didn't bury it." Bill: "The page says so plainly… I'm glad it isn't hidden, but it's blunt"; "If I had no health insurance, I might back out."
+- Every round's top ask was outside the release: one line by the button saying what happens after you agree.

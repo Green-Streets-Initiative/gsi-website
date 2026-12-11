@@ -1,0 +1,6 @@
+src/app/programs/town-challenge/page.tsx(81,116): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+src/app/shift/towns/page.tsx(17,27): error TS2305: Module '"@/components/towns/TownSections"' has no exported member 'townMonth'.
+src/app/shift/towns/page.tsx(17,38): error TS2305: Module '"@/components/towns/TownSections"' has no exported member 'townNum'.
+src/app/shift/towns/page.tsx(123,15): error TS2322: Type '{ directory: TownSummary[]; state: string; title: string; locale: SiteLocale; }' is not assignable to type 'IntrinsicAttributes & { directory: TownSummary[]; state: string; highlightGroupId?: string | undefined; title?: string | undefined; }'.
+  Property 'locale' does not exist on type 'IntrinsicAttributes & { directory: TownSummary[]; state: string; highlightGroupId?: string | undefined; title?: string | undefined; }'.
+src/lib/trip/strings.ts(298,7): error TS2741: Property 'fr' is missing in type '{ en: Dict; es: Dict; 'pt-BR': Dict; 'zh-Hans': Dict; }' but required in type 'Record<NearbyLocale, Dict>'.

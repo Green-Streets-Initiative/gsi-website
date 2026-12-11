@@ -1,0 +1,2 @@
+deno check 2026-12-10 20:29 gate review 7
+[0m[32mCheck[0m supabase/functions/_shared/lesson-match-email.ts

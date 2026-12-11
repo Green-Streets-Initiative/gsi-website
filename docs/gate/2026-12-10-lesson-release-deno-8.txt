@@ -1,0 +1,2 @@
+[0m[32mCheck[0m supabase/functions/_shared/lesson-match-email.ts
+[0m[32mCheck[0m supabase/functions/free-lessons/index.ts
