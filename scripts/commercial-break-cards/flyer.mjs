@@ -44,13 +44,16 @@ html, body { width: 8.5in; height: 11in; }
 body { font-family: Archivo, 'PingFang SC', sans-serif; font-stretch: 100%; color: #191A2E; background: #fff; display: flex; flex-direction: column; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .bars { display: grid; grid-template-rows: 76% 24%; flex-shrink: 0; }
 .bars > div { display: grid; grid-template-columns: repeat(7, 1fr); }
-.top { background: #191A2E; color: #fff; padding: 0.3in 0.55in 0.28in; }
+.top { position: relative; background: #191A2E; color: #fff; padding: 0.3in 0.55in 0.28in; }
 .title { font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .8; font-size: 1.28in; letter-spacing: -0.01em; }
 .title .cut { display: inline-block; background: #fff; color: #191A2E; padding: .05em .08em 0; margin-top: .06em; }
 .money { margin-top: 0.2in; display: flex; align-items: baseline; gap: 0.22in; }
 .money b { font-weight: 900; font-stretch: 62%; font-size: 0.7in; line-height: .9; }
 .money span { font-size: 18pt; line-height: 1.2; color: rgba(255,255,255,.88); }
 .money span strong { color: #fff; }
+/* The Green Streets Initiative wordmark as the site header sets it on navy (Keith 2026-12-11: our name at a size people see). */
+.mark { position: absolute; right: 0.55in; top: 2.12in; white-space: nowrap; font-family: 'Trebuchet MS', 'Lucida Grande', Verdana, sans-serif; font-size: 24pt; letter-spacing: 0.01em; color: #fff; }
+.mark strong { color: #52B788; font-weight: 700; }
 .photo { flex: 1; min-height: 1.45in; position: relative; overflow: hidden; background: #222; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
 .credit { font-size: 7.5pt; line-height: 1.35; color: #4a4b5c; padding: 0.06in 0.55in 0; }
@@ -73,6 +76,7 @@ ${bars('0.32in')}
 <div class="top">
   <div class="title">Commercial<br><span class="cut">Break</span></div>
   <div class="money"><b>$1,125</b><span><strong>${esc(t('card.total'))}</strong><br>${esc(t('card.top', { amount: '$500' }))}</span></div>
+  <p class="mark"><strong>Green Streets</strong> Initiative</p>
 </div>
 <div class="photo"><img src="file://${PUB}/challenges/commercial-break/hero-medford-tufts.jpg"></div>
 <p class="credit">${esc(t('hero.photo_place'))}. ${HERO_CREDIT}</p>
