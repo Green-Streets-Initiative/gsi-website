@@ -1158,7 +1158,7 @@ export default function OfferAnswer({
           {suggesting || !askDays.length ? (
             <>
               <SuggestTimes<View> token={token} first={l.first} today={view.today ?? ''} answer onSaved={saved} onCancel={askDays.length ? () => setSuggesting(false) : undefined} />
-              <p className="mt-4 text-[0.9375rem] leading-snug text-navy">{l.first} is usually free: {l.free}</p>
+              <p className="mt-4 text-[0.9375rem] leading-snug text-navy">Times that work for {l.first} each week: {l.free}</p>
             </>
           ) : (
             <DayPick<View> token={token} first={l.first} days={askDays} answer preview={daysPreview} onSaved={saved} onSuggest={() => setSuggesting(true)} />
@@ -1191,7 +1191,7 @@ export default function OfferAnswer({
       </p>
 
       <div className="mt-6">
-        <p className="mb-2 text-[0.9375rem] font-semibold text-navy">{l.first} is usually free</p>
+        <p className="mb-2 text-[0.9375rem] font-semibold text-navy">Times that work for {l.first} each week</p>
         {l.cells.length ? <WeekGrid cells={l.cells} /> : null}
         <p className="mt-2 text-[0.9375rem] leading-snug text-navy">{l.free}</p>
       </div>

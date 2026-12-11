@@ -14,8 +14,8 @@ import DayCalendar from './DayCalendar'
 /*
  * The free 1:1 street lesson, matched to an instructor (Shift 01750, Keith
  * 2026-11-12, sketch B "Your week"). The learner types their ZIP or town and
- * taps when they're usually free; the instructors who reach them show up,
- * with how many of those times each usually teaches, best fit first. They ask
+ * taps when they're free; the instructors who reach them show up,
+ * with how many of those times each teaches, best fit first. They ask
  * one; the free-lessons function emails that instructor a Yes / Can't, and
  * on a no or two days of silence asks the next who fits. Instructors' usual
  * hours come from Green Streets, never weekly posting.
@@ -832,7 +832,7 @@ function PartRow({ label, cells }: { label: string; cells: ReactNode[] }) {
   )
 }
 
-/** How many of their times this instructor usually teaches, as a small meter. */
+/** How many of their times this instructor teaches, as a small meter. */
 function FitMeter({ fits, of }: { fits: number; of: number }) {
   const n = Math.min(Math.max(of, 1), 7)
   const on = Math.min(fits, n)
