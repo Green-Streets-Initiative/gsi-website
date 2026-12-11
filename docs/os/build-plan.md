@@ -126,3 +126,8 @@ From gate review 6 (docs/gate/2026-12-09-lesson-release-6.md, PASS WITH NOTES), 
 - Mon Dec 14 · learner copy through the copy skill and reader test: "Evan teaches in Dorchester" under "a local instructor" for a Somerville ZIP, "Gray days don't work for you or for Evan", "Already picked a day… You're all set", the request number, the Shift app line · review 2 Next 9
 - Tue Dec 15 · /bike-lessons share image with the name on it · review 2 Next 11
 - Done Dec 11 · email the instructor when the learner signs the release · review 2 Next 8
+- Done Dec 11 · text links people act on ("Pick other days", "Move your lesson", "Remind me in April", "Change", "Tell us now", "Keep …") have 48px hit areas through an invisible pseudo-element; the element's own box still measures 24px, so measure the hit area, not the box · review 2 Next 3, review 3 must-fix 2
+- Done Dec 11 (left as is, on purpose) · "After the lesson · Lesson day" prefills the booked day once that day is today or past; for a lesson still ahead it stays empty, because a lesson can't be reported for a future day · review 2 Next 12, review 3 Next 4
+- Done Dec 11 · changed-time email says "New time for your bike lesson … (was …)"; a rebook keeps the place typed before; the ask subject drops "free" · review 3 Next 1, 8, 3
+- Mon Dec 14 · ask email and offer page copy through the copy skill and reader test: "Put the code on your invoice" for instructors paid by invoice, "Add a time you and Dana agreed by email", the learner's riding level and a phone number for the day; the length line stays Keith's "as long as you think it needs" (2026-11-13) · review 3 Next 3
+- Mon Dec 14 · learner copy: "Which days could you do?" right after "What times work for you?", "they" where the name fits · review 3 Next 7
