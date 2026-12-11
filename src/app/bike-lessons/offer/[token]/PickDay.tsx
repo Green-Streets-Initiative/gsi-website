@@ -50,6 +50,14 @@ export function timeInWords(at: string): string {
   const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }).replace(':00', '')
   return `${day}, at ${time}`
 }
+/**
+ * "Dana is free in the morning or afternoon", or "Dana is free any time" for all three: the one wording
+ * for a day's free parts (gate review 2, Next 6). The new-days email should say the same.
+ */
+export function freeWords(first: string, parts: string[]): string {
+  const known = PART_ORDER.filter((p) => parts.includes(p))
+  return known.length === PART_ORDER.length ? `${first} is free any time` : `${first} is free in the ${known.map((p) => PART_WORD[p]).join(' or ')}`
+}
 const startFor = (d: LessonDay | undefined) => START[d?.parts[0] ?? 'am'] ?? '10:00'
 
 const WEEKDAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
@@ -161,7 +169,7 @@ export function DayPick<V>({
                 <span className="flex min-w-0 flex-col">
                   <span className="text-[1.0625rem] font-bold leading-snug text-navy">{longDate(d.day)}</span>
                   {d.parts.length > 0 && (
-                    <span className="text-[0.9375rem] leading-snug text-navy/80">{first} is free in the {d.parts.map((p) => PART_WORD[p]).join(' or ')}</span>
+                    <span className="text-[0.9375rem] leading-snug text-navy/80">{freeWords(first, d.parts)}</span>
                   )}
                 </span>
               </label>

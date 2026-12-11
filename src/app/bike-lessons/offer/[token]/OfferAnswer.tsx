@@ -259,7 +259,7 @@ function LessonTime({
       {report.at && !passed && (
         <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy">
           {daysStep
-            ? `When you save, we’ll email ${first} the new day, time and place. The reminder goes out for the new time.`
+            ? `When you save, we’ll email ${first} the new day, time and place. You’ll both get a reminder the evening before.`
             : `If you change the time, let ${first} know too. The reminder goes out for the new time.`}
         </p>
       )}
@@ -495,6 +495,8 @@ function LessonReport({
   const [day, setDay] = useState(report.day ?? reportDay(report, today))
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  // Before the lesson day, the form waits behind one line, as "Get paid" does (gate review 2, Next 12).
+  const [early, setEarly] = useState(false)
 
   async function save(next: Next) {
     setBusy(true)
@@ -524,8 +526,22 @@ function LessonReport({
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-navy">
           We’ll email {first} to ask how it went, and suggest a next step that fits.
         </p>
-        <button type="button" onClick={() => setEditing(true)} className={`mt-4 text-[0.9375rem] ${LINK}`}>
+        <button type="button" onClick={() => setEditing(true)} className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}>
           Change
+        </button>
+      </div>
+    )
+  }
+  const atDay = report.at ? etDay(report.at) : null
+  if (!report.day && atDay && atDay > today && !early) {
+    return (
+      <div id="after" className={CARD}>
+        <Title className={`${HEAD} ${size}`}>After the lesson</Title>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+          Come back here after the lesson on {longDay(atDay)}, and tell us how it went.
+        </p>
+        <button type="button" onClick={() => setEarly(true)} className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}>
+          Had the lesson already? Tell us now
         </button>
       </div>
     )
@@ -933,6 +949,8 @@ export default function OfferAnswer({
   const [addTime, setAddTime] = useState(false)
   // "Get paid" waits until a lesson time is set (gate 2026-12-11, gate 3); this opens it early.
   const [payOpen, setPayOpen] = useState(false)
+  // "Can't take this one" asks once before it declines, from the email (?a=no) or the page (gate review 2, Next 2).
+  const [confirmNo, setConfirmNo] = useState(from === 'no')
 
   useEffect(() => {
     call({ action: 'offer_get', token, ...(league ? { league: true } : {}), ...(daysPreview ? { days: true } : {}) }).then(setView, () => setFailed(true))
@@ -1001,9 +1019,9 @@ export default function OfferAnswer({
     const hasLesson = !!r0 && !!(r0.at || r0.day || r0.ended || (r0.missed?.length ?? 0) > 0)
     const showReport = hasLesson || lead || payOpen
     const report = view.report && view.today && showReport && (pay ? (
-      <PayReport token={token} first={l.first} report={view.report} today={view.today} pay={pay} lead={lead} onSaved={setView} />
+      <PayReport key={view.report.at ?? ''} token={token} first={l.first} report={view.report} today={view.today} pay={pay} lead={lead} onSaved={setView} />
     ) : (
-      <LessonReport token={token} first={l.first} report={{ day: view.report.day, next: view.report.next, at: view.report.at }} today={view.today} lead={lead} onSaved={setView} />
+      <LessonReport key={view.report.at ?? ''} token={token} first={l.first} report={{ day: view.report.day, next: view.report.next, at: view.report.at }} today={view.today} lead={lead} onSaved={setView} />
     ))
     // Before the lesson: when it is, for the evening-before reminder.
     const lessonTime = view.report && view.today && (
@@ -1115,7 +1133,7 @@ export default function OfferAnswer({
               <dd className={view.release.signed ? 'font-semibold text-forest' : 'font-semibold text-[#B42318]'}>
                 {view.release.signed
                   ? `${l.first} signed the release`
-                  : `${l.first} hasn’t signed the release yet. It’s the lesson’s waiver, and we’ve emailed ${l.first} the link. Teach only once this says ${l.first} signed.`}
+                  : `${l.first} hasn’t signed the release (the waiver for this lesson) yet. We’ve emailed ${l.first} the link, and we’ll email you when ${l.first} signs. Teach only once ${l.first} has signed.`}
               </dd>
             </>
           )}
@@ -1188,6 +1206,34 @@ export default function OfferAnswer({
     )
   }
 
+  if (confirmNo) {
+    return (
+      <div className={CARD}>
+        <h1 className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[2rem] font-extrabold leading-tight text-navy">
+          Can’t teach {l.first}?
+        </h1>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">We’ll ask another instructor near {l.first} instead.</p>
+        <div className="mt-6 flex flex-col gap-3">
+          <button type="button" disabled={busy} onClick={() => answer('no')} className={`${BTN} bg-navy text-white`}>
+            {busy ? 'Sending…' : 'Yes, ask someone else'}
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              setConfirmNo(false)
+              window.scrollTo({ top: 0 })
+            }}
+            className={`${BTN} border-2 border-navy/15 bg-white text-navy`}
+          >
+            Go back to {l.first}’s request
+          </button>
+        </div>
+        {retry}
+      </div>
+    )
+  }
+
   // The learner picked days (Shift 01969): one tap books one, which is the Yes; or suggest other times.
   const askDays = l.days ?? []
   if (askDays.length || suggesting) {
@@ -1215,8 +1261,8 @@ export default function OfferAnswer({
         <button
           type="button"
           disabled={busy}
-          onClick={() => answer('no')}
-          className={`${BTN} mt-3 border-2 border-navy/15 bg-white text-navy ${from === 'no' ? 'ring-4 ring-navy/10' : ''}`}
+          onClick={() => setConfirmNo(true)}
+          className={`${BTN} mt-3 border-2 border-navy/15 bg-white text-navy`}
         >
           Can’t take this one
         </button>
@@ -1252,15 +1298,15 @@ export default function OfferAnswer({
           type="button"
           disabled={busy}
           onClick={() => answer('yes')}
-          className={`${BTN} bg-forest text-white ${from === 'no' ? 'ring-0' : 'ring-4 ring-forest/20'}`}
+          className={`${BTN} bg-forest text-white ring-4 ring-forest/20`}
         >
           Yes, I’ll set a time
         </button>
         <button
           type="button"
           disabled={busy}
-          onClick={() => answer('no')}
-          className={`${BTN} border-2 border-navy/15 bg-white text-navy ${from === 'no' ? 'ring-4 ring-navy/10' : ''}`}
+          onClick={() => setConfirmNo(true)}
+          className={`${BTN} border-2 border-navy/15 bg-white text-navy`}
         >
           Can’t take this one
         </button>

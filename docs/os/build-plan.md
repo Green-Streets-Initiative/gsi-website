@@ -82,7 +82,7 @@ From gate review 2026-12-09 (docs/gate/2026-12-09-lesson-release.md, must-fix 12
 From gate reviews 2 and 3 (docs/gate/2026-12-09-lesson-release-2.md, -3.md), still open:
 - Wed Dec 9 · Keith · the release's own lines the readers stumbled on: "Please read this before you ask for a lesson" on the email page, "so neither can sue", "The bill goes to you and your health insurance", "You confirm you are healthy enough to ride" said to a parent · his approved wording, so his call · review 2 next 3–4, review 3 next 2–3
 - Done Dec 9 · Keith ruled lessons are adults only: "My child" and the parent name are gone from the form, the email page and the app; the release's "Your part" says "You confirm you are 18 or older and healthy enough to ride" (Shift 01961, 01962) and the agree box adds "I'm 18 or older." · review 2 next 5, review 3 next 4, review 1 item 8
-- Thu Dec 10 · /bike-lessons · one line on who Green Streets is and why the lesson is free, under "Green Streets Initiative pays for it" · review 3 next 5
+- Mon Dec 14 (re-dated Dec 11, lesson-days review 2 Next 10) · /bike-lessons · one line on who Green Streets is and why the lesson is free, under "Green Streets Initiative pays for it" · review 3 next 5
 - Done Dec 11 · /bike-lessons sent screen · hide the form's instructions once sent (lesson-days gate must-fix 13); still to do Mon Dec 14: lead with what happens next, the app line last · review 2 next 6, review 3 next 6
 - Done Dec 9 · /bike-lessons/release/[token] · "choose who", parent-name and agree errors beside their controls, with focus · review 3 next 8
 - Done Dec 11 · /bike-lessons at 200% text · the time grid and day calendar scroll sideways instead of shrinking (lesson-days gate must-fix 6); photo credit stays on screen · review 2 next 9, review 3 next 7
@@ -119,3 +119,10 @@ From gate review 6 (docs/gate/2026-12-09-lesson-release-6.md, PASS WITH NOTES), 
 - Mon Dec 14 · /bike-lessons · a photo of a real Green Streets lesson on a quiet street (asked of the instructors in this week's notes), credit off the picture, alt text that names the rider; softer or labelled empty time grid · review 2 next 1, review 3 next 1 and 13
 - Mon Dec 14 · /bike-lessons and the email page · each instructor's photo and one line in their own words (asked of the instructors in this week's notes) · review 1 must-fix 14, review 3 next 14
 - Done Dec 9: town in "Choose someone else" (review 3 next 9); share image on /bike-lessons/release (review 3 next 12); app agreement event (review 2 next 12).
+
+## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
+- At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1
+- Mon Dec 14 · /bike-lessons/time booked page · the release state, how to reach the instructor, and add-to-calendar (length stays "as long as it needs", Keith 2026-11-13) · review 2 Next 7
+- Mon Dec 14 · learner copy through the copy skill and reader test: "Evan teaches in Dorchester" under "a local instructor" for a Somerville ZIP, "Gray days don't work for you or for Evan", "Already picked a day… You're all set", the request number, the Shift app line · review 2 Next 9
+- Tue Dec 15 · /bike-lessons share image with the name on it · review 2 Next 11
+- Done Dec 11 · email the instructor when the learner signs the release · review 2 Next 8

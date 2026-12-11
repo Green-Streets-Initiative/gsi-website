@@ -61,7 +61,7 @@ export default function DayCalendar({
   onToggle: (day: string) => void
   /** Monday to Sunday, one letter or short name each. */
   dayLetters: string[]
-  /** "December" for a day: a heading over the first week and over the week a new month starts. */
+  /** "December" for a day: a heading over the first week and over the week a new month starts ("December – January" when it starts mid-week). */
   month: (day: string) => string
   /** "Saturday, December 13" for a day, for screen readers. */
   label: (day: string) => string
@@ -71,10 +71,12 @@ export default function DayCalendar({
     <div className={SEVEN_SCROLL}>
       <div className={SEVEN_GRID} role="group">
         {weeks.map((week, wi) => {
-          // A month heading over the first week, and over the week that holds a later month's 1st.
-          const first = week.find((d) => d.endsWith('-01') && d > from && d <= to)
-          const start = month(week.find((d) => d >= from) ?? week[0])
-          const heading = wi === 0 ? (first ? `${start} – ${month(first)}` : start) : first ? month(first) : ''
+          // A month heading over the first week, and over the week that holds a later month's 1st. It names
+          // the month of the row's first shown day, and both months when the row runs into the next one
+          // ("December – January" over Dec 28 to Jan 3; gate review 2, Next 5).
+          const shown = week.find((d) => d >= from && d <= to) ?? week[0]
+          const first = week.find((d) => d.endsWith('-01') && d > shown && d <= to)
+          const heading = first ? `${month(shown)} – ${month(first)}` : wi === 0 || shown.endsWith('-01') ? month(shown) : ''
           const cells: ReactNode[] = week.map((day) => {
             const inWindow = day >= from && day <= to
             const can = inWindow && open(day)
