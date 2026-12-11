@@ -88,6 +88,8 @@ export function SharePanel({ t, tone, title, locale }: { t: Tb; tone: 'white' | 
           <figcaption className="mt-2 flex flex-wrap gap-x-6">
             {save(card.square, t('share.save_square'), 'contest square')}
             {save(card.story, t('share.save_story'), 'contest story')}
+            {/* A one-page flyer for bulletin boards (Keith 2026-12-11), made by scripts/commercial-break-cards/flyer.mjs. */}
+            {save(`/challenges/commercial-break/kit/commercial-break-flyer-${locale}.pdf`, t('share.flyer'), 'flyer')}
           </figcaption>
         </figure>
         <div className="order-1 lg:order-none">
