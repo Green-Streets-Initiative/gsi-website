@@ -215,7 +215,8 @@ export const breakEs: Dict = {
 
   // Pass it on
   'share.title': '¿Conoces a alguien que hace videos, fotos o diseños?',
-  'share.lede': 'Mándale esta página. Abajo están el enlace, dos imágenes y una publicación corta que puedes copiar.',
+  'share.lede': 'Mándale esta página.',
+  'share.email': 'Correo',
   'share.copy_link': 'Copiar enlace',
   'share.save_square': 'Guardar para una publicación',
   'share.save_story': 'Guardar para una historia',
@@ -464,8 +465,8 @@ export const breakPtBR: Dict = {
 
   // Pass it on
   'share.title': 'Conhece alguém que faz vídeos, fotos ou designs?',
-  'share.lede':
-    'Mande esta página para essa pessoa. Abaixo estão o link, duas imagens e um post curto que você pode copiar.',
+  'share.lede': 'Mande esta página para essa pessoa.',
+  'share.email': 'E-mail',
   'share.copy_link': 'Copiar link',
   'share.save_square': 'Salvar para um post',
   'share.save_story': 'Salvar para um story',
@@ -707,7 +708,8 @@ export const breakZhHans: Dict = {
 
   // Pass it on
   'share.title': '认识拍视频、拍照片或做设计的人吗？',
-  'share.lede': '把这个页面发给对方。下面有链接、两张图片和一段可以复制的短帖。',
+  'share.lede': '把这个页面发给对方。',
+  'share.email': '邮件',
   'share.copy_link': '复制链接',
   'share.save_square': '保存为帖子图',
   'share.save_story': '保存为快拍图',

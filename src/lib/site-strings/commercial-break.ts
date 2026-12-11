@@ -214,7 +214,8 @@ export const breakEn = {
 
   // Pass it on
   'share.title': 'Know someone who makes videos, photos or designs?',
-  'share.lede': 'Send them this page. Below are the link, two pictures and a short post you can copy.',
+  'share.lede': 'Send them this page.',
+  'share.email': 'Email',
   'share.copy_link': 'Copy link',
   'share.save_square': 'Save for a post',
   'share.save_story': 'Save for a story',

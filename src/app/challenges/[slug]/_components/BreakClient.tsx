@@ -5,8 +5,9 @@ import Link from 'next/link'
 import { translator, type SiteLocale, type T } from '@/lib/site-i18n'
 import type { BreakKey } from '@/lib/site-strings/commercial-break'
 import { StreetSection } from './street'
-import ShareButton from './ShareButton'
-import { cardsFor, linkFor, postsFor, shown } from '../share/kit'
+import { Check, ShareNetwork } from '@phosphor-icons/react'
+import { cardsFor, linkFor } from '../share/kit'
+import { creativeStrings } from '@/lib/site-strings/challenges'
 import { kitStrings } from '@/lib/site-strings/share-kit'
 import { track } from '../_lib/track'
 
@@ -14,80 +15,104 @@ type Tb = T<BreakKey>
 
 const SOFT = 'inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-navy px-6 text-[1rem] font-bold text-navy hover:bg-navy/[0.06]'
 
-function CopyButton({ text, label, done, what }: { text: string; label: string; done: string; what: string }) {
-  const [copied, setCopied] = useState(false)
-  async function copy() {
+
+/** Copies text, falling back to the old copy command where in-app browsers (Gmail, Instagram) block the clipboard API. */
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    const area = document.createElement('textarea')
+    area.value = text
+    area.setAttribute('readonly', '')
+    area.style.position = 'fixed'
+    area.style.opacity = '0'
+    document.body.appendChild(area)
+    area.select()
     let ok = false
-    try {
-      await navigator.clipboard.writeText(text)
-      ok = true
-    } catch {
-      // In-app browsers (Gmail, Instagram) often block the clipboard API; the older copy command still works there.
-      const area = document.createElement('textarea')
-      area.value = text
-      area.setAttribute('readonly', '')
-      area.style.position = 'fixed'
-      area.style.opacity = '0'
-      document.body.appendChild(area)
-      area.select()
-      try { ok = document.execCommand('copy') } catch { ok = false }
-      area.remove()
-    }
-    if (!ok) return
-    setCopied(true)
-    track('creative_share_tap', { kit: what, from: 'challenge_page' })
-    setTimeout(() => setCopied(false), 2500)
+    try { ok = document.execCommand('copy') } catch { ok = false }
+    area.remove()
+    return ok
   }
-  return (
-    <button type="button" onClick={copy} className={SOFT} aria-live="polite">
-      {copied ? done : label}
-    </button>
-  )
 }
 
 /**
- * The share kit, on the page (Keith 2026-12-08): the link, the two contest
- * pictures and the short post from the judges' kit (share/kit.ts), for a
- * visitor who knows someone who'd enter. Links are tagged ?from=page so the
+ * Sharing the contest (Keith 2026-12-11: "people expect a conventional share button"): one Share button that opens
+ * the device's share sheet, or, where there is none (most desktop browsers), the usual choices: copy the link,
+ * email, Facebook, LinkedIn. The square picture stays, with two small links to save it for a post or a story,
+ * for groups that post it (Northampton Open Media asked for one, 2026-12-10). Links are tagged ?from=page so the
  * visits they bring can be counted.
  */
 export function SharePanel({ t, tone, title, locale }: { t: Tb; tone: 'white' | 'cream'; title: string; locale: SiteLocale }) {
   const link = linkFor('page')
   const tk = translator(kitStrings, locale)
   const card = cardsFor(null, tk, locale)[0]
-  // The share kit's short post, in the page's language.
-  const post = postsFor(null, link, tk)[0].text
+  const tc = translator(creativeStrings, locale)
+  const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  async function share() {
+    track('creative_share_tap', { kit: 'share button', from: 'challenge_page' })
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url: link })
+        return
+      } catch (e) {
+        if ((e as Error)?.name === 'AbortError') return
+      }
+    }
+    setOpen((o) => !o)
+  }
+  async function copy() {
+    if (!(await copyText(link))) return
+    track('creative_share_tap', { kit: 'link', from: 'challenge_page' })
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2500)
+  }
+  const u = encodeURIComponent(link)
+  const options = [
+    { label: t('share.email'), href: `mailto:?subject=${encodeURIComponent(title)}&body=${u}`, kit: 'email' },
+    { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}`, kit: 'facebook' },
+    { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, kit: 'linkedin' },
+  ]
+  const save = (href: string, label: string, kit: string) => (
+    <a href={href} download className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4 hover:decoration-2"
+      onClick={() => track('creative_share_tap', { kit, from: 'challenge_page' })}>{label}</a>
+  )
   return (
     <StreetSection id="share" closing roomy tone={tone} className="scroll-mt-[112px]">
-      <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-14">
-        {/* Phones: the heading and post first, the picture after (gate run 3). */}
-        <figure className="order-2 lg:order-none">
+      <div className="grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-14">
+        {/* Phones: the heading and button first, the picture after. */}
+        <figure className="order-2 mx-auto w-full max-w-[420px] lg:order-none lg:max-w-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={card.square} alt={card.alt} width={1080} height={1080} loading="lazy" className="w-full rounded-[20px] border-2 border-navy/[0.08]" />
-          <figcaption className="mt-4 flex flex-wrap gap-3">
-            <a href={card.square} download className={SOFT} onClick={() => track('creative_share_tap', { kit: 'contest square', from: 'challenge_page' })}>{t('share.save_square')}</a>
-            <a href={card.story} download className={SOFT} onClick={() => track('creative_share_tap', { kit: 'contest story', from: 'challenge_page' })}>{t('share.save_story')}</a>
+          <figcaption className="mt-2 flex flex-wrap gap-x-6">
+            {save(card.square, t('share.save_square'), 'contest square')}
+            {save(card.story, t('share.save_story'), 'contest story')}
           </figcaption>
         </figure>
         <div className="order-1 lg:order-none">
           <h2 className="text-balance font-headline text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-navy">{t('share.title')}</h2>
           <p className="mt-4 max-w-[560px] text-[1.0625rem] leading-[1.6] text-navy">{t('share.lede')}</p>
-          <div className="mt-7 flex flex-col gap-4 rounded-[20px] border-2 border-navy/[0.1] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-            {/* The box shows the plain address; the copied link carries ?from=page so its visits can be counted. */}
-            <p className="text-[16px] font-bold leading-snug text-navy">
-              {shown(link).split('?')[0].split('/').map((part, i) => <span key={i}>{i > 0 && <>/<wbr /></>}{part}</span>)}
-            </p>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <CopyButton text={link} label={t('share.copy_link')} done={t('share.copied')} what="link" />
-              {/* On a phone this opens the share sheet with the link in it. */}
-              <ShareButton url={link} title={title} locale={locale} />
-            </div>
-          </div>
-          <div className="mt-4 rounded-[20px] border-2 border-navy/[0.1] bg-white p-5">
-            {/* Shown without the counting tag; the copied post keeps it. */}
-            <p className="text-pretty text-[16px] leading-[1.6] text-navy [overflow-wrap:anywhere]">{post.replace(/\?from=[a-z-]+/, '')}</p>
-            <div className="mt-4"><CopyButton text={post} label={t('share.copy_post')} done={t('share.copied')} what="short post" /></div>
-          </div>
+          <button type="button" onClick={share} aria-expanded={open} aria-controls="share-options"
+            className="mt-7 inline-flex min-h-[52px] items-center gap-2.5 bg-navy px-7 text-[1.0625rem] font-bold text-white hover:bg-navy/90">
+            <ShareNetwork size={22} weight="bold" aria-hidden />
+            {tc('share.share')}
+          </button>
+          {open && (
+            <ul id="share-options" className="mt-4 flex flex-wrap gap-3">
+              <li>
+                <button type="button" onClick={copy} className={SOFT} aria-live="polite">
+                  {copied ? <><Check size={18} weight="bold" aria-hidden className="mr-2" />{t('share.copied')}</> : t('share.copy_link')}
+                </button>
+              </li>
+              {options.map((o) => (
+                <li key={o.kit}>
+                  <a href={o.href} target={o.kit === 'email' ? undefined : '_blank'} rel="noopener noreferrer" className={SOFT}
+                    onClick={() => track('creative_share_tap', { kit: o.kit, from: 'challenge_page' })}>{o.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </StreetSection>
