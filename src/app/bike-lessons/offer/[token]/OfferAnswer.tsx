@@ -149,13 +149,15 @@ const FIELD = 'mt-1.5 min-h-[48px] w-full rounded-xl border-2 border-navy/15 bg-
  * the time has passed, unless the learner missed it and a new time is due.
  */
 function LessonTime({
-  token, first, report, today, onSaved,
+  token, first, report, today, onSaved, daysStep = false,
 }: {
   token: string
   first: string
   report: Report
   today: string
   onSaved: (v: View) => void
+  /** Picking the day (Shift 01969): a change emails the learner the new day, time and place (gate review 2, must-fix 2). */
+  daysStep?: boolean
 }) {
   const atDay = report.at ? etDay(report.at) : null
   const atTime = report.at
@@ -184,7 +186,7 @@ function LessonTime({
       const res = await fetch('/api/free-lesson', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'offer_time', token, day, time, place: place.trim(), league: !!report.league }),
+        body: JSON.stringify({ action: 'offer_time', token, day, time, place: place.trim(), league: !!report.league, days: daysStep }),
       })
       const data = await res.json().catch(() => null)
       if (res.status === 400 && data?.error === 'day') return setFailed('day')
@@ -229,7 +231,7 @@ function LessonTime({
     <div id="when" className={CARD}>
       <h2 className={`${HEAD} text-[1.375rem]`}>{again ? `When’s ${first}’s new lesson?` : `When’s your lesson with ${first}?`}</h2>
       <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
-        Add the {again ? 'new ' : ''}day and time you two agreed, and we’ll email you both a reminder the evening before, so {first} doesn’t
+        {daysStep && report.at && !passed ? 'Change the day, time or place,' : <>Add the {again ? 'new ' : ''}day and time you two agreed,</>} and we’ll email you both a reminder the evening before, so {first} doesn’t
         forget.
       </p>
       <div className="mt-5 grid max-w-[420px] grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-3">
@@ -255,7 +257,11 @@ function LessonTime({
         className={`${FIELD} max-w-[420px] placeholder:text-navy/60`}
       />
       {report.at && !passed && (
-        <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy">If you change the time, let {first} know too. The reminder goes out for the new time.</p>
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy">
+          {daysStep
+            ? `When you save, we’ll email ${first} the new day, time and place. The reminder goes out for the new time.`
+            : `If you change the time, let ${first} know too. The reminder goes out for the new time.`}
+        </p>
       )}
       <button type="button" disabled={busy || !day || !time} onClick={save} className={`${BTN} mt-6 bg-forest text-white`}>
         {busy ? 'Saving…' : 'Save'}
@@ -1001,13 +1007,14 @@ export default function OfferAnswer({
     ))
     // Before the lesson: when it is, for the evening-before reminder.
     const lessonTime = view.report && view.today && (
-      <LessonTime key={`${view.report.at ?? ''}-${view.report.missed?.length ?? 0}`} token={token} first={l.first} report={view.report} today={view.today} onSaved={setView} />
+      <LessonTime key={`${view.report.at ?? ''}-${view.report.missed?.length ?? 0}`} token={token} first={l.first} report={view.report} today={view.today} onSaved={setView} daysStep={!!view.days_step} />
     )
     // Picking the day (Shift 01969), while no time is set: one of the learner's days, times they're
     // choosing between, spring, or suggesting times.
     const open = !!view.report && !view.report.at && !view.report.day && !view.report.ended
-    const pickDays = view.days_step && open ? (l.days ?? []) : []
     const waiting = view.days_step && open ? (l.suggested ?? []) : []
+    // Once they've sent their own times, the learner is choosing among those: no day picker (gate review 2, must-fix 1).
+    const pickDays = view.days_step && open && !waiting.length ? (l.days ?? []) : []
     const when = !view.days_step || !open || !view.today ? lessonTime
       : l.wait_until ? (
         <div className={CARD}>
