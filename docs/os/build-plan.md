@@ -138,6 +138,7 @@ From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## N
 - Mon Dec 14 · results "Download for the city" · add the wrap-up ratings and the "fix first" votes, without names · review 3, Next 2
 - Mon Dec 14 · /walk-audits on a phone · the product picture above or beside the form, name the cities, say who the organizer is, reword "Get a walk on your street" and "school" (copy skill, then a reader test) · review 3, Next 3
 - Tue Dec 15 · /walk-audit/[token] welcome · organizer's full name, kids, strollers and dogs, an end time, and a gentler lead-in to the safety agreement (with the Dec 15 item above) · review 3, Next 4
+
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1
 - Mon Dec 14 · /bike-lessons/time booked page · the release state, how to reach the instructor, and add-to-calendar (length stays "as long as it needs", Keith 2026-11-13) · review 2 Next 7
