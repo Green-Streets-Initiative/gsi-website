@@ -67,7 +67,7 @@ body { font-family: Archivo, 'PingFang SC', sans-serif; font-stretch: 100%; colo
 .enter { margin-top: 0.24in; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.3in; }
 .enter h2 { font-weight: 900; font-stretch: 75%; font-size: 27pt; line-height: 1; text-wrap: balance; }
 .enter .url { margin-top: 0.08in; font-size: 13pt; font-weight: 700; }
-.enter .runby { margin-top: 0.04in; font-size: 8.5pt; line-height: 1.35; color: #4a4b5c; max-width: 4.6in; }
+.enter .runby { margin-top: 0.04in; font-size: 8.5pt; line-height: 1.35; color: #4a4b5c; max-width: 4.6in; text-wrap: balance; }
 .qr { width: 1.4in; flex-shrink: 0; text-align: center; }
 .qr svg { width: 1.4in; height: 1.4in; display: block; }
 .qr p { margin-top: 0.06in; font-size: 11pt; font-weight: 800; }

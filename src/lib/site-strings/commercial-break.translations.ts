@@ -55,8 +55,8 @@ export const breakEs: Dict = {
   'hero.brief_1': 'Haz que trate de caminar, la bici, o el autobús o el tren.',
   'hero.brief_2': 'Que den ganas de probarlo. Puede ser divertido o serio.',
   'hero.brief_3': 'Hazlo en tu teléfono o computadora y súbelo aquí. No necesitas cuenta.',
-  'hero.runby': 'Green Streets Initiative organiza este concurso y paga para mostrar los anuncios ganadores. Somos una organización sin fines de lucro de Somerville que ayuda a la gente a caminar, andar en bici y tomar el autobús o el tren.',
-  'flyer.who': 'Somos una organización sin fines de lucro de Somerville que ayuda a la gente a caminar, andar en bici y tomar el autobús o el tren. Organizamos este concurso y pagamos para mostrar los anuncios ganadores.',
+  'hero.runby': 'Green Streets Initiative, una organización sin fines de lucro de Somerville, le paga a Facebook e Instagram para que muestren los seis anuncios ganadores.',
+  'flyer.who': 'Somos una organización sin fines de lucro de Somerville y le pagamos a Facebook e Instagram para que muestren los seis anuncios ganadores.',
 
   // Links down the page
   'nav.aria': 'En esta página',
@@ -308,8 +308,8 @@ export const breakPtBR: Dict = {
   'hero.brief_1': 'Faça sobre caminhada, bicicleta, ou ônibus ou trem.',
   'hero.brief_2': 'Dê vontade de experimentar. Pode ser engraçado ou sério.',
   'hero.brief_3': 'Faça no celular ou no computador e envie aqui. Não precisa de conta.',
-  'hero.runby': 'A Green Streets Initiative organiza este concurso e paga para exibir os anúncios vencedores. Somos uma organização sem fins lucrativos de Somerville que ajuda as pessoas a caminhar, pedalar e pegar ônibus ou trem.',
-  'flyer.who': 'Somos uma organização sem fins lucrativos de Somerville que ajuda as pessoas a caminhar, pedalar e pegar ônibus ou trem. Organizamos este concurso e pagamos para exibir os anúncios vencedores.',
+  'hero.runby': 'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville, paga o Facebook e o Instagram para exibir os seis anúncios vencedores.',
+  'flyer.who': 'Somos uma organização sem fins lucrativos de Somerville e pagamos o Facebook e o Instagram para exibir os seis anúncios vencedores.',
 
   // Links down the page
   'nav.aria': 'Nesta página',
@@ -558,8 +558,8 @@ export const breakZhHans: Dict = {
   'hero.brief_1': '主题是步行、骑车，或公交、火车。',
   'hero.brief_2': '让人想去试试。搞笑或严肃都行。',
   'hero.brief_3': '用手机或电脑做，然后在这里上传。不需要注册账号。',
-  'hero.runby': '比赛由 Green Streets Initiative 主办，获奖广告的投放费用也由我们支付。我们是萨默维尔的一家非营利组织，帮助人们步行、骑车和乘坐公交或火车。',
-  'flyer.who': '我们是萨默维尔的一家非营利组织，帮助人们步行、骑车和乘坐公交或火车。比赛由我们主办，获奖广告的投放费用也由我们支付。',
+  'hero.runby': 'Green Streets Initiative 是萨默维尔的一家非营利组织，我们出钱在 Facebook 和 Instagram 上投放六个获奖广告。',
+  'flyer.who': '我们是萨默维尔的一家非营利组织，我们出钱在 Facebook 和 Instagram 上投放六个获奖广告。',
 
   // Links down the page
   'nav.aria': '本页内容',
