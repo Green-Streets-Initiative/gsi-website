@@ -51,11 +51,12 @@ body { font-family: Archivo, 'PingFang SC', sans-serif; font-stretch: 100%; colo
 .money b { font-weight: 900; font-stretch: 62%; font-size: 0.7in; line-height: .9; }
 .money span { font-size: 18pt; line-height: 1.2; color: rgba(255,255,255,.88); }
 .money span strong { color: #fff; }
-/* The Green Streets Initiative wordmark as the site header sets it on navy (Keith 2026-12-11: our name at a size people see). */
-.mark { position: absolute; right: 0.55in; top: 2.12in; white-space: nowrap; font-family: 'Trebuchet MS', 'Lucida Grande', Verdana, sans-serif; font-size: 24pt; letter-spacing: 0.01em; color: #fff; }
-.mark strong { color: #52B788; font-weight: 700; }
-.photo { flex: 1; min-height: 1.45in; position: relative; overflow: hidden; background: #222; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+/* The Green Streets Initiative wordmark as the site header sets it on white, signing off under the deadline (Keith 2026-12-11:
+   our name at a size people see, picked option D of five placements; a little smaller than the first try). */
+.mark { margin-top: 0.16in; padding-top: 0.12in; border-top: 2px solid rgba(25,26,46,.12); white-space: nowrap; font-family: 'Trebuchet MS', 'Lucida Grande', Verdana, sans-serif; font-size: 18pt; letter-spacing: 0.01em; color: #191A2E; }
+.mark strong { color: #2D6A4F; font-weight: 700; }
+.photo { flex: 1; min-height: 1.25in; position: relative; overflow: hidden; background: #222; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .credit { font-size: 7.5pt; line-height: 1.35; color: #4a4b5c; padding: 0.06in 0.55in 0; }
 .body { flex-shrink: 0; padding: 0.22in 0.55in 0.2in; display: flex; flex-direction: column; }
 .lede { font-size: 15pt; line-height: 1.3; font-weight: 600; text-wrap: pretty; }
@@ -66,7 +67,7 @@ body { font-family: Archivo, 'PingFang SC', sans-serif; font-stretch: 100%; colo
 .enter { margin-top: 0.24in; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.3in; }
 .enter h2 { font-weight: 900; font-stretch: 75%; font-size: 27pt; line-height: 1; text-wrap: balance; }
 .enter .url { margin-top: 0.08in; font-size: 13pt; font-weight: 700; }
-.enter .runby { margin-top: 0.12in; font-size: 8.5pt; line-height: 1.35; color: #4a4b5c; max-width: 4.6in; }
+.enter .runby { margin-top: 0.04in; font-size: 8.5pt; line-height: 1.35; color: #4a4b5c; max-width: 4.6in; }
 .qr { width: 1.4in; flex-shrink: 0; text-align: center; }
 .qr svg { width: 1.4in; height: 1.4in; display: block; }
 .qr p { margin-top: 0.06in; font-size: 11pt; font-weight: 800; }
@@ -76,7 +77,6 @@ ${bars('0.32in')}
 <div class="top">
   <div class="title">Commercial<br><span class="cut">Break</span></div>
   <div class="money"><b>$1,125</b><span><strong>${esc(t('card.total'))}</strong><br>${esc(t('card.top', { amount: '$500' }))}</span></div>
-  <p class="mark"><strong>Green Streets</strong> Initiative</p>
 </div>
 <div class="photo"><img src="file://${PUB}/challenges/commercial-break/hero-medford-tufts.jpg"></div>
 <p class="credit">${esc(t('hero.photo_place'))}. ${HERO_CREDIT}</p>
@@ -91,7 +91,8 @@ ${bars('0.32in')}
     <div>
       <h2>${esc(t('hero.enter_by', { date }))}</h2>
       <p class="url">${SHOWN}</p>
-      <p class="runby">${esc(t('hero.runby'))}</p>
+      <p class="mark"><strong>Green Streets</strong> Initiative</p>
+      <p class="runby">${esc(t('flyer.who'))}</p>
     </div>
     <div class="qr">${qr}<p>${esc(t('dates.enter'))}</p></div>
   </div>

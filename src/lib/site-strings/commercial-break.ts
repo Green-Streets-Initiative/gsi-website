@@ -60,7 +60,9 @@ export const breakEn = {
   'hero.brief_1': 'Make it about walking, biking, or a bus or train.',
   'hero.brief_2': 'Make people want to try it. Funny or serious both work.',
   'hero.brief_3': 'Make it on your phone or computer and upload it here. No account needed.',
-  'hero.runby': 'Green Streets Initiative, a nonprofit in Somerville that helps people walk, bike and take transit, runs the contest and pays for the ad space.',
+  // Keith 2026-12-11: the old line read like computerspeak; rewritten through the copy skill. flyer.who sits under the wordmark on the printed flyer.
+  'hero.runby': 'Green Streets Initiative runs this contest and pays to show the winning ads. We’re a Somerville nonprofit that helps people walk, bike and take the bus or train.',
+  'flyer.who': 'We’re a Somerville nonprofit that helps people walk, bike and take the bus or train. We run this contest and pay to show the winning ads.',
 
   // Links down the page
   'nav.aria': 'On this page',
