@@ -20,8 +20,11 @@ export type Pay = {
 export const money = (n: number) =>
   `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
+/** $55, $52.50: whole dollars without cents. */
+export const dollars = (n: number) => (Number.isInteger(n) ? `$${n}` : money(n))
+
 /** $55 an hour, $52.50 an hour */
-export const rate = (n: number) => `${Number.isInteger(n) ? `$${n}` : money(n)} an hour`
+export const rate = (n: number) => `${dollars(n)} an hour`
 
 /** 90 -> "1½ hours", 60 -> "1 hour", 45 -> "45 minutes", 100 -> "1 hour 40 minutes". */
 export function lengthLabel(minutes: number | null | undefined): string {

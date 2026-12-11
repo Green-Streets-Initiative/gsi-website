@@ -9,7 +9,7 @@ import { siteDate, translator, type SiteLocale } from '@/lib/site-i18n'
 import { bikeLessonsStrings } from '@/lib/site-strings/bike-lessons'
 import { emailSuggestion } from '@/lib/email-typo'
 import ReleaseText, { useLessonTerms } from './ReleaseText'
-import DayCalendar from './DayCalendar'
+import DayCalendar, { SEVEN_GRID, SEVEN_SCROLL, SEVEN_TAP, SEVEN_TILE } from './DayCalendar'
 
 /*
  * The free 1:1 street lesson, matched to an instructor (Shift 01750, Keith
@@ -39,7 +39,6 @@ const FIELD_OF: Record<string, string> = {
   place: 'lesson-place', place_unknown: 'lesson-place', name: 'lesson-name',
   email: 'lesson-email', email_typo: 'lesson-email', phone: 'lesson-phone', release: 'lesson-agree', days: 'lesson-days',
 }
-const PART_KEY = { am: 'lessons.part_am', pm: 'lessons.part_pm', eve: 'lessons.part_eve' } as const
 /** Forest, the one accent on GSI pages (blue is Shift's; brown was retired 2026-10-12). */
 const FOREST = '#2D6A4F'
 
@@ -63,11 +62,14 @@ export default function FreeLessonForm({
   buttonClass,
   leagueUrl,
   after,
+  intro,
   locale = 'en',
 }: {
   buttonClass: string
   leagueUrl?: string
   after?: ReactNode
+  /** The form's instructions: shown over the form and gone once the request is sent (gate 2026-12-11 #13). */
+  intro?: ReactNode
   locale?: SiteLocale
 }) {
   const t = translator(bikeLessonsStrings, locale)
@@ -431,6 +433,7 @@ export default function FreeLessonForm({
 
   return (
     <form onSubmit={submit} noValidate>
+      {intro}
       <label htmlFor="lesson-place" className={LABEL}>{t('lessons.label_place')}</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
@@ -491,41 +494,49 @@ export default function FreeLessonForm({
               {t('lessons.when_hint')}
               {anyGray && <> {t('lessons.when_gray')}</>}
             </p>
-            <div className="grid grid-cols-[34px_repeat(7,minmax(0,1fr))] gap-[4px]" role="group">
-              <span />
-              {DAYS.map((d, i) => (
-                <span key={d} className="text-center text-[0.9375rem] font-semibold text-navy/80" aria-hidden="true">
-                  {dayShort[i]}
-                </span>
-              ))}
-              {PARTS.map((p, pi) => (
-                <PartRow
-                  key={p}
-                  label={t(PART_KEY[p])}
-                  cells={DAYS.map((d, di) => {
-                    const cell = `${d}-${p}`
-                    const on = cells.has(cell)
-                    const by = ready ? teaches(cell) : undefined
-                    // Only times an instructor near them teaches can be picked; the rest are gray.
-                    const off = !by && !on
-                    return (
-                      <button
-                        key={cell}
-                        type="button"
-                        onClick={() => toggle(cell)}
-                        disabled={off}
-                        aria-pressed={on}
-                        aria-label={`${dayLong[di]} ${partLong[pi]}`}
-                        className={`flex h-11 items-center justify-center rounded-lg border-2 transition-colors ${
-                          on ? 'border-forest bg-forest text-white' : off ? 'cursor-default border-transparent bg-navy/[0.06]' : 'border-forest/40 bg-white hover:border-forest'
-                        }`}
-                      >
-                        {on && <Check size={20} weight="bold" aria-hidden="true" />}
-                      </button>
-                    )
-                  })}
-                />
-              ))}
+            {/* No label column, so each time is a 44px target on a phone (gate 2026-12-11 #8): the part of
+                day heads its row, and the grid scrolls sideways at large text (SEVEN_*, DayCalendar). */}
+            <div className={SEVEN_SCROLL}>
+              <div className={SEVEN_GRID} role="group">
+                {DAYS.map((d, i) => (
+                  <span key={d} className="text-center text-[0.9375rem] font-semibold text-navy/80" aria-hidden="true">
+                    {dayShort[i]}
+                  </span>
+                ))}
+                {PARTS.map((p, pi) => (
+                  <div key={p} className="contents">
+                    <span className="col-span-7 mt-1 px-[2px] text-[0.9375rem] font-semibold text-navy/80" aria-hidden="true">
+                      {partLong[pi].charAt(0).toUpperCase() + partLong[pi].slice(1)}
+                    </span>
+                    {DAYS.map((d, di) => {
+                      const cell = `${d}-${p}`
+                      const on = cells.has(cell)
+                      const by = ready ? teaches(cell) : undefined
+                      // Only times an instructor near them teaches can be picked; the rest are gray.
+                      const off = !by && !on
+                      return (
+                        <button
+                          key={cell}
+                          type="button"
+                          onClick={() => toggle(cell)}
+                          disabled={off}
+                          aria-pressed={on}
+                          aria-label={`${dayLong[di]} ${partLong[pi]}`}
+                          className={`${SEVEN_TAP} ${off ? 'cursor-default' : ''}`}
+                        >
+                          <span
+                            className={`${SEVEN_TILE} ${
+                              on ? 'border-forest bg-forest text-white' : off ? 'border-transparent bg-navy/[0.06]' : 'border-forest/40 bg-white group-hover:border-forest'
+                            }`}
+                          >
+                            {on && <Check size={20} weight="bold" aria-hidden="true" />}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                ))}
+              </div>
             </div>
           </fieldset>
 
@@ -619,7 +630,7 @@ export default function FreeLessonForm({
                 picked={days}
                 onToggle={toggleDay}
                 dayLetters={dayShort}
-                month={(d) => siteDate(locale, `${d}T12:00:00Z`, { month: 'short', timeZone: 'UTC' })}
+                month={(d) => siteDate(locale, `${d}T12:00:00Z`, { month: 'long', timeZone: 'UTC' })}
                 label={(d) => siteDate(locale, `${d}T12:00:00Z`, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}
               />
               {fieldErr('lesson-days')}
@@ -809,7 +820,8 @@ export default function FreeLessonForm({
               <button type="submit" disabled={status === 'sending'} className={`${buttonClass} mt-4 w-full disabled:opacity-50`}>
                 {status === 'sending' ? t('lessons.sending') : t('lessons.send_to', { name: chosen.name })}
               </button>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/80">{t('lessons.form_note')}</p>
+              {/* With the day step, the same story as over the calendar and on the sent screen (gate 2026-12-11 #2, #3). */}
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/80">{t(askDays ? 'lessons.form_note_days' : 'lessons.form_note')}</p>
             </>
           )}
           {status === 'error' && !errAt && (
@@ -820,15 +832,6 @@ export default function FreeLessonForm({
         </>
       )}
     </form>
-  )
-}
-
-function PartRow({ label, cells }: { label: string; cells: ReactNode[] }) {
-  return (
-    <>
-      <span className="flex items-center text-[0.9375rem] font-semibold text-navy/80">{label}</span>
-      {cells}
-    </>
   )
 }
 

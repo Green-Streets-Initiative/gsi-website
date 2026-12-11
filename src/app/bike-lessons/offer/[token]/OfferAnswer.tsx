@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import posthog from 'posthog-js'
 import WeekGrid from '../../WeekGrid'
 import PayDetails from '../../PayDetails'
-import { amountFor, etDay, lengthLabel, longDay, money, rate, type Pay } from '../../pay-words'
+import { amountFor, dollars, etDay, lengthLabel, longDay, money, rate, type Pay } from '../../pay-words'
 import { DayPick, SuggestTimes, timeInWords, type LessonDay } from './PickDay'
 
 /*
@@ -53,6 +53,8 @@ type View = {
   report?: Report | null
   today?: string
   pay?: Pay | null
+  /** The instructor's rate, sent before Yes so the offer can name it (gate 2026-12-11). */
+  rate?: Pick<Pay, 'hourly' | 'flat'> | null
   email?: string | null
   settled?: boolean
 }
@@ -97,6 +99,13 @@ async function call(body: Record<string, unknown>): Promise<View> {
 
 const HEAD = '[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] font-extrabold leading-tight text-navy'
 
+/** What Green Streets pays, as an exact figure when the page has the instructor's rate (gate 2026-12-11, gate 7). */
+function payWords(pay: Pick<Pay, 'hourly' | 'flat'> | null | undefined): string {
+  if (pay?.hourly != null) return `Green Streets pays ${rate(pay.hourly)}.`
+  if (pay?.flat != null) return `Green Streets pays ${dollars(pay.flat)} for the lesson.`
+  return 'Green Streets pays your usual rate.'
+}
+
 /** "Tue, Nov 18" from 2026-11-18. */
 function dayLabel(day: string): string {
   const [y, m, d] = day.split('-').map(Number)
@@ -108,10 +117,13 @@ const NEXT_LABEL: Record<Next, string> = {
   company: 'Wants someone to ride with the first time',
 }
 
-/** The Eastern day of the lesson time when it's today or past, else today: the day a report starts on. */
+/**
+ * The day a report starts on: the lesson's own day (Eastern) once it's today or past.
+ * Blank when no time was set or it's still ahead, so the instructor picks it (gate 2026-12-11, gate 3).
+ */
 function reportDay(report: Pick<Report, 'at'>, today: string): string {
   const d = report.at ? etDay(report.at) : null
-  return d && d <= today ? d : today
+  return d && d <= today ? d : ''
 }
 
 /** YYYY-MM-DD plus n days. */
@@ -137,13 +149,15 @@ const FIELD = 'mt-1.5 min-h-[48px] w-full rounded-xl border-2 border-navy/15 bg-
  * the time has passed, unless the learner missed it and a new time is due.
  */
 function LessonTime({
-  token, first, report, today, onSaved,
+  token, first, report, today, onSaved, daysStep = false,
 }: {
   token: string
   first: string
   report: Report
   today: string
   onSaved: (v: View) => void
+  /** Picking the day (Shift 01969): a change emails the learner the new day, time and place (gate review 2, must-fix 2). */
+  daysStep?: boolean
 }) {
   const atDay = report.at ? etDay(report.at) : null
   const atTime = report.at
@@ -172,7 +186,7 @@ function LessonTime({
       const res = await fetch('/api/free-lesson', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'offer_time', token, day, time, place: place.trim(), league: !!report.league }),
+        body: JSON.stringify({ action: 'offer_time', token, day, time, place: place.trim(), league: !!report.league, days: daysStep }),
       })
       const data = await res.json().catch(() => null)
       if (res.status === 400 && data?.error === 'day') return setFailed('day')
@@ -217,7 +231,7 @@ function LessonTime({
     <div id="when" className={CARD}>
       <h2 className={`${HEAD} text-[1.375rem]`}>{again ? `When’s ${first}’s new lesson?` : `When’s your lesson with ${first}?`}</h2>
       <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
-        Add the {again ? 'new ' : ''}day and time you two agreed, and we’ll email you both a reminder the evening before, so {first} doesn’t
+        {daysStep && report.at && !passed ? 'Change the day, time or place,' : <>Add the {again ? 'new ' : ''}day and time you two agreed,</>} and we’ll email you both a reminder the evening before, so {first} doesn’t
         forget.
       </p>
       <div className="mt-5 grid max-w-[420px] grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-3">
@@ -243,7 +257,11 @@ function LessonTime({
         className={`${FIELD} max-w-[420px] placeholder:text-navy/60`}
       />
       {report.at && !passed && (
-        <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy">If you change the time, let {first} know too. The reminder goes out for the new time.</p>
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-navy">
+          {daysStep
+            ? `When you save, we’ll email ${first} the new day, time and place. You’ll both get a reminder the evening before.`
+            : `If you change the time, let ${first} know too. The reminder goes out for the new time.`}
+        </p>
       )}
       <button type="button" disabled={busy || !day || !time} onClick={save} className={`${BTN} mt-6 bg-forest text-white`}>
         {busy ? 'Saving…' : 'Save'}
@@ -477,6 +495,8 @@ function LessonReport({
   const [day, setDay] = useState(report.day ?? reportDay(report, today))
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  // Before the lesson day, the form waits behind one line, as "Get paid" does (gate review 2, Next 12).
+  const [early, setEarly] = useState(false)
 
   async function save(next: Next) {
     setBusy(true)
@@ -506,8 +526,22 @@ function LessonReport({
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-navy">
           We’ll email {first} to ask how it went, and suggest a next step that fits.
         </p>
-        <button type="button" onClick={() => setEditing(true)} className={`mt-4 text-[0.9375rem] ${LINK}`}>
+        <button type="button" onClick={() => setEditing(true)} className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-4 text-[0.9375rem] ${LINK}`}>
           Change
+        </button>
+      </div>
+    )
+  }
+  const atDay = report.at ? etDay(report.at) : null
+  if (!report.day && atDay && atDay > today && !early) {
+    return (
+      <div id="after" className={CARD}>
+        <Title className={`${HEAD} ${size}`}>After the lesson</Title>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+          Come back here after the lesson on {longDay(atDay)}, and tell us how it went.
+        </p>
+        <button type="button" onClick={() => setEarly(true)} className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}>
+          Had the lesson already? Tell us now
         </button>
       </div>
     )
@@ -913,6 +947,10 @@ export default function OfferAnswer({
   // Suggesting their own times instead of one of the learner's days (Shift 01969).
   const [suggesting, setSuggesting] = useState(false)
   const [addTime, setAddTime] = useState(false)
+  // "Get paid" waits until a lesson time is set (gate 2026-12-11, gate 3); this opens it early.
+  const [payOpen, setPayOpen] = useState(false)
+  // "Can't take this one" asks once before it declines, from the email (?a=no) or the page (gate review 2, Next 2).
+  const [confirmNo, setConfirmNo] = useState(from === 'no')
 
   useEffect(() => {
     call({ action: 'offer_get', token, ...(league ? { league: true } : {}), ...(daysPreview ? { days: true } : {}) }).then(setView, () => setFailed(true))
@@ -975,20 +1013,26 @@ export default function OfferAnswer({
     // From the after-lesson link, the report leads and stays on top once saved.
     const lead = from === 'after'
     const pay = view.pay
-    const report = view.report && view.today && (pay ? (
-      <PayReport token={token} first={l.first} report={view.report} today={view.today} pay={pay} lead={lead} onSaved={setView} />
+    // Reporting the lesson waits until there's a lesson to report: a time is set, it's been
+    // reported, or the learner missed one. The after-lesson link (?a=after) opens it regardless.
+    const r0 = view.report
+    const hasLesson = !!r0 && !!(r0.at || r0.day || r0.ended || (r0.missed?.length ?? 0) > 0)
+    const showReport = hasLesson || lead || payOpen
+    const report = view.report && view.today && showReport && (pay ? (
+      <PayReport key={view.report.at ?? ''} token={token} first={l.first} report={view.report} today={view.today} pay={pay} lead={lead} onSaved={setView} />
     ) : (
-      <LessonReport token={token} first={l.first} report={{ day: view.report.day, next: view.report.next, at: view.report.at }} today={view.today} lead={lead} onSaved={setView} />
+      <LessonReport key={view.report.at ?? ''} token={token} first={l.first} report={{ day: view.report.day, next: view.report.next, at: view.report.at }} today={view.today} lead={lead} onSaved={setView} />
     ))
     // Before the lesson: when it is, for the evening-before reminder.
     const lessonTime = view.report && view.today && (
-      <LessonTime key={`${view.report.at ?? ''}-${view.report.missed?.length ?? 0}`} token={token} first={l.first} report={view.report} today={view.today} onSaved={setView} />
+      <LessonTime key={`${view.report.at ?? ''}-${view.report.missed?.length ?? 0}`} token={token} first={l.first} report={view.report} today={view.today} onSaved={setView} daysStep={!!view.days_step} />
     )
     // Picking the day (Shift 01969), while no time is set: one of the learner's days, times they're
     // choosing between, spring, or suggesting times.
     const open = !!view.report && !view.report.at && !view.report.day && !view.report.ended
-    const pickDays = view.days_step && open ? (l.days ?? []) : []
     const waiting = view.days_step && open ? (l.suggested ?? []) : []
+    // Once they've sent their own times, the learner is choosing among those: no day picker (gate review 2, must-fix 1).
+    const pickDays = view.days_step && open && !waiting.length ? (l.days ?? []) : []
     const when = !view.days_step || !open || !view.today ? lessonTime
       : l.wait_until ? (
         <div className={CARD}>
@@ -998,7 +1042,7 @@ export default function OfferAnswer({
       )
       : suggesting ? (
         <div className={CARD}>
-          <SuggestTimes<View> token={token} first={l.first} today={view.today} answer={false} onSaved={saved} onCancel={() => setSuggesting(false)} />
+          <SuggestTimes<View> token={token} first={l.first} today={view.today} cells={l.cells} answer={false} onSaved={saved} onCancel={() => setSuggesting(false)} />
         </div>
       )
       : pickDays.length ? (
@@ -1056,6 +1100,11 @@ export default function OfferAnswer({
         }}
       />
     )
+    // Which step the lesson is at, for the line at the top of the card.
+    const booked = !!view.days_step && !!view.report?.at
+    const spring = !!view.days_step && open && !!l.wait_until
+    const picking = pickDays.length > 0
+    const timesSent = !!view.days_step && (l.suggested?.length ?? 0) > 0
     const Reach = lead ? 'h2' : 'h1'
     const details = (
       <div className={CARD}>
@@ -1079,11 +1128,12 @@ export default function OfferAnswer({
           )}
           {view.release && (
             <>
+              {/* "Is that a waiver? Will anyone tell me?" (instructor reader, gate 2026-12-11). */}
               <dt className="font-semibold text-navy/80">Release</dt>
               <dd className={view.release.signed ? 'font-semibold text-forest' : 'font-semibold text-[#B42318]'}>
                 {view.release.signed
-                  ? 'Agreed'
-                  : `Not yet. We’ve emailed ${l.first} a link. Teach once this says Agreed.`}
+                  ? `${l.first} signed the release`
+                  : `${l.first} hasn’t signed the release (the waiver for this lesson) yet. We’ve emailed ${l.first} the link, and we’ll email you when ${l.first} signs. Teach only once ${l.first} has signed.`}
               </dd>
             </>
           )}
@@ -1095,12 +1145,16 @@ export default function OfferAnswer({
           )}
         </dl>
         <p className="mt-5 text-[1.0625rem] leading-relaxed text-navy">
-          {/* Picking the day (Shift 01969): booked or times sent, so there's nothing to arrange by email. */}
-          {view.days_step && view.report?.at
+          {/* Picking the day (Shift 01969): the line follows the card below it (gate 2026-12-11, gate 8). */}
+          {booked
             ? `We’ve sent ${l.first} the day and time, and emailed you these details too.`
-            : view.days_step && (l.suggested?.length ?? 0) > 0
-              ? `We’ve sent ${l.first} your times, and emailed you these details too.`
-              : <>
+            : spring
+              ? `You don’t need to set a time yet. We’ll ask ${l.first} for new days in the spring and send them to you.`
+              : picking
+                ? `Pick one of ${l.first}’s days below, and we’ll send ${l.first} the day and time. We’ve emailed you these details too.`
+                : timesSent
+                  ? `We’ve sent ${l.first} your times, and emailed you these details too.`
+                  : <>
                   {t.calls_first && c.phone
                     ? `Give ${l.first} a call to pick a time.`
                     : c.phone
@@ -1114,6 +1168,18 @@ export default function OfferAnswer({
               : 'After the lesson, tell us the day and how long it ran on this page, and we’ll pay you. You don’t need to send an invoice.'
             : 'Put the code on your invoice to Green Streets.'}
         </p>
+        {view.report && !showReport && !booked && !spring && !picking && !timesSent && (
+          <button
+            type="button"
+            onClick={() => {
+              setPayOpen(true)
+              setTimeout(() => document.getElementById('after')?.scrollIntoView({ block: 'start' }), 60)
+            }}
+            className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] mt-3 text-[0.9375rem] ${LINK}`}
+          >
+            {pay ? `Had the lesson already? Get paid for it` : 'Had the lesson already? Tell us'}
+          </button>
+        )}
         {hours}
       </div>
     )
@@ -1140,6 +1206,34 @@ export default function OfferAnswer({
     )
   }
 
+  if (confirmNo) {
+    return (
+      <div className={CARD}>
+        <h1 className="[font-family:var(--font-overpass),Trebuchet_MS,sans-serif] text-[2rem] font-extrabold leading-tight text-navy">
+          Can’t teach {l.first}?
+        </h1>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">We’ll ask another instructor near {l.first} instead.</p>
+        <div className="mt-6 flex flex-col gap-3">
+          <button type="button" disabled={busy} onClick={() => answer('no')} className={`${BTN} bg-navy text-white`}>
+            {busy ? 'Sending…' : 'Yes, ask someone else'}
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              setConfirmNo(false)
+              window.scrollTo({ top: 0 })
+            }}
+            className={`${BTN} border-2 border-navy/15 bg-white text-navy`}
+          >
+            Go back to {l.first}’s request
+          </button>
+        </div>
+        {retry}
+      </div>
+    )
+  }
+
   // The learner picked days (Shift 01969): one tap books one, which is the Yes; or suggest other times.
   const askDays = l.days ?? []
   if (askDays.length || suggesting) {
@@ -1149,7 +1243,7 @@ export default function OfferAnswer({
           Can you teach {l.first}?
         </h1>
         <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
-          A lesson on real streets{l.place ? `, near ${l.place}` : ''}, as long as you think it needs. Green Streets pays your usual rate.
+          A lesson on real streets{l.place ? `, near ${l.place}` : ''}, as long as you think it needs. {payWords(view.pay ?? view.rate)}
         </p>
         {l.note && (
           <blockquote className="mt-5 rounded-2xl bg-cream px-4 py-3 text-[1.0625rem] leading-relaxed text-navy">“{l.note}”</blockquote>
@@ -1157,7 +1251,7 @@ export default function OfferAnswer({
         <div className="mt-6">
           {suggesting || !askDays.length ? (
             <>
-              <SuggestTimes<View> token={token} first={l.first} today={view.today ?? ''} answer onSaved={saved} onCancel={askDays.length ? () => setSuggesting(false) : undefined} />
+              <SuggestTimes<View> token={token} first={l.first} today={view.today ?? ''} cells={l.cells} answer onSaved={saved} onCancel={askDays.length ? () => setSuggesting(false) : undefined} />
               <p className="mt-4 text-[0.9375rem] leading-snug text-navy">Times that work for {l.first} each week: {l.free}</p>
             </>
           ) : (
@@ -1167,8 +1261,8 @@ export default function OfferAnswer({
         <button
           type="button"
           disabled={busy}
-          onClick={() => answer('no')}
-          className={`${BTN} mt-3 border-2 border-navy/15 bg-white text-navy ${from === 'no' ? 'ring-4 ring-navy/10' : ''}`}
+          onClick={() => setConfirmNo(true)}
+          className={`${BTN} mt-3 border-2 border-navy/15 bg-white text-navy`}
         >
           Can’t take this one
         </button>
@@ -1187,7 +1281,7 @@ export default function OfferAnswer({
         Can you teach {l.first}?
       </h1>
       <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
-        A lesson on real streets{l.place ? `, near ${l.place}` : ''}, as long as you think it needs. Green Streets pays your usual rate.
+        A lesson on real streets{l.place ? `, near ${l.place}` : ''}, as long as you think it needs. {payWords(view.pay ?? view.rate)}
       </p>
 
       <div className="mt-6">
@@ -1204,15 +1298,15 @@ export default function OfferAnswer({
           type="button"
           disabled={busy}
           onClick={() => answer('yes')}
-          className={`${BTN} bg-forest text-white ${from === 'no' ? 'ring-0' : 'ring-4 ring-forest/20'}`}
+          className={`${BTN} bg-forest text-white ring-4 ring-forest/20`}
         >
           Yes, I’ll set a time
         </button>
         <button
           type="button"
           disabled={busy}
-          onClick={() => answer('no')}
-          className={`${BTN} border-2 border-navy/15 bg-white text-navy ${from === 'no' ? 'ring-4 ring-navy/10' : ''}`}
+          onClick={() => setConfirmNo(true)}
+          className={`${BTN} border-2 border-navy/15 bg-white text-navy`}
         >
           Can’t take this one
         </button>
