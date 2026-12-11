@@ -119,3 +119,22 @@ From gate review 6 (docs/gate/2026-12-09-lesson-release-6.md, PASS WITH NOTES), 
 - Mon Dec 14 · /bike-lessons · a photo of a real Green Streets lesson on a quiet street (asked of the instructors in this week's notes), credit off the picture, alt text that names the rider; softer or labelled empty time grid · review 2 next 1, review 3 next 1 and 13
 - Mon Dec 14 · /bike-lessons and the email page · each instructor's photo and one line in their own words (asked of the instructors in this week's notes) · review 1 must-fix 14, review 3 next 14
 - Done Dec 9: town in "Choose someone else" (review 3 next 9); share image on /bike-lessons/release (review 3 next 12); app agreement event (review 2 next 12).
+
+## Walk audits (/walk-audit/[token], /walk-audit/results/[token], /walk-audits)
+
+From gate review 2 (docs/gate/2026-12-11-walk-audit-2.md, `## Next`):
+- Mon Dec 14 · /walk-audit/[token] "You're in" · open "Add to calendar" on a real iPhone and fix it if Safari won't add it · review 2, Next 2
+- Mon Dec 14 · /walk-audits · a volunteer arriving from sign-up gets their email filled in, and the page names the towns we run walks in and what hosting takes (one line each, through the copy skill) · review 2, Next 7
+- Tue Dec 15 · /walk-audit/[token] welcome · say where the walk ends, the rain or ice plan, and how to reach the organizer; reword "Is the crossing long enough?"; make the area line match the real route · review 2, Next 9
+- Tue Dec 15 · /walk-audit/[token] · one honest time per stop beside the question count (29 questions is not "a few") · review 2, Next 10
+- Tue Dec 15 · /walk-audit/results/[token] · count walkers the same way in the summary and in "Who walked" · review 2, Next 11
+- Wed Dec 16 · /walk-audit/[token] wrap-up · the floating photo button must not cover the name field; the microphone must not cut off the placeholder · review 2, Next 12
+- Wed Dec 16 · measurement · add walk audits to the measurement plan; record a saved stop, an observation and a wrap-up · review 2, Next 13
+- Thu Dec 17 · /walk-audit/[token] · test a real photo upload from a phone · review 2, Next 14
+- Thu Dec 17 · /volunteer and /get-involved · a walk audits line in the page body (another session owns those pages: hand it over through the notes folder) · review 2, Next 6
+- Done Dec 11 · calendar length matches the page, "Saved" stays after reload, the form heads with what you get, the listed-walk card has no dot strip, Join says a safety agreement comes next · review 2, Next 1, 3, 4, 5, 8
+From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## Next`):
+- Mon Dec 14 · /walk-audit/[token] and results · number the map's spot pins so they match the count of spots on the same page · review 3, Next 1
+- Mon Dec 14 · results "Download for the city" · add the wrap-up ratings and the "fix first" votes, without names · review 3, Next 2
+- Mon Dec 14 · /walk-audits on a phone · the product picture above or beside the form, name the cities, say who the organizer is, reword "Get a walk on your street" and "school" (copy skill, then a reader test) · review 3, Next 3
+- Tue Dec 15 · /walk-audit/[token] welcome · organizer's full name, kids, strollers and dogs, an end time, and a gentler lead-in to the safety agreement (with the Dec 15 item above) · review 3, Next 4
