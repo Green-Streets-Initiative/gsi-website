@@ -9,6 +9,7 @@ import PhotoCredit from '@/components/PhotoCredit'
 import LessonAlertForm from '@/components/guides/LessonAlertForm'
 import type { Placement } from '@/components/home/tracking'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { flagState } from '@/lib/feature-flags'
 import { eventPath } from '@/lib/events-url'
 import { BUTTON, CONTAINER, GSI_FONT, H3 } from '@/app/move-in/sign'
 import JumpBar from './JumpBar'
@@ -183,6 +184,8 @@ const LINK = 'font-bold text-forest underline underline-offset-4 hover:opacity-8
 
 export default async function BikeLessonsPage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams
+  // The day step (01969): on for everyone with the switch, or previewed with ?days=1.
+  const daysStep = sp.days === '1' || (await flagState(createServerSupabaseClient(), 'lesson_days_step')).enabled
   const locale = await siteLocale(sp.lang)
   const t = translator(bikeLessonsStrings, locale)
   const { lessons, rides, instructors, slugs, extras } = await load()
@@ -272,14 +275,14 @@ export default async function BikeLessonsPage({ searchParams }: { searchParams: 
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className={H3}>{t('lessons.form_title')}</h2>
                 </div>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/80">{t('lessons.form_area')}</p>
                 {/* Said here, in plain words, not only inside the release (gate 2026-12-09, must-fix 5). */}
-                <p className="mt-1 mb-4 text-[0.9375rem] leading-relaxed text-navy">
+                <p className="mt-2 mb-4 text-[0.9375rem] leading-relaxed text-navy">
                   {t('lessons.bring')}{' '}
                   <a href="#classes" className={LINK}>{t('lessons.bring_link')}</a>
                 </p>
                 <FreeLessonForm
                   buttonClass={BUTTON}
+                  intro={<p className="mb-4 text-[0.9375rem] leading-relaxed text-navy/80">{t('lessons.form_area')}</p>}
                   leagueUrl={league?.url}
                   locale={locale}
                   after={
@@ -310,7 +313,7 @@ export default async function BikeLessonsPage({ searchParams }: { searchParams: 
         <div className={`${CONTAINER} py-14 lg:py-16`}>
           <h2 className={H2}>{t('lessons.how_title')}</h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
-            {(['lessons.how_1', 'lessons.how_2', 'lessons.how_3'] as const).map((k, i) => (
+            {(['lessons.how_1', daysStep ? 'lessons.how_2_days' : 'lessons.how_2', 'lessons.how_3'] as const).map((k, i) => (
               <li key={k} className="flex gap-4 md:flex-col md:gap-3">
                 <span className={`${HEADLINE} flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest text-[1.375rem] text-white`}>
                   {i + 1}

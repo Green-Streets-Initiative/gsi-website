@@ -52,6 +52,31 @@ export function timeInWords(at: string): string {
 }
 const startFor = (d: LessonDay | undefined) => START[d?.parts[0] ?? 'am'] ?? '10:00'
 
+const WEEKDAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
+const PART_ORDER = ['am', 'pm', 'eve']
+
+/** YYYY-MM-DD plus n days. */
+function plusDays(day: string, n: number): string {
+  const d = new Date(`${day}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + n)
+  return d.toISOString().slice(0, 10)
+}
+
+/**
+ * The first day after `after` that fits the learner's weekly times ('mon-am' … 'sun-eve'),
+ * with a start time in the first part of that day they're free. Null when they gave none.
+ */
+function nextFit(after: string, cells: string[]): Slot | null {
+  if (!after || !cells.length) return null
+  for (let i = 1; i <= 14; i++) {
+    const day = plusDays(after, i)
+    const wd = WEEKDAY[new Date(`${day}T12:00:00Z`).getUTCDay()]
+    const part = PART_ORDER.find((p) => cells.includes(`${wd}-${p}`))
+    if (part) return { day, time: START[part] }
+  }
+  return null
+}
+
 async function post(body: Record<string, unknown>) {
   const res = await fetch('/api/free-lesson', {
     method: 'POST',
@@ -193,6 +218,7 @@ export function SuggestTimes<V>({
   token,
   first,
   today,
+  cells = [],
   answer,
   onSaved,
   onCancel,
@@ -200,18 +226,16 @@ export function SuggestTimes<V>({
   token: string
   first: string
   today: string
+  /** The learner's weekly times, so the first suggestion starts on a day that fits (gate 2026-12-11, gate 3). */
+  cells?: string[]
   answer: boolean
   onSaved: (v: V) => void
   onCancel?: () => void
 }) {
-  const [slots, setSlots] = useState<Slot[]>([{ day: '', time: '10:00' }])
+  const [slots, setSlots] = useState<Slot[]>(() => [nextFit(today, cells) ?? { day: '', time: '10:00' }])
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState<'day' | 'other' | null>(null)
-  const tomorrow = (() => {
-    const d = new Date(`${today}T12:00:00Z`)
-    d.setUTCDate(d.getUTCDate() + 1)
-    return d.toISOString().slice(0, 10)
-  })()
+  const tomorrow = today ? plusDays(today, 1) : ''
   const ready = slots.every((s) => s.day && s.time)
   const set = (i: number, k: keyof Slot, v: string) => setSlots((prev) => prev.map((s, j) => (j === i ? { ...s, [k]: v } : s)))
 
@@ -256,7 +280,17 @@ export function SuggestTimes<V>({
         ))}
       </div>
       {slots.length < 3 && (
-        <button type="button" onClick={() => setSlots((prev) => [...prev, { day: '', time: prev[prev.length - 1]?.time ?? '10:00' }])} className={`${LINK} mt-3 min-h-[44px] text-[0.9375rem]`}>
+        <button
+          type="button"
+          onClick={() =>
+            setSlots((prev) => {
+              // The next day that fits after the last one filled in, else a blank day at the last time.
+              const last = prev[prev.length - 1]
+              return [...prev, nextFit(last?.day || today, cells) ?? { day: '', time: last?.time ?? '10:00' }]
+            })
+          }
+          className={`${LINK} mt-3 min-h-[44px] text-[0.9375rem]`}
+        >
           Add another time
         </button>
       )}

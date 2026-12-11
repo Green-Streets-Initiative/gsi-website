@@ -139,6 +139,7 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
   if (!view) return <div className={`${CARD} h-[320px] animate-pulse`} aria-busy="true" />
 
   const teacher = view.teacher?.name ?? 'your instructor'
+  const Teacher = teacher.charAt(0).toUpperCase() + teacher.slice(1)
   const error = failed && (
     <p className="mt-4 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">{failed}</p>
   )
@@ -152,7 +153,9 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
   const dayPicker = (
     <div>
       <p className={`${BODY} mb-3`}>
-        Pick two or three days you could do. {teacher} will choose one and we’ll email you the time.
+        {/* The form's words (gate 2026-12-11 #3, #11): the same ask, and the other times said up front. */}
+        Tap the days you could do, two or three if you can. {Teacher} will pick one, or send you a few other times if none of
+        them work. You’ll hear by email.
         {pickable.some((d) => d.parts.length === 0) && ` Gray days are days ${teacher} doesn’t teach.`}
       </p>
       <DayCalendar
@@ -169,7 +172,7 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
           })
         }
         dayLetters={['M', 'T', 'W', 'T', 'F', 'S', 'S']}
-        month={(d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}
+        month={(d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' })}
         label={longDate}
       />
       {picked.length > 0 && (
@@ -339,7 +342,7 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
                 <li key={d} className="text-[1.0625rem] font-bold text-navy">{longDate(d)}</li>
               ))}
             </ul>
-            <p className={`${BODY} mt-4`}>We’ll email you the day and time as soon as {teacher} books it.</p>
+            <p className={`${BODY} mt-4`}>We’ll email you as soon as {teacher} books one, or sends you a few other times to choose from.</p>
             {error}
             {!picking && (
               <p className={`${NOTE} mt-5 border-t border-navy/10 pt-5`}>

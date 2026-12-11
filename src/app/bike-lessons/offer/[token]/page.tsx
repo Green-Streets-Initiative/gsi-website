@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import { GSI_FONT } from '@/app/move-in/sign'
 import OfferAnswer from './OfferAnswer'
 
 /**
@@ -26,15 +27,16 @@ export default async function Page({ params, searchParams }: Props) {
   const league = (await searchParams).league === '1'
   // ?days=1: picking the day while its switch is off (Shift 01969), for the gate reviewer.
   const daysPreview = (await searchParams).days === '1'
+  // The learner's pages' street-sign type, so the whole lesson flow reads in one face (gate 2026-12-11, gate 1).
   return (
-    <>
-      <Nav variant="light" />
+    <div className="street min-h-screen bg-cream text-navy" style={{ fontFamily: GSI_FONT }}>
+      <Nav variant="light" street />
       <main className="bg-cream px-4 pb-16" style={{ paddingTop: '84px' }}>
         <div className="mx-auto w-full max-w-[520px]">
           <OfferAnswer token={token} from={from} league={league} daysPreview={daysPreview} />
         </div>
       </main>
       <Footer variant="light" />
-    </>
+    </div>
   )
 }
