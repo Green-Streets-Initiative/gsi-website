@@ -111,11 +111,11 @@ export default function ObservationCapture({
       return
     }
     if (!pos) {
-      setError("We couldn't get a location — tap the map to place this observation.")
+      setError("We couldn't get a location. Tap the map to place this observation.")
       return
     }
     if (photo.status === 'uploading') {
-      setError('The photo is still uploading — one moment.')
+      setError('The photo is still uploading. One moment.')
       return
     }
     setSaving(true)
@@ -134,14 +134,14 @@ export default function ObservationCapture({
       })
       if (rpcErr) throw rpcErr
       if (!data) {
-        setError('This audit link is no longer active — check with your organizer.')
+        setError('This walk link is no longer active. Check with your organizer.')
         return
       }
       onSaved(data as AuditObservation)
       onClose()
     } catch (err) {
       setError(
-        `Couldn't save: ${err instanceof Error ? err.message : 'network error'}. Nothing is lost — try again.`,
+        `Couldn't save: ${err instanceof Error ? err.message : 'network error'}. Nothing is lost. Try again.`,
       )
     } finally {
       setSaving(false)
@@ -156,7 +156,7 @@ export default function ObservationCapture({
       >
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-bold text-[#191A2E]">Photo of this spot</h2>
-          <button onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-[#6B7280] hover:text-[#191A2E]">
+          <button onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-[#4B5563] hover:text-[#191A2E]">
             <X size={18} weight="bold" />
           </button>
         </div>
@@ -181,7 +181,7 @@ export default function ObservationCapture({
           >
             <Camera size={28} weight="regular" />
             <span className="text-sm font-bold">Take a photo</span>
-            <span className="text-[11px] text-[#6B7280]">A photo makes it fixable — but you can skip it</span>
+            <span className="text-[14px] text-[#4B5563]">A photo helps the city find it. You can skip it</span>
           </button>
         ) : (
           <div className="mb-3 flex items-center gap-3 rounded-xl bg-white p-2.5">
@@ -195,11 +195,11 @@ export default function ObservationCapture({
               }}
               className={`h-20 w-24 cursor-pointer rounded-lg object-cover ${photo.status !== 'done' ? 'opacity-50' : ''}`}
             />
-            <div className="min-w-0 flex-1 text-xs text-[#6B7280]">
+            <div className="min-w-0 flex-1 text-[14px] text-[#4B5563]">
               {photo.status === 'uploading' && 'Uploading…'}
               {photo.status === 'done' && (
                 <span className="inline-flex items-center gap-1 text-green-700">
-                  <CheckCircle size={13} weight="bold" /> Photo saved — tap to expand
+                  <CheckCircle size={13} weight="bold" /> Photo saved. Tap to expand
                 </span>
               )}
               {photo.status === 'failed' && (
@@ -207,13 +207,13 @@ export default function ObservationCapture({
                   onClick={() => photo.file && uploadPhoto(photo.file)}
                   className="inline-flex items-center gap-1 rounded-md bg-red-50 px-2 py-1 font-semibold text-red-700"
                 >
-                  <ArrowClockwise size={12} weight="bold" /> Upload failed — retry
+                  <ArrowClockwise size={12} weight="bold" /> Upload failed. Retry
                 </button>
               )}
             </div>
             <button
               onClick={() => setPhoto({ status: 'none' })}
-              className="shrink-0 rounded-md p-1 text-[#6B7280] hover:text-red-600"
+              className="shrink-0 rounded-md p-1 text-[#4B5563] hover:text-red-600"
               aria-label="Remove photo"
             >
               <X size={14} weight="bold" />
@@ -224,7 +224,7 @@ export default function ObservationCapture({
         {/* Valence */}
         <div className="mb-3 grid grid-cols-2 gap-2">
           <button
-            onClick={() => setValence('good')}
+            onClick={() => { setValence('good'); setError(null) }}
             className={`flex items-center justify-center gap-2 rounded-xl border-2 py-3.5 text-sm font-bold transition ${
               valence === 'good'
                 ? 'border-[#3D5407] bg-[#BAF14D] text-[#191A2E]'
@@ -234,7 +234,7 @@ export default function ObservationCapture({
             <ThumbsUp size={18} weight={valence === 'good' ? 'fill' : 'regular'} /> Works well
           </button>
           <button
-            onClick={() => setValence('problem')}
+            onClick={() => { setValence('problem'); setError(null) }}
             className={`flex items-center justify-center gap-2 rounded-xl border-2 py-3.5 text-sm font-bold transition ${
               valence === 'problem'
                 ? 'border-[#B45309] bg-[#D97706] text-white'
@@ -248,7 +248,7 @@ export default function ObservationCapture({
         {/* Severity (problems only) */}
         {valence === 'problem' && (
           <div className="mb-3">
-            <p className="mb-1.5 text-xs font-medium text-[#191A2E]">How bad? (optional)</p>
+            <p className="mb-1.5 text-[14px] font-medium text-[#191A2E]">How bad? (optional)</p>
             <div className="flex gap-1.5">
               {SEVERITY_ICONS.map((Icon, i) => {
                 const level = i + 1
@@ -268,7 +268,7 @@ export default function ObservationCapture({
                 )
               })}
             </div>
-            <div className="mt-0.5 flex justify-between text-[10px] text-[#6B7280]">
+            <div className="mt-0.5 flex justify-between text-[14px] text-[#4B5563]">
               <span>Minor</span><span>Impassable</span>
             </div>
           </div>
@@ -276,16 +276,16 @@ export default function ObservationCapture({
 
         {/* Category */}
         <div className="mb-3">
-          <p className="mb-1.5 text-xs font-medium text-[#191A2E]">What kind of spot? (optional)</p>
+          <p className="mb-1.5 text-[14px] font-medium text-[#191A2E]">What kind of spot? (optional)</p>
           <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((c) => (
               <button
                 key={c.value}
                 onClick={() => setCategory(category === c.value ? null : c.value)}
-                className={`rounded-lg border px-3 py-1.5 text-xs transition ${
+                className={`rounded-lg border px-3 py-1.5 text-[14px] transition ${
                   category === c.value
                     ? 'border-[#2966E5] bg-[#2966E5]/10 font-semibold text-[#2966E5]'
-                    : 'border-gray-200 bg-white text-[#6B7280]'
+                    : 'border-gray-200 bg-white text-[#4B5563]'
                 }`}
               >
                 {c.label}
@@ -301,7 +301,7 @@ export default function ObservationCapture({
             onChange={(e) => setNote(e.target.value)}
             placeholder="What do you see? (optional)"
             rows={2}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 pr-12 text-sm focus:border-[#2966E5] focus:outline-none"
+            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 pr-12 text-[16px] focus:border-[#2966E5] focus:outline-none"
           />
           {dictation.supported && (
             <button
@@ -310,7 +310,7 @@ export default function ObservationCapture({
               className={`absolute bottom-3 right-2 rounded-full p-1.5 transition ${
                 dictation.listening
                   ? 'animate-pulse bg-red-500 text-white'
-                  : 'bg-gray-100 text-[#6B7280] hover:bg-[#2966E5]/10 hover:text-[#2966E5]'
+                  : 'bg-gray-100 text-[#4B5563] hover:bg-[#2966E5]/10 hover:text-[#2966E5]'
               }`}
             >
               <Microphone size={18} weight={dictation.listening ? 'fill' : 'regular'} />
@@ -321,8 +321,8 @@ export default function ObservationCapture({
         {/* Location */}
         {located && (pos || routeCoordinates.length >= 2) && (
           <div className="mb-3">
-            <p className="mb-1.5 text-xs font-medium text-[#191A2E]">
-              Where {pos ? '— tap the map if the pin is off' : '— tap the map to place the pin'}
+            <p className="mb-1.5 text-[14px] font-medium text-[#191A2E]">
+              Where: {pos ? 'tap the map if the pin is off' : 'tap the map to place the pin'}
             </p>
             <VolunteerRouteMap
               routeCoordinates={routeCoordinates}
@@ -336,7 +336,7 @@ export default function ObservationCapture({
 
         {error && (
           <div className="mb-3 rounded-xl border border-red-200 bg-red-50 p-3">
-            <p className="text-xs font-medium text-red-700">{error}</p>
+            <p className="text-[14px] font-medium text-red-700">{error}</p>
           </div>
         )}
 

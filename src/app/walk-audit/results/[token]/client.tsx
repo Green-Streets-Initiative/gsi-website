@@ -66,6 +66,14 @@ interface ResultsData {
   observations: Observation[]
   submissions: Submission[]
   block_checks: BlockCheck[]
+  waivers?: Waiver[]
+}
+
+interface Waiver {
+  signer_name: string
+  child_name: string | null
+  waiver_version: string
+  agreed_at: string
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -242,7 +250,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
       })),
       ...observations.map((o) => ({
         lat: o.lat, lng: o.lng,
-        note: [o.note || (o.valence === 'good' ? 'Works well' : 'Problem'), o.observer_name ? `— ${o.observer_name}` : '']
+        note: [o.note || (o.valence === 'good' ? 'Works well' : 'Problem'), o.observer_name ? `(${o.observer_name})` : '']
           .filter(Boolean).join(' '),
         category: o.category,
         color: o.valence === 'good' ? '#BAF14D' : '#D97706',
@@ -259,6 +267,30 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
       o.severity ?? '', o.note ?? '', o.photo?.url ?? '', o.lat, o.lng,
     ])
     downloadCsv(`walk-audit-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
+  }
+
+  /** The same rows without names: what the waiver lets us share with the city. */
+  function downloadForCity() {
+    const header = ['what', 'stop', 'when', 'question_or_kind', 'answer', 'how_bad_1to5', 'note', 'photo', 'lat', 'lng']
+    const rows: unknown[][] = observations.map((o) => [
+      o.valence === 'good' ? 'Spot that works well' : 'Problem spot', '', o.created_at,
+      o.category ? (CATEGORY_LABELS[o.category] ?? o.category) : '', '',
+      o.severity ?? '', o.note ?? '', o.photo?.url ?? '', o.lat, o.lng,
+    ])
+    for (const sub of submissions) {
+      if (sub.module === 'stop_check') {
+        const checks = (sub.answers?.checks ?? {}) as Record<string, string>
+        const notes = (sub.answers?.notes ?? {}) as Record<string, string>
+        const photos = (sub.answers?.photos ?? {}) as Record<string, { url?: string }>
+        for (const q of STOP_QUESTIONS) {
+          if (!checks[q.key]) continue
+          rows.push(['Stop question', sub.answers?.stop_name ?? '', sub.submitted_at, stopQuestionSentence(q.key), checks[q.key], '', notes[q.key] ?? '', photos[q.key]?.url ?? '', '', ''])
+        }
+      } else if (sub.module === 'stop_discussion' && sub.answers?.notes) {
+        rows.push(['Group notes', sub.answers?.stop_name ?? '', sub.submitted_at, '', '', '', sub.answers.notes, '', '', ''])
+      }
+    }
+    downloadCsv(`walk-audit-for-the-city-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
   }
 
   async function copyParticipantLink() {
@@ -283,14 +315,18 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
           </span>
         )}
         <div className="min-w-0">
-          <p className="text-sm text-[#191A2E]">{o.note || (o.valence === 'good' ? 'Works well here' : 'A problem here')}</p>
-          <p className="mt-0.5 text-[11px] text-[#6B7280]">
-            {[
-              o.category ? (CATEGORY_LABELS[o.category] ?? o.category) : null,
-              o.severity ? `severity ${o.severity}/5` : null,
-              o.observer_name,
-            ].filter(Boolean).join(' · ')}
-          </p>
+          <p className="text-[15px] text-[#191A2E]">{o.note || (o.valence === 'good' ? 'Works well here' : 'A problem here')}</p>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {o.category && (
+              <span className="rounded-full bg-[#F1F3F5] px-2.5 py-0.5 text-[14px] text-[#374151]">{CATEGORY_LABELS[o.category] ?? o.category}</span>
+            )}
+            {o.severity ? (
+              <span className="rounded-full bg-[#FEF3E2] px-2.5 py-0.5 text-[14px] text-[#92400E]">How bad: {o.severity} of 5</span>
+            ) : null}
+            {o.observer_name && (
+              <span className="rounded-full bg-white px-2.5 py-0.5 text-[14px] text-[#4B5563] ring-1 ring-gray-200">{o.observer_name}</span>
+            )}
+          </div>
         </div>
       </div>
     )
@@ -300,20 +336,35 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
     <main className="min-h-screen bg-[#F4F8EE]">
       <div className="bg-[#191A2E] px-4 py-6">
         <div className="mx-auto max-w-[800px]">
-          <p className="text-xs font-semibold uppercase tracking-wide text-white/75">What the walk found</p>
-          <h1 className="mt-1 text-xl font-bold text-white">{audit.title}</h1>
-          <p className="mt-0.5 text-sm text-white/75">
-            {[audit.area_label, audit.city, audit.org_name].filter(Boolean).join(' · ')}
+          <h1 className="text-[22px] font-bold text-white">What the {audit.title} found</h1>
+          <p className="mt-1 text-[15px] text-white/80">
+            {[audit.area_label, audit.city, audit.org_name].filter(Boolean).join(', ')}
           </p>
         </div>
       </div>
       <div className="h-[3px] bg-[#52B788]" />
+      <div className="bg-[#FFF8E6] px-4 py-2.5">
+        <p className="mx-auto max-w-[800px] text-[15px] text-[#5C4400]">
+          Your organizer copy shows walkers&apos; names. Send the city the no-names file.
+        </p>
+      </div>
 
       <div className="mx-auto max-w-[800px] space-y-5 px-4 py-6">
+      {stopsWithAnswers.length > 0 && (
+            <nav aria-label="Jump to" className="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto [scrollbar-width:none] bg-[#F4F8EE]/95 px-4 py-2.5 text-[15px] font-semibold backdrop-blur">
+              <a href="#stops" className="rounded-full border shrink-0 whitespace-nowrap border-gray-300 bg-white px-3.5 py-2 text-[#191A2E] hover:border-[#2966E5]">Stop by stop</a>
+              {problems.length > 0 && (
+                <a href="#problems" className="rounded-full border shrink-0 whitespace-nowrap border-gray-300 bg-white px-3.5 py-2 text-[#191A2E] hover:border-[#2966E5]">{n(problems.length, 'problem')} flagged</a>
+              )}
+              {goods.length > 0 && (
+                <a href="#working" className="rounded-full border shrink-0 whitespace-nowrap border-gray-300 bg-white px-3.5 py-2 text-[#191A2E] hover:border-[#2966E5]">{goods.length} working well</a>
+              )}
+            </nav>
+          )}
         {/* The story */}
         <div className="rounded-xl bg-white p-5 shadow-sm">
           {observations.length === 0 && wrapUps.length === 0 && stopsWithAnswers.length === 0 ? (
-            <p className="text-sm text-[#374151]">
+            <p className="text-[15px] text-[#374151]">
               No findings yet. Share the walking link. As people photograph spots, this page becomes the
               story of what they found.
             </p>
@@ -323,7 +374,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 <strong>{n(walkerCount, 'walker')}</strong> flagged{' '}
                 <strong>{n(observations.length, 'spot')}</strong>
                 {observations.length > 0 && (
-                  <> — <strong className="text-[#B45309]">{n(problems.length, 'problem')}</strong> and{' '}
+                  <>: <strong className="text-[#B45309]">{n(problems.length, 'problem')}</strong> and{' '}
                   <strong className="text-[#3D5407]">{goods.length} that work{goods.length === 1 ? 's' : ''} well</strong></>
                 )}
                 {topCategory && topCategory.count > 1 && (
@@ -332,7 +383,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 .
               </p>
               {stopCheckCount > 0 && (
-                <p className="mt-2 text-sm text-[#374151]">
+                <p className="mt-2 text-[15px] text-[#374151]">
                   The group answered yes-or-no questions at{' '}
                   <strong>{n(stopsWithAnswers.length, 'stop')}</strong>
                   {worstAtStops && (
@@ -345,59 +396,101 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 </p>
               )}
               {roughestBlock && (
-                <p className="mt-2 text-sm text-[#374151]">
+                <p className="mt-2 text-[15px] text-[#374151]">
                   The roughest stretch: <strong>{roughestBlock.name ?? `Block ${roughestBlock.index + 1}`}</strong>{' '}
                   ({roughestBlock.rough} of {roughestBlock.total} called it rough).
                 </p>
               )}
               {verdictSentences.length > 0 && (
-                <p className="mt-2 text-sm text-[#374151]">
+                <p className="mt-2 text-[15px] text-[#374151]">
                   In the wrap-ups, {verdictSentences.join('; ')}.
                 </p>
               )}
               {topFixes.length > 0 && (
-                <p className="mt-2 text-sm text-[#374151]">
+                <p className="mt-2 text-[15px] text-[#374151]">
                   Asked what to fix first, the group said: <strong>{topFixes[0][0]}</strong>
                   {topFixes[0][1] > 1 ? ` (${n(topFixes[0][1], 'vote')})` : ''}
                   {topFixes[1] ? `, then ${topFixes[1][0]}` : ''}.
                 </p>
               )}
               {audit.hazard_context?.summary && audit.hazard_context.summary.cluster_count > 0 && (
-                <p className="mt-2 text-xs text-[#6B7280]">
-                  Context: MassDOT records {audit.hazard_context.summary.total_crashes} pedestrian/cyclist
+                <p className="mt-2 text-[15px] text-[#374151]">
+                  MassDOT records {audit.hazard_context.summary.total_crashes} pedestrian/cyclist
                   crash{audit.hazard_context.summary.total_crashes === 1 ? '' : 'es'} in {n(audit.hazard_context.summary.cluster_count, 'cluster')}{' '}
-                  around this area — the red dots on the map.
+                  around this area: the red dots on the map.
                 </p>
               )}
             </>
           )}
-          {stopsWithAnswers.length > 0 && (
-            <nav className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
-              <a href="#stops" className="rounded-full border border-gray-300 px-3 py-1.5 text-[#191A2E] hover:border-[#2966E5]">Stop by stop</a>
-              {problems.length > 0 && (
-                <a href="#problems" className="rounded-full border border-gray-300 px-3 py-1.5 text-[#191A2E] hover:border-[#2966E5]">{n(problems.length, 'problem')} flagged</a>
-              )}
-              {goods.length > 0 && (
-                <a href="#working" className="rounded-full border border-gray-300 px-3 py-1.5 text-[#191A2E] hover:border-[#2966E5]">{goods.length} working well</a>
-              )}
-            </nav>
-          )}
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               onClick={copyParticipantLink}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-[#191A2E] hover:border-[#2966E5]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
             >
               <CopySimple size={14} weight="bold" /> {copied ? 'Copied!' : 'Copy walking link'}
             </button>
             {observations.length > 0 && (
               <button
                 onClick={downloadObservations}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#2966E5] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2966E5]/90"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#2966E5] px-3 py-2 text-[15px] font-semibold text-white hover:bg-[#2966E5]/90"
               >
-                <DownloadSimple size={14} weight="bold" /> Download the data (CSV)
+                <DownloadSimple size={14} weight="bold" /> Download with names (for you)
+              </button>
+            )}
+            {observations.length > 0 && (
+              <button
+                onClick={downloadForCity}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2966E5] bg-white px-3 py-2 text-[15px] font-semibold text-[#2966E5] hover:bg-[#EBF0FD]"
+              >
+                <DownloadSimple size={14} weight="bold" /> Download for the city (no names)
               </button>
             )}
           </div>
+        </div>
+
+        {/* Who walked: everyone who agreed to the waiver (Keith 2026-12-11) */}
+        <div className="rounded-xl bg-white p-5 shadow-sm">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-[17px] font-bold text-[#191A2E]">Who walked</h2>
+            {(data.waivers ?? []).length > 0 && (
+              <button
+                onClick={() => {
+                  const header = ['Name', 'Child', 'Agreed at', 'Waiver version']
+                  const rows = (data.waivers ?? []).map((w) => [w.signer_name, w.child_name ?? '', new Date(w.agreed_at).toLocaleString('en-US', { timeZone: 'America/New_York' }), w.waiver_version])
+                  downloadCsv(`walk-audit-waivers-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
+                }}
+                className="text-[15px] font-semibold text-[#2966E5] hover:underline"
+              >
+                Download list
+              </button>
+            )}
+          </div>
+          {(data.waivers ?? []).length === 0 ? (
+            <p className="mt-2 text-[15px] text-[#374151]">Nobody has signed the waiver yet. Everyone signs it when they open the walk link.</p>
+          ) : (
+            <>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <div className="rounded-[10px] bg-[#E7F5EC] px-4 py-2">
+                  <p className="text-[24px] font-extrabold text-[#1F6B45]">{(data.waivers ?? []).length}</p>
+                  <p className="text-[14px] text-[#1F3B2C]">{(data.waivers ?? []).length === 1 ? 'adult signed the waiver' : 'adults signed the waiver'}</p>
+                </div>
+                {(data.waivers ?? []).some((w) => w.child_name) && (
+                  <div className="rounded-[10px] bg-[#F4F6FA] px-4 py-2">
+                    <p className="text-[24px] font-extrabold text-[#191A2E]">{(data.waivers ?? []).filter((w) => w.child_name).length}</p>
+                    <p className="text-[14px] text-[#374151]">{(data.waivers ?? []).filter((w) => w.child_name).length === 1 ? 'child walking with them' : 'children walking with them'}</p>
+                  </div>
+                )}
+              </div>
+              <ul className="mt-3 divide-y divide-gray-100">
+                {(data.waivers ?? []).map((w, i) => (
+                  <li key={i} className="flex flex-wrap justify-between gap-x-4 py-2.5 text-[15px] text-[#191A2E]">
+                    <span>{w.signer_name}{w.child_name ? ` and ${w.child_name}` : ''}</span>
+                    <span className="text-[14px] text-[#4B5563]">{new Date(w.agreed_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
 
         {/* Block strip */}
@@ -408,8 +501,8 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
               {blockStripData.blocks.map((b) => {
                 const verdict = blockStripData.verdictByBlock.get(b.i)
                 const className = verdict
-                  ? `flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-xs font-bold ${BLOCK_VERDICT_COLORS[verdict]}`
-                  : 'flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-xs font-bold bg-gray-100 text-[#9CA3AF]'
+                  ? `flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-[14px] font-bold ${BLOCK_VERDICT_COLORS[verdict]}`
+                  : 'flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-[14px] font-bold bg-gray-100 text-[#9CA3AF]'
                 return (
                   <div key={b.i} className={className} title={b.name ?? `Block ${b.i + 1}`}>
                     {b.name ? (b.name.length > 18 ? b.name.slice(0, 16) + '…' : b.name) : b.i + 1}
@@ -417,7 +510,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 )
               })}
             </div>
-            <div className="mt-2 flex items-center gap-3 text-[10px] text-[#6B7280]">
+            <div className="mt-2 flex items-center gap-3 text-[14px] text-[#4B5563]">
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#52B788]"></span> Fine</span>
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#D97706]"></span> So-so</span>
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#DC2626]"></span> Rough</span>
@@ -435,7 +528,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
             heightClass="h-80"
             stops={stops.map((st) => ({ lat: st.lat, lng: st.lng, name: st.name }))}
           />
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5 text-[11px] text-[#6B7280]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5 text-[14px] text-[#4B5563]">
             <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#BAF14D] border border-[#3D5407]/30"></span> works well</span>
             <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#D97706]"></span> problem</span>
             {stops.length > 0 && (
@@ -501,9 +594,9 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
         {connections.length > 0 && (
           <div className="rounded-xl bg-white p-5 shadow-sm">
             <h2 className="mb-2 text-base font-bold text-[#191A2E]">Who the walk connected</h2>
-            <ul className="space-y-1">
+            <ul className="list-disc space-y-1 pl-5">
               {connections.map((c, i) => (
-                <li key={i} className="text-sm text-[#374151]">— {c}</li>
+                <li key={i} className="text-[15px] text-[#374151]">{c}</li>
               ))}
             </ul>
           </div>
@@ -520,16 +613,19 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
               )
               return (
                 <div key={s.id} className="border-b border-gray-100 py-3 last:border-0">
-                  <p className="text-sm font-semibold text-[#191A2E]">
+                  <p className="text-[15px] font-semibold text-[#191A2E]">
                     {m?.name ?? s.module}
-                    {s.observer_name && <span className="ml-2 font-normal text-[#6B7280]">by {s.observer_name}</span>}
+                    {s.observer_name && <span className="ml-2 font-normal text-[#4B5563]">by {s.observer_name}</span>}
                     {typeof s.answers?.rollup === 'string' && (
-                      <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-[#374151]">
+                      <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-[14px] font-semibold text-[#374151]">
                         {VERDICT_LABELS[s.answers.rollup as string] ?? (s.answers.rollup as string)}
                       </span>
                     )}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#6B7280]">{n(answered.length, 'answer')} recorded{typeof s.answers?.notes === 'string' && s.answers.notes ? ` · "${s.answers.notes}"` : ''}</p>
+                  <p className="mt-0.5 text-[14px] text-[#4B5563]">{n(answered.length, 'answer')} recorded</p>
+                  {typeof s.answers?.notes === 'string' && s.answers.notes && (
+                    <p className="mt-0.5 text-[15px] text-[#374151]">&ldquo;{s.answers.notes}&rdquo;</p>
+                  )}
                 </div>
               )
             })}
@@ -547,15 +643,15 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 ])
                 downloadCsv(`walk-audit-forms-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
               }}
-              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-[#191A2E] hover:border-[#2966E5]"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-[14px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
             >
-              <DownloadSimple size={13} weight="bold" /> Download full answers (CSV)
+              <DownloadSimple size={13} weight="bold" /> Download wrap-ups with names (CSV)
             </button>
           </div>
         )}
 
         {observations.length === 0 && wrapUps.length === 0 && stopsWithAnswers.length === 0 && (
-          <p className="flex items-center justify-center gap-1.5 pt-4 text-center text-xs text-[#6B7280]">
+          <p className="flex items-center justify-center gap-1.5 pt-4 text-center text-[14px] text-[#4B5563]">
             <Camera size={14} weight="fill" className="text-[#D97706]" /> Waiting for the first photo…
           </p>
         )}

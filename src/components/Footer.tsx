@@ -259,6 +259,11 @@ export default function Footer({ variant = 'dark', locale }: { variant?: Variant
                 </Link>
               </li>
               <li>
+                <Link href="/walk-audits" className={`text-sm transition-colors ${t.link}`}>
+                  {tr('footer.walk_audits')}
+                </Link>
+              </li>
+              <li>
                 <Link href={href('/donate')} className={`text-sm transition-colors ${t.link}`}>
                   {tr('footer.donate')}
                 </Link>

@@ -277,7 +277,7 @@ export default function StopCheck({
     <>
       <button
         onClick={onBack}
-        className="mb-3 inline-flex items-center gap-1 text-sm text-[#6B7280] hover:text-[#191A2E]"
+        className="mb-3 inline-flex items-center gap-1 text-sm text-[#4B5563] hover:text-[#191A2E]"
       >
         <ArrowLeft size={14} weight="bold" /> Back to the map
       </button>
@@ -286,7 +286,7 @@ export default function StopCheck({
           {index + 1}
         </span>
         <div className="min-w-0">
-          <p className="text-[13px] font-semibold text-[#4B5563]">Stop {index + 1} of {total}</p>
+          <p className="text-[14px] font-semibold text-[#4B5563]">Stop {index + 1} of {total}</p>
           <h2 className="text-lg font-bold leading-tight text-[#191A2E]">{stop.name}</h2>
         </div>
       </div>
@@ -324,7 +324,7 @@ export default function StopCheck({
             <ChatsCircle size={20} weight="fill" className="text-[#2966E5]" />
             Talk it over as a group
           </p>
-          <p className="mt-1 text-[13px] text-[#4B5563]">About {STOP_TALK_MINUTES} minutes</p>
+          <p className="mt-1 text-[14px] text-[#4B5563]">About {STOP_TALK_MINUTES} minutes</p>
           <ul className="mt-3 space-y-2">
             {TALK_PROMPTS.map((p) => (
               <li key={p} className="rounded-lg bg-[#F4F8EE] px-3 py-2.5 text-[15px] font-medium text-[#191A2E]">{p}</li>
@@ -357,7 +357,7 @@ export default function StopCheck({
                   onChange={(e) => update({ discussion: e.target.value })}
                   rows={6}
                   placeholder="What people said, in their words"
-                  className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 pr-10 text-sm focus:border-[#2966E5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 pr-10 text-[16px] focus:border-[#2966E5] focus:outline-none"
                 />
                 {dictation.supported && (
                   <button
@@ -366,7 +366,7 @@ export default function StopCheck({
                     className={`absolute right-2 top-2 rounded-full p-1.5 transition ${
                       dictation.listening
                         ? 'animate-pulse bg-red-500 text-white'
-                        : 'bg-gray-100 text-[#6B7280] hover:bg-[#2966E5]/10 hover:text-[#2966E5]'
+                        : 'bg-gray-100 text-[#4B5563] hover:bg-[#2966E5]/10 hover:text-[#2966E5]'
                     }`}
                   >
                     <Microphone size={16} weight={dictation.listening ? 'fill' : 'regular'} />
@@ -470,7 +470,7 @@ export default function StopCheck({
             <a
               key={section.id}
               href={`#stop-${section.id}`}
-              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-[13px] font-semibold ${
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-[14px] font-semibold ${
                 complete
                   ? 'border-[#52B788] bg-[#52B788]/15 text-[#2C6E49]'
                   : 'border-gray-300 bg-white text-[#374151]'
@@ -491,7 +491,7 @@ export default function StopCheck({
             <div className="flex items-center justify-between gap-3 bg-[#191A2E] px-4 py-2.5">
               <h3 className="text-sm font-bold text-white">{section.lead}</h3>
               {section.skipLabel && (
-                <label className="flex cursor-pointer items-center gap-1.5 text-[13px] text-white/85">
+                <label className="flex cursor-pointer items-center gap-1.5 text-[14px] text-white/85">
                   <input
                     type="checkbox"
                     checked={skipped}
@@ -624,7 +624,7 @@ export default function StopCheck({
       >
         {saving ? 'Saving…' : 'Save my answers'}
       </button>
-      <p className="mt-2 text-center text-[13px] text-[#4B5563]">
+      <p className="mt-2 text-center text-[14px] text-[#4B5563]">
         {answeredCount} of {askedCount} answered
       </p>
       <button

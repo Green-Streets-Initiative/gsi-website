@@ -42,6 +42,8 @@ export default function VolunteerRouteMap({
   const maplibreRef = useRef<typeof import('maplibre-gl') | null>(null)
   const pinMarkersRef = useRef<maplibregl.Marker[]>([])
   const [mapReady, setMapReady] = useState(false)
+  // The street tiles have drawn (not just the map object): hides the loading card.
+  const [tilesReady, setTilesReady] = useState(false)
   const onMapClickRef = useRef(onMapClick)
   onMapClickRef.current = onMapClick
   const stopMarkersRef = useRef<maplibregl.Marker[]>([])
@@ -82,6 +84,13 @@ export default function VolunteerRouteMap({
           : { center: [center!.lng, center!.lat] as [number, number], zoom: 16 }),
       })
       map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right')
+      map.once('idle', () => {
+        if (cancelled) return
+        setTilesReady(true)
+        // The compact credit starts open on load and covers the route on a
+        // short map; start it folded (the (i) button opens it).
+        containerRef.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
+      })
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
       mapRef.current = map
       requestAnimationFrame(() => map.resize())
@@ -160,14 +169,14 @@ export default function VolunteerRouteMap({
     pinMarkersRef.current = (pins ?? []).map((pin, i) => {
       const el = document.createElement('div')
       el.style.cssText =
-        `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#D97706'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 11px system-ui;color:${pin.color === '#BAF14D' ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
+        `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#D97706'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${pin.color === '#BAF14D' ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
       el.textContent = String(i + 1)
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([pin.lng, pin.lat])
       if (pin.note) {
         marker.setPopup(
           new maplibregl.Popup({ offset: 16, closeButton: false }).setHTML(
-            `<div style="font-size:12px;color:#191A2E;padding:2px 4px;max-width:180px">${escapeHtml(pin.note)}</div>`,
+            `<div style="font-size:14px;color:#191A2E;padding:2px 4px;max-width:200px">${escapeHtml(pin.note)}</div>`,
           ),
         )
       }
@@ -208,5 +217,14 @@ export default function VolunteerRouteMap({
   }, [stops, mapReady])
 
   if (!hasRoute && !center) return null
-  return <div ref={containerRef} className={`${heightClass} w-full rounded-xl overflow-hidden`} />
+  return (
+    <div className={`relative ${heightClass} w-full`}>
+      <div ref={containerRef} className="h-full w-full overflow-hidden rounded-xl" />
+      {!tilesReady && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-[#EEF0EA]" role="status">
+          <span className="rounded-full bg-white px-3.5 py-1.5 text-[14px] font-semibold text-[#374151] shadow-sm">Loading the map…</span>
+        </div>
+      )}
+    </div>
+  )
 }

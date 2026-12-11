@@ -1,6 +1,13 @@
+import type { Metadata } from 'next'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { notFound } from 'next/navigation'
 import WalkAuditResultsClient from './client'
+
+// Organizer-only: keep it out of search and give the tab a real name.
+export const metadata: Metadata = {
+  title: 'Walk results | Green Streets Initiative',
+  robots: { index: false, follow: false },
+}
 
 export default async function WalkAuditResultsPage({
   params,

@@ -36,13 +36,13 @@ export default function BlockStrip({ blocks, visitedBlocks, blockChecks, onTap }
 
   return (
     <div className="mt-3">
-      <p className="mb-1.5 text-[11px] font-medium text-[#6B7280]">Blocks</p>
+      <p className="mb-1.5 text-[14px] font-medium text-[#4B5563]">Blocks</p>
       <div className="flex gap-1 overflow-x-auto pb-1">
         {blocks.map((b) => {
           const verdict = checksByBlock.get(b.i)
           const walked = visitedBlocks.has(b.i)
           let className =
-            'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition cursor-pointer '
+            'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[14px] font-bold transition cursor-pointer '
           if (verdict) {
             className += VERDICT_COLORS[verdict]
           } else if (walked) {

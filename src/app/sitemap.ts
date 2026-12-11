@@ -38,6 +38,7 @@ const STATIC_PAGES: { path: string; changeFrequency: ChangeFreq; priority: numbe
   { path: '/nearby', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/trip', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/bike-lessons', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/walk-audits', changeFrequency: 'weekly', priority: 0.5 },
   { path: '/together', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/together/practice', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/parking/td-garden', changeFrequency: 'weekly', priority: 0.7 },

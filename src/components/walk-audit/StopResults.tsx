@@ -166,7 +166,7 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
                     )}
                     <p className="min-w-0 text-sm text-[#374151]">
                       {note.text}
-                      {note.who && <span className="text-[#6B7280]">{note.text ? ` (${note.who})` : `Photo by ${note.who}`}</span>}
+                      {note.who && <span className="text-[#4B5563]">{note.text ? ` (${note.who})` : `Photo by ${note.who}`}</span>}
                     </p>
                   </div>
                 ))}
@@ -227,7 +227,7 @@ export default function StopResults({ summaries, onDownload, onPhoto }: {
     <div id="stops" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="text-base font-bold text-[#191A2E]">Stop by stop</h2>
-        <div className="flex items-center gap-3 text-[13px] text-[#4B5563]">
+        <div className="flex items-center gap-3 text-[14px] text-[#4B5563]">
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#D97706]"></span> no</span>
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#52B788]"></span> yes</span>
         </div>
@@ -237,9 +237,9 @@ export default function StopResults({ summaries, onDownload, onPhoto }: {
       </div>
       <button
         onClick={onDownload}
-        className="mt-5 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-[13px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+        className="mt-5 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-[14px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
       >
-        <DownloadSimple size={13} weight="bold" /> Download every answer (CSV)
+        <DownloadSimple size={13} weight="bold" /> Download stop answers with names (CSV)
       </button>
     </div>
   )
