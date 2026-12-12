@@ -62,6 +62,9 @@ export function useTurnstile() {
   // place (the volunteer sign-up moves it from the email step to the results)
   // gets a fresh widget there.
   const drawnIn = useRef<HTMLElement | null>(null)
+  // True while Cloudflare is showing the box and waiting for a click: token()
+  // then answers at once instead of waiting out WAIT_MS.
+  const needsClick = useRef(false)
 
   /** Start the check in the background (call on focus). */
   const prime = useCallback(async () => {
@@ -75,11 +78,20 @@ export function useTurnstile() {
       widget.current = null
     }
     drawnIn.current = boxRef.current
-    widget.current = ts.render(boxRef.current, {
+    needsClick.current = false
+    const el = boxRef.current
+    widget.current = ts.render(el, {
       sitekey: SITE_KEY,
       appearance: 'interaction-only',
       'refresh-expired': 'auto',
-      size: 'flexible',
+      // The full box needs 300px; in a narrower column (a card on a phone) it
+      // would push the page wider than the screen.
+      size: el.clientWidth > 0 && el.clientWidth < 300 ? 'compact' : 'flexible',
+      'before-interactive-callback': () => { needsClick.current = true },
+      callback: () => {
+        needsClick.current = false
+        el.dispatchEvent(new CustomEvent('turnstile-solved', { bubbles: true }))
+      },
     })
   }, [])
 
@@ -92,7 +104,7 @@ export function useTurnstile() {
     if (!ts || !id) return ''
     const start = Date.now()
     let t = ts.getResponse(id) ?? ''
-    while (!t && Date.now() - start < WAIT_MS) {
+    while (!t && !needsClick.current && Date.now() - start < WAIT_MS) {
       await new Promise((r) => setTimeout(r, 200))
       t = ts.getResponse(id) ?? ''
     }

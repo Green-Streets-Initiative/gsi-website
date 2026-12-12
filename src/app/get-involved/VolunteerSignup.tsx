@@ -59,6 +59,12 @@ export default function VolunteerSignup() {
   const [submitting, setSubmitting] = useState(false)
   const [steps, setSteps] = useState<Step[] | null>(null)
   const { boxRef, prime, token } = useTurnstile()
+  // Once the box is ticked, the "check the box" line has done its job.
+  useEffect(() => {
+    const clear = () => setError((e) => (e === CHECK_FIRST ? '' : e))
+    document.addEventListener('turnstile-solved', clear)
+    return () => document.removeEventListener('turnstile-solved', clear)
+  }, [])
   const headRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -302,13 +308,13 @@ export default function VolunteerSignup() {
               <input type="checkbox" checked={d.newsletter} onChange={(e) => setD((x) => ({ ...x, newsletter: e.target.checked }))} className="h-5 w-5 shrink-0 accent-[#2D6A4F]" />
               Also send me the Green Streets newsletter
             </label>
-            {error && <p role="alert" className="text-[15px] font-semibold text-[#B42318]">{error}</p>}
           </Question>
           <Nav onBack={() => go(QUESTIONS - 1)}>
             <button type="submit" className={`${BTN} flex-1`} disabled={submitting}>{submitting ? 'Sending…' : 'Show me ways to help'}</button>
           </Nav>
           {/* Cloudflare's person check: invisible unless it needs a click, then it shows right under the button. */}
           <div ref={boxRef} className="mt-3" />
+          {error && <p role="alert" className="mt-3 text-[15px] font-semibold text-[#B42318]">{error}</p>}
         </form>
       ) : (
         <Nav onBack={d.step > 0 ? () => go(d.step - 1) : undefined}>
@@ -332,7 +338,7 @@ function Shell({ children, map = true }: { children: ReactNode; map?: boolean })
 }
 
 /** Said beside the button when Cloudflare's check is waiting for a click. */
-const CHECK_FIRST = 'Tick the “Verify you are human” box, then press again. If you don’t see it, email info@gogreenstreets.org.'
+const CHECK_FIRST = 'Check the “Verify you are human” box, then press again. If you don’t see it, email info@gogreenstreets.org.'
 
 /** What each question still needs, said when Next is pressed too early. */
 const NEED = [
@@ -490,6 +496,15 @@ function Results({
   })()
   const [table, setTable] = useState<'idle' | 'sending' | 'done' | 'error'>(saved.table ?? 'idle')
   const [tableError, setTableError] = useState('')
+  useEffect(() => {
+    // Ticking the box is the retry, so the earlier failure line goes.
+    const clear = () => {
+      setTableError('')
+      setTable((t) => (t === 'error' ? 'idle' : t))
+    }
+    document.addEventListener('turnstile-solved', clear)
+    return () => document.removeEventListener('turnstile-solved', clear)
+  }, [])
   const [trainingPath, setTrainingPath] = useState<string | null>(saved.trainingPath ?? null)
   const first = d.name.trim().split(/\s+/)[0]
 

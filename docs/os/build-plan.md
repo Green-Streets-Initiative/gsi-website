@@ -161,8 +161,8 @@ From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## N
 - Wed Dec 16 · /get-involved · stronger look: richer brand colour on the route map or a real photo of the route, and one strong colour block · review 4 Next 1
 - Wed Dec 16 · /get-involved route map · redraw so the route line doesn't cross the MEDFORD label · review 4 Next 4
 - Done Dec 12 · shorter map on phones (16:9), no map on the results screen · review 4 Next 2, 3
-- Mon Dec 14 · /get-involved sign-up and tabling buttons · when Cloudflare asks "Verify you are human", show the box right under the button with "Tick the box, then press again"; pass the server's own message on the tabling button; remove the box once sign-up goes through · review 5 Next 1
-- Mon Dec 14 · /get-involved work-town hint · "Leave it blank if you work from home" · review 5 Next 3
+- Done Dec 12 · /get-involved sign-up and tabling buttons · "Verify you are human" box right under each button, "Check the box, then press again", the server's own message on the tabling button, no box left after sign-up · review 5 Next 1; review 6 must-fix (compact box in narrow columns) and Next 1, 2
+- Done Dec 12 · /get-involved work-town hint · "Leave it blank if you work from home" · review 5 Next 3
 - Tue Dec 15 · /get-involved/tools buttons · rename "Send the link" / "See it" so they read apart, through the copy skill and a reader test · review 5 Next 2
 - Wed Dec 16 · /get-involved results on desktop · fill the empty right half (picture for the first matched step, or centre the column), with the Dec 16 look work · review 5 Next 4
-
+- Tue Dec 15 · /get-involved results · rename "I'd like to table" (readers suggested "Staff our table") and one line on why the check can ask again, through the copy skill and a reader test, with the tools-page buttons · review 6 Next 3
