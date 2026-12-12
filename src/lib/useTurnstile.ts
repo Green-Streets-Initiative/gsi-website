@@ -95,8 +95,13 @@ export function useTurnstile() {
     })
   }, [])
 
-  /** The token to send with the sign-up ('' when Turnstile is off or never answered). */
-  const token = useCallback(async (): Promise<string> => {
+  /**
+   * The token to send with the sign-up ('' when Turnstile is off or never answered).
+   * By default it waits up to WAIT_MS, which gives a person time to tick the box.
+   * `{ early: true }` answers '' at once when the box is waiting for a click; only
+   * for forms that then tell the person to tick it (the volunteer sign-up).
+   */
+  const token = useCallback(async (opts?: { early?: boolean }): Promise<string> => {
     if (!SITE_KEY) return ''
     await prime()
     const ts = window.turnstile
@@ -104,7 +109,7 @@ export function useTurnstile() {
     if (!ts || !id) return ''
     const start = Date.now()
     let t = ts.getResponse(id) ?? ''
-    while (!t && !needsClick.current && Date.now() - start < WAIT_MS) {
+    while (!t && !(opts?.early && needsClick.current) && Date.now() - start < WAIT_MS) {
       await new Promise((r) => setTimeout(r, 200))
       t = ts.getResponse(id) ?? ''
     }

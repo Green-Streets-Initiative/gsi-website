@@ -61,7 +61,7 @@ export default function VolunteerSignup() {
   const { boxRef, prime, token } = useTurnstile()
   // Once the box is ticked, the "check the box" line has done its job.
   useEffect(() => {
-    const clear = () => setError((e) => (e === CHECK_FIRST ? '' : e))
+    const clear = () => setError((e) => (e === CHECK_FIRST ? PRESS_AGAIN : e))
     document.addEventListener('turnstile-solved', clear)
     return () => document.removeEventListener('turnstile-solved', clear)
   }, [])
@@ -122,7 +122,7 @@ export default function VolunteerSignup() {
     const answers: VolunteerAnswers = { ...a, school: d.kids ? a.school : '', languages: languages() }
     // Cloudflare's check gives no answer while it waits for a click: say so, beside the button, instead of sending
     // something the server will refuse.
-    const turnstile = await token()
+    const turnstile = await token({ early: true })
     if (!turnstile) {
       setSubmitting(false)
       return setError(CHECK_FIRST)
@@ -314,7 +314,7 @@ export default function VolunteerSignup() {
           </Nav>
           {/* Cloudflare's person check: invisible unless it needs a click, then it shows right under the button. */}
           <div ref={boxRef} className="mt-3" />
-          {error && <p role="alert" className="mt-3 text-[15px] font-semibold text-[#B42318]">{error}</p>}
+          {error && <p role="alert" className={`mt-3 text-[15px] font-semibold ${error === PRESS_AGAIN ? 'text-[#2D6A4F]' : 'text-[#B42318]'}`}>{error}</p>}
         </form>
       ) : (
         <Nav onBack={d.step > 0 ? () => go(d.step - 1) : undefined}>
@@ -336,6 +336,9 @@ function Shell({ children, map = true }: { children: ReactNode; map?: boolean })
     </div>
   )
 }
+
+/** Said once the box is ticked, in place of CHECK_FIRST. */
+const PRESS_AGAIN = 'Done. Now press the button again.'
 
 /** Said beside the button when Cloudflare's check is waiting for a click. */
 const CHECK_FIRST = 'Check the “Verify you are human” box, then press again. If you don’t see it, email info@gogreenstreets.org.'
@@ -485,7 +488,7 @@ function Results({
 }: {
   steps: Step[]
   d: Draft
-  token: () => Promise<string>
+  token: (opts?: { early?: boolean }) => Promise<string>
   boxRef: React.RefObject<HTMLDivElement | null>
   onRestart: () => void
   headRef: React.RefObject<HTMLHeadingElement | null>
@@ -499,7 +502,7 @@ function Results({
   useEffect(() => {
     // Ticking the box is the retry, so the earlier failure line goes.
     const clear = () => {
-      setTableError('')
+      setTableError((e) => (e ? PRESS_AGAIN : e))
       setTable((t) => (t === 'error' ? 'idle' : t))
     }
     document.addEventListener('turnstile-solved', clear)
@@ -511,7 +514,7 @@ function Results({
   async function askToTable() {
     setTable('sending')
     setTableError('')
-    const turnstile = await token()
+    const turnstile = await token({ early: true })
     if (!turnstile) {
       setTableError(CHECK_FIRST)
       return setTable('error')
@@ -600,6 +603,7 @@ function Results({
             )}
             {table !== 'done' && <div ref={boxRef} />}
             {table === 'error' && <p role="alert" className="text-[15px] text-[#B42318]">{tableError || 'That didn’t go through. Try again, or email info@gogreenstreets.org.'}</p>}
+            {table === 'idle' && tableError === PRESS_AGAIN && <p role="status" className="text-[15px] font-semibold text-[#2D6A4F]">{PRESS_AGAIN}</p>}
           </div>
         </li>
       </ol>
