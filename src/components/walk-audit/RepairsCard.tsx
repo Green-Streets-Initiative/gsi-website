@@ -70,7 +70,7 @@ function StatusChip({ it, kept, queued }: { it: RepairItem; kept: boolean; queue
     return <span className="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-[14px] font-semibold text-[#374151]">Not sending</span>
   }
   if (!it.status && queued) {
-    return <span className="inline-flex rounded-full bg-[#FFF4E0] px-2.5 py-1 text-[14px] font-semibold text-[#8A4B08]">Queued</span>
+    return <span className="inline-flex rounded-full bg-[#FFF4E0] px-2.5 py-1 text-[14px] font-semibold text-[#8A4B08]">Saved</span>
   }
   if (it.status === 'fixed') {
     return (
@@ -233,12 +233,18 @@ export default function RepairsCard({ token, initial }: { token: string; initial
       {waiting.length > 0 && (
         <p className="mt-2 flex items-start gap-2 border-t border-gray-100 pt-3 text-[15px] text-[#374151]">
           <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-[#2F9E55]" />
-          {`Queued. The day ${offTown} signs on to take reports from Green Streets, ${waiting.length === 1 ? 'this goes' : `these ${waiting.length} go`} to its 311, and we email you when it answers. Nothing else for you to do.`}
+          {`Saved. The day ${offTown} signs on to take reports from Green Streets, ${waiting.length === 1 ? 'this goes' : `these ${waiting.length} go`} to its 311, and we email you when it answers. Nothing else for you to do.`}
         </p>
       )}
 
       {ready.length > 0 && (
         <div className="mt-3 border-t border-gray-100 pt-4">
+          <p className="mb-3 text-[15px] text-[#4B5563]">
+            {offMode
+              ? `${sendTown} hasn't signed on to take reports from Green Streets yet. Save these now and they go to its 311 under our name the day it does. `
+              : `Green Streets files them in ${sendTown}'s 311 under our name. `}
+            {`No walker names go with them${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
+          </p>
           <button
             onClick={send}
             disabled={sending || picked.length === 0}
@@ -246,14 +252,9 @@ export default function RepairsCard({ token, initial }: { token: string; initial
           >
             <PaperPlaneTilt size={18} weight="bold" />
             {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send'
-              : offMode ? `Queue ${picked.length} for ${sendTown}'s 311` : `Send ${picked.length} to ${sendTown}`}
+              : offMode ? `Save ${picked.length} for ${sendTown}'s 311` : `Send ${picked.length} to ${sendTown}`}
           </button>
-          <p className="mt-2 text-[15px] text-[#4B5563]">
-            {offMode
-              ? `${sendTown} hasn't signed on to take reports from Green Streets yet. The day it does, these go to its 311 under our name. `
-              : `Green Streets files them in ${sendTown}'s 311 under our name. `}
-            {`No walker names go with them${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
-          </p>
+
           {error && <p className="mt-2 text-[15px] font-semibold text-red-700">{error}</p>}
         </div>
       )}
