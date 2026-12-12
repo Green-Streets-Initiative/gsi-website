@@ -44,7 +44,7 @@ export const STOP_SECTIONS: StopSection[] = [
     questions: [
       { key: 'sidewalk_buffer', label: 'is set back from traffic by a curb, grass or plantings', short: 'a buffer from traffic' },
       { key: 'sidewalk_smooth', label: 'has a smooth, even surface', short: 'a smooth surface' },
-      { key: 'sidewalk_condition', label: 'is free of cracks and raised sections', short: 'sidewalk condition' },
+      { key: 'sidewalk_condition', label: 'is free of cracks and raised sections', short: 'no cracks or raised sections' },
       { key: 'sidewalk_clear', label: 'is clear of poles, hydrants, bins and overgrown plants', short: 'a clear path' },
       { key: 'sidewalk_driveways', label: 'is unbroken by driveways', short: 'few driveways' },
       { key: 'sidewalk_continuous', label: 'keeps going the whole way', short: 'a continuous sidewalk' },

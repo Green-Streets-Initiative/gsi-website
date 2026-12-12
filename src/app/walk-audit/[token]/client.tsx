@@ -601,7 +601,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               {hasStops && (
                 <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
                   <FlagCheckered size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
-                  <span>The walk ends at stop {stops.length} ({stops[stops.length - 1].name}){routeMiles > 0 ? `, ${routeMiles.toFixed(1)} mi from where we start` : ''}</span>
+                  <span>{routeMiles > 0 ? `The walk ends ${routeMiles.toFixed(1)} mi from where we start, at the last stop on the map.` : 'The walk ends at the last stop on the map.'}</span>
                 </li>
               )}
               <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">

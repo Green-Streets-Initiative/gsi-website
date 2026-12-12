@@ -430,7 +430,14 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 <p className="mt-2 text-[15px] text-[#374151]">
                   Asked what to fix first, the group said: <strong>{topFixes[0][0]}</strong>
                   {topFixes[0][1] > 1 ? ` (${n(topFixes[0][1], 'vote')})` : ''}
-                  {topFixes[1] ? `, then ${topFixes[1][0]}` : ''}.
+                  {(() => {
+                    const rest = topFixes.slice(1)
+                    if (rest.length === 0) return ''
+                    const v = rest[0][1]
+                    const tied = rest.filter(([, c]) => c === v).map(([f]) => f)
+                    const names = tied.length > 1 ? `${tied.slice(0, -1).join(', ')} and ${tied[tied.length - 1]}` : tied[0]
+                    return `, then ${names} (${n(v, 'vote')}${tied.length > 1 ? ' each' : ''})`
+                  })()}.
                 </p>
               )}
               {audit.hazard_context?.summary && audit.hazard_context.summary.cluster_count > 0 && (
