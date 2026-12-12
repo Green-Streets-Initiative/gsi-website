@@ -107,7 +107,7 @@ export default function HostForm() {
           disabled={state === 'busy'}
           className="w-full rounded-xl bg-[#2966E5] py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
         >
-          {state === 'busy' ? 'Sending…' : kind === 'host' ? 'Send, and we\u2019ll write back within a week' : 'Email me when there\u2019s a walk'}
+          {state === 'busy' ? 'Sending…' : kind === 'host' ? 'Ask to host a walk' : 'Email me when there\u2019s a walk'}
         </button>
         {state === 'error' && (
           <p role="alert" className="mt-2 text-[15px] text-red-700">That didn&apos;t send. Try again, or email keith@gogreenstreets.org.</p>

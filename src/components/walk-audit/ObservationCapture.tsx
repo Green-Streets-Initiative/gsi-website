@@ -82,6 +82,7 @@ export default function ObservationCapture({
   const [valence, setValence] = useState<'good' | 'problem' | null>(null)
   const [severity, setSeverity] = useState<number | null>(null)
   const [kind, setKind] = useState<string | null>(null)
+  const savingRef = useRef(false)
   const [usedFallback, setUsedFallback] = useState(false)
   const picked = (valence === 'problem' ? PROBLEM_KINDS : GOOD_KINDS).find((k) => k.id === kind) as
     | { id: string; label: string; category: string; repair?: string } | undefined
@@ -145,6 +146,7 @@ export default function ObservationCapture({
   }
 
   async function handleSave() {
+    if (savingRef.current) return
     if (!valence) {
       setError('Is this a problem, or something that works well? One tap.')
       return
@@ -157,6 +159,7 @@ export default function ObservationCapture({
       setError('The photo is still uploading. One moment.')
       return
     }
+    savingRef.current = true
     setSaving(true)
     setError(null)
     try {
@@ -191,6 +194,7 @@ export default function ObservationCapture({
       console.error(err)
       setError("That didn't send. Check your signal and try again. Your photo and note are still here.")
     } finally {
+      savingRef.current = false
       setSaving(false)
     }
   }
@@ -241,7 +245,7 @@ export default function ObservationCapture({
           >
             <Camera size={28} weight="regular" />
             <span className="text-[16px] font-bold">Take a photo</span>
-            <span className="text-[15px] text-[#374151]">A photo helps the city find it. You can skip it</span>
+            <span className="text-[15px] text-[#374151]">A photo helps the city find it. You can skip it.</span>
           </button>
         ) : (
           <div className="mb-3 flex items-center gap-3 rounded-xl bg-white p-2.5">
@@ -342,8 +346,8 @@ export default function ObservationCapture({
           </div>
         )}
 
-        {/* How bad: three words instead of five faces (F8), shown once a kind is picked */}
-        {valence === 'problem' && kind && (
+        {/* How bad: three words instead of five faces (F8), shown with Problem so nothing below moves later */}
+        {valence === 'problem' && (
           <div className="mb-3">
             <p id="spot-severity" className="mb-1.5 text-[15px] font-semibold text-[#191A2E]">How bad? (optional)</p>
             <div className="grid grid-cols-3 gap-1.5" role="group" aria-labelledby="spot-severity">

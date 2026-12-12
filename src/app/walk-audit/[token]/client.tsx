@@ -83,6 +83,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
   // The photo sheet sits over whatever screen opened it (Impeccable F6).
   const [showCapture, setShowCapture] = useState(false)
   const [editName, setEditName] = useState(false)
+  const signingRef = useRef(false)
   // Read on the phone after it loads: the server's clock and time zone can differ.
   const [laterOnPhone, setLaterOnPhone] = useState(true)
   useEffect(() => { setLaterOnPhone(walkIsLater(audit.scheduled_for)) }, [audit.scheduled_for])
@@ -272,6 +273,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
   }, [view, token])
 
   async function signWaiver() {
+    // Two presses in the same instant save once.
+    if (signingRef.current) return
     const name = signerName.trim()
     if (name.length < 2) {
       setSignError('Type your full name first.')
@@ -282,6 +285,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       setSignError("Type your child's name, or pick Just me.")
       return
     }
+    signingRef.current = true
     setSigning(true)
     setSignError(null)
     try {
@@ -310,6 +314,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
     } catch {
       setSignError("That didn't save. Check your signal and tap I agree again.")
     } finally {
+      signingRef.current = false
       setSigning(false)
     }
   }
@@ -1239,8 +1244,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
                 ...(hasStops ? [{ n: `${doneStops.size} of ${stops.length}`, label: 'stops you checked' }] : []),
-                { n: String(myCount), label: myCount === 1 ? 'spot you marked' : 'spots you marked' },
-                { n: String(observations.length), label: 'spots the whole group marked' },
+                { n: String(myCount), label: myCount === 1 ? 'place you marked' : 'places you marked' },
+                { n: String(observations.length), label: 'places the group marked' },
               ].map((t) => (
                 <div key={t.label} className="rounded-xl bg-white p-3 shadow-sm">
                   <p className="font-(family-name:--font-headline) text-[26px] font-extrabold text-[#191A2E]">{t.n}</p>

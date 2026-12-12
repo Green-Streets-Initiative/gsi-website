@@ -22,7 +22,7 @@ import HostForm from './HostForm'
 export const metadata: Metadata = {
   title: 'Walk audits: walk a street with neighbors | Green Streets Initiative',
   description:
-    'Walk a street with neighbors for about an hour, answer a few yes-or-no questions on your phone, and the organizer takes what you found to the city. Join a walk, or ask about one near you.',
+    'Walk a street with neighbors for about an hour, answer 8 quick questions at each stop on your phone, and the organizer takes what you found to the city. Join a walk, or ask about one near you.',
   alternates: { canonical: 'https://www.gogreenstreets.org/walk-audits' },
   openGraph: {
     title: 'Walk a street with neighbors and tell the city what needs fixing',
@@ -99,7 +99,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
                 Walk a street with neighbors and tell the city what needs fixing
               </h1>
               <p className="max-w-[34rem] text-[17px] leading-relaxed text-[#374151]">
-                About an hour. You stop at 3 to 5 places, answer a few yes-or-no questions on your phone and take photos. No app to download. Afterward, the walk&apos;s leader takes what the group found to the city.
+                About an hour. You stop at 3 to 5 places, answer 8 quick questions at each one on your phone and take photos. No app to download. Afterward, the walk&apos;s leader takes what the group found to the city.
               </p>
             </div>
             {walks.length > 0 && (
@@ -141,7 +141,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
               <div className="mx-auto h-[400px] w-[290px] overflow-hidden rounded-2xl shadow-sm">
                 <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes="290px" />
               </div>
-              <figcaption className="mt-2 text-center text-[15px] text-[#374151]">At each stop: a few yes-or-no questions and a photo</figcaption>
+              <figcaption className="mt-2 text-center text-[15px] text-[#374151]">At each stop: 8 quick questions and a photo</figcaption>
             </figure>
             <div className="rounded-2xl bg-[#F4F6FA] p-6">
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
@@ -156,7 +156,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
           </div>
           <figure className="mx-auto hidden w-full max-w-[420px] md:sticky md:top-24 md:block md:self-start">
             <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} className="h-auto w-full rounded-2xl" sizes="(min-width: 768px) 420px, 360px" />
-            <figcaption className="mt-2 text-center text-[15px] text-[#374151]">At each stop: a few yes-or-no questions and a photo</figcaption>
+            <figcaption className="mt-2 text-center text-[15px] text-[#374151]">At each stop: 8 quick questions and a photo</figcaption>
           </figure>
         </section>
       </main>

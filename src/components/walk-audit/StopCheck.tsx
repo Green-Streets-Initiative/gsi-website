@@ -610,14 +610,6 @@ export default function StopCheck({
         >
           <Camera size={18} weight="fill" /> Photo of this spot
         </button>
-        {answeredPicked < picked.length && (
-          <button
-            onClick={allYes}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gray-400 bg-white px-4 text-[15px] font-semibold text-[#191A2E]"
-          >
-            <CheckCircle size={18} weight="fill" className="text-[#2C7A52]" /> The rest look fine
-          </button>
-        )}
       </div>
       <input
         ref={fileInputRef}
@@ -636,6 +628,15 @@ export default function StopCheck({
       <div className="mt-3 divide-y divide-gray-100 overflow-hidden rounded-2xl bg-white shadow-sm">
         {picked.map(questionRow)}
       </div>
+      {/* After the questions, so it reads as "I looked, the rest are fine", never as "skip this stop" */}
+      {answeredPicked > 0 && answeredPicked < picked.length && (
+        <button
+          onClick={allYes}
+          className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gray-400 bg-white px-4 text-[15px] font-semibold text-[#191A2E]"
+        >
+          <CheckCircle size={18} weight="fill" className="text-[#2C7A52]" /> I looked: the rest are fine
+        </button>
+      )}
 
       <details className="group mt-3 overflow-hidden rounded-2xl bg-white shadow-sm">
         <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between px-4 text-[16px] font-semibold text-[#191A2E]">
@@ -664,7 +665,7 @@ export default function StopCheck({
         onClick={() => { setTalkFirst(true); window.scrollTo({ top: 0 }) }}
         className="mx-auto mt-4 flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[#2966E5]"
       >
-        <NotePencil size={16} weight="bold" /> Taking notes? Go to the talk
+        <NotePencil size={16} weight="bold" /> Writing down what the group says? Open group notes
       </button>
       {/* Save stays in reach: a bar at the bottom with the progress meter (F24) */}
       <div className="h-24" aria-hidden="true" />

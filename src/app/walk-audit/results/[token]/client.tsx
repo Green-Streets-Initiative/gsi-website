@@ -134,7 +134,7 @@ function ObservationRow({ o, onPhoto }: { o: Observation; onPhoto: (url: string)
             <span className="rounded-full bg-[#F1F3F5] px-2.5 py-0.5 text-[14px] text-[#374151]">{CATEGORY_LABELS[o.category] ?? o.category}</span>
           )}
           {o.severity ? (
-            <span className="rounded-full bg-[#FEF3E2] px-2.5 py-0.5 text-[14px] text-[#92400E]">How bad: {o.severity} of 5</span>
+            <span className="rounded-full bg-[#FEF3E2] px-2.5 py-0.5 text-[14px] text-[#92400E]">{severityWord(o.severity)}</span>
           ) : null}
           {o.observer_name && (
             <span className="rounded-full bg-white px-2.5 py-0.5 text-[14px] text-[#374151] ring-1 ring-gray-300">{o.observer_name}</span>
@@ -385,7 +385,7 @@ export default function WalkAuditResultsClient({
 
       <div className="mx-auto max-w-[800px] space-y-5 px-4 py-6">
       {(stopsWithAnswers.length > 0 || ratingRows.length > 0) && (
-            <nav aria-label="Jump to" className="-mx-4 flex flex-wrap gap-2 px-4 py-1 text-[15px] font-semibold">
+            <nav aria-label="Jump to" className="sticky top-0 z-10 -mx-4 flex flex-wrap gap-2 bg-[#F4F8EE]/95 px-4 py-2 text-[15px] font-semibold backdrop-blur">
               {ratingRows.length > 0 && (
                 <a href="#ratings" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-[#191A2E] hover:border-[#2966E5]">Ratings</a>
               )}
@@ -778,4 +778,11 @@ export default function WalkAuditResultsClient({
       )}
     </main>
   )
+}
+
+/** The walker picks one of three words; older spots used a 1 to 5 scale. */
+function severityWord(n: number): string {
+  if (n >= 5) return 'Blocked'
+  if (n >= 3) return 'Hard to get past'
+  return 'Annoying'
 }

@@ -159,6 +159,11 @@ From the Impeccable critique and audit (2026-12-12, opus):
 - Mon Dec 14 · walk audit colours · move the hex colours repeated across ten files into shared tokens (one change, checked page by page) · audit P2 theming
 - Tue Dec 15 · stop screen · two tabs open on one stop overwrite each other's answers: keep the newer save and say so · critique F30
 - Thu Dec 17 · /walk-audits · show a real past walk's results as proof, once the first real walk has run (none yet) · reader test 2026-12-12
+From gate review 9 (docs/gate/2026-12-12-walk-audit-9.md):
+- Done Dec 12 · repairs heading no longer says "most" (came with the repairs card's latest version) · review 9 must-fix 1
+- Done Dec 12 · photo sheet stays still when a kind is picked; a double press saves once (waiver and spot); jump chips stay at the top; "not counted" line under each bar; spots show their severity word; "Open group notes"; "I looked: the rest are fine" sits after the questions; "places" on the end screen; "8 quick questions"; shorter Host button; full stop on the photo hint · review 9 Next 2, 3, 4, 5 (fine-at-a-glance, severity), 6, 7, 9, 10
+- Mon Dec 14 · /walk-audits form · a dev-only error preview so the reviewer can see the error beside its button without emailing Keith · review 9 Next 1
+- Mon Dec 14 · share picture (walk-audit-phone.jpg) · retake with "I looked: the rest are fine", under a new file name · review 9 Next 8
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1

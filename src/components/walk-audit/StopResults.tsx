@@ -158,11 +158,6 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
                   <p className="text-[15px] text-[#191A2E] text-pretty">{stopQuestionSentence(t.key)}</p>
                   <p className="shrink-0 text-right text-[15px] font-bold text-[#B45309]">
                     {t.no} of {t.total} said no
-                    {(t.unsure > 0 || t.glance > 0) && (
-                      <span className="block text-[14px] font-normal text-[#374151]">
-                        {[t.unsure > 0 ? `${t.unsure} not sure` : null, t.glance > 0 ? `${t.glance} fine at a glance` : null].filter(Boolean).join(', ')}
-                      </span>
-                    )}
                   </p>
                 </div>
                 <div
@@ -172,6 +167,11 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
                 >
                   <div className="h-full bg-[#B45309]" style={{ width: `${noPct}%` }} />
                 </div>
+                {(t.unsure > 0 || t.glance > 0) && (
+                  <p className="mt-1 text-[14px] text-[#374151]">
+                    Not counted: {[t.unsure > 0 ? `${t.unsure} not sure` : null, t.glance > 0 ? `${t.glance} said fine without checking` : null].filter(Boolean).join(', ')}
+                  </p>
+                )}
                 {t.notes.slice(0, 4).map((note, i) => (
                   <div key={i} className="mt-2 flex items-start gap-2.5 border-l-2 border-[#B45309]/50 pl-2.5">
                     {note.photoUrl && (
