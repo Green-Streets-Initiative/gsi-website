@@ -337,8 +337,9 @@ export default function WalkAuditResultsClient({
         const notes = (sub.answers?.notes ?? {}) as Record<string, string>
         const photos = (sub.answers?.photos ?? {}) as Record<string, { url?: string }>
         const unsure = Array.isArray(sub.answers?.unsure) ? (sub.answers.unsure as string[]) : []
+        const fine = Array.isArray(sub.answers?.fine) ? (sub.answers.fine as string[]) : []
         for (const q of STOP_QUESTIONS) {
-          const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : null)
+          const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : fine.includes(q.key) ? 'fine at a glance' : null)
           if (!answer) continue
           rows.push(['Stop question', sub.answers?.stop_name ?? '', sub.submitted_at, stopQuestionSentence(q.key), answer, '', notes[q.key] ?? '', photos[q.key]?.url ?? '', '', ''])
         }
@@ -369,7 +370,7 @@ export default function WalkAuditResultsClient({
     <main className="min-h-screen bg-[#F4F8EE]">
       <div className="bg-[#191A2E] px-4 py-6">
         <div className="mx-auto max-w-[800px]">
-          <h1 className="text-[22px] font-bold text-white">What the {audit.title} found</h1>
+          <h1 className="text-[22px] font-bold text-white text-balance">What walkers found on the {audit.title}</h1>
           <p className="mt-1 text-[15px] text-white/80">
             {[audit.area_label, audit.city, audit.org_name].filter(Boolean).join(', ')}
           </p>
@@ -406,29 +407,30 @@ export default function WalkAuditResultsClient({
             </p>
           ) : (
             <>
-              <p className="text-[17px] leading-snug text-[#191A2E]">
-                <strong>{walkerCount === 1 ? '1 person' : `${walkerCount} people`}</strong> walked. The group marked{' '}
-                <strong>{n(observations.length, 'spot')}</strong>
-                {observations.length > 0 && (
-                  <>: <strong className="text-[#B45309]">{n(problems.length, 'problem')}</strong> and{' '}
-                  <strong className="text-[#3D5407]">{goods.length} that work{goods.length === 1 ? 's' : ''} well</strong></>
-                )}
-                {topCategory && topCategory.count > 1 && (
-                  <>. The most-marked problem: <strong>{topCategory.label.toLowerCase()}</strong> ({n(topCategory.count, 'spot')})</>
-                )}
-                .
-              </p>
+              {/* Four numbers instead of a paragraph (Impeccable F15) */}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  { n: String(walkerCount), label: walkerCount === 1 ? 'person walked' : 'people walked', tone: 'text-[#191A2E]' },
+                  { n: String(problems.length), label: problems.length === 1 ? 'problem marked' : 'problems marked', tone: 'text-[#B45309]' },
+                  { n: String(goods.length), label: 'working well', tone: 'text-[#2C6E49]' },
+                  ...(topCategory ? [{ n: topCategory.label, label: `most-marked problem (${n(topCategory.count, 'spot')})`, tone: 'text-[#191A2E]', word: true }] : []),
+                ].map((t) => (
+                  <div key={t.label} className="rounded-lg bg-[#F4F6FA] px-3 py-2.5">
+                    <p className={`font-(family-name:--font-headline) font-extrabold leading-tight ${t.tone} ${'word' in t ? 'text-[19px]' : 'text-[26px]'}`}>{t.n}</p>
+                    <p className="text-[14px] text-[#374151]">{t.label}</p>
+                  </div>
+                ))}
+              </div>
               {stopCheckCount > 0 && (
-                <p className="mt-2 text-[15px] text-[#374151]">
-                  The group answered yes-or-no questions at{' '}
-                  <strong>{n(stopsWithAnswers.length, 'stop')}</strong>
-                  {worstAtStops && (
+                <p className="mt-3 max-w-[60ch] text-[15px] text-[#374151] text-pretty">
+                  {worstAtStops ? (
                     <>
-                      . The clearest one: at <strong>{worstAtStops.stopName}</strong>,{' '}
-                      {worstAtStops.no} of {worstAtStops.total} answered no to &ldquo;{stopQuestionSentence(worstAtStops.key)}.&rdquo;
+                      Clearest at the stops: at <strong>{worstAtStops.stopName}</strong>,{' '}
+                      {worstAtStops.no} of {worstAtStops.total} said no to &ldquo;{stopQuestionSentence(worstAtStops.key)}.&rdquo;
                     </>
+                  ) : (
+                    <>Answers from {n(stopsWithAnswers.length, 'stop')}, below.</>
                   )}
-                  {!worstAtStops && '.'}
                 </p>
               )}
               {roughestBlock && (
@@ -439,8 +441,8 @@ export default function WalkAuditResultsClient({
               )}
               {audit.hazard_context?.summary && audit.hazard_context.summary.cluster_count > 0 && (
                 <p className="mt-2 text-[15px] text-[#374151]">
-                  MassDOT records {audit.hazard_context.summary.total_crashes} pedestrian/cyclist
-                  crash{audit.hazard_context.summary.total_crashes === 1 ? '' : 'es'} in {n(audit.hazard_context.summary.cluster_count, 'cluster')}{' '}
+                  MassDOT records {audit.hazard_context.summary.total_crashes}{' '}
+                  crash{audit.hazard_context.summary.total_crashes === 1 ? '' : 'es'} involving people walking or biking in {n(audit.hazard_context.summary.cluster_count, 'cluster')}{' '}
                   around this area: the red dots on the map.
                 </p>
               )}
@@ -450,7 +452,7 @@ export default function WalkAuditResultsClient({
             <div className="mt-4">
               <button
                 onClick={downloadForCity}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#2966E5] px-4 text-[16px] font-bold text-white hover:bg-[#2966E5]/90"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#2966E5] bg-white px-4 text-[16px] font-bold text-[#1D4FC4] hover:bg-[#EBF0FD]"
               >
                 <DownloadSimple size={18} weight="bold" /> Download for the city
               </button>
@@ -567,7 +569,7 @@ export default function WalkAuditResultsClient({
                   ? `flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-[14px] font-bold ${BLOCK_VERDICT_COLORS[verdict]}`
                   : 'flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-[14px] font-bold bg-gray-100 text-[#4B5563]'
                 return (
-                  <div key={b.i} className={className} title={b.name ?? `Block ${b.i + 1}`}>
+                  <div key={b.i} className={className} title={b.name ?? `Block ${b.i + 1}`} role="img" aria-label={`${b.name ?? `Block ${b.i + 1}`}: ${verdict === 'fine' ? 'fine' : verdict === 'soso' ? 'so-so' : verdict === 'rough' ? 'rough' : 'not checked'}`}>
                     {b.name ? (b.name.length > 18 ? b.name.slice(0, 16) + '…' : b.name) : b.i + 1}
                   </div>
                 )
@@ -618,8 +620,9 @@ export default function WalkAuditResultsClient({
                   const notes = (s.answers?.notes ?? {}) as Record<string, string>
                   const photos = (s.answers?.photos ?? {}) as Record<string, { url?: string }>
                   const unsure = Array.isArray(s.answers?.unsure) ? (s.answers.unsure as string[]) : []
+                  const fine = Array.isArray(s.answers?.fine) ? (s.answers.fine as string[]) : []
                   for (const q of STOP_QUESTIONS) {
-                    const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : null)
+                    const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : fine.includes(q.key) ? 'fine at a glance' : null)
                     if (!answer) continue
                     rows.push([s.answers?.stop_name ?? '', s.observer_name ?? '', s.submitted_at, stopQuestionSentence(q.key), answer, notes[q.key] ?? '', photos[q.key]?.url ?? ''])
                   }
@@ -708,9 +711,9 @@ export default function WalkAuditResultsClient({
                 ])
                 downloadCsv(`walk-audit-forms-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
               }}
-              className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 px-3 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+              className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
             >
-              <DownloadSimple size={16} weight="bold" /> Download extra forms with names (CSV)
+              <DownloadSimple size={16} weight="bold" /> Extra forms (CSV)
             </button>
           </div>
         )}

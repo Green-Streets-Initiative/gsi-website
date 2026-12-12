@@ -4,8 +4,7 @@ import posthog from 'posthog-js'
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import {
-  ArrowClockwise, Camera, CheckCircle, Microphone, Smiley, SmileyMeh,
-  SmileyNervous, SmileySad, SmileyXEyes, ThumbsUp, Warning, X,
+  ArrowClockwise, Camera, CheckCircle, Microphone, ThumbsUp, Warning, X,
 } from '@phosphor-icons/react'
 import VolunteerRouteMap from '@/components/volunteer-route/VolunteerRouteMap'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
@@ -26,28 +25,34 @@ export interface AuditObservation {
   created_at: string
 }
 
-const CATEGORIES = [
-  { value: 'crossing', label: 'Crossing' },
-  { value: 'sidewalk', label: 'Sidewalk' },
-  { value: 'traffic', label: 'Traffic' },
-  { value: 'biking', label: 'Biking' },
-  { value: 'feels_unsafe', label: 'Feels unsafe' },
-  { value: 'other', label: 'Other' },
+// One list of what a spot is (Impeccable F7). A problem kind that a town
+// fixes from a work order carries its Report a spot kind (Shift 01979), so
+// the organizer can send it to the town from the results page.
+const PROBLEM_KINDS: { id: string; label: string; category: string; repair?: string }[] = [
+  { id: 'sidewalk_broken', label: 'Broken sidewalk', category: 'sidewalk', repair: 'sidewalk_broken' },
+  { id: 'sidewalk_blocked', label: 'Blocked sidewalk', category: 'sidewalk', repair: 'sidewalk_blocked' },
+  { id: 'curb_ramp', label: 'No curb ramp', category: 'sidewalk', repair: 'curb_ramp' },
+  { id: 'crosswalk_faded', label: 'Faded crosswalk', category: 'crossing', repair: 'crosswalk_faded' },
+  { id: 'walk_signal', label: 'Walk signal', category: 'crossing', repair: 'walk_signal' },
+  { id: 'crossing', label: 'Hard to cross', category: 'crossing' },
+  { id: 'traffic', label: 'Traffic', category: 'traffic' },
+  { id: 'dark_at_night', label: 'Too dark', category: 'feels_unsafe', repair: 'dark_at_night' },
+  { id: 'snow_ice', label: 'Snow or ice', category: 'sidewalk', repair: 'snow_ice' },
+  { id: 'biking', label: 'Biking', category: 'biking' },
+  { id: 'other', label: 'Something else', category: 'other' },
 ]
-
-// A problem a town fixes from a work order (Report a spot kinds, Shift 01979).
-// The organizer sends these to the town in one step from the results page.
-const REPAIRS = [
-  { kind: 'sidewalk_broken', label: 'Broken sidewalk' },
-  { kind: 'sidewalk_blocked', label: 'Blocked sidewalk' },
-  { kind: 'curb_ramp', label: 'Curb ramp' },
-  { kind: 'crosswalk_faded', label: 'Faded crosswalk' },
-  { kind: 'walk_signal', label: 'Walk signal broken' },
-  { kind: 'dark_at_night', label: 'Streetlight out' },
-  { kind: 'snow_ice', label: 'Snow or ice' },
+const GOOD_KINDS: { id: string; label: string; category: string }[] = [
+  { id: 'sidewalk', label: 'Sidewalk', category: 'sidewalk' },
+  { id: 'crossing', label: 'Crossing', category: 'crossing' },
+  { id: 'traffic', label: 'Calm street', category: 'traffic' },
+  { id: 'biking', label: 'Biking', category: 'biking' },
+  { id: 'other', label: 'Something else', category: 'other' },
 ]
-
-const SEVERITY_ICONS = [Smiley, SmileyMeh, SmileyNervous, SmileySad, SmileyXEyes]
+const SEVERITIES = [
+  { level: 2, label: 'Annoying' },
+  { level: 3, label: 'Hard to get past' },
+  { level: 5, label: 'Blocked' },
+]
 
 interface Props {
   token: string
@@ -55,12 +60,14 @@ interface Props {
   observer: string
   routeCoordinates: [number, number][]
   fallbackCenter: { lat: number; lng: number } | null
+  /** Names the fallback spot when there's no GPS, e.g. "Stop 2: Mid-route crossing". */
+  fallbackLabel?: string | null
   onSaved: (obs: AuditObservation) => void
   onClose: () => void
 }
 
 export default function ObservationCapture({
-  token, auditId, observer, routeCoordinates, fallbackCenter, onSaved, onClose,
+  token, auditId, observer, routeCoordinates, fallbackCenter, fallbackLabel, onSaved, onClose,
 }: Props) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null)
   const [located, setLocated] = useState(false)
@@ -74,15 +81,19 @@ export default function ObservationCapture({
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
   const [valence, setValence] = useState<'good' | 'problem' | null>(null)
   const [severity, setSeverity] = useState<number | null>(null)
-  const [category, setCategory] = useState<string | null>(null)
-  const [repair, setRepair] = useState<string | null>(null)
+  const [kind, setKind] = useState<string | null>(null)
+  const [usedFallback, setUsedFallback] = useState(false)
+  const picked = (valence === 'problem' ? PROBLEM_KINDS : GOOD_KINDS).find((k) => k.id === kind) as
+    | { id: string; label: string; category: string; repair?: string } | undefined
+  const category = picked?.category ?? null
+  const repair = valence === 'problem' ? picked?.repair ?? null : null
   const [note, setNote] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
   // Anything entered that a stray tap would throw away.
-  const dirty = photo.status !== 'none' || valence !== null || note.trim() !== '' || category !== null
+  const dirty = photo.status !== 'none' || valence !== null || note.trim() !== '' || kind !== null
   const [confirmClose, setConfirmClose] = useState(false)
   function requestClose() {
     if (dirty && !saving) setConfirmClose(true)
@@ -97,6 +108,7 @@ export default function ObservationCapture({
   useEffect(() => {
     if (!('geolocation' in navigator)) {
       setPos(fallbackCenter)
+      setUsedFallback(true)
       setLocated(true)
       return
     }
@@ -107,6 +119,7 @@ export default function ObservationCapture({
       },
       () => {
         setPos(fallbackCenter)
+        setUsedFallback(true)
         setLocated(true)
       },
       { enableHighAccuracy: true, timeout: 6000, maximumAge: 15000 },
@@ -275,12 +288,12 @@ export default function ObservationCapture({
           </div>
         )}
 
-        {/* Valence */}
-        <div className="mb-3 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Works well or a problem">
+        {/* Works well or a problem */}
+        <div className="mb-3 grid grid-cols-2 gap-2" role="group" aria-label="Works well or a problem">
           <button
-            role="radio"
-            aria-checked={valence === 'good'}
-            onClick={() => { setValence('good'); setError(null) }}
+            type="button"
+            aria-pressed={valence === 'good'}
+            onClick={() => { setValence('good'); setKind(null); setSeverity(null); setError(null) }}
             className={`flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 text-[16px] font-bold transition ${
               valence === 'good'
                 ? 'border-[#3D5407] bg-[#BAF14D] text-[#191A2E]'
@@ -290,9 +303,9 @@ export default function ObservationCapture({
             <ThumbsUp size={18} weight={valence === 'good' ? 'fill' : 'regular'} /> Works well
           </button>
           <button
-            role="radio"
-            aria-checked={valence === 'problem'}
-            onClick={() => { setValence('problem'); setError(null) }}
+            type="button"
+            aria-pressed={valence === 'problem'}
+            onClick={() => { setValence('problem'); setKind(null); setError(null) }}
             className={`flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 text-[16px] font-bold transition ${
               valence === 'problem'
                 ? 'border-[#92400E] bg-[#B45309] text-white'
@@ -303,82 +316,55 @@ export default function ObservationCapture({
           </button>
         </div>
 
-        {/* Repair (problems only): what the town fixes */}
-        {valence === 'problem' && (
+        {/* One set of kinds (Impeccable F7): a repair kind also sets the spot's category */}
+        {valence && (
           <div className="mb-3">
-            <p id="spot-repair" className="mb-1.5 text-[15px] font-semibold text-[#191A2E]">Needs a repair? (optional)</p>
-            <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-labelledby="spot-repair">
-              {REPAIRS.map((r) => (
+            <p id="spot-kind" className="mb-1.5 text-[15px] font-semibold text-[#191A2E]">
+              {valence === 'problem' ? 'What is it? (optional)' : 'What works? (optional)'}
+            </p>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-labelledby="spot-kind">
+              {(valence === 'problem' ? PROBLEM_KINDS : GOOD_KINDS).map((k) => (
                 <button
-                  key={r.kind}
-                  role="radio"
-                  onClick={() => setRepair(repair === r.kind ? null : r.kind)}
-                  aria-checked={repair === r.kind}
+                  key={k.id}
+                  type="button"
+                  aria-pressed={kind === k.id}
+                  onClick={() => setKind(kind === k.id ? null : k.id)}
                   className={`min-h-[44px] rounded-lg border px-3 text-[15px] transition ${
-                    repair === r.kind
-                      ? 'border-[#B45309] bg-[#B45309]/15 font-semibold text-[#92400E]'
+                    kind === k.id
+                      ? 'border-[#2966E5] bg-[#2966E5]/10 font-semibold text-[#1D4FC4]'
                       : 'border-gray-400 bg-white text-[#374151]'
                   }`}
                 >
-                  {r.label}
+                  {k.label}
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        {/* Severity (problems only) */}
-        {valence === 'problem' && (
+        {/* How bad: three words instead of five faces (F8), shown once a kind is picked */}
+        {valence === 'problem' && kind && (
           <div className="mb-3">
             <p id="spot-severity" className="mb-1.5 text-[15px] font-semibold text-[#191A2E]">How bad? (optional)</p>
-            <div className="flex gap-1.5" role="radiogroup" aria-labelledby="spot-severity">
-              {SEVERITY_ICONS.map((Icon, i) => {
-                const level = i + 1
-                return (
-                  <button
-                    key={level}
-                    role="radio"
-                    aria-checked={severity === level}
-                    onClick={() => setSeverity(severity === level ? null : level)}
-                    aria-label={level === 1 ? '1 of 5, minor' : level === 5 ? '5 of 5, impassable' : `${level} of 5`}
-                    className={`flex h-11 flex-1 items-center justify-center rounded-lg border transition ${
-                      severity === level
-                        ? 'border-[#B45309] bg-[#B45309]/15 text-[#92400E]'
-                        : 'border-gray-400 bg-white text-[#4B5563]'
-                    }`}
-                  >
-                    <Icon size={22} weight={severity === level ? 'fill' : 'regular'} />
-                  </button>
-                )
-              })}
-            </div>
-            <div className="mt-0.5 flex justify-between text-[14px] text-[#374151]" aria-hidden="true">
-              <span>Minor</span><span>Impassable</span>
+            <div className="grid grid-cols-3 gap-1.5" role="group" aria-labelledby="spot-severity">
+              {SEVERITIES.map((sv) => (
+                <button
+                  key={sv.level}
+                  type="button"
+                  aria-pressed={severity === sv.level}
+                  onClick={() => setSeverity(severity === sv.level ? null : sv.level)}
+                  className={`min-h-[48px] rounded-lg border px-2 text-[15px] leading-tight transition ${
+                    severity === sv.level
+                      ? 'border-[#92400E] bg-[#B45309] font-semibold text-white'
+                      : 'border-gray-400 bg-white text-[#374151]'
+                  }`}
+                >
+                  {sv.label}
+                </button>
+              ))}
             </div>
           </div>
         )}
-
-        {/* Category */}
-        <div className="mb-3">
-          <p id="spot-kind" className="mb-1.5 text-[15px] font-semibold text-[#191A2E]">What kind of spot? (optional)</p>
-          <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-labelledby="spot-kind">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.value}
-                role="radio"
-                aria-checked={category === c.value}
-                onClick={() => setCategory(category === c.value ? null : c.value)}
-                className={`min-h-[44px] rounded-lg border px-3 text-[15px] transition ${
-                  category === c.value
-                    ? 'border-[#2966E5] bg-[#2966E5]/10 font-semibold text-[#1D4FC4]'
-                    : 'border-gray-400 bg-white text-[#374151]'
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Note with mic button */}
         <div className="relative mb-3">
@@ -410,12 +396,14 @@ export default function ObservationCapture({
         {located && (pos || routeCoordinates.length >= 2) && (
           <div className="mb-3">
             <p className="mb-1.5 text-[15px] font-semibold text-[#191A2E]">
-              Where: {pos ? 'tap the map if the pin is off' : 'tap the map to place the pin'}
+              {usedFallback && fallbackLabel && pos
+                ? <>Pinned at {fallbackLabel}. Tap the map to move it.</>
+                : <>Where: {pos ? 'tap the map if the pin is off' : 'tap the map to place the pin'}</>}
             </p>
             <VolunteerRouteMap
               routeCoordinates={routeCoordinates}
               center={pos}
-              pins={pos ? [{ lat: pos.lat, lng: pos.lng, note: '', category: null }] : []}
+              pins={pos ? [{ lat: pos.lat, lng: pos.lng, note: '', category: null, unnumbered: true }] : []}
               onMapClick={(lat, lng) => setPos({ lat, lng })}
               heightClass="h-40"
             />

@@ -53,7 +53,7 @@ interface Props {
 }
 
 export default function WalkAuditClient({ token, audit }: Props) {
-  type View = 'welcome' | 'waiver' | 'joined' | 'briefing' | 'walk' | 'capture' | 'wrapup' | 'module' | 'done' | 'stop'
+  type View = 'welcome' | 'waiver' | 'joined' | 'briefing' | 'walk' | 'wrapup' | 'module' | 'done' | 'stop'
   const [view, setView] = useState<View>('welcome')
   // The waiver (Keith 2026-12-11): signed before anyone reaches the walk.
   const [signerName, setSignerName] = useState('')
@@ -80,6 +80,16 @@ export default function WalkAuditClient({ token, audit }: Props) {
   const [doneStops, setDoneStops] = useState<Set<string>>(new Set())
   const [activeStop, setActiveStop] = useState<number | null>(null)
   const [nearStop, setNearStop] = useState<number | null>(null)
+  // The photo sheet sits over whatever screen opened it (Impeccable F6).
+  const [showCapture, setShowCapture] = useState(false)
+  const [editName, setEditName] = useState(false)
+  // Read on the phone after it loads: the server's clock and time zone can differ.
+  const [laterOnPhone, setLaterOnPhone] = useState(true)
+  useEffect(() => { setLaterOnPhone(walkIsLater(audit.scheduled_for)) }, [audit.scheduled_for])
+  // Where the walker is, for the you-are-here dot and the distance to the next stop.
+  const [me, setMe] = useState<{ lat: number; lng: number } | null>(null)
+  // The walk map mounts once and stays, so coming back doesn't reload it (F5).
+  const [mapMounted, setMapMounted] = useState(false)
   const promptedStops = useRef<Set<string>>(new Set())
   // Where 'Photo of this spot' returns to (the map, or the stop it was opened from).
   const [captureReturn, setCaptureReturn] = useState<'walk' | 'stop'>('walk')
@@ -198,12 +208,15 @@ export default function WalkAuditClient({ token, audit }: Props) {
     return () => window.clearTimeout(t)
   }, [view])
 
+  useEffect(() => { if (view === 'walk') setMapMounted(true) }, [view])
+
   // ── GPS: mark blocks visited while walking, prompt check-in ──
   useEffect(() => {
     if (view !== 'walk' || (blocks.length === 0 && !hasStops) || !('geolocation' in navigator)) return
     watchIdRef.current = navigator.geolocation.watchPosition(
       (pos) => {
         const here = { lat: pos.coords.latitude, lng: pos.coords.longitude }
+        setMe(here)
         if (hasStops) {
           // An event with planned stops pauses only at the stops.
           const at = stops.findIndex(
@@ -354,13 +367,19 @@ export default function WalkAuditClient({ token, audit }: Props) {
       created_at: new Date().toISOString(),
     }])
     setCheckInBlock(null)
-    await supabase.rpc('submit_walk_audit_block_check', {
-      p_token: token,
-      p_block_index: blockIndex,
-      p_block_name: block?.name ?? null,
-      p_observer: observer,
-      p_verdict: verdict,
-    })
+    // One quick retry: a block check is one tap, so it never blocks the walker.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { error } = await supabase.rpc('submit_walk_audit_block_check', {
+        p_token: token,
+        p_block_index: blockIndex,
+        p_block_name: block?.name ?? null,
+        p_observer: observer,
+        p_verdict: verdict,
+      })
+      if (!error) return
+      console.error(error)
+      await new Promise((r) => setTimeout(r, 3000))
+    }
   }
 
   async function submitWrapUp() {
@@ -435,6 +454,25 @@ export default function WalkAuditClient({ token, audit }: Props) {
 
   const myCount = observations.filter((o) => o.observer_name && o.observer_name === observer.trim()).length
   const problemCount = observations.filter((o) => o.valence === 'problem').length
+  const ratedCount = LENSES.filter((l) => verdicts[l.key]).length
+  const wrapReady = !hasStops || doneStops.size >= stops.length
+  // The fix-first choices: the four this group's photos point to most, then the rest (F9).
+  const fixChoices = useMemo(() => {
+    const byCategory: Record<string, string> = {
+      crossing: 'Safer crossings', sidewalk: 'Fix the sidewalks', traffic: 'Slower traffic',
+      feels_unsafe: 'Better lighting', biking: 'A protected bike lane',
+    }
+    const counts: Record<string, number> = {}
+    for (const o of observations) {
+      const fix = o.valence === 'problem' && o.category ? byCategory[o.category] : null
+      if (fix) counts[fix] = (counts[fix] ?? 0) + 1
+    }
+    const ranked = [
+      ...Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([f]) => f),
+      ...TOP_FIX_OPTIONS.filter((f) => f !== 'Something else'),
+    ]
+    return [...new Set(ranked)].slice(0, 4).concat('Something else')
+  }, [observations])
   const goodCount = observations.length - problemCount
   const progressPct = blocks.length > 0 ? Math.round((visitedBlocks.size / blocks.length) * 100) : 0
   const myChecks = new Set(blockChecks.filter((c) => c.observer_name === observer.trim() || (!c.observer_name && !observer.trim())).map((c) => c.block_index))
@@ -463,7 +501,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 ))}
               </ol>
               <p className="mt-3 text-[15px] text-[#374151]">
-                At each one: 6 to 8 quick questions on your phone (about 2 minutes), then the group talks for about {STOP_TALK_MINUTES}.
+                At each one: 6 to 8 quick questions on your phone (about 2 minutes), then the group talks for about {STOP_TALK_MINUTES} minutes.
               </p>
             </>
           ),
@@ -492,11 +530,11 @@ export default function WalkAuditClient({ token, audit }: Props) {
       body: (
         <>
           <p className="text-[15px] text-[#374151]">
-            Tap <span className="mx-0.5 inline-flex items-center gap-1 rounded-full bg-[#B45309] px-2.5 py-0.5 text-[13px] font-bold text-white"><Camera size={12} weight="fill" /> Photo of this spot</span>{' '}
+            Tap <strong className="font-bold text-[#B45309]">Photo of this spot</strong>{' '}
             and say whether it <strong>works well</strong> or it&apos;s a <strong>problem</strong>.
           </p>
           <p className="mt-2 text-[15px] text-[#374151]">
-            Good spots count too. Five to ten photos make a great walk.
+            Good spots count too.
           </p>
         </>
       ),
@@ -508,6 +546,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
   const cityName = audit.city?.trim() || null
 
   const intro = view === 'welcome' || view === 'waiver' || view === 'joined'
+  const nameError = !!signError && signerName.trim().length < 2
   const meetPoint = routePoints[0] ?? locationCenter
   const directionsHref = meetPoint
     ? `/trip?to=${meetPoint.lat.toFixed(5)},${meetPoint.lng.toFixed(5)}&toName=${encodeURIComponent(audit.meet_place || audit.title)}`
@@ -606,7 +645,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               Join this walk
             </button>
             <div className="text-center text-[15px] text-[#374151]">
-              <p>Next: sign a one-page waiver, then add the walk to your calendar.</p>
+              <p>{laterOnPhone ? 'Next: sign a one-page waiver, then add the walk to your calendar.' : 'Next: sign a one-page waiver, then start walking.'}</p>
               <details className="mt-1 text-left">
                 <summary className="mx-auto w-fit cursor-pointer list-none font-semibold text-[#2966E5] underline">Read the waiver first</summary>
                 <div className="mt-3 space-y-2 rounded-xl border border-gray-200 bg-[#F9FAFB] p-4 text-[15px] leading-relaxed text-[#374151]">
@@ -646,7 +685,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       {/* ── Waiver: before anyone walks (Keith 2026-12-11) ── */}
       {view === 'waiver' && (
         <div className="mx-auto max-w-[600px] space-y-5 px-5 pb-12 pt-5">
-          <h1 className="font-(family-name:--font-headline) text-[28px] font-extrabold leading-tight text-[#191A2E]">Before you walk</h1>
+          <h1 tabIndex={-1} data-view-heading className="font-(family-name:--font-headline) text-[28px] font-extrabold leading-tight text-[#191A2E] outline-none">Before you walk</h1>
           <ul className="space-y-2.5">
             {[
               { icon: <PersonSimpleWalkIcon />, text: 'Stay on sidewalks and cross at crossings.' },
@@ -673,9 +712,10 @@ export default function WalkAuditClient({ token, audit }: Props) {
               onChange={(e) => { setSignError(null); setSignerName(e.target.value) }}
               autoComplete="name"
               aria-invalid={!!signError && signerName.trim().length < 2}
-              aria-describedby={signError ? 'waiver-error' : undefined}
-              className="w-full rounded-[10px] border border-gray-400 px-3 py-3 text-[16px] text-[#191A2E] focus:border-[#2966E5] focus:outline-none"
+              aria-describedby={nameError ? 'waiver-name-error' : undefined}
+              className={`w-full rounded-[10px] border px-3 py-3 text-[16px] text-[#191A2E] focus:border-[#2966E5] focus:outline-none ${nameError ? 'border-2 border-red-700' : 'border-gray-500'}`}
             />
+            {nameError && <p id="waiver-name-error" role="alert" className="text-[15px] font-medium text-red-700">{signError}</p>}
           </div>
           <fieldset className="space-y-2">
             <legend className="pb-1.5 text-[15px] font-bold text-[#191A2E]">Who is walking?</legend>
@@ -705,7 +745,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               </div>
             )}
           </fieldset>
-          <p id="waiver-error" role="alert" className="min-h-[22px] text-[15px] font-medium text-red-700">{signError ?? ''}</p>
+          <p id="waiver-error" role="alert" className="min-h-[22px] text-[15px] font-medium text-red-700">{nameError ? '' : signError ?? ''}</p>
           <div>
             <button
               onClick={signWaiver}
@@ -800,7 +840,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
           <div className="pt-2">
             <div className="rounded-2xl bg-white p-5 shadow-sm">
               <div className="mb-3">{briefingCards[briefCard].icon}</div>
-              <h2 className="text-lg font-bold text-[#191A2E]">{briefingCards[briefCard].title}</h2>
+              <h2 tabIndex={-1} data-view-heading className="text-lg font-bold text-[#191A2E] outline-none">{briefingCards[briefCard].title}</h2>
               <div className="mt-2">{briefingCards[briefCard].body}</div>
             </div>
             <div className="fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur">
@@ -839,8 +879,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
         )}
 
         {/* ── Walk view ── */}
-        {view === 'walk' && (
-          <>
+        {mapMounted && (
+          <div className={view === 'walk' ? '' : 'hidden'}>
             <div className="rounded-xl bg-white p-2 shadow-sm">
               <VolunteerRouteMap
                 routeCoordinates={routeCoordinates}
@@ -849,12 +889,16 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 heightClass="h-64"
                 stops={stops.map((st) => ({ lat: st.lat, lng: st.lng, name: st.name, done: doneStops.has(st.id) }))}
                 onStopClick={openStop}
+                me={me}
               />
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5 text-[14px] text-[#4B5563]">
-                <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#BAF14D] border border-[#3D5407]/30"></span> works well</span>
+                <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full border-2 border-[#3D5407] bg-[#BAF14D]"></span> works well</span>
                 <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#B45309]"></span> problem</span>
                 {hasStops && (
                   <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#191A2E]"></span> stop</span>
+                )}
+                {me && (
+                  <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full border-2 border-white bg-[#2966E5] ring-1 ring-[#2966E5]"></span> you</span>
                 )}
                 {hazardPins.length > 0 && (
                   <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]"></span> reported crashes</span>
@@ -862,6 +906,10 @@ export default function WalkAuditClient({ token, audit }: Props) {
               </div>
             </div>
 
+          </div>
+        )}
+        {view === 'walk' && (
+          <>
             {/* Planned stops */}
             {hasStops && (
               <div className="mt-3 overflow-hidden rounded-xl bg-white shadow-sm">
@@ -874,8 +922,10 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 <div className="mt-2 divide-y divide-gray-100">
                   {stops.map((st, i) => {
                     const done = doneStops.has(st.id)
-                    const answered = stopActivity.filter((a) => a.stop_id === st.id && a.kind === 'stop_check').length
+                    const answered = countPeople(stopActivity.filter((a) => a.stop_id === st.id && a.kind === 'stop_check'))
                     const isNext = !done && stops.findIndex((x) => !doneStops.has(x.id)) === i
+                    const away = isNext && me ? distanceLabel(haversineMeters(me, st)) : null
+                    const pending = !done && draftPending(token, st.id)
                     return (
                       <button
                         key={st.id}
@@ -887,9 +937,9 @@ export default function WalkAuditClient({ token, audit }: Props) {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[15px] font-semibold text-[#191A2E]">{st.name}</span>
-                          {answered > 0 && (
-                            <span className="block text-[14px] text-[#4B5563]">
-                              {answered} {answered === 1 ? 'person has' : 'people have'} answered
+                          {(away || answered > 0 || pending) && (
+                            <span className="block text-[14px] text-[#374151]">
+                              {[pending ? 'Your answers are on your phone. Open to send' : null, away ? `${away} away` : null, answered > 0 ? `${answered} ${answered === 1 ? 'person has' : 'people have'} answered` : null].filter(Boolean).join(' · ')}
                             </span>
                           )}
                         </span>
@@ -954,21 +1004,21 @@ export default function WalkAuditClient({ token, audit }: Props) {
               <button
                 onClick={() => { setView('wrapup'); window.scrollTo({ top: 0 }) }}
                 className={`flex w-full items-center justify-between rounded-xl p-4 text-left shadow-sm transition ${
-                  wrapDone ? 'bg-white' : 'bg-[#191A2E] text-white'
+                  wrapDone || !wrapReady ? 'border-2 border-gray-300 bg-white' : 'bg-[#191A2E] text-white'
                 }`}
               >
                 <span>
-                  <span className={`font-semibold ${wrapDone ? 'text-[#191A2E]' : 'text-white'}`}>
+                  <span className={`font-semibold ${wrapDone || !wrapReady ? 'text-[#191A2E]' : 'text-white'}`}>
                     {wrapDone ? 'Wrap-up sent. Thank you!' : 'Done walking? Wrap up'}
                   </span>
-                  <span className={`block text-[14px] ${wrapDone ? 'text-[#4B5563]' : 'text-white/75'}`}>
+                  <span className={`block text-[14px] ${wrapDone || !wrapReady ? 'text-[#374151]' : 'text-white/80'}`}>
                     {wrapDone ? 'You can still add photos.' : 'Four quick ratings and your top fix: about 2 minutes.'}
                   </span>
                 </span>
                 {wrapDone ? (
                   <CheckCircle size={20} weight="fill" className="shrink-0 text-[#2C7A52]" />
                 ) : (
-                  <ArrowRight size={18} weight="bold" className="shrink-0 text-[#BAF14D]" />
+                  <ArrowRight size={18} weight="bold" className={`shrink-0 ${wrapReady ? 'text-[#BAF14D]' : 'text-[#2966E5]'}`} />
                 )}
               </button>
 
@@ -1016,8 +1066,14 @@ export default function WalkAuditClient({ token, audit }: Props) {
             >
               <ArrowLeft size={16} weight="bold" /> Back to the walk
             </button>
-            <h2 className="text-lg font-bold text-[#191A2E]">Your overall take</h2>
-            <p className="mb-4 mt-1 text-[15px] text-[#374151]">About two minutes. Your photos are already saved.</p>
+            <h2 tabIndex={-1} data-view-heading className="text-lg font-bold text-[#191A2E] outline-none">Your overall take</h2>
+            <p className="mb-3 mt-1 text-[15px] text-[#374151]">About two minutes. Your photos are already saved.</p>
+            <div className="mb-4" aria-live="polite">
+              <p className="text-[15px] font-semibold text-[#191A2E]">{ratedCount} of {LENSES.length} rated</p>
+              <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-200" role="progressbar" aria-valuemin={0} aria-valuemax={LENSES.length} aria-valuenow={ratedCount} aria-label="Ratings given">
+                <div className="h-full rounded-full bg-[#2C7A52]" style={{ width: `${(ratedCount / LENSES.length) * 100}%` }} />
+              </div>
+            </div>
 
             {LENSES.map((l) => (
               <RadioGroup
@@ -1032,7 +1088,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             <RadioGroup
               label="If one thing got fixed first, it should be:"
               value={topFix}
-              options={TOP_FIX_OPTIONS.map((o) => ({ value: o, label: o }))}
+              options={fixChoices.map((o) => ({ value: o, label: o }))}
               onChange={(v) => setTopFix(v)}
             />
             {topFix === 'Something else' && (
@@ -1069,14 +1125,23 @@ export default function WalkAuditClient({ token, audit }: Props) {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="wrap-name" className="mb-1 block text-[15px] font-semibold text-[#191A2E]">Your name (optional)</label>
-              <input
-                id="wrap-name"
-                value={observer}
-                autoComplete="name"
-                onChange={(e) => saveObserver(e.target.value)}
-                className="w-full rounded-lg border border-gray-500 bg-white px-3 py-2.5 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
-              />
+              {observer.trim() && !editName ? (
+                <p className="flex flex-wrap items-center gap-x-2 text-[15px] text-[#374151]">
+                  Sending as <strong className="text-[#191A2E]">{observer.trim()}</strong>
+                  <button type="button" onClick={() => setEditName(true)} className="min-h-[44px] font-semibold text-[#2966E5]">Change</button>
+                </p>
+              ) : (
+                <>
+                  <label htmlFor="wrap-name" className="mb-1 block text-[15px] font-semibold text-[#191A2E]">Your name (optional)</label>
+                  <input
+                    id="wrap-name"
+                    value={observer}
+                    autoComplete="name"
+                    onChange={(e) => saveObserver(e.target.value)}
+                    className="w-full rounded-lg border border-gray-500 bg-white px-3 py-2.5 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
+                  />
+                </>
+              )}
             </div>
 
             {submitError && (
@@ -1090,7 +1155,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               disabled={submitting}
               className="w-full rounded-xl bg-[#2966E5] py-4 text-base font-bold text-white disabled:opacity-50"
             >
-              {submitting ? 'Submitting…' : 'Submit wrap-up'}
+              {submitting ? 'Sending…' : ratedCount === 0 && !topFix ? 'Send without ratings' : 'Send my wrap-up'}
             </button>
           </>
         )}
@@ -1104,7 +1169,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             >
               <ArrowLeft size={16} weight="bold" /> Back to the walk
             </button>
-            <h2 className="text-lg font-bold text-[#191A2E]">{activeModule.name}</h2>
+            <h2 tabIndex={-1} data-view-heading className="text-lg font-bold text-[#191A2E] outline-none">{activeModule.name}</h2>
             <p className="mb-4 mt-1 text-[15px] text-[#374151]">Answer what you can. Skip anything that doesn&apos;t apply.</p>
             <ModuleForm
               module={activeModule}
@@ -1155,7 +1220,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             onBack={() => setView('walk')}
             onFlag={() => {
               setCaptureReturn('stop')
-              setView('capture')
+              setShowCapture(true)
             }}
             onNext={() => {
               setView('walk')
@@ -1173,16 +1238,28 @@ export default function WalkAuditClient({ token, audit }: Props) {
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
-                { n: doneStops.size, label: doneStops.size === 1 ? 'stop you checked' : 'stops you checked' },
-                { n: myCount, label: myCount === 1 ? 'photo you took' : 'photos you took' },
-                { n: observations.length, label: 'photos and notes from the group' },
-              ].filter((t) => hasStops || t.label !== 'stops you checked').map((t) => (
+                ...(hasStops ? [{ n: `${doneStops.size} of ${stops.length}`, label: 'stops you checked' }] : []),
+                { n: String(myCount), label: myCount === 1 ? 'spot you marked' : 'spots you marked' },
+                { n: String(observations.length), label: 'spots the whole group marked' },
+              ].map((t) => (
                 <div key={t.label} className="rounded-xl bg-white p-3 shadow-sm">
                   <p className="font-(family-name:--font-headline) text-[26px] font-extrabold text-[#191A2E]">{t.n}</p>
                   <p className="text-[14px] text-[#374151]">{t.label}</p>
                 </div>
               ))}
             </div>
+            {hasStops && doneStops.size < stops.length && (() => {
+              const open = stops.findIndex((st) => !doneStops.has(st.id))
+              return (
+                <button
+                  onClick={() => openStop(open)}
+                  className="flex min-h-[52px] w-full items-center justify-between rounded-xl border-2 border-[#2966E5] bg-white px-4 text-left text-[16px] font-semibold text-[#191A2E]"
+                >
+                  <span>Stop {open + 1} is still open: {stops[open].name}</span>
+                  <ArrowRight size={18} weight="bold" className="shrink-0 text-[#2966E5]" />
+                </button>
+              )
+            })()}
             <div className="rounded-xl bg-white p-4 shadow-sm">
               <h3 className="text-[17px] font-bold text-[#191A2E]">What happens next</h3>
               <p className="mt-1 text-[15px] text-[#374151]">
@@ -1216,7 +1293,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             </a>
             <div className="flex flex-wrap justify-center gap-2.5">
               <button
-                onClick={() => { setCaptureReturn('walk'); setView('capture') }}
+                onClick={() => { setCaptureReturn('walk'); setShowCapture(true) }}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#B45309] bg-white px-4 text-[16px] font-bold text-[#B45309]"
               >
                 <Camera size={18} weight="fill" /> Add a photo
@@ -1233,11 +1310,11 @@ export default function WalkAuditClient({ token, audit }: Props) {
       </div>
 
       {/* Flag-a-spot button */}
-      {!intro && view !== 'briefing' && view !== 'capture' && view !== 'stop' && view !== 'wrapup' && view !== 'done' && (
+      {!intro && view !== 'briefing' && !showCapture && view !== 'stop' && view !== 'wrapup' && view !== 'done' && (
         <button
           onClick={() => {
             setCaptureReturn('walk')
-            setView('capture')
+            setShowCapture(true)
           }}
           className="fixed bottom-6 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#B45309] px-6 py-3.5 text-base font-bold text-white shadow-xl"
         >
@@ -1245,20 +1322,25 @@ export default function WalkAuditClient({ token, audit }: Props) {
         </button>
       )}
 
-      {view === 'capture' && (
+      {showCapture && (
         <ObservationCapture
           token={token}
           auditId={audit.id}
           observer={observer}
           routeCoordinates={routeCoordinates}
-          fallbackCenter={locationCenter ?? routePoints[0] ?? null}
+          fallbackCenter={
+            captureReturn === 'stop' && activeStop !== null && stops[activeStop]
+              ? { lat: stops[activeStop].lat, lng: stops[activeStop].lng }
+              : locationCenter ?? routePoints[0] ?? null
+          }
+          fallbackLabel={captureReturn === 'stop' && activeStop !== null && stops[activeStop] ? `Stop ${activeStop + 1}: ${stops[activeStop].name}` : null}
           onSaved={(obs) => setObservations((prev) => [...prev, obs])}
-          onClose={() => setView(captureReturn === 'stop' && activeStop !== null ? 'stop' : 'walk')}
+          onClose={() => setShowCapture(false)}
         />
       )}
 
       {/* "You're at a stop" card */}
-      {nearStop !== null && stops[nearStop] && view === 'walk' && !doneStops.has(stops[nearStop].id) && (
+      {nearStop !== null && stops[nearStop] && view === 'walk' && !showCapture && !doneStops.has(stops[nearStop].id) && (
         <div className="fixed bottom-24 left-1/2 z-10 w-[340px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-2xl bg-white p-4 shadow-xl">
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
@@ -1286,7 +1368,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       )}
 
       {/* Block check-in card */}
-      {!hasStops && checkInBlock !== null && checkInBlockDef && view === 'walk' && (
+      {!hasStops && checkInBlock !== null && checkInBlockDef && view === 'walk' && !showCapture && (
         <div className="fixed bottom-24 left-1/2 z-10 w-[340px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-2xl bg-white p-4 shadow-xl">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-[15px] font-semibold text-[#191A2E]">
@@ -1324,7 +1406,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
           <button
             onClick={() => {
               setCheckInBlock(null)
-              setView('capture')
+              setShowCapture(true)
             }}
             className="mt-2 min-h-[44px] w-full rounded-lg border border-gray-300 text-[15px] font-semibold text-[#B45309]"
           >
@@ -1376,6 +1458,27 @@ function walkWhen(date: string | null, startsAt: string | null | undefined, minu
     day: d,
     label: time ? `${weekday}, ${time}` : `${weekday}, ${day.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`,
   }
+}
+
+/** A stop whose answers didn't send (no signal) and wait on the phone. */
+function draftPending(token: string, stopId: string): boolean {
+  try {
+    const d = JSON.parse(localStorage.getItem(`shift-walk-audit-stop:${token}:${stopId}`) ?? 'null')
+    return !!d?.pending && !d?.checked
+  } catch { return false }
+}
+
+/** People, not saves: someone who saves a stop twice counts once (F10). */
+function countPeople(rows: { observer_name: string | null }[]): number {
+  const named = new Set(rows.map((r) => r.observer_name?.trim().toLowerCase()).filter(Boolean))
+  return named.size + rows.filter((r) => !r.observer_name?.trim()).length
+}
+
+/** "350 ft" under a tenth of a mile, else "0.4 mi". */
+function distanceLabel(m: number): string {
+  const ft = m * 3.28084
+  if (ft < 528) return `${Math.max(50, Math.round(ft / 50) * 50)} ft`
+  return `${(m / 1609.34).toFixed(1)} mi`
 }
 
 /** True when the walk's date is after today (local time). */

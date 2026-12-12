@@ -16,7 +16,9 @@ const CORE = ['sidewalk_clear', 'sidewalk_ramps', 'street_crosswalks', 'spot_saf
 
 const RULES: { match: RegExp; keys: string[] }[] = [
   { match: /signal|light|walk sign|cross|intersection/i, keys: ['signal_time', 'signal_countdown', 'signal_wait', 'street_sightlines', 'signal_working', 'spot_obey'] },
-  { match: /\bbus\b|stop|transit|station|\bT\b|shelter/i, keys: ['spot_transit', 'spot_seating', 'sidewalk_width'] },
+  // "T" only as a capital word (the T, a T stop), so "can't" never matches.
+  { match: /\bbus\b|bus stop|\bT stop|transit|station|shelter/i, keys: ['spot_transit', 'spot_seating', 'sidewalk_width'] },
+  { match: /\bT\b/, keys: ['spot_transit', 'spot_seating', 'sidewalk_width'] },
   { match: /bike|cycl/i, keys: ['bike_lane', 'bike_comfort', 'bike_parking'] },
   { match: /school|kid|child|playground|park/i, keys: ['spot_speed', 'street_signage', 'sidewalk_width'] },
   { match: /shop|store|square|plaza|business|cafe|market/i, keys: ['spot_seating', 'spot_green', 'spot_linger'] },

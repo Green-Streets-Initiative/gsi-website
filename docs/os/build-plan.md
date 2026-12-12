@@ -154,6 +154,11 @@ From gate reviews 4 and 5 (docs/gate/2026-12-12-walk-audit-4.md, -5.md):
 - Mon Dec 14 · walk map · label the route ends Start and End so they don't read against the numbered stops · review 7 Next 3
 - Mon Dec 14 · results on a phone · jump chips wrap or show that they scroll · review 7 Next 4
 - Wed Dec 16 · walk link · reader test on "walk audit" as the name people see; propose a plainer title to Keith if readers keep reading it as paperwork · review 5 Next 8
+From the Impeccable critique and audit (2026-12-12, opus):
+- Done Dec 12 · "The rest look fine" answers kept apart from real yes answers; photo without GPS pins at the open stop; you-are-here dot and distance to the next stop; the map stays loaded; the photo sheet opens over the stop; one list of problem kinds; three severity words; wrap-up shows this walk's top fixes, a rated meter and "Sending as"; walker counts are people, not saves; leaving a stop with no signal keeps the answers on the phone and sends them later; save bar with a meter; end screen counts and the open stop; results lead with four numbers; on/off buttons instead of radio roles; larger remove-photo target; plainer CSV labels; block verdicts labelled for screen readers · critique F1, F2, F4–F11, F13–F15, F18–F29, F31, F32; audit P1, P2, P3
+- Mon Dec 14 · walk audit colours · move the hex colours repeated across ten files into shared tokens (one change, checked page by page) · audit P2 theming
+- Tue Dec 15 · stop screen · two tabs open on one stop overwrite each other's answers: keep the newer save and say so · critique F30
+- Thu Dec 17 · /walk-audits · show a real past walk's results as proof, once the first real walk has run (none yet) · reader test 2026-12-12
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1

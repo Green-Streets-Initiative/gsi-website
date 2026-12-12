@@ -1,7 +1,7 @@
 'use client'
 
 // Shared inputs for the volunteer walk form and the walk audit wrap-up.
-// Choices are real radio groups (a screen reader hears which one is picked),
+// Choices are on/off buttons in a labelled group (a screen reader hears which one is on),
 // every field has a label tied to it, and every target is at least 44px tall
 // (Impeccable audit 2026-12-12).
 
@@ -20,15 +20,14 @@ export function RadioGroup({ label, value, options, onChange }: {
   return (
     <div className="mb-4">
       <p id={id} className="mb-2 text-[15px] font-semibold text-[#191A2E]">{label}</p>
-      <div role="radiogroup" aria-labelledby={id} className="flex flex-wrap gap-2">
+      <div role="group" aria-labelledby={id} className="flex flex-wrap gap-2">
         {options.map((opt) => {
           const on = value === opt.value
           return (
             <button
               key={opt.value}
               type="button"
-              role="radio"
-              aria-checked={on}
+              aria-pressed={on}
               onClick={() => onChange(opt.value)}
               className={`min-h-[44px] rounded-lg border px-3.5 text-[15px] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2966E5] ${
                 on
@@ -99,13 +98,12 @@ export function Scale5({ label, low, high, value, onChange }: {
   return (
     <div className="mb-4">
       <p id={id} className="mb-2 text-[15px] font-semibold text-[#191A2E]">{label}</p>
-      <div role="radiogroup" aria-labelledby={id} className="flex gap-1.5">
+      <div role="group" aria-labelledby={id} className="flex gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
             key={n}
             type="button"
-            role="radio"
-            aria-checked={value === n}
+            aria-pressed={value === n}
             aria-label={n === 1 ? `1, ${low}` : n === 5 ? `5, ${high}` : String(n)}
             onClick={() => onChange(n)}
             className={`h-11 flex-1 rounded-lg border text-[15px] font-semibold transition ${

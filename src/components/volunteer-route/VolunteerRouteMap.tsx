@@ -12,7 +12,7 @@ interface Props {
   /** GeoJSON-order [lng, lat] coordinates for the route line */
   routeCoordinates: [number, number][]
   /** Flagged spots to draw (amber by default; per-pin color override). */
-  pins?: (ProblemPin & { color?: string })[]
+  pins?: (ProblemPin & { color?: string; unnumbered?: boolean })[]
   /** When set, tapping the map reports a location (pin-placing mode). */
   onMapClick?: (lat: number, lng: number) => void
   /** Optional center override, e.g. the walker's current position. */
@@ -23,6 +23,8 @@ interface Props {
   /** Planned stops along the route: numbered navy squares, green once done. */
   stops?: { lat: number; lng: number; name: string; done?: boolean }[]
   onStopClick?: (index: number) => void
+  /** The walker's live position: a blue you-are-here dot. */
+  me?: { lat: number; lng: number } | null
 }
 
 // The volunteer's map of the route they're walking. Same presentation
@@ -37,7 +39,9 @@ export default function VolunteerRouteMap({
   endLabel = 'End',
   stops,
   onStopClick,
+  me,
 }: Props) {
+  const meMarkerRef = useRef<maplibregl.Marker | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const maplibreRef = useRef<typeof import('maplibre-gl') | null>(null)
@@ -120,6 +124,12 @@ export default function VolunteerRouteMap({
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
       mapRef.current = map
       requestAnimationFrame(() => map.resize())
+      // The walk map stays mounted while hidden; redraw when it shows again.
+      if (typeof ResizeObserver !== 'undefined' && containerRef.current) {
+        const ro = new ResizeObserver(() => { if (!cancelled) map.resize() })
+        ro.observe(containerRef.current)
+        map.once('remove', () => ro.disconnect())
+      }
 
       map.on('load', () => {
         if (!hasRoute) return
@@ -155,13 +165,18 @@ export default function VolunteerRouteMap({
         { label: 'Start', popup: 'Start', bg: '#BAF14D', coord: routeCoordinates[0] },
         { label: 'End', popup: endLabel, bg: '#2966E5', coord: routeCoordinates[routeCoordinates.length - 1] },
       ] : []
+      const near = (c: [number, number]) => (stops ?? []).some(
+        (st) => Math.hypot((st.lng - c[0]) * 82000, (st.lat - c[1]) * 111000) < 60,
+      )
       for (const p of endpoints) {
+        // A stop at the start or end would cover the pill: lift the pill above it.
+        const lifted = near(p.coord)
         const el = document.createElement('div')
         el.style.cssText =
           `height:24px;padding:0 8px;border-radius:12px;background:${p.bg};border:2px solid #191A2E;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${p.bg === '#2966E5' ? '#fff' : '#191A2E'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
         el.textContent = p.label
         el.setAttribute('aria-label', p.popup === p.label ? p.label : `${p.label}: ${p.popup}`)
-        new maplibregl.Marker({ element: el })
+        new maplibregl.Marker({ element: el, ...(lifted ? { anchor: 'bottom' as const, offset: [0, -18] as [number, number] } : {}) })
           .setLngLat(p.coord)
           .setPopup(
             new maplibregl.Popup({ offset: 18, closeButton: false }).setHTML(
@@ -194,20 +209,31 @@ export default function VolunteerRouteMap({
     if (!map || !maplibregl) return
     for (const m of pinMarkersRef.current) m.remove()
     let spot = 0
+    // Pins on the same spot fan out so each one can be seen and tapped.
+    const seen = new Map<string, number>()
     pinMarkersRef.current = (pins ?? []).map((pin) => {
+      const key = `${pin.lat.toFixed(5)},${pin.lng.toFixed(5)}`
+      const nth = seen.get(key) ?? 0
+      seen.set(key, nth + 1)
+      const fan: [number, number] = nth === 0 ? [0, 0] : [Math.round(Math.cos(nth * 2.4) * (12 + nth * 4)), Math.round(Math.sin(nth * 2.4) * (12 + nth * 4))]
       const el = document.createElement('div')
       if (pin.hazard) {
         // Context only: a small plain dot, never numbered.
         el.style.cssText = `width:14px;height:14px;border-radius:50%;background:${pin.color ?? '#DC2626'};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.45)`
         el.setAttribute('aria-label', pin.note ? `Context: ${pin.note}` : 'Context marker')
+      } else if (pin.unnumbered) {
+        // The spot being placed right now: a plain pin, not a numbered one.
+        el.style.cssText = `width:22px;height:22px;border-radius:50%;background:${pin.color ?? '#B45309'};border:3px solid #fff;box-shadow:0 0 0 2px ${pin.color ?? '#B45309'},0 1px 4px rgba(0,0,0,0.5)`
+        el.setAttribute('aria-label', 'This spot')
       } else {
         spot += 1
+        const light = pin.color === '#BAF14D'
         el.style.cssText =
-          `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#B45309'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${pin.color === '#BAF14D' ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
+          `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#B45309'};border:2px solid ${light ? '#3D5407' : '#fff'};display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${light ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
         el.textContent = String(spot)
         el.setAttribute('aria-label', pin.note ? `Spot ${spot}: ${pin.note}` : `Spot ${spot}`)
       }
-      const marker = new maplibregl.Marker({ element: el })
+      const marker = new maplibregl.Marker({ element: el, offset: fan })
         .setLngLat([pin.lng, pin.lat])
       if (pin.note) {
         marker.setPopup(
@@ -222,6 +248,22 @@ export default function VolunteerRouteMap({
       return marker
     })
   }, [pins, mapReady])
+
+  // You-are-here dot.
+  useEffect(() => {
+    const map = mapRef.current
+    const maplibregl = maplibreRef.current
+    if (!map || !maplibregl) return
+    if (!me) { meMarkerRef.current?.remove(); meMarkerRef.current = null; return }
+    if (!meMarkerRef.current) {
+      const el = document.createElement('div')
+      el.style.cssText = 'width:16px;height:16px;border-radius:50%;background:#2966E5;border:3px solid #fff;box-shadow:0 0 0 6px rgba(41,102,229,0.25),0 1px 3px rgba(0,0,0,0.4)'
+      el.setAttribute('aria-label', 'You are here')
+      meMarkerRef.current = new maplibregl.Marker({ element: el }).setLngLat([me.lng, me.lat]).addTo(map)
+    } else {
+      meMarkerRef.current.setLngLat([me.lng, me.lat])
+    }
+  }, [me, mapReady])
 
   // Planned-stop markers: square so they read apart from the round flags.
   useEffect(() => {

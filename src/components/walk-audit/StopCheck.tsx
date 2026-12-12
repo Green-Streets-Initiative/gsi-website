@@ -16,8 +16,12 @@ import {
 import { pickMinutes, pickStopQuestions } from '@/components/walk-audit/stopPick'
 import { shrinkPhoto } from '@/components/walk-audit/shrinkPhoto'
 
-/** "Not sure" stays on the phone and goes out as its own list, so answers.checks stays yes/no. */
-type Answer = StopAnswer | 'unsure'
+/**
+ * "Not sure" and "fine" (set by "The rest look fine", never looked at one by
+ * one) go out as their own lists, so answers.checks holds only answers a
+ * walker gave question by question (Impeccable F1).
+ */
+type Answer = StopAnswer | 'unsure' | 'fine'
 
 interface DraftPhoto {
   status: 'uploading' | 'done' | 'failed'
@@ -31,6 +35,8 @@ interface Draft {
   photos: Record<string, DraftPhoto>
   skipped: string[]
   checked: boolean
+  /** Answers kept on the phone because the save failed (no signal); sent on the next visit. */
+  pending?: boolean
   discussion: string
   discussionSaved: boolean
 }
@@ -175,44 +181,51 @@ export default function StopCheck({
   function allYes() {
     update((prev) => {
       const checks = { ...prev.checks }
-      for (const k of picked) if (!checks[k]) checks[k] = 'yes'
+      for (const k of picked) if (!checks[k]) checks[k] = 'fine'
       return { checks }
     })
   }
 
-  const othersChecked = activity.filter((a) => a.kind === 'stop_check').length
+  const othersChecked = (() => {
+    const rows = activity.filter((a) => a.kind === 'stop_check')
+    const named = new Set(rows.map((r) => r.observer_name?.trim().toLowerCase()).filter(Boolean))
+    return named.size + rows.filter((r) => !r.observer_name?.trim()).length
+  })()
   const noteTakers = [
     ...new Set(activity.filter((a) => a.kind === 'stop_discussion').map((a) => a.observer_name ?? 'Someone')),
   ]
 
-  async function saveCheck(): Promise<boolean> {
+  async function saveCheck(quiet = false): Promise<boolean> {
     if (Object.values(draft.photos).some((ph) => ph.status === 'uploading')) {
-      setError('A photo is still uploading. Give it a moment, then save.')
+      if (!quiet) setError('A photo is still uploading. Give it a moment, then save.')
       return false
     }
     setSaving(true)
-    setError(null)
+    if (!quiet) setError(null)
     try {
       const checks: Record<string, StopAnswer> = {}
       const unsure: string[] = []
+      const fine: string[] = []
       const notes: Record<string, string> = {}
       const photos: Record<string, { url: string; path?: string }> = {}
       for (const q of STOP_QUESTIONS) {
         const a = draft.checks[q.key]
         if (!a) continue
         if (a === 'unsure') { unsure.push(q.key); continue }
+        if (a === 'fine') { fine.push(q.key); continue }
         checks[q.key] = a
         const note = draft.notes[q.key]?.trim()
         if (a === 'no' && note) notes[q.key] = note
         const ph = draft.photos[q.key]
         if (a === 'no' && ph?.status === 'done' && ph.url) photos[q.key] = { url: ph.url, path: ph.path }
       }
-      const answers: StopCheckAnswers & { unsure: string[]; asked: string[] } = {
+      const answers: StopCheckAnswers & { unsure: string[]; fine: string[]; asked: string[] } = {
         stop_id: stop.id,
         stop_name: stop.name,
         walker_key: walkerKey() || undefined,
         checks,
         unsure,
+        fine,
         asked: picked,
         notes,
         photos,
@@ -234,31 +247,44 @@ export default function StopCheck({
       })
       if (rpcError) throw rpcError
       if (!accepted) {
-        setError('This audit link is no longer active. Check with your organizer.')
+        setError('This walk link is no longer active. Check with your organizer.')
         return false
       }
       try { posthog.capture('walk_audit_stop_saved', { stop: index + 1, answered: Object.keys(checks).length, unsure: unsure.length, photos: Object.keys(photos).length }) } catch { /* analytics never blocks */ }
-      update({ checked: true })
+      update({ checked: true, pending: false })
       onChecked(stop.id)
-      window.scrollTo({ top: 0 })
+      if (!quiet) window.scrollTo({ top: 0 })
       return true
     } catch (err) {
       console.error(err)
-      setError("That didn't save. Check your signal and try again. Your answers are still here.")
+      if (!quiet) setError("That didn't save. Check your signal and try again. Your answers are still here.")
       return false
     } finally {
       setSaving(false)
     }
   }
 
-  /** Leaving a stop saves answers that weren't saved yet, so nothing is lost by moving on. */
+  /**
+   * Leaving a stop saves answers that weren't saved yet. With no signal the
+   * walker still moves on: the answers stay on the phone and send the next
+   * time this stop opens (audit P1: never trap someone on a corner).
+   */
   async function leave(go: () => void) {
     if (unsaved) {
-      const ok = await saveCheck()
-      if (!ok) return
+      const ok = await saveCheck(true)
+      if (!ok) update({ pending: true })
     }
     go()
   }
+
+  // Answers kept on the phone from a save that failed: send them now.
+  const retried = useRef(false)
+  useEffect(() => {
+    if (!loaded || retried.current || !draft.pending || draft.checked) return
+    retried.current = true
+    void saveCheck(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, draft.pending, draft.checked])
 
   async function saveNotes() {
     if (!draft.discussion.trim()) return
@@ -280,7 +306,7 @@ export default function StopCheck({
       })
       if (rpcError) throw rpcError
       if (!accepted) {
-        setError('This audit link is no longer active. Check with your organizer.')
+        setError('This walk link is no longer active. Check with your organizer.')
         return
       }
       try { posthog.capture('walk_audit_group_notes_saved', { stop: index + 1 }) } catch { /* analytics never blocks */ }
@@ -398,7 +424,7 @@ export default function StopCheck({
                   onChange={(e) => update({ discussion: e.target.value })}
                   rows={6}
                   placeholder="What people said, in their words"
-                  className="w-full rounded-lg border border-gray-500 bg-white px-3 py-2 pr-12 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
+                  className="w-full rounded-lg border border-gray-500 bg-white px-3 py-2 pr-12 text-[16px] placeholder:text-[#6B7280] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
                 />
                 {dictation.supported && (
                   <button
@@ -478,12 +504,12 @@ export default function StopCheck({
   const questionRow = (key: string) => {
     const a = draft.checks[key]
     const sentence = stopQuestionSentence(key)
-    const btn = (value: Answer, label: string, on: string) => (
+    const btn = (value: Answer, label: string, on: string, also = false) => (
       <button
         type="button"
-        aria-pressed={a === value}
+        aria-pressed={a === value || also}
         onClick={() => answer(key, value)}
-        className={`h-11 rounded-lg border text-[15px] font-bold transition ${a === value ? on : 'border-gray-400 bg-white text-[#374151]'}`}
+        className={`h-11 rounded-lg border text-[15px] font-bold transition ${a === value || also ? on : 'border-gray-400 bg-white text-[#374151]'}`}
       >
         {label}
       </button>
@@ -492,7 +518,7 @@ export default function StopCheck({
       <div key={key} className="px-4 py-3">
         <p id={`q-${stop.id}-${key}`} className="text-[16px] leading-snug text-[#191A2E] text-pretty">{sentence}</p>
         <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-labelledby={`q-${stop.id}-${key}`}>
-          {btn('yes', 'Yes', 'border-[#1F5F3F] bg-[#2C7A52] text-white')}
+          {btn('yes', 'Yes', 'border-[#1F5F3F] bg-[#2C7A52] text-white', a === 'fine')}
           {btn('no', 'No', 'border-[#92400E] bg-[#B45309] text-white')}
           {btn('unsure', 'Not sure', 'border-[#374151] bg-[#4B5563] text-white')}
         </div>
@@ -546,9 +572,11 @@ export default function StopCheck({
                     type="button"
                     onClick={() => removePhoto(key)}
                     aria-label="Remove the photo"
-                    className="absolute -right-2.5 -top-2.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#191A2E] text-white"
+                    className="absolute -right-4 -top-4 flex h-11 w-11 items-center justify-center"
                   >
-                    <X size={12} weight="bold" />
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#191A2E] text-white">
+                      <X size={12} weight="bold" />
+                    </span>
                   </button>
                 </span>
               )}
@@ -556,8 +584,8 @@ export default function StopCheck({
                 aria-label={`What did you see? ${sentence}`}
                 value={draft.notes[key] ?? ''}
                 onChange={(e) => update((prev) => ({ notes: { ...prev.notes, [key]: e.target.value } }))}
-                placeholder="What did you see? (optional)"
-                className="h-11 min-w-0 flex-1 rounded-lg border border-gray-500 bg-white px-3 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
+                placeholder="What did you see?"
+                className="h-11 min-w-0 flex-1 rounded-lg border border-gray-500 bg-white px-3 text-[16px] placeholder:text-[#6B7280] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
               />
             </div>
           )
@@ -633,21 +661,37 @@ export default function StopCheck({
       )}
 
       <button
-        onClick={() => void saveCheck()}
-        disabled={saving || answeredCount === 0}
-        className="mt-4 w-full rounded-xl bg-[#2966E5] py-4 text-base font-bold text-white disabled:opacity-50"
-      >
-        {saving ? 'Saving…' : 'Save my answers'}
-      </button>
-      <p className="mt-2 text-center text-[15px] text-[#374151]" aria-live="polite">
-        {answeredPicked} of {picked.length} answered
-      </p>
-      <button
         onClick={() => { setTalkFirst(true); window.scrollTo({ top: 0 }) }}
-        className="mx-auto mt-2 flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[#2966E5]"
+        className="mx-auto mt-4 flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[#2966E5]"
       >
-        <NotePencil size={16} weight="bold" /> Taking notes for the group? Go to the discussion
+        <NotePencil size={16} weight="bold" /> Taking notes? Go to the talk
       </button>
+      {/* Save stays in reach: a bar at the bottom with the progress meter (F24) */}
+      <div className="h-24" aria-hidden="true" />
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+        <div className="mx-auto flex max-w-[600px] items-center gap-3">
+          <div className="min-w-0 flex-1" aria-live="polite">
+            <p className="text-[15px] font-semibold text-[#191A2E]">{answeredPicked} of {picked.length} answered</p>
+            <div
+              className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-200"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={picked.length}
+              aria-valuenow={answeredPicked}
+              aria-label="Questions answered"
+            >
+              <div className="h-full rounded-full bg-[#2C7A52]" style={{ width: `${(answeredPicked / Math.max(1, picked.length)) * 100}%` }} />
+            </div>
+          </div>
+          <button
+            onClick={() => void saveCheck()}
+            disabled={saving || answeredCount === 0}
+            className="min-h-[52px] shrink-0 rounded-xl bg-[#2966E5] px-5 text-[16px] font-bold text-white disabled:opacity-50"
+          >
+            {saving ? 'Saving…' : 'Save answers'}
+          </button>
+        </div>
+      </div>
     </>
   )
 }

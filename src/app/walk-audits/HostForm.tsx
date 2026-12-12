@@ -49,7 +49,7 @@ export default function HostForm() {
 
   return (
     <form onSubmit={submit} className="mt-5 space-y-4">
-      <div role="radiogroup" aria-label="What you'd like" className="grid grid-cols-2 gap-2">
+      <div role="group" aria-label="What you'd like" className="grid grid-cols-2 gap-2">
         {([
           ['notify', 'Email me'],
           ['host', 'Host a walk'],
@@ -57,8 +57,7 @@ export default function HostForm() {
           <button
             key={value}
             type="button"
-            role="radio"
-            aria-checked={kind === value}
+            aria-pressed={kind === value}
             onClick={() => setKind(value)}
             className={`min-h-[52px] rounded-xl border-2 px-3 text-[16px] font-bold transition ${
               kind === value ? 'border-[#2966E5] bg-[#2966E5] text-white' : 'border-gray-400 bg-white text-[#191A2E]'

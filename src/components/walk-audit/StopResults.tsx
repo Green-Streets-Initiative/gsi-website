@@ -21,6 +21,8 @@ export interface StopTally {
   /** Yes plus no; "Not sure" is counted apart and never in the ratio. */
   total: number
   unsure: number
+  /** "The rest look fine": a quick yes, not looked at one by one. Never in the ratio. */
+  glance: number
   /** What walkers added to a "no": a note, a photo, or both. Photos first. */
   notes: { text: string; who: string | null; photoUrl: string | null }[]
 }
@@ -88,13 +90,19 @@ export function summarizeStops(stops: AuditStop[], submissions: SubmissionLike[]
     const perStop = counts.get(summary.stop.id) ?? new Map<string, StopTally>()
     counts.set(summary.stop.id, perStop)
     for (const key of unsure) {
-      const tally = perStop.get(key) ?? { key, yes: 0, no: 0, total: 0, unsure: 0, notes: [] }
+      const tally = perStop.get(key) ?? { key, yes: 0, no: 0, total: 0, unsure: 0, glance: 0, notes: [] }
       tally.unsure++
+      perStop.set(key, tally)
+    }
+    const fine = Array.isArray(s.answers?.fine) ? (s.answers.fine as unknown[]).filter((k): k is string => typeof k === 'string') : []
+    for (const key of fine) {
+      const tally = perStop.get(key) ?? { key, yes: 0, no: 0, total: 0, unsure: 0, glance: 0, notes: [] }
+      tally.glance++
       perStop.set(key, tally)
     }
     for (const [key, value] of Object.entries(checks)) {
       if (value !== 'yes' && value !== 'no') continue
-      const tally = perStop.get(key) ?? { key, yes: 0, no: 0, total: 0, unsure: 0, notes: [] }
+      const tally = perStop.get(key) ?? { key, yes: 0, no: 0, total: 0, unsure: 0, glance: 0, notes: [] }
       tally[value]++
       tally.total++
       const text = notes[key]?.trim() ?? ''
@@ -150,7 +158,11 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
                   <p className="text-[15px] text-[#191A2E] text-pretty">{stopQuestionSentence(t.key)}</p>
                   <p className="shrink-0 text-right text-[15px] font-bold text-[#B45309]">
                     {t.no} of {t.total} said no
-                    {t.unsure > 0 && <span className="block text-[14px] font-normal text-[#4B5563]">{t.unsure} not sure</span>}
+                    {(t.unsure > 0 || t.glance > 0) && (
+                      <span className="block text-[14px] font-normal text-[#374151]">
+                        {[t.unsure > 0 ? `${t.unsure} not sure` : null, t.glance > 0 ? `${t.glance} fine at a glance` : null].filter(Boolean).join(', ')}
+                      </span>
+                    )}
                   </p>
                 </div>
                 <div
@@ -168,7 +180,7 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
                         <img src={note.photoUrl} alt="" loading="lazy" decoding="async" className="h-20 w-24 cursor-pointer rounded-lg object-cover" />
                       </button>
                     )}
-                    <p className="min-w-0 max-w-[65ch] text-[15px] text-[#374151] text-pretty">
+                    <p className="min-w-0 max-w-[60ch] text-[15px] text-[#374151] text-pretty">
                       {note.text}
                       {note.who && <span className="text-[#4B5563]">{note.text ? ` (${note.who})` : `Photo by ${note.who}`}</span>}
                     </p>
@@ -189,23 +201,26 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
       )}
 
       {working.length > 0 && (
-        <p className="mt-4 flex items-start gap-2 text-[15px] text-[#374151]">
-          <ThumbsUp size={16} weight="fill" className="mt-1 shrink-0 text-[#2C7A52]" />
-          <span className="text-pretty">
-            <span className="font-semibold text-[#3D5407]">Only yes answers: </span>
-            {(showAllYes ? working : working.slice(0, YES_SHOWN_AT_FIRST))
-              .map((t) => `${STOP_QUESTIONS.find((q) => q.key === t.key)?.short ?? t.key} (${t.yes} of ${t.yes})`)
-              .join(', ')}
-            {working.length > YES_SHOWN_AT_FIRST && (
-              <button
-                onClick={() => setShowAllYes(!showAllYes)}
-                className="ml-1.5 inline-flex min-h-[44px] items-center font-semibold text-[#2966E5]"
-              >
-                {showAllYes ? 'Show fewer' : `and ${working.length - YES_SHOWN_AT_FIRST} more`}
-              </button>
-            )}
-          </span>
-        </p>
+        <div className="mt-4">
+          <p className="flex items-center gap-2 text-[15px] font-semibold text-[#2C6E49]">
+            <ThumbsUp size={16} weight="fill" className="text-[#2C7A52]" /> Everyone who answered said yes
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {(showAllYes ? working : working.slice(0, YES_SHOWN_AT_FIRST)).map((t) => (
+              <li key={t.key} className="rounded-full bg-[#E7F5EC] px-3 py-1 text-[14px] text-[#1F3B2C]">
+                {STOP_QUESTIONS.find((q) => q.key === t.key)?.short ?? t.key} <span className="font-semibold">({t.yes} of {t.yes})</span>
+              </li>
+            ))}
+          </ul>
+          {working.length > YES_SHOWN_AT_FIRST && (
+            <button
+              onClick={() => setShowAllYes(!showAllYes)}
+              className="mt-1 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#2966E5]"
+            >
+              {showAllYes ? 'Show fewer' : `Show ${working.length - YES_SHOWN_AT_FIRST} more`}
+            </button>
+          )}
+        </div>
       )}
 
       {summary.discussions.map((d, i) => (
@@ -213,7 +228,7 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
           <p className="flex items-center gap-2 text-[15px] font-semibold text-[#3D5407]">
             <ChatsCircle size={16} weight="fill" /> What the group said{d.who ? `, noted by ${d.who}` : ''}
           </p>
-          <p className="mt-1.5 max-w-[65ch] whitespace-pre-wrap text-[15px] leading-relaxed text-[#191A2E] text-pretty">{d.notes}</p>
+          <p className="mt-1.5 max-w-[60ch] whitespace-pre-wrap text-[15px] leading-relaxed text-[#191A2E] text-pretty">{d.notes}</p>
         </div>
       ))}
     </div>
@@ -241,9 +256,9 @@ export default function StopResults({ summaries, onDownload, onPhoto }: {
       </div>
       <button
         onClick={onDownload}
-        className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 px-3 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+        className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
       >
-        <DownloadSimple size={16} weight="bold" /> Download stop answers with names (CSV)
+        <DownloadSimple size={16} weight="bold" /> Stop answers with names (CSV)
       </button>
     </div>
   )
