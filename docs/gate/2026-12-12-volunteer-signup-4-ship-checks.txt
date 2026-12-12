@@ -1,0 +1,58 @@
+Ship checks for 6a49c3b5 (volunteer sign-up), run by ~/.claude/bin/ship.sh on 2026-12-12 after origin/main was merged in.
+ship.sh runs with set -euo pipefail: 'npx tsc --noEmit' then 'npx next build'; any error stops it before the push. It pushed, so both passed.
+
+== ship.sh output
+== website: vol-signup → main
+== checks
+== push
+To https://github.com/Green-Streets-Initiative/gsi-website.git
+   b362e2f3..6a49c3b5  HEAD -> main
+6a49c3b5 Volunteer sign-up: five questions, then the ways to help that fit (Keith's option A)
+== shipped vol-signup
+
+[exited with code 0]
+
+== next build log (tail)
+├ ƒ /trails/-/opengraph-image
+├ ƒ /trails/-/twitter-image
+├ ƒ /trails/conditions
+├ ○ /trails/conditions.json                                           10m      1y
+├ ○ /trails/conditions/opengraph-image                                10m      1y
+├ ○ /trails/conditions/twitter-image                                  10m      1y
+├ ○ /trails/opengraph-image                                           10m      1y
+├ ○ /trails/twitter-image                                             10m      1y
+├ ƒ /trip
+├ ○ /trip/opengraph-image                                             10m      1y
+├ ○ /trip/twitter-image                                               10m      1y
+├ ○ /unsubscribe
+├ ○ /volunteer/guide
+├ ○ /volunteer/guide/login
+├ ƒ /volunteer/guide/shortlist
+├ ƒ /volunteer/guide/shortlist/[schoolId]
+├ ƒ /volunteer/guide/shortlist/[schoolId]/routes/[corridorId]
+├ ƒ /volunteer/routes/[token]
+├ ƒ /volunteer/training/[token]
+├ ƒ /walk-audit/[token]
+├ ƒ /walk-audit/results/[token]
+├ ○ /walk-audits
+├ ○ /walkma
+├ ○ /walkma/flyer
+├ ƒ /wayfinding/[slug]/[[...locale]]
+├ ƒ /wayfinding/-/opengraph-image
+├ ƒ /wayfinding/-/twitter-image
+├ ƒ /whatmovesus/dashboard/[campaign_slug]
+├ ƒ /whatmovesus/dashboard/api/data
+├ ƒ /whatmovesus/dashboard/api/submission
+├ ○ /whatmovesus/dashboard/expired
+└ ƒ /zh-Hans/guides/[slug]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+13:✓ Compiled successfully in 18.9s
+210:├ ○ /get-involved
+211:├ ○ /get-involved/tools

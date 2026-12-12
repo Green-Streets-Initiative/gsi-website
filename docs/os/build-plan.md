@@ -182,3 +182,8 @@ From gate review round 6 (PASS WITH NOTES, docs/gate/2026-12-12-walk-audit-repai
 - Mon Dec 14 · /walk-audit/results/[token] · while the town is off, add that the organizer can call 311 themselves for anything urgent, through the copy skill and a reader test · r6 Next 3
 - Mon Dec 14 · /walk-audit/results/[token] · meters say "of the walkers who answered here" (reader: "four of four what?") · r6 Next 4
 - Tue Dec 15 · /walk-audit/results/[token] · round 5's other notes: meter totals vary by stop with no reason given · r5 Next
+- Done Dec 12 · /get-involved sign-up and tabling buttons · "Verify you are human" box right under each button, "Check the box, then press again", the server's own message on the tabling button, no box left after sign-up · review 5 Next 1; review 6 must-fix (compact box in narrow columns) and Next 1, 2
+- Done Dec 12 · /get-involved work-town hint · "Leave it blank if you work from home" · review 5 Next 3
+- Tue Dec 15 · /get-involved/tools buttons · rename "Send the link" / "See it" so they read apart, through the copy skill and a reader test · review 5 Next 2
+- Wed Dec 16 · /get-involved results on desktop · fill the empty right half (picture for the first matched step, or centre the column), with the Dec 16 look work · review 5 Next 4
+- Tue Dec 15 · /get-involved results · rename "I'd like to table" (readers suggested "Staff our table") and one line on why the check can ask again, through the copy skill and a reader test, with the tools-page buttons · review 6 Next 3

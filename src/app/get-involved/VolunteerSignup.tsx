@@ -59,6 +59,12 @@ export default function VolunteerSignup() {
   const [submitting, setSubmitting] = useState(false)
   const [steps, setSteps] = useState<Step[] | null>(null)
   const { boxRef, prime, token } = useTurnstile()
+  // Once the box is ticked, the "check the box" line has done its job.
+  useEffect(() => {
+    const clear = () => setError((e) => (e === CHECK_FIRST ? PRESS_AGAIN : e))
+    document.addEventListener('turnstile-solved', clear)
+    return () => document.removeEventListener('turnstile-solved', clear)
+  }, [])
   const headRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -114,6 +120,13 @@ export default function VolunteerSignup() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return setError('Enter your email address.')
     setSubmitting(true)
     const answers: VolunteerAnswers = { ...a, school: d.kids ? a.school : '', languages: languages() }
+    // Cloudflare's check gives no answer while it waits for a click: say so, beside the button, instead of sending
+    // something the server will refuse.
+    const turnstile = await token({ early: true })
+    if (!turnstile) {
+      setSubmitting(false)
+      return setError(CHECK_FIRST)
+    }
     try {
       const res = await fetch('/api/volunteer', {
         method: 'POST',
@@ -124,7 +137,7 @@ export default function VolunteerSignup() {
           answers,
           newsletter: d.newsletter,
           website: honeypot || undefined,
-          turnstile: await token(),
+          turnstile,
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -147,10 +160,6 @@ export default function VolunteerSignup() {
     setSubmitting(false)
   }
 
-  // Cloudflare's person check sits outside both screens so its widget survives the switch to the results
-  // (the tabling button asks for a second token). Invisible unless it needs a click.
-  const turnstileBox = <div className="mx-auto w-full max-w-[1120px] px-5 lg:px-8"><div ref={boxRef} /></div>
-
   if (steps) {
     return (
       <>
@@ -160,6 +169,7 @@ export default function VolunteerSignup() {
           steps={steps}
           d={{ ...d, answers: { ...a, school: d.kids ? a.school : '', languages: languages() } }}
           token={token}
+          boxRef={boxRef}
           onRestart={() => {
             try { sessionStorage.removeItem(DONE_KEY) } catch { /* storage blocked */ }
             setSteps(null)
@@ -168,7 +178,6 @@ export default function VolunteerSignup() {
           }}
         />
       </Shell>
-      {turnstileBox}
       </>
     )
   }
@@ -198,7 +207,7 @@ export default function VolunteerSignup() {
           <label className="grid gap-1.5 text-[15px] font-semibold text-navy">
             Town you work in
             <input className={INPUT} value={a.workTown} onChange={(e) => set({ workTown: e.target.value })} />
-            <span className="text-[14px] font-normal text-navy/80">We’ll suggest a team challenge you could start there. Skip it if you work from home.</span>
+            <span className="text-[14px] font-normal text-navy/80">We’ll suggest a team challenge you could start there. Leave it blank if you work from home.</span>
           </label>
         </Question>
       )}
@@ -299,11 +308,13 @@ export default function VolunteerSignup() {
               <input type="checkbox" checked={d.newsletter} onChange={(e) => setD((x) => ({ ...x, newsletter: e.target.checked }))} className="h-5 w-5 shrink-0 accent-[#2D6A4F]" />
               Also send me the Green Streets newsletter
             </label>
-            {error && <p role="alert" className="text-[15px] font-semibold text-[#B42318]">{error}</p>}
           </Question>
           <Nav onBack={() => go(QUESTIONS - 1)}>
             <button type="submit" className={`${BTN} flex-1`} disabled={submitting}>{submitting ? 'Sending…' : 'Show me ways to help'}</button>
           </Nav>
+          {/* Cloudflare's person check: invisible unless it needs a click, then it shows right under the button. */}
+          <div ref={boxRef} className="mt-3" />
+          {error && <p role="alert" className={`mt-3 text-[15px] font-semibold ${error === PRESS_AGAIN ? 'text-[#2D6A4F]' : 'text-[#B42318]'}`}>{error}</p>}
         </form>
       ) : (
         <Nav onBack={d.step > 0 ? () => go(d.step - 1) : undefined}>
@@ -311,7 +322,6 @@ export default function VolunteerSignup() {
         </Nav>
       )}
     </Shell>
-    {turnstileBox}
     </>
   )
 }
@@ -326,6 +336,12 @@ function Shell({ children, map = true }: { children: ReactNode; map?: boolean })
     </div>
   )
 }
+
+/** Said once the box is ticked, in place of CHECK_FIRST. */
+const PRESS_AGAIN = 'Done. Now press the button again.'
+
+/** Said beside the button when Cloudflare's check is waiting for a click. */
+const CHECK_FIRST = 'Check the “Verify you are human” box, then press again. If you don’t see it, email info@gogreenstreets.org.'
 
 /** What each question still needs, said when Next is pressed too early. */
 const NEED = [
@@ -468,11 +484,12 @@ function introFor(steps: Step[], a: VolunteerAnswers): string {
 }
 
 function Results({
-  steps, d, token, headRef, onRestart,
+  steps, d, token, boxRef, headRef, onRestart,
 }: {
   steps: Step[]
   d: Draft
-  token: () => Promise<string>
+  token: (opts?: { early?: boolean }) => Promise<string>
+  boxRef: React.RefObject<HTMLDivElement | null>
   onRestart: () => void
   headRef: React.RefObject<HTMLHeadingElement | null>
 }) {
@@ -481,19 +498,38 @@ function Results({
     try { return JSON.parse(sessionStorage.getItem(DONE_KEY) || '{}') as { table?: 'done'; trainingPath?: string | null } } catch { return {} }
   })()
   const [table, setTable] = useState<'idle' | 'sending' | 'done' | 'error'>(saved.table ?? 'idle')
+  const [tableError, setTableError] = useState('')
+  useEffect(() => {
+    // Ticking the box is the retry, so the earlier failure line goes.
+    const clear = () => {
+      setTableError((e) => (e ? PRESS_AGAIN : e))
+      setTable((t) => (t === 'error' ? 'idle' : t))
+    }
+    document.addEventListener('turnstile-solved', clear)
+    return () => document.removeEventListener('turnstile-solved', clear)
+  }, [])
   const [trainingPath, setTrainingPath] = useState<string | null>(saved.trainingPath ?? null)
   const first = d.name.trim().split(/\s+/)[0]
 
   async function askToTable() {
     setTable('sending')
+    setTableError('')
+    const turnstile = await token({ early: true })
+    if (!turnstile) {
+      setTableError(CHECK_FIRST)
+      return setTable('error')
+    }
     try {
       const res = await fetch('/api/volunteer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: d.name.trim(), email: d.email.trim(), answers: d.answers, roles: [TABLING_ROLE], turnstile: await token() }),
+        body: JSON.stringify({ name: d.name.trim(), email: d.email.trim(), answers: d.answers, roles: [TABLING_ROLE], turnstile }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok) return setTable('error')
+      if (!res.ok) {
+        setTableError(typeof data.error === 'string' ? data.error : '')
+        return setTable('error')
+      }
       const path = typeof data.trainingPath === 'string' ? data.trainingPath : null
       setTrainingPath(path)
       setTable('done')
@@ -565,7 +601,9 @@ function Results({
                 {table === 'sending' ? 'Sending…' : 'I’d like to table'}
               </button>
             )}
-            {table === 'error' && <p role="alert" className="text-[15px] text-[#B42318]">That didn&apos;t go through. Try again, or email info@gogreenstreets.org.</p>}
+            {table !== 'done' && <div ref={boxRef} />}
+            {table === 'error' && <p role="alert" className="text-[15px] text-[#B42318]">{tableError || 'That didn’t go through. Try again, or email info@gogreenstreets.org.'}</p>}
+            {table === 'idle' && tableError === PRESS_AGAIN && <p role="status" className="text-[15px] font-semibold text-[#2D6A4F]">{PRESS_AGAIN}</p>}
           </div>
         </li>
       </ol>
