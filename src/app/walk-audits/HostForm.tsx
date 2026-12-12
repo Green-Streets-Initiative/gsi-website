@@ -51,7 +51,7 @@ export default function HostForm() {
     <form onSubmit={submit} className="mt-5 space-y-4">
       <div role="radiogroup" aria-label="What you'd like" className="grid grid-cols-2 gap-2">
         {([
-          ['notify', 'Email me about walks'],
+          ['notify', 'Email me'],
           ['host', 'Host a walk'],
         ] as const).map(([value, label]) => (
           <button

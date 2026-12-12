@@ -48,12 +48,12 @@ interface ListedWalk {
 }
 
 // The walk itself on a phone: stop 1's yes-or-no questions (a screenshot of
-// /walk-audit on the test audit, retaken 2026-12-12).
+// /walk-audit on the test audit, retaken 2026-12-12 after stops went to 6 to 8 questions).
 const PHONE = {
   src: '/images/walk-audits/stop-questions-phone.jpg',
   w: 914,
-  h: 1564,
-  alt: 'A phone showing stop 1 of a walk audit: watch how long the walk signal gives people to cross, then yes-or-no questions about the sidewalk',
+  h: 1562,
+  alt: 'A phone showing stop 1 of a walk audit: 8 questions about the corner, each answered Yes, No or Not sure',
 }
 
 const TEST_AUDIT_ID = 'a709603b-1edb-4d3a-becd-9168373e56a3'

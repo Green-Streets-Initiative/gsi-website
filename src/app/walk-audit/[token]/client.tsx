@@ -190,7 +190,9 @@ export default function WalkAuditClient({ token, audit }: Props) {
   useEffect(() => {
     if (firstView.current) { firstView.current = false; return }
     const t = window.setTimeout(() => {
-      const h = document.querySelector<HTMLElement>('[data-view-heading]')
+      // The screen's own heading is the last one (the title bar comes first).
+      const all = document.querySelectorAll<HTMLElement>('[data-view-heading]')
+      const h = all[all.length - 1]
       h?.focus({ preventScroll: true })
     }, 50)
     return () => window.clearTimeout(t)
@@ -1380,6 +1382,10 @@ function walkWhen(date: string | null, startsAt: string | null | undefined, minu
 /** True when the walk's date is after today (local time). */
 function walkIsLater(date: string | null): boolean {
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false
+  // Local dev only: ?walkday=1 treats today as walk day, so a test walk set
+  // for later can be walked end to end. Never applies on the live site.
+  if (process.env.NODE_ENV === 'development' && typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('walkday') === '1') return false
   const now = new Date()
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   return date > today
