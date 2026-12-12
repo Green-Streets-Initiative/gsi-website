@@ -92,17 +92,56 @@ const LENS_LABELS: Record<string, string> = {
   destinations: 'Places to go',
 }
 
+// Same words and order as the walker's wrap-up (ROLLUP_OPTIONS), best first.
 const VERDICT_LABELS: Record<string, string> = {
   great: 'Great',
-  acceptable: 'Acceptable',
-  mixed: 'Mixed',
+  acceptable: 'OK',
+  mixed: 'Not great',
   poor: 'Poor',
+}
+const VERDICT_ORDER = ['great', 'acceptable', 'mixed', 'poor'] as const
+const VERDICT_COLORS: Record<string, string> = {
+  great: '#2C7A52',
+  acceptable: '#8DBF9F',
+  mixed: '#E8A867',
+  poor: '#B45309',
 }
 
 const BLOCK_VERDICT_COLORS: Record<string, string> = {
-  fine: 'bg-[#52B788] text-white',
-  soso: 'bg-[#D97706] text-white',
-  rough: 'bg-[#DC2626] text-white',
+  fine: 'bg-[#2C7A52] text-white',
+  soso: 'bg-[#B45309] text-white',
+  rough: 'bg-[#B91C1C] text-white',
+}
+
+function ObservationRow({ o, onPhoto }: { o: Observation; onPhoto: (url: string) => void }) {
+  return (
+    <div className="flex items-start gap-3 border-b border-gray-100 py-3 last:border-0">
+      {o.photo?.url ? (
+        <button onClick={() => onPhoto(o.photo!.url)} className="shrink-0" aria-label="Open the photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={o.photo.url} alt="" loading="lazy" decoding="async" className="h-16 w-20 cursor-pointer rounded-lg object-cover" />
+        </button>
+      ) : (
+        <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${o.valence === 'good' ? 'bg-[#BAF14D]/40 text-[#3D5407]' : 'bg-[#B45309]/15 text-[#B45309]'}`}>
+          {o.valence === 'good' ? <ThumbsUp size={15} weight="fill" /> : <Warning size={15} weight="fill" />}
+        </span>
+      )}
+      <div className="min-w-0">
+        <p className="max-w-[65ch] text-[15px] text-[#191A2E] text-pretty">{o.note || (o.valence === 'good' ? 'Works well here' : 'A problem here')}</p>
+        <div className="mt-1 flex flex-wrap gap-1.5">
+          {o.category && (
+            <span className="rounded-full bg-[#F1F3F5] px-2.5 py-0.5 text-[14px] text-[#374151]">{CATEGORY_LABELS[o.category] ?? o.category}</span>
+          )}
+          {o.severity ? (
+            <span className="rounded-full bg-[#FEF3E2] px-2.5 py-0.5 text-[14px] text-[#92400E]">How bad: {o.severity} of 5</span>
+          ) : null}
+          {o.observer_name && (
+            <span className="rounded-full bg-white px-2.5 py-0.5 text-[14px] text-[#374151] ring-1 ring-gray-300">{o.observer_name}</span>
+          )}
+        </div>
+      </div>
+    </div>
+  )
 }
 
 function n(count: number, singular: string, plural?: string): string {
@@ -177,18 +216,16 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
     return sorted[0] ? { label: CATEGORY_LABELS[sorted[0][0]] ?? sorted[0][0], count: sorted[0][1] } : null
   }, [problems])
 
-  const verdictSentences = useMemo(() => {
+  // One bar per topic: how many rated it Great, OK, Not great, Poor.
+  const ratingRows = useMemo(() => {
     if (wrapUps.length === 0) return []
     return Object.keys(LENS_LABELS).flatMap((lens) => {
       const votes = wrapUps
         .map((s) => (s.answers?.verdicts as Record<string, string> | undefined)?.[lens])
-        .filter(Boolean) as string[]
+        .filter((v): v is string => typeof v === 'string' && v in VERDICT_LABELS)
       if (votes.length === 0) return []
-      const concerned = votes.filter((v) => v === 'mixed' || v === 'poor').length
-      if (concerned > 0) {
-        return [`${concerned} of ${votes.length} rated ${LENS_LABELS[lens].toLowerCase()} Mixed or Poor`]
-      }
-      return [`${votes.length} of ${votes.length} rated ${LENS_LABELS[lens].toLowerCase()} ${votes.every((v) => v === 'great') ? 'Great' : 'Great or Acceptable'}`]
+      const counts = Object.fromEntries(VERDICT_ORDER.map((v) => [v, votes.filter((x) => x === v).length]))
+      return [{ lens, label: LENS_LABELS[lens], total: votes.length, counts }]
     })
   }, [wrapUps])
 
@@ -200,6 +237,8 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
     }
     return Object.entries(counts).sort((a, b) => b[1] - a[1])
   }, [wrapUps])
+
+  const hasFindings = observations.length > 0 || stopCheckCount > 0 || wrapUps.length > 0
 
   const connections = wrapUps
     .map((s) => s.answers?.connected_with as string | undefined)
@@ -251,7 +290,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
         note: [o.note || (o.valence === 'good' ? 'Works well' : 'Problem'), o.observer_name ? `(${o.observer_name})` : '']
           .filter(Boolean).join(' '),
         category: o.category,
-        color: o.valence === 'good' ? '#BAF14D' : '#D97706',
+        color: o.valence === 'good' ? '#BAF14D' : '#B45309',
       })),
     ],
     [observations, audit.hazard_context],
@@ -294,9 +333,11 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
         const checks = (sub.answers?.checks ?? {}) as Record<string, string>
         const notes = (sub.answers?.notes ?? {}) as Record<string, string>
         const photos = (sub.answers?.photos ?? {}) as Record<string, { url?: string }>
+        const unsure = Array.isArray(sub.answers?.unsure) ? (sub.answers.unsure as string[]) : []
         for (const q of STOP_QUESTIONS) {
-          if (!checks[q.key]) continue
-          rows.push(['Stop question', sub.answers?.stop_name ?? '', sub.submitted_at, stopQuestionSentence(q.key), checks[q.key], '', notes[q.key] ?? '', photos[q.key]?.url ?? '', '', ''])
+          const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : null)
+          if (!answer) continue
+          rows.push(['Stop question', sub.answers?.stop_name ?? '', sub.submitted_at, stopQuestionSentence(q.key), answer, '', notes[q.key] ?? '', photos[q.key]?.url ?? '', '', ''])
         }
       } else if (sub.module === 'stop_discussion' && sub.answers?.notes) {
         rows.push(['Group notes', sub.answers?.stop_name ?? '', sub.submitted_at, '', '', '', sub.answers.notes, '', '', ''])
@@ -321,37 +362,6 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
     } catch { /* ignore */ }
   }
 
-  function ObservationRow({ o }: { o: Observation }) {
-    return (
-      <div className="flex items-start gap-3 border-b border-gray-100 py-3 last:border-0">
-        {o.photo?.url ? (
-          <button onClick={() => setLightboxSrc(o.photo!.url)} className="shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={o.photo.url} alt="" className="h-16 w-20 cursor-pointer rounded-lg object-cover" />
-          </button>
-        ) : (
-          <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${o.valence === 'good' ? 'bg-[#BAF14D]/40 text-[#3D5407]' : 'bg-[#D97706]/15 text-[#B45309]'}`}>
-            {o.valence === 'good' ? <ThumbsUp size={15} weight="fill" /> : <Warning size={15} weight="fill" />}
-          </span>
-        )}
-        <div className="min-w-0">
-          <p className="text-[15px] text-[#191A2E]">{o.note || (o.valence === 'good' ? 'Works well here' : 'A problem here')}</p>
-          <div className="mt-1 flex flex-wrap gap-1.5">
-            {o.category && (
-              <span className="rounded-full bg-[#F1F3F5] px-2.5 py-0.5 text-[14px] text-[#374151]">{CATEGORY_LABELS[o.category] ?? o.category}</span>
-            )}
-            {o.severity ? (
-              <span className="rounded-full bg-[#FEF3E2] px-2.5 py-0.5 text-[14px] text-[#92400E]">How bad: {o.severity} of 5</span>
-            ) : null}
-            {o.observer_name && (
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-[14px] text-[#4B5563] ring-1 ring-gray-200">{o.observer_name}</span>
-            )}
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <main className="min-h-screen bg-[#F4F8EE]">
       <div className="bg-[#191A2E] px-4 py-6">
@@ -362,7 +372,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
           </p>
         </div>
       </div>
-      <div className="h-[3px] bg-[#52B788]" />
+      <div className="h-[3px] bg-[#2C7A52]" />
       <div className="bg-[#FFF8E6] px-4 py-2.5">
         <p className="mx-auto max-w-[800px] text-[15px] text-[#5C4400]">
           Your organizer copy shows walkers&apos; names. Send the city the no-names file.
@@ -370,14 +380,17 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
       </div>
 
       <div className="mx-auto max-w-[800px] space-y-5 px-4 py-6">
-      {stopsWithAnswers.length > 0 && (
-            <nav aria-label="Jump to" className="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto [scrollbar-width:none] bg-[#F4F8EE]/95 px-4 py-2.5 text-[15px] font-semibold backdrop-blur">
-              <a href="#stops" className="rounded-full border shrink-0 whitespace-nowrap border-gray-300 bg-white px-3.5 py-2 text-[#191A2E] hover:border-[#2966E5]">Stop by stop</a>
+      {(stopsWithAnswers.length > 0 || ratingRows.length > 0) && (
+            <nav aria-label="Jump to" className="-mx-4 flex flex-wrap gap-2 px-4 py-1 text-[15px] font-semibold">
+              {ratingRows.length > 0 && (
+                <a href="#ratings" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-[#191A2E] hover:border-[#2966E5]">Ratings</a>
+              )}
+              {stopsWithAnswers.length > 0 && <a href="#stops" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-[#191A2E] hover:border-[#2966E5]">Stop by stop</a>}
               {problems.length > 0 && (
-                <a href="#problems" className="rounded-full border shrink-0 whitespace-nowrap border-gray-300 bg-white px-3.5 py-2 text-[#191A2E] hover:border-[#2966E5]">{n(problems.length, 'problem')} flagged</a>
+                <a href="#problems" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-[#191A2E] hover:border-[#2966E5]">{n(problems.length, 'problem')} flagged</a>
               )}
               {goods.length > 0 && (
-                <a href="#working" className="rounded-full border shrink-0 whitespace-nowrap border-gray-300 bg-white px-3.5 py-2 text-[#191A2E] hover:border-[#2966E5]">{goods.length} working well</a>
+                <a href="#working" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-[#191A2E] hover:border-[#2966E5]">{goods.length} working well</a>
               )}
             </nav>
           )}
@@ -421,25 +434,6 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                   ({roughestBlock.rough} of {roughestBlock.total} called it rough).
                 </p>
               )}
-              {verdictSentences.length > 0 && (
-                <p className="mt-2 text-[15px] text-[#374151]">
-                  In the wrap-ups, {verdictSentences.join('; ')}.
-                </p>
-              )}
-              {topFixes.length > 0 && (
-                <p className="mt-2 text-[15px] text-[#374151]">
-                  Asked what to fix first, the group said: <strong>{topFixes[0][0]}</strong>
-                  {topFixes[0][1] > 1 ? ` (${n(topFixes[0][1], 'vote')})` : ''}
-                  {(() => {
-                    const rest = topFixes.slice(1)
-                    if (rest.length === 0) return ''
-                    const v = rest[0][1]
-                    const tied = rest.filter(([, c]) => c === v).map(([f]) => f)
-                    const names = tied.length > 1 ? `${tied.slice(0, -1).join(', ')} and ${tied[tied.length - 1]}` : tied[0]
-                    return `, then ${names} (${n(v, 'vote')}${tied.length > 1 ? ' each' : ''})`
-                  })()}.
-                </p>
-              )}
               {audit.hazard_context?.summary && audit.hazard_context.summary.cluster_count > 0 && (
                 <p className="mt-2 text-[15px] text-[#374151]">
                   MassDOT records {audit.hazard_context.summary.total_crashes} pedestrian/cyclist
@@ -449,84 +443,113 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
               )}
             </>
           )}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              onClick={copyParticipantLink}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
-            >
-              <CopySimple size={14} weight="bold" /> {copied ? 'Copied!' : 'Copy walking link'}
-            </button>
-            {observations.length > 0 && (
-              <button
-                onClick={downloadObservations}
-                className="order-3 inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
-              >
-                <DownloadSimple size={14} weight="bold" /> Download spots with names (for you)
-              </button>
-            )}
-            {wrapUps.length > 0 && (
-              <button
-                onClick={downloadWrapUps}
-                className="order-4 inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
-              >
-                <DownloadSimple size={14} weight="bold" /> Download wrap-ups with names (for you)
-              </button>
-            )}
-            {observations.length > 0 && (
+          {hasFindings && (
+            <div className="mt-4">
               <button
                 onClick={downloadForCity}
-                className="order-first inline-flex items-center gap-1.5 rounded-lg bg-[#2966E5] px-3 py-2 text-[15px] font-semibold text-white hover:bg-[#2966E5]/90"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#2966E5] px-4 text-[16px] font-bold text-white hover:bg-[#2966E5]/90"
               >
-                <DownloadSimple size={14} weight="bold" /> Download for the city (no names)
+                <DownloadSimple size={18} weight="bold" /> Download for the city (no names)
               </button>
-            )}
+              <p className="mt-1.5 text-[15px] text-[#374151]">
+                Send it to {audit.city ? `${audit.city}'s` : 'your city\'s'} transportation or public works office.
+              </p>
+            </div>
+          )}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button
+              onClick={copyParticipantLink}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 bg-white px-3 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+            >
+              <CopySimple size={16} weight="bold" /> Copy walking link
+            </button>
+            <span role="status" aria-live="polite" className="text-[15px] font-semibold text-[#1F6B45]">{copied ? 'Copied' : ''}</span>
           </div>
-        </div>
-
-        {/* Who walked: everyone who agreed to the waiver (Keith 2026-12-11) */}
-        <div className="rounded-xl bg-white p-5 shadow-sm">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-[17px] font-bold text-[#191A2E]">Who walked</h2>
-            {(data.waivers ?? []).length > 0 && (
-              <button
-                onClick={() => {
-                  const header = ['Name', 'Child', 'Agreed at', 'Waiver version']
-                  const rows = (data.waivers ?? []).map((w) => [w.signer_name, w.child_name ?? '', new Date(w.agreed_at).toLocaleString('en-US', { timeZone: 'America/New_York' }), w.waiver_version])
-                  downloadCsv(`walk-audit-waivers-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
-                }}
-                className="text-[15px] font-semibold text-[#2966E5] hover:underline"
-              >
-                Download list
-              </button>
-            )}
-          </div>
-          {(data.waivers ?? []).length === 0 ? (
-            <p className="mt-2 text-[15px] text-[#374151]">Nobody has signed the waiver yet. Everyone signs it when they open the walk link.</p>
-          ) : (
-            <>
-              <div className="mt-3 flex flex-wrap gap-3">
-                <div className="rounded-[10px] bg-[#E7F5EC] px-4 py-2">
-                  <p className="text-[24px] font-extrabold text-[#1F6B45]">{(data.waivers ?? []).length}</p>
-                  <p className="text-[14px] text-[#1F3B2C]">{(data.waivers ?? []).length === 1 ? 'adult signed the waiver' : 'adults signed the waiver'}</p>
-                </div>
-                {(data.waivers ?? []).some((w) => w.child_name) && (
-                  <div className="rounded-[10px] bg-[#F4F6FA] px-4 py-2">
-                    <p className="text-[24px] font-extrabold text-[#191A2E]">{(data.waivers ?? []).filter((w) => w.child_name).length}</p>
-                    <p className="text-[14px] text-[#374151]">{(data.waivers ?? []).filter((w) => w.child_name).length === 1 ? 'child walking with them' : 'children walking with them'}</p>
-                  </div>
+          {(observations.length > 0 || wrapUps.length > 0) && (
+            <div className="mt-4 border-t border-gray-100 pt-3">
+              <p className="text-[15px] font-semibold text-[#191A2E]">Your copies, with names</p>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {observations.length > 0 && (
+                  <button
+                    onClick={downloadObservations}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 bg-white px-3 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+                  >
+                    <DownloadSimple size={16} weight="bold" /> Spots
+                  </button>
+                )}
+                {wrapUps.length > 0 && (
+                  <button
+                    onClick={downloadWrapUps}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 bg-white px-3 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+                  >
+                    <DownloadSimple size={16} weight="bold" /> Wrap-ups
+                  </button>
                 )}
               </div>
-              <ul className="mt-3 divide-y divide-gray-100">
-                {(data.waivers ?? []).map((w, i) => (
-                  <li key={i} className="flex flex-wrap justify-between gap-x-4 py-2.5 text-[15px] text-[#191A2E]">
-                    <span>{w.signer_name}{w.child_name ? ` and ${w.child_name}` : ''}</span>
-                    <span className="text-[14px] text-[#4B5563]">{new Date(w.agreed_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
+            </div>
           )}
         </div>
+
+        {/* How the group rated it, and what to fix first (Impeccable F3: bars, not sentences) */}
+        {(ratingRows.length > 0 || topFixes.length > 0) && (
+          <div id="ratings" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm">
+            {ratingRows.length > 0 && (
+              <>
+                <h2 className="text-[18px] font-bold text-[#191A2E]">How the group rated the walk</h2>
+                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] text-[#374151]">
+                  {VERDICT_ORDER.map((v) => (
+                    <span key={v} className="inline-flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-sm" style={{ background: VERDICT_COLORS[v] }}></span>{VERDICT_LABELS[v]}
+                    </span>
+                  ))}
+                </div>
+                <ul className="mt-3 space-y-3">
+                  {ratingRows.map((r) => (
+                    <li key={r.lens}>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p className="text-[15px] font-semibold text-[#191A2E]">{r.label}</p>
+                        <p className="text-[14px] text-[#374151]">{n(r.total, 'rating')}</p>
+                      </div>
+                      <div
+                        className="mt-1 flex h-7 w-full overflow-hidden rounded-md bg-gray-100"
+                        role="img"
+                        aria-label={`${r.label}: ${VERDICT_ORDER.map((v) => `${r.counts[v]} ${VERDICT_LABELS[v]}`).join(', ')}`}
+                      >
+                        {VERDICT_ORDER.filter((v) => r.counts[v] > 0).map((v) => (
+                          <div
+                            key={v}
+                            className={`flex items-center justify-center text-[14px] font-bold ${v === 'acceptable' || v === 'mixed' ? 'text-[#191A2E]' : 'text-white'}`}
+                            style={{ width: `${(r.counts[v] / r.total) * 100}%`, background: VERDICT_COLORS[v] }}
+                          >
+                            {r.counts[v]}
+                          </div>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {topFixes.length > 0 && (
+              <div className={ratingRows.length > 0 ? 'mt-6' : ''}>
+                <h2 className="text-[18px] font-bold text-[#191A2E]">What to fix first</h2>
+                <ul className="mt-3 space-y-2.5">
+                  {topFixes.map(([fix, votes]) => (
+                    <li key={fix}>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p className="text-[15px] text-[#191A2E]">{fix}</p>
+                        <p className="shrink-0 text-[15px] font-bold text-[#191A2E]">{n(votes, 'vote')}</p>
+                      </div>
+                      <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-gray-100">
+                        <div className="h-full rounded-full bg-[#2966E5]" style={{ width: `${(votes / topFixes[0][1]) * 100}%` }} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Block strip */}
         {blockStripData && (
@@ -537,7 +560,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 const verdict = blockStripData.verdictByBlock.get(b.i)
                 const className = verdict
                   ? `flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-[14px] font-bold ${BLOCK_VERDICT_COLORS[verdict]}`
-                  : 'flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-[14px] font-bold bg-gray-100 text-[#9CA3AF]'
+                  : 'flex h-9 shrink-0 items-center justify-center rounded-lg px-2.5 text-[14px] font-bold bg-gray-100 text-[#4B5563]'
                 return (
                   <div key={b.i} className={className} title={b.name ?? `Block ${b.i + 1}`}>
                     {b.name ? (b.name.length > 18 ? b.name.slice(0, 16) + '…' : b.name) : b.i + 1}
@@ -546,9 +569,9 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
               })}
             </div>
             <div className="mt-2 flex items-center gap-3 text-[14px] text-[#4B5563]">
-              <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#52B788]"></span> Fine</span>
-              <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#D97706]"></span> So-so</span>
-              <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#DC2626]"></span> Rough</span>
+              <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-[#2C7A52]"></span> Fine</span>
+              <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-[#B45309]"></span> So-so</span>
+              <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-[#B91C1C]"></span> Rough</span>
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-gray-200"></span> Not checked</span>
             </div>
           </div>
@@ -565,14 +588,14 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
           />
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5 text-[14px] text-[#4B5563]">
             <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#BAF14D] border border-[#3D5407]/30"></span> works well</span>
-            <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#D97706]"></span> problem</span>
+            <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#B45309]"></span> problem</span>
             {stops.length > 0 && (
               <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#191A2E]"></span> stop</span>
             )}
             {(audit.hazard_context?.crash_clusters?.length ?? 0) > 0 && (
               <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]"></span> reported crashes (MassDOT)</span>
             )}
-            <span className="ml-auto">Tap a pin for the note</span>
+            <span className="ml-auto text-[#374151]">Tap a pin for the note</span>
           </div>
         </div>
 
@@ -589,9 +612,11 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                   const checks = (s.answers?.checks ?? {}) as Record<string, string>
                   const notes = (s.answers?.notes ?? {}) as Record<string, string>
                   const photos = (s.answers?.photos ?? {}) as Record<string, { url?: string }>
+                  const unsure = Array.isArray(s.answers?.unsure) ? (s.answers.unsure as string[]) : []
                   for (const q of STOP_QUESTIONS) {
-                    if (!checks[q.key]) continue
-                    rows.push([s.answers?.stop_name ?? '', s.observer_name ?? '', s.submitted_at, stopQuestionSentence(q.key), checks[q.key], notes[q.key] ?? '', photos[q.key]?.url ?? ''])
+                    const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : null)
+                    if (!answer) continue
+                    rows.push([s.answers?.stop_name ?? '', s.observer_name ?? '', s.submitted_at, stopQuestionSentence(q.key), answer, notes[q.key] ?? '', photos[q.key]?.url ?? ''])
                   }
                 } else if (s.module === 'stop_discussion') {
                   rows.push([s.answers?.stop_name ?? '', s.observer_name ?? '', s.submitted_at, 'Group discussion', '', s.answers?.notes ?? '', ''])
@@ -606,12 +631,12 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
         {problems.length > 0 && (
           <div id="problems" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm">
             <h2 className="mb-1 flex items-center gap-2 text-base font-bold text-[#191A2E]">
-              <Warning size={18} weight="fill" className="text-[#D97706]" /> {n(problems.length, 'problem')} flagged
+              <Warning size={18} weight="fill" className="text-[#B45309]" /> {n(problems.length, 'problem')} flagged
             </h2>
             {problems
               .slice()
               .sort((a, b) => (b.severity ?? 0) - (a.severity ?? 0))
-              .map((o) => <ObservationRow key={o.id} o={o} />)}
+              .map((o) => <ObservationRow key={o.id} o={o} onPhoto={setLightboxSrc} />)}
           </div>
         )}
 
@@ -619,9 +644,9 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
         {goods.length > 0 && (
           <div id="working" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm">
             <h2 className="mb-1 flex items-center gap-2 text-base font-bold text-[#191A2E]">
-              <ThumbsUp size={18} weight="fill" className="text-[#52B788]" /> {n(goods.length, 'spot')} working well
+              <ThumbsUp size={18} weight="fill" className="text-[#2C7A52]" /> {n(goods.length, 'spot')} working well
             </h2>
-            {goods.map((o) => <ObservationRow key={o.id} o={o} />)}
+            {goods.map((o) => <ObservationRow key={o.id} o={o} onPhoto={setLightboxSrc} />)}
           </div>
         )}
 
@@ -678,16 +703,64 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
                 ])
                 downloadCsv(`walk-audit-forms-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
               }}
-              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-[14px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+              className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 px-3 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
             >
-              <DownloadSimple size={13} weight="bold" /> Download extra forms with names (CSV)
+              <DownloadSimple size={16} weight="bold" /> Download extra forms with names (CSV)
             </button>
           </div>
         )}
 
+        {/* Who walked: everyone who agreed to the waiver (Keith 2026-12-11) */}
+        <div className="rounded-xl bg-white p-5 shadow-sm">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-[17px] font-bold text-[#191A2E]">Who walked</h2>
+            {(data.waivers ?? []).length > 0 && (
+              <button
+                onClick={() => {
+                  const header = ['Name', 'Child', 'Agreed at', 'Waiver version']
+                  const rows = (data.waivers ?? []).map((w) => [w.signer_name, w.child_name ?? '', new Date(w.agreed_at).toLocaleString('en-US', { timeZone: 'America/New_York' }), w.waiver_version])
+                  downloadCsv(`walk-audit-waivers-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
+                }}
+                className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#2966E5] hover:underline"
+              >
+                Download list
+              </button>
+            )}
+          </div>
+          {(data.waivers ?? []).length === 0 ? (
+            <p className="mt-2 text-[15px] text-[#374151]">Nobody has signed the waiver yet. Everyone signs it when they open the walk link.</p>
+          ) : (
+            <>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <div className="rounded-[10px] bg-[#E7F5EC] px-4 py-2">
+                  <p className="text-[24px] font-extrabold text-[#1F6B45]">{(data.waivers ?? []).length}</p>
+                  <p className="text-[14px] text-[#1F3B2C]">{(data.waivers ?? []).length === 1 ? 'adult signed the waiver' : 'adults signed the waiver'}</p>
+                </div>
+                {(data.waivers ?? []).some((w) => w.child_name) && (
+                  <div className="rounded-[10px] bg-[#F4F6FA] px-4 py-2">
+                    <p className="text-[24px] font-extrabold text-[#191A2E]">{(data.waivers ?? []).filter((w) => w.child_name).length}</p>
+                    <p className="text-[14px] text-[#374151]">{(data.waivers ?? []).filter((w) => w.child_name).length === 1 ? 'child walking with them' : 'children walking with them'}</p>
+                  </div>
+                )}
+              </div>
+              <details className="mt-3">
+                <summary className="inline-flex min-h-[44px] cursor-pointer items-center text-[15px] font-semibold text-[#2966E5]">Show names</summary>
+              <ul className="mt-1 divide-y divide-gray-100">
+                {(data.waivers ?? []).map((w, i) => (
+                  <li key={i} className="flex flex-wrap justify-between gap-x-4 py-2.5 text-[15px] text-[#191A2E]">
+                    <span>{w.signer_name}{w.child_name ? ` and ${w.child_name}` : ''}</span>
+                    <span className="text-[14px] text-[#374151]">{new Date(w.agreed_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })}</span>
+                  </li>
+                ))}
+              </ul>
+              </details>
+            </>
+          )}
+        </div>
+
         {observations.length === 0 && wrapUps.length === 0 && stopsWithAnswers.length === 0 && (
           <p className="flex items-center justify-center gap-1.5 pt-4 text-center text-[14px] text-[#4B5563]">
-            <Camera size={14} weight="fill" className="text-[#D97706]" /> Waiting for the first photo…
+            <Camera size={14} weight="fill" className="text-[#B45309]" /> Waiting for the first photo…
           </p>
         )}
       </div>

@@ -1,7 +1,14 @@
 'use client'
 
-// Shared inputs for the volunteer walk form. Visual language matches the
-// original portal (pill radios, brand blue, dark-navy section headers).
+// Shared inputs for the volunteer walk form and the walk audit wrap-up.
+// Choices are real radio groups (a screen reader hears which one is picked),
+// every field has a label tied to it, and every target is at least 44px tall
+// (Impeccable audit 2026-12-12).
+
+import { useId } from 'react'
+
+const FIELD =
+  'rounded-lg border border-gray-500 bg-white px-3 py-2 text-[16px] text-[#191A2E] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40'
 
 export function RadioGroup({ label, value, options, onChange }: {
   label: string
@@ -9,43 +16,51 @@ export function RadioGroup({ label, value, options, onChange }: {
   options: { value: string; label: string }[]
   onChange: (v: string) => void
 }) {
+  const id = useId()
   return (
     <div className="mb-4">
-      <p className="text-sm font-medium text-[#191A2E] mb-2">{label}</p>
-      <div className="flex flex-wrap gap-2">
-        {options.map((opt) => (
-          <button
-            key={opt.value}
-            type="button"
-            onClick={() => onChange(opt.value)}
-            className={`rounded-lg border px-3 py-1.5 text-sm transition ${
-              value === opt.value
-                ? 'border-[#2966E5] bg-[#2966E5]/10 text-[#2966E5] font-medium'
-                : 'border-gray-200 bg-white text-[#4B5563] hover:border-gray-300'
-            }`}
-          >
-            {opt.label}
-          </button>
-        ))}
+      <p id={id} className="mb-2 text-[15px] font-semibold text-[#191A2E]">{label}</p>
+      <div role="radiogroup" aria-labelledby={id} className="flex flex-wrap gap-2">
+        {options.map((opt) => {
+          const on = value === opt.value
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => onChange(opt.value)}
+              className={`min-h-[44px] rounded-lg border px-3.5 text-[15px] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2966E5] ${
+                on
+                  ? 'border-[#2966E5] bg-[#2966E5] font-semibold text-white'
+                  : 'border-gray-400 bg-white text-[#374151] hover:border-[#2966E5]'
+              }`}
+            >
+              {opt.label}
+            </button>
+          )
+        })}
       </div>
     </div>
   )
 }
 
-export function ConditionalNote({ show, value, onChange, placeholder }: {
+export function ConditionalNote({ show, value, onChange, placeholder, label = 'Tell us more' }: {
   show: boolean
   value: string
   onChange: (v: string) => void
   placeholder?: string
+  label?: string
 }) {
   if (!show) return null
   return (
     <textarea
+      aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder ?? 'Describe...'}
       rows={2}
-      className="mt-1 mb-3 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-[16px] focus:border-[#2966E5] focus:outline-none"
+      className={`mt-1 mb-3 w-full ${FIELD}`}
     />
   )
 }
@@ -53,13 +68,15 @@ export function ConditionalNote({ show, value, onChange, placeholder }: {
 export function ScoreSlider({ label, value, onChange }: {
   label: string; value: number; onChange: (v: number) => void
 }) {
+  const id = useId()
   return (
     <div className="mb-4">
-      <div className="flex items-center justify-between mb-1">
-        <span className="text-sm font-medium text-[#191A2E]">{label}</span>
+      <div className="mb-1 flex items-center justify-between">
+        <label htmlFor={id} className="text-[15px] font-semibold text-[#191A2E]">{label}</label>
         <span className="text-lg font-bold text-[#2966E5]">{value}</span>
       </div>
       <input
+        id={id}
         type="range" min={1} max={10} step={1} value={value}
         onChange={(e) => onChange(parseInt(e.target.value))}
         className="w-full accent-[#2966E5]"
@@ -78,19 +95,23 @@ export function Scale5({ label, low, high, value, onChange }: {
   value: number | null
   onChange: (v: number) => void
 }) {
+  const id = useId()
   return (
     <div className="mb-4">
-      <p className="text-sm font-medium text-[#191A2E] mb-2">{label}</p>
-      <div className="flex gap-1.5">
+      <p id={id} className="mb-2 text-[15px] font-semibold text-[#191A2E]">{label}</p>
+      <div role="radiogroup" aria-labelledby={id} className="flex gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
             key={n}
             type="button"
+            role="radio"
+            aria-checked={value === n}
+            aria-label={n === 1 ? `1, ${low}` : n === 5 ? `5, ${high}` : String(n)}
             onClick={() => onChange(n)}
-            className={`h-9 flex-1 rounded-lg border text-sm font-semibold transition ${
+            className={`h-11 flex-1 rounded-lg border text-[15px] font-semibold transition ${
               value === n
                 ? 'border-[#2966E5] bg-[#2966E5] text-white'
-                : 'border-gray-200 bg-white text-[#4B5563] hover:border-gray-300'
+                : 'border-gray-400 bg-white text-[#374151] hover:border-[#2966E5]'
             }`}
           >
             {n}
@@ -112,18 +133,20 @@ export function NumberField({ label, value, onChange, placeholder, unit }: {
   placeholder?: string
   unit?: string
 }) {
+  const id = useId()
   return (
     <div className="mb-4">
-      <p className="text-sm font-medium text-[#191A2E] mb-1">{label}</p>
+      <label htmlFor={id} className="mb-1 block text-[15px] font-semibold text-[#191A2E]">{label}</label>
       <div className="flex items-center gap-2">
         <input
+          id={id}
           type="number"
           inputMode="numeric"
           min={0}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-28 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[16px] focus:border-[#2966E5] focus:outline-none"
+          className={`w-28 ${FIELD}`}
         />
         {unit && <span className="text-[14px] text-[#4B5563]">{unit}</span>}
       </div>
@@ -138,15 +161,17 @@ export function FreeTextField({ label, value, onChange, placeholder, rows = 2 }:
   placeholder?: string
   rows?: number
 }) {
+  const id = useId()
   return (
     <div className="mb-4">
-      <p className="text-sm font-medium text-[#191A2E] mb-1">{label}</p>
+      <label htmlFor={id} className="mb-1 block text-[15px] font-semibold text-[#191A2E]">{label}</label>
       <textarea
+        id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-[16px] focus:border-[#2966E5] focus:outline-none"
+        className={`w-full ${FIELD}`}
       />
     </div>
   )

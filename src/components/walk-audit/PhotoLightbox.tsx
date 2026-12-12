@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useRef } from 'react'
 import { X } from '@phosphor-icons/react'
+import { useDialog } from '@/components/walk-audit/useDialog'
 
 interface Props {
   src: string
@@ -10,23 +11,22 @@ interface Props {
 }
 
 export default function PhotoLightbox({ src, alt, onClose }: Props) {
-  useEffect(() => {
-    function handleKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', handleKey)
-    return () => document.removeEventListener('keydown', handleKey)
-  }, [onClose])
+  const ref = useRef<HTMLDivElement>(null)
+  useDialog(ref, onClose)
 
   return (
     <div
+      ref={ref}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85"
       onClick={onClose}
     >
       <button
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-4 top-4 z-10 rounded-full bg-black/50 p-2 text-white/90 transition hover:bg-black/70"
+        className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
       >
         <X size={20} weight="bold" />
       </button>

@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { preconnect } from 'react-dom'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import type { ProblemPin } from './formModel'
@@ -51,6 +52,31 @@ export default function VolunteerRouteMap({
   onStopClickRef.current = onStopClick
 
   const hasRoute = routeCoordinates.length >= 2
+  // Start the tile and map-library downloads as early as possible.
+  preconnect('https://tiles.openfreemap.org', { crossOrigin: 'anonymous' })
+  useEffect(() => { void loadMaplibre() }, [])
+
+  // A still drawing of the route and stops, shown at once while tiles load
+  // (gate review 8: the map took 10 to 20 seconds on a phone signal).
+  const sketch = useMemo(() => {
+    if (!hasRoute) return null
+    const lat0 = routeCoordinates[0][1] * (Math.PI / 180)
+    const pts = routeCoordinates.map(([lng, lat]) => [lng * Math.cos(lat0), -lat] as [number, number])
+    const stopPts = (stops ?? []).map((st) => [st.lng * Math.cos(lat0), -st.lat] as [number, number])
+    const all = [...pts, ...stopPts]
+    const xs = all.map((p) => p[0]); const ys = all.map((p) => p[1])
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys)
+    const span = Math.max(maxX - minX, maxY - minY) || 1
+    const W = 100 * ((maxX - minX) / span || 0.2), H = 100 * ((maxY - minY) / span || 0.2)
+    const f = (p: [number, number]) => [((p[0] - minX) / span) * 100, ((p[1] - minY) / span) * 100] as [number, number]
+    return {
+      viewBox: `-12 -12 ${W + 24} ${H + 24}`,
+      line: pts.map(f).map((p) => p.map((v) => v.toFixed(2)).join(',')).join(' '),
+      start: f(pts[0]),
+      end: f(pts[pts.length - 1]),
+      stops: stopPts.map(f),
+    }
+  }, [hasRoute, routeCoordinates, stops])
 
   useEffect(() => {
     if (!containerRef.current || (!hasRoute && !center)) return
@@ -126,14 +152,15 @@ export default function VolunteerRouteMap({
       })
 
       const endpoints: { label: string; popup: string; bg: string; coord: [number, number] }[] = hasRoute ? [
-        { label: 'A', popup: 'Start', bg: '#BAF14D', coord: routeCoordinates[0] },
-        { label: 'B', popup: endLabel, bg: '#2966E5', coord: routeCoordinates[routeCoordinates.length - 1] },
+        { label: 'Start', popup: 'Start', bg: '#BAF14D', coord: routeCoordinates[0] },
+        { label: 'End', popup: endLabel, bg: '#2966E5', coord: routeCoordinates[routeCoordinates.length - 1] },
       ] : []
       for (const p of endpoints) {
         const el = document.createElement('div')
         el.style.cssText =
-          `width:26px;height:26px;border-radius:50%;background:${p.bg};border:2px solid #191A2E;display:flex;align-items:center;justify-content:center;font:700 12px system-ui;color:${p.bg === '#2966E5' ? '#fff' : '#191A2E'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
+          `height:24px;padding:0 8px;border-radius:12px;background:${p.bg};border:2px solid #191A2E;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${p.bg === '#2966E5' ? '#fff' : '#191A2E'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
         el.textContent = p.label
+        el.setAttribute('aria-label', p.popup === p.label ? p.label : `${p.label}: ${p.popup}`)
         new maplibregl.Marker({ element: el })
           .setLngLat(p.coord)
           .setPopup(
@@ -172,11 +199,13 @@ export default function VolunteerRouteMap({
       if (pin.hazard) {
         // Context only: a small plain dot, never numbered.
         el.style.cssText = `width:14px;height:14px;border-radius:50%;background:${pin.color ?? '#DC2626'};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.45)`
+        el.setAttribute('aria-label', pin.note ? `Context: ${pin.note}` : 'Context marker')
       } else {
         spot += 1
         el.style.cssText =
-          `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#D97706'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${pin.color === '#BAF14D' ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
+          `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#B45309'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${pin.color === '#BAF14D' ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
         el.textContent = String(spot)
+        el.setAttribute('aria-label', pin.note ? `Spot ${spot}: ${pin.note}` : `Spot ${spot}`)
       }
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([pin.lng, pin.lat])
@@ -188,6 +217,8 @@ export default function VolunteerRouteMap({
         )
       }
       marker.addTo(map)
+      // Context dots stay off the tab order: the spots are listed as text.
+      if (pin.hazard) el.tabIndex = -1
       return marker
     })
   }, [pins, mapReady])
@@ -201,9 +232,9 @@ export default function VolunteerRouteMap({
     stopMarkersRef.current = (stops ?? []).map((stop, i) => {
       const el = document.createElement('button')
       el.type = 'button'
-      el.setAttribute('aria-label', `Stop ${i + 1}: ${stop.name}`)
+      el.setAttribute('aria-label', `Stop ${i + 1}: ${stop.name}${stop.done ? ', done' : ''}`)
       el.style.cssText =
-        `width:30px;height:30px;border-radius:8px;background:${stop.done ? '#52B788' : '#191A2E'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:#fff;box-shadow:0 1px 5px rgba(0,0,0,0.55);cursor:pointer;padding:0`
+        `width:30px;height:30px;border-radius:8px;background:${stop.done ? '#2C7A52' : '#191A2E'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:#fff;box-shadow:0 1px 5px rgba(0,0,0,0.55);cursor:pointer;padding:0`
       el.textContent = String(i + 1)
       const marker = new maplibregl.Marker({ element: el }).setLngLat([stop.lng, stop.lat])
       if (onStopClickRef.current) {
@@ -228,8 +259,22 @@ export default function VolunteerRouteMap({
     <div className={`relative ${heightClass} w-full`}>
       <div ref={containerRef} className="h-full w-full overflow-hidden rounded-xl" />
       {!tilesReady && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-[#EEF0EA]" role="status">
-          <span className="rounded-full bg-white px-3.5 py-1.5 text-[14px] font-semibold text-[#374151] shadow-sm">Loading the map…</span>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl bg-[#EEF0EA]" role="status">
+          {sketch && (
+            <svg viewBox={sketch.viewBox} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full p-4" aria-hidden="true">
+              <polyline points={sketch.line} fill="none" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              <polyline points={sketch.line} fill="none" stroke="#2966E5" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              {sketch.stops.map(([x, y], i) => (
+                <g key={i}>
+                  <rect x={x - 4} y={y - 4} width={8} height={8} rx={1.5} fill="#191A2E" />
+                  <text x={x} y={y + 2.2} textAnchor="middle" fontSize={6} fontWeight={800} fill="#FFFFFF">{i + 1}</text>
+                </g>
+              ))}
+              <circle cx={sketch.start[0]} cy={sketch.start[1]} r={2.6} fill="#2C7A52" stroke="#FFFFFF" strokeWidth={1} />
+              <circle cx={sketch.end[0]} cy={sketch.end[1]} r={2.6} fill="#191A2E" stroke="#FFFFFF" strokeWidth={1} />
+            </svg>
+          )}
+          <span className="relative mt-auto mb-3 rounded-full bg-white px-3.5 py-1.5 text-[14px] font-semibold text-[#374151] shadow-sm">Loading the street map…</span>
         </div>
       )}
     </div>

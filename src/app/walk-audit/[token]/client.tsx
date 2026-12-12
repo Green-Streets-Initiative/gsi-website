@@ -20,7 +20,7 @@ import type { WalkAuditMeta, BlockDef, BlockCheck } from './page'
 import { haversineMeters, buildClientBlocks } from '@/components/walk-audit/blocks'
 import StopCheck, { stopDraftKey } from '@/components/walk-audit/StopCheck'
 import {
-  auditMinutes, cleanStops, minutesLabel, STOP_CHECK_MINUTES, STOP_TALK_MINUTES,
+  auditMinutes, cleanStops, minutesLabel, STOP_TALK_MINUTES,
   type StopActivity,
 } from '@/components/walk-audit/stopModel'
 
@@ -156,7 +156,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
           .filter(Boolean)
           .join(' '),
         category: o.category,
-        color: o.valence === 'good' ? '#BAF14D' : '#D97706',
+        color: o.valence === 'good' ? '#BAF14D' : '#B45309',
       })),
     ],
     [observations, hazardPins],
@@ -171,7 +171,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       const signed = localStorage.getItem(waiverKey(token)) === WAIVER_VERSION
       setWaiverId(localStorage.getItem(`${waiverKey(token)}:id`))
       if (localStorage.getItem(`${waiverKey(token)}:email`)) setEmailState('saved')
-      if (signed) setView(localStorage.getItem(`shift-walk-audit-briefed:${token}`) ? 'walk' : walkIsLater(audit.scheduled_for) ? 'joined' : 'briefing')
+      if (signed) setView(walkIsLater(audit.scheduled_for) ? 'joined' : localStorage.getItem(`shift-walk-audit-briefed:${token}`) ? 'walk' : 'briefing')
       const raw = localStorage.getItem(`shift-walk-audit-blocks:${token}`)
       if (raw) setVisitedBlocks(new Set(JSON.parse(raw) as number[]))
       if (localStorage.getItem(`shift-walk-audit-wrapped:${token}`)) setWrapDone(true)
@@ -184,6 +184,17 @@ export default function WalkAuditClient({ token, audit }: Props) {
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // ── Move focus to the new screen's heading, so screen readers hear the change ──
+  const firstView = useRef(true)
+  useEffect(() => {
+    if (firstView.current) { firstView.current = false; return }
+    const t = window.setTimeout(() => {
+      const h = document.querySelector<HTMLElement>('[data-view-heading]')
+      h?.focus({ preventScroll: true })
+    }, 50)
+    return () => window.clearTimeout(t)
+  }, [view])
 
   // ── GPS: mark blocks visited while walking, prompt check-in ──
   useEffect(() => {
@@ -249,6 +260,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
     const name = signerName.trim()
     if (name.length < 2) {
       setSignError('Type your full name first.')
+      document.getElementById('waiver-name')?.focus()
       return
     }
     if (withChild && !childName.trim()) {
@@ -304,6 +316,12 @@ export default function WalkAuditClient({ token, audit }: Props) {
   }
 
   function markBriefed() {
+    // A preview before walk day goes back to "You're in"; only walk day starts the walk.
+    if (walkIsLater(audit.scheduled_for)) {
+      setView('joined')
+      window.scrollTo({ top: 0 })
+      return
+    }
     try {
       localStorage.setItem(`shift-walk-audit-briefed:${token}`, '1')
     } catch { /* ignore */ }
@@ -373,7 +391,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
       setView('done')
       window.scrollTo({ top: 0 })
     } catch (err) {
-      setSubmitError(`Couldn't submit: ${err instanceof Error ? err.message : 'network error'}. Try again in a moment.`)
+      console.error(err)
+      setSubmitError("That didn't send. Check your signal and try again. Your answers are still here.")
     } finally {
       setSubmitting(false)
     }
@@ -405,7 +424,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
       setView('walk')
       window.scrollTo({ top: 0 })
     } catch (err) {
-      setSubmitError(`Couldn't submit: ${err instanceof Error ? err.message : 'network error'}.`)
+      console.error(err)
+      setSubmitError("That didn't send. Check your signal and try again. Your answers are still here.")
     } finally {
       setSubmitting(false)
     }
@@ -441,7 +461,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 ))}
               </ol>
               <p className="mt-3 text-[15px] text-[#374151]">
-                At each one: yes-or-no questions on your phone (about {STOP_CHECK_MINUTES} minutes), then the group talks for about {STOP_TALK_MINUTES}.
+                At each one: 6 to 8 quick questions on your phone (about 2 minutes), then the group talks for about {STOP_TALK_MINUTES}.
               </p>
             </>
           ),
@@ -460,17 +480,17 @@ export default function WalkAuditClient({ token, audit }: Props) {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[14px] text-[#374151]">Comment on what catches your eye. You don&apos;t need all four.</p>
+          <p className="mt-3 text-[15px] text-[#374151]">At the end you rate the walk on these four, in about 2 minutes.</p>
         </>
       ),
     },
     {
-      icon: <Camera size={30} weight="fill" className="text-[#D97706]" />,
+      icon: <Camera size={30} weight="fill" className="text-[#B45309]" />,
       title: 'See something? Take a photo',
       body: (
         <>
           <p className="text-[15px] text-[#374151]">
-            Tap <span className="mx-0.5 inline-flex items-center gap-1 rounded-full bg-[#D97706] px-2.5 py-0.5 text-[13px] font-bold text-white"><Camera size={12} weight="fill" /> Photo of this spot</span>{' '}
+            Tap <span className="mx-0.5 inline-flex items-center gap-1 rounded-full bg-[#B45309] px-2.5 py-0.5 text-[13px] font-bold text-white"><Camera size={12} weight="fill" /> Photo of this spot</span>{' '}
             and say whether it <strong>works well</strong> or it&apos;s a <strong>problem</strong>.
           </p>
           <p className="mt-2 text-[15px] text-[#374151]">
@@ -509,7 +529,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
           <span className="text-[14px] text-[#4B5563]">Walk audit</span>
         </div>
         {!intro && (
-          <p className="mx-auto max-w-[600px] px-4 pb-3 font-(family-name:--font-headline) text-[17px] font-extrabold text-[#191A2E]">{audit.title}</p>
+          <h1 tabIndex={-1} data-view-heading className="mx-auto max-w-[600px] px-4 pb-3 font-(family-name:--font-headline) text-[17px] font-extrabold text-[#191A2E] outline-none">{audit.title}</h1>
         )}
       </div>
 
@@ -650,6 +670,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
               value={signerName}
               onChange={(e) => { setSignError(null); setSignerName(e.target.value) }}
               autoComplete="name"
+              aria-invalid={!!signError && signerName.trim().length < 2}
+              aria-describedby={signError ? 'waiver-error' : undefined}
               className="w-full rounded-[10px] border border-gray-400 px-3 py-3 text-[16px] text-[#191A2E] focus:border-[#2966E5] focus:outline-none"
             />
           </div>
@@ -681,7 +703,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               </div>
             )}
           </fieldset>
-          {signError && <p role="alert" className="text-[15px] font-medium text-red-700">{signError}</p>}
+          <p id="waiver-error" role="alert" className="min-h-[22px] text-[15px] font-medium text-red-700">{signError ?? ''}</p>
           <div>
             <button
               onClick={signWaiver}
@@ -701,7 +723,10 @@ export default function WalkAuditClient({ token, audit }: Props) {
       {view === 'joined' && (
         <div className="mx-auto max-w-[600px] space-y-5 px-5 pb-12 pt-6">
           <CheckCircle size={44} weight="fill" className="text-[#1F6B45]" />
-          <h1 className="font-(family-name:--font-headline) text-[28px] font-extrabold leading-tight text-[#191A2E]">You&apos;re in</h1>
+          <div>
+            <h1 tabIndex={-1} data-view-heading className="font-(family-name:--font-headline) text-[28px] font-extrabold leading-tight text-[#191A2E] outline-none">You&apos;re in</h1>
+            <p className="mt-1 text-[16px] font-semibold text-[#374151]">{audit.title}</p>
+          </div>
           {when && (
             <div className="flex items-center gap-3.5">
               <div className="w-[60px] shrink-0 overflow-hidden rounded-[10px] border-2 border-[#191A2E] text-center" aria-hidden>
@@ -718,7 +743,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             {audit.scheduled_for && audit.starts_at && (
               <a
                 href={`/api/walk-audits/ics?t=${token}`}
-                className="inline-flex min-h-[48px] items-center rounded-xl border border-gray-300 px-4 text-[15px] font-bold text-[#191A2E]"
+                className="inline-flex min-h-[48px] items-center rounded-xl bg-[#2966E5] px-5 text-[16px] font-bold text-white"
               >
                 Add to calendar
               </a>
@@ -760,7 +785,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               setView('briefing')
               window.scrollTo({ top: 0 })
             }}
-            className="w-full rounded-xl bg-[#2966E5] py-4 text-[17px] font-bold text-white"
+            className="w-full rounded-xl border-2 border-[#2966E5] bg-white py-3.5 text-[17px] font-bold text-[#2966E5]"
           >
             See how the walk works
           </button>
@@ -776,39 +801,36 @@ export default function WalkAuditClient({ token, audit }: Props) {
               <h2 className="text-lg font-bold text-[#191A2E]">{briefingCards[briefCard].title}</h2>
               <div className="mt-2">{briefingCards[briefCard].body}</div>
             </div>
-            <div className="mt-4 flex items-center justify-between">
-              <div className="flex gap-1.5">
-                {briefingCards.map((_, i) => (
-                  <span
-                    key={i}
-                    className={`h-2 w-2 rounded-full ${i === briefCard ? 'bg-[#2966E5]' : 'bg-gray-300'}`}
-                  />
-                ))}
-              </div>
-              <div className="flex gap-2">
-                {briefCard > 0 && (
-                  <button
-                    onClick={() => setBriefCard(briefCard - 1)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#374151]"
-                  >
-                    <ArrowLeft size={14} weight="bold" /> Back
-                  </button>
-                )}
-                {briefCard < briefingCards.length - 1 ? (
-                  <button
-                    onClick={() => setBriefCard(briefCard + 1)}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#2966E5] px-5 py-2.5 text-sm font-bold text-white"
-                  >
-                    Next <ArrowRight size={14} weight="bold" />
-                  </button>
-                ) : (
-                  <button
-                    onClick={markBriefed}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#2966E5] px-5 py-2.5 text-sm font-bold text-white"
-                  >
-                    Start walking <ArrowRight size={14} weight="bold" />
-                  </button>
-                )}
+            <div className="fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur">
+              <div className="mx-auto flex max-w-[600px] items-center justify-between gap-3 px-4 py-3">
+                <p className="text-[15px] font-semibold text-[#374151]" aria-live="polite">
+                  {briefCard + 1} of {briefingCards.length}
+                </p>
+                <div className="flex gap-2">
+                  {(briefCard > 0 || walkIsLater(audit.scheduled_for)) && (
+                    <button
+                      onClick={() => { if (briefCard > 0) setBriefCard(briefCard - 1); else { setView('joined'); window.scrollTo({ top: 0 }) } }}
+                      className="inline-flex min-h-[48px] items-center gap-1 rounded-xl border border-gray-400 bg-white px-4 text-[16px] font-semibold text-[#374151]"
+                    >
+                      <ArrowLeft size={16} weight="bold" /> Back
+                    </button>
+                  )}
+                  {briefCard < briefingCards.length - 1 ? (
+                    <button
+                      onClick={() => setBriefCard(briefCard + 1)}
+                      className="inline-flex min-h-[48px] items-center gap-1 rounded-xl bg-[#2966E5] px-5 text-[16px] font-bold text-white"
+                    >
+                      Next <ArrowRight size={16} weight="bold" />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={markBriefed}
+                      className="inline-flex min-h-[48px] items-center gap-1 rounded-xl bg-[#2966E5] px-5 text-[16px] font-bold text-white"
+                    >
+                      {walkIsLater(audit.scheduled_for) ? 'Got it' : <>Start walking <ArrowRight size={16} weight="bold" /></>}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -828,7 +850,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               />
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5 text-[14px] text-[#4B5563]">
                 <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#BAF14D] border border-[#3D5407]/30"></span> works well</span>
-                <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#D97706]"></span> problem</span>
+                <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-[#B45309]"></span> problem</span>
                 {hasStops && (
                   <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#191A2E]"></span> stop</span>
                 )}
@@ -858,7 +880,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                         onClick={() => openStop(i)}
                         className="flex w-full items-center gap-3 px-4 py-3 text-left"
                       >
-                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-extrabold text-white ${done ? 'bg-[#52B788]' : 'bg-[#191A2E]'}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-extrabold text-white ${done ? 'bg-[#2C7A52]' : 'bg-[#191A2E]'}`}>
                           {i + 1}
                         </span>
                         <span className="min-w-0 flex-1">
@@ -870,7 +892,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                           )}
                         </span>
                         {done ? (
-                          <CheckCircle size={20} weight="fill" className="shrink-0 text-[#52B788]" />
+                          <CheckCircle size={20} weight="fill" className="shrink-0 text-[#2C7A52]" />
                         ) : isNext ? (
                           <span className="shrink-0 rounded-full bg-[#2966E5] px-3.5 py-2 text-sm font-bold text-white">Start</span>
                         ) : (
@@ -893,7 +915,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                   <span className="text-[14px] text-[#4B5563]">{progressPct}%</span>
                 </div>
                 <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-gray-100">
-                  <div className="h-full rounded-full bg-[#52B788] transition-all" style={{ width: `${progressPct}%` }} />
+                  <div className="h-full rounded-full bg-[#2C7A52] transition-all" style={{ width: `${progressPct}%` }} />
                 </div>
                 <BlockStrip
                   blocks={blocks}
@@ -908,7 +930,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 />
                 {blocks.length > 0 && progressPct >= 100 && (
                   <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3D5407]">
-                    <CheckCircle size={16} weight="fill" className="text-[#52B788]" /> Whole route covered!
+                    <CheckCircle size={16} weight="fill" className="text-[#2C7A52]" /> Whole route covered!
                   </p>
                 )}
               </div>
@@ -942,7 +964,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                   </span>
                 </span>
                 {wrapDone ? (
-                  <CheckCircle size={20} weight="fill" className="shrink-0 text-[#52B788]" />
+                  <CheckCircle size={20} weight="fill" className="shrink-0 text-[#2C7A52]" />
                 ) : (
                   <ArrowRight size={18} weight="bold" className="shrink-0 text-[#BAF14D]" />
                 )}
@@ -950,9 +972,9 @@ export default function WalkAuditClient({ token, audit }: Props) {
 
               {enabledExtras.length > 0 && (
                 <div className="rounded-xl bg-white p-4 shadow-sm">
-                  <p className="mb-2 inline-flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-wide text-[#4B5563]">
-                    <Binoculars size={14} weight="regular" /> Extra forms from the organizer
-                  </p>
+                  <h2 className="mb-2 inline-flex items-center gap-1.5 text-[16px] font-bold text-[#191A2E]">
+                    <Binoculars size={18} weight="regular" /> Extra forms from the organizer
+                  </h2>
                   <div className="space-y-1.5">
                     {enabledExtras.map((m) => (
                       <button
@@ -962,13 +984,13 @@ export default function WalkAuditClient({ token, audit }: Props) {
                           setView('module')
                           window.scrollTo({ top: 0 })
                         }}
-                        className="flex w-full items-center justify-between rounded-lg border border-gray-200 px-3 py-2.5 text-left"
+                        className="flex min-h-[48px] w-full items-center justify-between rounded-lg border border-gray-300 px-3 py-2.5 text-left"
                       >
                         <span>
-                          <span className="flex items-center gap-1.5 text-sm font-semibold text-[#191A2E]">
+                          <span className="flex items-center gap-1.5 text-[15px] font-semibold text-[#191A2E]">
                             {m.name}
                             {doneModules.includes(m.id) && (
-                              <CheckCircle size={14} weight="fill" className="text-[#52B788]" />
+                              <CheckCircle size={14} weight="fill" className="text-[#2C7A52]" />
                             )}
                           </span>
                           <span className="block text-[14px] text-[#4B5563]">{m.tagline}</span>
@@ -988,12 +1010,12 @@ export default function WalkAuditClient({ token, audit }: Props) {
           <>
             <button
               onClick={() => setView('walk')}
-              className="mb-3 inline-flex items-center gap-1 text-sm text-[#4B5563] hover:text-[#191A2E]"
+              className="mb-2 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[#2966E5]"
             >
-              <ArrowLeft size={14} weight="bold" /> Back to the walk
+              <ArrowLeft size={16} weight="bold" /> Back to the walk
             </button>
             <h2 className="text-lg font-bold text-[#191A2E]">Your overall take</h2>
-            <p className="mb-4 mt-1 text-[14px] text-[#4B5563]">About two minutes. Your photos are saved; this is the big picture.</p>
+            <p className="mb-4 mt-1 text-[15px] text-[#374151]">About two minutes. Your photos are already saved.</p>
 
             {LENSES.map((l) => (
               <RadioGroup
@@ -1016,23 +1038,25 @@ export default function WalkAuditClient({ token, audit }: Props) {
             )}
 
             <div className="relative mb-4">
-              <p className="mb-1 flex items-center gap-1.5 text-[15px] font-medium text-[#191A2E]">
-                <HandHeart size={15} weight="regular" className="text-[#52B788]" /> Who did you connect with on this walk?
-              </p>
+              <label htmlFor="wrap-connected" className="mb-1 flex items-center gap-1.5 text-[15px] font-semibold text-[#191A2E]">
+                <HandHeart size={16} weight="regular" className="text-[#2C7A52]" /> Who did you connect with on this walk?
+              </label>
               <div className="relative">
                 <input
+                  id="wrap-connected"
                   value={connectedWith}
                   onChange={(e) => setConnectedWith(e.target.value)}
                   placeholder="Neighbors, a shop owner… (optional)"
-                  className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 pr-10 text-[16px] focus:border-[#2966E5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-500 bg-white px-3 py-2.5 pr-12 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
                 />
                 {connectedDictation.supported && (
                   <button
                     onClick={connectedDictation.toggle}
                     aria-label={connectedDictation.listening ? 'Stop dictating' : 'Dictate'}
-                    className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 transition ${
+                    type="button"
+                    className={`absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full transition ${
                       connectedDictation.listening
-                        ? 'animate-pulse bg-red-500 text-white'
+                        ? 'motion-safe:animate-pulse bg-red-700 text-white'
                         : 'bg-gray-100 text-[#4B5563] hover:bg-[#2966E5]/10 hover:text-[#2966E5]'
                     }`}
                   >
@@ -1043,17 +1067,19 @@ export default function WalkAuditClient({ token, audit }: Props) {
             </div>
 
             <div className="mb-4">
-              <p className="mb-1 text-sm font-medium text-[#191A2E]">Your name (optional)</p>
+              <label htmlFor="wrap-name" className="mb-1 block text-[15px] font-semibold text-[#191A2E]">Your name (optional)</label>
               <input
+                id="wrap-name"
                 value={observer}
+                autoComplete="name"
                 onChange={(e) => saveObserver(e.target.value)}
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-[16px] focus:border-[#2966E5] focus:outline-none"
+                className="w-full rounded-lg border border-gray-500 bg-white px-3 py-2.5 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
               />
             </div>
 
             {submitError && (
-              <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3">
-                <p className="text-[14px] font-medium text-red-700">{submitError}</p>
+              <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3">
+                <p className="text-[15px] font-medium text-red-700">{submitError}</p>
               </div>
             )}
 
@@ -1072,12 +1098,12 @@ export default function WalkAuditClient({ token, audit }: Props) {
           <>
             <button
               onClick={() => setView('walk')}
-              className="mb-3 inline-flex items-center gap-1 text-sm text-[#4B5563] hover:text-[#191A2E]"
+              className="mb-2 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[#2966E5]"
             >
-              <ArrowLeft size={14} weight="bold" /> Back to the walk
+              <ArrowLeft size={16} weight="bold" /> Back to the walk
             </button>
             <h2 className="text-lg font-bold text-[#191A2E]">{activeModule.name}</h2>
-            <p className="mb-4 mt-1 text-[14px] text-[#4B5563]">Answer what you can. Skip anything that doesn&apos;t apply.</p>
+            <p className="mb-4 mt-1 text-[15px] text-[#374151]">Answer what you can. Skip anything that doesn&apos;t apply.</p>
             <ModuleForm
               module={activeModule}
               answers={moduleAnswers}
@@ -1091,8 +1117,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
               onChange={(v) => setModuleRollup(v)}
             />
             {submitError && (
-              <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3">
-                <p className="text-[14px] font-medium text-red-700">{submitError}</p>
+              <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3">
+                <p className="text-[15px] font-medium text-red-700">{submitError}</p>
               </div>
             )}
             <button
@@ -1138,32 +1164,81 @@ export default function WalkAuditClient({ token, audit }: Props) {
 
         {/* ── Done ── */}
         {view === 'done' && (
-          <div className="pt-10 text-center">
-            <CheckCircle size={40} weight="regular" className="mx-auto mb-4 text-green-600" />
-            <h2 className="text-xl font-bold text-[#191A2E]">That&apos;s a wrap. Thank you!</h2>
-            <p className="mx-auto mt-2 max-w-sm text-[15px] text-[#374151]">
-              Your photos and ratings go straight to the organizer
-              {audit.org_name ? ` at ${audit.org_name}` : ''}. So far the group has marked{' '}
-              {problemCount} problem{problemCount === 1 ? '' : 's'} and {goodCount} spot{goodCount === 1 ? '' : 's'} that work well.
-            </p>
-            <button
-              onClick={() => setView('walk')}
-              className="mt-6 rounded-xl bg-[#2966E5] px-6 py-3 text-sm font-bold text-white"
-            >
-              Back to the map
-            </button>
+          <div className="space-y-5 pt-4">
+            <div className="text-center">
+              <CheckCircle size={48} weight="fill" className="mx-auto mb-3 text-[#2C7A52]" />
+              <h2 tabIndex={-1} data-view-heading className="font-(family-name:--font-headline) text-[26px] font-extrabold text-[#191A2E] outline-none">That&apos;s a wrap. Thank you!</h2>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center">
+              {[
+                { n: doneStops.size, label: doneStops.size === 1 ? 'stop you checked' : 'stops you checked' },
+                { n: myCount, label: myCount === 1 ? 'photo you took' : 'photos you took' },
+                { n: observations.length, label: 'spots the group marked' },
+              ].filter((t) => hasStops || t.label !== 'stops you checked').map((t) => (
+                <div key={t.label} className="rounded-xl bg-white p-3 shadow-sm">
+                  <p className="font-(family-name:--font-headline) text-[26px] font-extrabold text-[#191A2E]">{t.n}</p>
+                  <p className="text-[14px] text-[#374151]">{t.label}</p>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-xl bg-white p-4 shadow-sm">
+              <h3 className="text-[17px] font-bold text-[#191A2E]">What happens next</h3>
+              <p className="mt-1 text-[15px] text-[#374151]">
+                {leader ?? 'The organizer'} puts the group&apos;s answers and photos into one report and takes it to {cityName ? `the city of ${cityName}` : 'the city'}.
+                {' '}Repairs like a broken sidewalk go to the city&apos;s repair line.
+              </p>
+              {waiverId && (emailState === 'saved' ? (
+                <p role="status" className="mt-3 text-[15px] font-semibold text-[#1F6B45]">We&apos;ll email you what comes of it.</p>
+              ) : (
+                <form onSubmit={saveUpdatesEmail} className="mt-3 space-y-1.5">
+                  <label htmlFor="outcome-email" className="block text-[15px] font-semibold text-[#191A2E]">Email me what the city does (optional)</label>
+                  <div className="flex gap-2">
+                    <input
+                      id="outcome-email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={updatesEmail}
+                      onChange={(e) => { setEmailState('idle'); setUpdatesEmail(e.target.value) }}
+                      className="min-w-0 flex-1 rounded-[10px] border border-gray-500 bg-white px-3 py-2.5 text-[16px] text-[#191A2E] focus:border-[#2966E5] focus:outline-none"
+                    />
+                    <button type="submit" disabled={emailState === 'busy'} className="min-h-[44px] shrink-0 rounded-[10px] bg-[#2966E5] px-4 text-[16px] font-bold text-white disabled:opacity-60">
+                      {emailState === 'busy' ? 'Saving…' : 'Save'}
+                    </button>
+                  </div>
+                  {emailState === 'error' && <p role="alert" className="text-[15px] text-red-700">That didn&apos;t save. Check the address and try again.</p>}
+                </form>
+              ))}
+            </div>
+            <a href="/walk-audits" className="flex min-h-[52px] items-center justify-between rounded-xl bg-[#191A2E] px-4 text-[16px] font-bold text-white">
+              Host a walk on your own street <ArrowRight size={18} weight="bold" className="text-[#BAF14D]" />
+            </a>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <button
+                onClick={() => { setCaptureReturn('walk'); setView('capture') }}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#B45309] bg-white px-4 text-[16px] font-bold text-[#B45309]"
+              >
+                <Camera size={18} weight="fill" /> Add a photo
+              </button>
+              <button
+                onClick={() => setView('walk')}
+                className="inline-flex min-h-[48px] items-center rounded-xl border border-gray-400 bg-white px-4 text-[16px] font-semibold text-[#191A2E]"
+              >
+                Back to the map
+              </button>
+            </div>
           </div>
         )}
       </div>
 
       {/* Flag-a-spot button */}
-      {!intro && view !== 'briefing' && view !== 'capture' && view !== 'stop' && view !== 'wrapup' && (
+      {!intro && view !== 'briefing' && view !== 'capture' && view !== 'stop' && view !== 'wrapup' && view !== 'done' && (
         <button
           onClick={() => {
             setCaptureReturn('walk')
             setView('capture')
           }}
-          className="fixed bottom-6 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#D97706] px-6 py-3.5 text-base font-bold text-white shadow-xl"
+          className="fixed bottom-6 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#B45309] px-6 py-3.5 text-base font-bold text-white shadow-xl"
         >
           <Camera size={20} weight="fill" /> Photo of this spot
         </button>
@@ -1194,15 +1269,15 @@ export default function WalkAuditClient({ token, audit }: Props) {
             </div>
             <button
               onClick={() => setNearStop(null)}
-              aria-label="Dismiss"
-              className="rounded-md p-1 text-[#4B5563] hover:text-[#191A2E]"
+              aria-label="Close"
+              className="-mr-2 -mt-2 flex h-11 w-11 items-center justify-center rounded-md text-[#4B5563] hover:text-[#191A2E]"
             >
-              <X size={14} weight="bold" />
+              <X size={18} weight="bold" />
             </button>
           </div>
           <button
             onClick={() => openStop(nearStop)}
-            className="mt-3 w-full rounded-xl bg-[#2966E5] py-3 text-sm font-bold text-white"
+            className="mt-3 min-h-[48px] w-full rounded-xl bg-[#2966E5] text-[16px] font-bold text-white"
           >
             Start the questions
           </button>
@@ -1211,36 +1286,36 @@ export default function WalkAuditClient({ token, audit }: Props) {
 
       {/* Block check-in card */}
       {!hasStops && checkInBlock !== null && checkInBlockDef && view === 'walk' && (
-        <div className="fixed bottom-24 left-1/2 z-10 w-[340px] -translate-x-1/2 rounded-2xl bg-white p-4 shadow-xl">
+        <div className="fixed bottom-24 left-1/2 z-10 w-[340px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-2xl bg-white p-4 shadow-xl">
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-sm font-semibold text-[#191A2E]">
+            <p className="text-[15px] font-semibold text-[#191A2E]">
               {checkInBlockDef.name ?? `Block ${checkInBlock + 1}`}
             </p>
             <button
               onClick={() => setCheckInBlock(null)}
-              aria-label="Dismiss"
-              className="rounded-md p-1 text-[#9CA3AF] hover:text-[#191A2E]"
+              aria-label="Close"
+              className="-mr-2 -mt-2 flex h-11 w-11 items-center justify-center rounded-md text-[#4B5563] hover:text-[#191A2E]"
             >
-              <X size={14} weight="bold" />
+              <X size={18} weight="bold" />
             </button>
           </div>
-          <p className="mb-2.5 text-[14px] text-[#4B5563]">How was this block?</p>
+          <p className="mb-2.5 text-[15px] text-[#374151]">How was this block?</p>
           <div className="flex gap-2">
             <button
               onClick={() => submitBlockCheck(checkInBlock, 'fine')}
-              className="flex-1 rounded-lg bg-[#52B788] py-2.5 text-sm font-bold text-white"
+              className="min-h-[44px] flex-1 rounded-lg bg-[#2C7A52] text-[15px] font-bold text-white"
             >
               Fine
             </button>
             <button
               onClick={() => submitBlockCheck(checkInBlock, 'soso')}
-              className="flex-1 rounded-lg bg-[#D97706] py-2.5 text-sm font-bold text-white"
+              className="min-h-[44px] flex-1 rounded-lg bg-[#B45309] text-[15px] font-bold text-white"
             >
               So-so
             </button>
             <button
               onClick={() => submitBlockCheck(checkInBlock, 'rough')}
-              className="flex-1 rounded-lg bg-[#DC2626] py-2.5 text-sm font-bold text-white"
+              className="min-h-[44px] flex-1 rounded-lg bg-[#DC2626] text-[15px] font-bold text-white"
             >
               Rough
             </button>
@@ -1250,7 +1325,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               setCheckInBlock(null)
               setView('capture')
             }}
-            className="mt-2 w-full rounded-lg border border-gray-200 py-2 text-[14px] font-semibold text-[#D97706]"
+            className="mt-2 min-h-[44px] w-full rounded-lg border border-gray-300 text-[15px] font-semibold text-[#B45309]"
           >
             <Camera size={13} weight="fill" className="mr-1 inline" /> Take a photo here instead
           </button>
@@ -1260,7 +1335,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       {/* Hint for first-time flaggers */}
       {view === 'walk' && observations.length === 0 && checkInBlock === null && nearStop === null && (
         <p className="fixed bottom-20 left-1/2 z-10 w-64 -translate-x-1/2 text-center text-[14px] text-[#4B5563]">
-          <MapPin size={12} weight="fill" className="inline text-[#D97706]" /> See something, good or bad? Take a photo and it appears on everyone&apos;s map.
+          <MapPin size={12} weight="fill" className="inline text-[#B45309]" /> See something, good or bad? Take a photo and it appears on everyone&apos;s map.
         </p>
       )}
     </main>

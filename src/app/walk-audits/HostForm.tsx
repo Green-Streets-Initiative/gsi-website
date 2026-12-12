@@ -49,6 +49,30 @@ export default function HostForm() {
 
   return (
     <form onSubmit={submit} className="mt-5 space-y-4">
+      <div role="radiogroup" aria-label="What you'd like" className="grid grid-cols-2 gap-2">
+        {([
+          ['notify', 'Email me about walks'],
+          ['host', 'Host a walk'],
+        ] as const).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={kind === value}
+            onClick={() => setKind(value)}
+            className={`min-h-[52px] rounded-xl border-2 px-3 text-[16px] font-bold transition ${
+              kind === value ? 'border-[#2966E5] bg-[#2966E5] text-white' : 'border-gray-400 bg-white text-[#191A2E]'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="text-[15px] text-[#374151]">
+        {kind === 'host'
+          ? 'You pick the street and invite neighbors. We draw the route, set the questions and take the results to the city with you.'
+          : 'We email you once, when a walk is set near you.'}
+      </p>
       <div className="space-y-1.5">
         <label htmlFor="host-place" className="block text-[15px] font-bold">{kind === 'host' ? 'The street you\u2019d like to walk' : 'Your neighborhood or nearest corner'}</label>
         <input
@@ -60,7 +84,7 @@ export default function HostForm() {
           onChange={(e) => setPlace(e.target.value)}
           onFocus={prime}
           placeholder="e.g. Broadway near Ball Square"
-          className="w-full rounded-[10px] border border-gray-400 bg-white px-3 py-3 text-[16px] placeholder:text-[#6B7280] focus:border-[#2966E5] focus:outline-none"
+          className="w-full rounded-[10px] border border-gray-500 bg-white px-3 py-3 text-[16px] placeholder:text-[#6B7280] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
         />
       </div>
       <div className="space-y-1.5">
@@ -73,33 +97,23 @@ export default function HostForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onFocus={prime}
-          className="w-full rounded-[10px] border border-gray-400 bg-white px-3 py-3 text-[16px] focus:border-[#2966E5] focus:outline-none"
+          className="w-full rounded-[10px] border border-gray-500 bg-white px-3 py-3 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
         />
       </div>
       {/* People never fill this in; a bot that does is ignored. */}
       <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" name="website" />
-      <button
-        type="submit"
-        disabled={state === 'busy'}
-        className="w-full rounded-xl bg-[#2966E5] py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
-      >
-        {state === 'busy' ? 'Sending…' : kind === 'host' ? 'I\u2019d like to host a walk' : 'Email me about walks near me'}
-      </button>
-      <p className="text-[14px] text-[#4B5563]">
-        {kind === 'host'
-          ? 'You pick the street and get a few neighbors together. We set up the route and the questions, and help you take the results to the city. We\u2019ll write back within a week.'
-          : 'One email when a walk is scheduled near you. Nothing else.'}
-      </p>
-      <button
-        type="button"
-        onClick={() => setKind(kind === 'host' ? 'notify' : 'host')}
-        className="min-h-[44px] text-[15px] font-semibold text-[#2966E5] underline"
-      >
-        {kind === 'host' ? 'Just email me when there\u2019s a walk instead' : 'Or host a walk on your street'}
-      </button>
-      {state === 'error' && (
-        <p role="alert" className="text-[15px] text-red-700">That didn&apos;t send. Try again, or email keith@gogreenstreets.org.</p>
-      )}
+      <div>
+        <button
+          type="submit"
+          disabled={state === 'busy'}
+          className="w-full rounded-xl bg-[#2966E5] py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
+        >
+          {state === 'busy' ? 'Sending…' : kind === 'host' ? 'Send, and we\u2019ll write back within a week' : 'Email me when there\u2019s a walk'}
+        </button>
+        {state === 'error' && (
+          <p role="alert" className="mt-2 text-[15px] text-red-700">That didn&apos;t send. Try again, or email keith@gogreenstreets.org.</p>
+        )}
+      </div>
       {/* Turnstile's checkbox appears here only when Cloudflare is unsure. */}
       <div ref={boxRef} />
     </form>

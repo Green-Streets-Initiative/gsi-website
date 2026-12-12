@@ -19,8 +19,8 @@ interface Props {
 }
 
 const VERDICT_COLORS: Record<string, string> = {
-  fine: 'bg-[#52B788] text-white',
-  soso: 'bg-[#D97706] text-white',
+  fine: 'bg-[#2C7A52] text-white',
+  soso: 'bg-[#B45309] text-white',
   rough: 'bg-[#DC2626] text-white',
 }
 
@@ -42,19 +42,20 @@ export default function BlockStrip({ blocks, visitedBlocks, blockChecks, onTap }
           const verdict = checksByBlock.get(b.i)
           const walked = visitedBlocks.has(b.i)
           let className =
-            'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[14px] font-bold transition cursor-pointer '
+            'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[14px] font-bold transition cursor-pointer '
           if (verdict) {
             className += VERDICT_COLORS[verdict]
           } else if (walked) {
-            className += 'border-2 border-[#52B788] bg-white text-[#52B788]'
+            className += 'border-2 border-[#2C7A52] bg-white text-[#2C6E49]'
           } else {
-            className += 'bg-gray-100 text-[#9CA3AF]'
+            className += 'bg-gray-100 text-[#4B5563]'
           }
           return (
             <button
               key={b.i}
               onClick={() => onTap(b.i)}
               title={b.name ?? `Block ${b.i + 1}`}
+              aria-label={`${b.name ?? `Block ${b.i + 1}`}${verdict ? `, ${verdict === 'soso' ? 'so-so' : verdict}` : walked ? ', walked' : ''}`}
               className={className}
             >
               {b.i + 1}
