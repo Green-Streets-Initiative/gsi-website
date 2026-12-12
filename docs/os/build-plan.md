@@ -176,6 +176,11 @@ From gate review 11 (docs/gate/2026-12-12-walk-audit-11.md, FAIL on the Start/En
 - Tue Dec 15 · walk map on a phone · the orange photo bar pulls the thumb away from Start; one photo button per stop instead of two · review 11 Next 4
 - Tue Dec 15 · welcome · one line on why a walk has a waiver, through the copy skill (waiver text itself stays as Keith approved it) · review 11 Next 4
 - Wed Dec 16 · look · the board readers ranked ours the most template-made of four; a design round from references, mockups first (Keith's rule), not on production · review 11 Next 7
+From gate review 12 (docs/gate/2026-12-12-walk-audit-12.md, FAIL on a stale local server: both must-fixes were already in the code; fixed 2026-12-12 with the dots off before walk day, end tiles "answered/added", the spreadsheet button, "Ask us about your town", no repeated caption):
+- Mon Dec 14 · stop screen before walk day · drop "N people have answered so far" until the walk starts, as on the walk list · review 12 Next 1
+- Tue Dec 15 · results · the top jump pills look like buttons; "Sidewalks: 8 spots" and "8 of 11 walkers" reworded so the two 8s don't read as one count · review 12 Next 2
+- Tue Dec 15 · /walk-audits · "Email me" / "Host a walk" styled as a two-way switch, not two action buttons · review 12 Next 3
+- Tue Dec 15 · walk link · one line on who the organizer is (a neighbor, not the city), and a calmer Host row and "still time" line on the end screen, through the copy skill · review 12 Next 1
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1

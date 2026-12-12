@@ -897,7 +897,9 @@ export default function WalkAuditClient({ token, audit }: Props) {
               <VolunteerRouteMap
                 routeCoordinates={routeCoordinates}
                 center={locationCenter}
-                pins={observationPins}
+                // Before walk day the group's dots and crash dots stay off, so the
+                // map isn't covered before anyone has walked (review 12 Next 1).
+                pins={laterOnPhone ? [] : observationPins}
                 heightClass="h-64"
                 stops={stops.map((st) => ({ lat: st.lat, lng: st.lng, name: st.name, done: doneStops.has(st.id) }))}
                 onStopClick={openStop}
@@ -1005,12 +1007,12 @@ export default function WalkAuditClient({ token, audit }: Props) {
             {/* Collective stats */}
             <div className="mt-3 rounded-xl bg-white p-4 shadow-sm">
               <p className="text-[15px] text-wa-body">
-                The group so far: <strong>{observations.length}</strong> place{observations.length === 1 ? '' : 's'} marked
+                The group so far: <strong>{observations.length}</strong> spot{observations.length === 1 ? '' : 's'} added
                 {observations.length > 0 && (
                   <span className="text-wa-muted">: {problemCount} problem{problemCount === 1 ? '' : 's'}, {goodCount} working well</span>
                 )}
               </p>
-              {myCount > 0 && <p className="mt-0.5 text-[15px] text-wa-muted">You marked {myCount}.</p>}
+              {myCount > 0 && <p className="mt-0.5 text-[15px] text-wa-muted">You added {myCount}.</p>}
             </div>
 
             {/* Wrap up + extras */}
@@ -1252,9 +1254,9 @@ export default function WalkAuditClient({ token, audit }: Props) {
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
-                ...(hasStops ? [{ n: String(doneStops.size), label: doneStops.size === 1 ? 'stop you checked' : 'stops you checked' }] : []),
-                { n: String(myCount), label: myCount === 1 ? 'place you marked' : 'places you marked' },
-                { n: String(observations.length), label: 'places the group marked' },
+                ...(hasStops ? [{ n: String(doneStops.size), label: doneStops.size === 1 ? 'stop you answered' : 'stops you answered' }] : []),
+                { n: String(myCount), label: myCount === 1 ? 'spot you added' : 'spots you added' },
+                { n: String(observations.length), label: 'spots the group added' },
               ].map((t) => (
                 <div key={t.label} className="rounded-xl bg-white p-3 shadow-sm">
                   <p className="font-(family-name:--font-headline) text-[26px] font-extrabold text-navy">{t.n}</p>

@@ -54,12 +54,12 @@ interface ListedWalk {
 }
 
 // The walk itself on a phone: stop 1's yes-or-no questions (a screenshot of
-// /walk-audit on the test audit, retaken 2026-12-12 with the answered meter and save bar).
+// /walk-audit on the test audit, retaken 2026-12-12; cropped above the second question so it ends cleanly).
 const PHONE = {
-  src: '/images/walk-audits/stop-questions-phone-v3.jpg',
+  src: '/images/walk-audits/stop-questions-phone-v4.jpg',
   w: 914,
-  h: 1562,
-  alt: 'A phone showing stop 1 of a walk audit: 8 questions about the corner, each answered Yes, No or Not sure',
+  h: 1182,
+  alt: 'A phone showing stop 1 of a walk audit: the first yes-or-no question about the corner, answered Yes',
 }
 
 const TEST_AUDIT_ID = 'a709603b-1edb-4d3a-becd-9168373e56a3'
@@ -100,9 +100,8 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
   const phonePicture = (
     <figure className="md:hidden">
       <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl shadow-sm">
-        <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority={walks.length > 0} className="h-auto w-full" sizes="340px" />
+        <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes="340px" />
       </div>
-      <figcaption className="mt-2 text-center text-[15px] text-wa-body">At each stop: 8 quick questions and a photo</figcaption>
     </figure>
   )
 
@@ -162,7 +161,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
                 {walks.length > 0 ? 'Nothing near you?' : 'Bring a walk to your street'}
               </h2>
-              <p className="mt-2 text-[16px] text-wa-body">We run walks in Somerville and any Massachusetts town.</p>
+              <p className="mt-2 text-[16px] text-wa-body">We run walks in Somerville. Ask us about your town.</p>
               <HostForm previewError={previewError} />
             </div>
             {walks.length === 0 && phonePicture}
@@ -173,8 +172,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
           </div>
           <figure className="mx-auto hidden w-full max-w-[420px] md:sticky md:top-24 md:block md:self-start">
             <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full rounded-2xl" sizes="(min-width: 768px) 420px, 360px" />
-            <figcaption className="mt-2 text-center text-[15px] text-wa-body">At each stop: 8 quick questions and a photo</figcaption>
-          </figure>
+                </figure>
         </section>
       </main>
       <Footer variant="light" />

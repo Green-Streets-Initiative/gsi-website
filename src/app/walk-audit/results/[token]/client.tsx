@@ -455,7 +455,7 @@ export default function WalkAuditResultsClient({
                 onClick={downloadForCity}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-blue bg-white px-4 text-[16px] font-bold text-[#1D4FC4] hover:bg-[#EBF0FD]"
               >
-                <DownloadSimple size={18} weight="bold" /> Download for the city
+                <DownloadSimple size={18} weight="bold" /> Download the city’s spreadsheet
               </button>
               <p className="mt-1.5 text-[15px] text-wa-body">
                 No names in it. Send it to {audit.city ? `${audit.city}'s` : 'your city\'s'} transportation or public works office.
