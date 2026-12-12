@@ -147,6 +147,9 @@ From gate reviews 4 and 5 (docs/gate/2026-12-12-walk-audit-4.md, -5.md):
 - Tue Dec 15 · /walk-audits · one email form, a line for a new volunteer, all copy through the copy skill and a reader test · review 4 Next 7, review 5 Next 5
 - Tue Dec 15 · walk screen · the floating photo button must not cover the group line while scrolling (move it into the line or shrink it) · review 4 Next 6, review 5 Next 6
 - Wed Dec 16 · waiver · keep the "I agree" button still when the name error clears · review 5 Next 7
+- Done Dec 12 · Join whole on a phone's first screen: directions link moved below Join · review 5 Next 2, review 6 must-fix 1
+- Mon Dec 14 · results on a phone · the city download on the first screen; one main button for the city file, the three files with names grouped under it as "Your copies (with names)" · review 6 Next 1, 2
+- Tue Dec 15 · /walk-audits · product picture large enough to read on a phone; plainer than "works in your phone's browser"; the host link easier to see · review 6 Next 7
 - Wed Dec 16 · walk link · reader test on "walk audit" as the name people see; propose a plainer title to Keith if readers keep reading it as paperwork · review 5 Next 8
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)

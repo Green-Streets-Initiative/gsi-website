@@ -548,11 +548,6 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 </div>
               </div>
             )}
-            {directionsHref && (
-              <a href={directionsHref} className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-bold text-[#2966E5] hover:underline">
-                <MapPin size={18} weight="fill" /> {audit.meet_place ? `Get to ${audit.meet_place}` : 'Get to the start'}
-              </a>
-            )}
             {!when && audit.area_label && <p className="text-[16px] text-[#374151]">{audit.area_label}</p>}
             <div className="grid grid-cols-3 gap-2">
               {routeMiles > 0 && (
@@ -597,6 +592,11 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 </div>
               </details>
             </div>
+            {directionsHref && (
+              <a href={directionsHref} className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-bold text-[#2966E5] hover:underline">
+                <MapPin size={18} weight="fill" /> {audit.meet_place ? `Get to ${audit.meet_place}` : 'Get to the start'}
+              </a>
+            )}
             <ul className="space-y-2.5 border-t border-gray-200 pt-4">
               {hasStops && (
                 <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
