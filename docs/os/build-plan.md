@@ -138,6 +138,16 @@ From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## N
 - Mon Dec 14 · results "Download for the city" · add the wrap-up ratings and the "fix first" votes, without names · review 3, Next 2
 - Mon Dec 14 · /walk-audits on a phone · the product picture above or beside the form, name the cities, say who the organizer is, reword "Get a walk on your street" and "school" (copy skill, then a reader test) · review 3, Next 3
 - Tue Dec 15 · /walk-audit/[token] welcome · organizer's full name, kids, strollers and dogs, an end time, and a gentler lead-in to the safety agreement (with the Dec 15 item above) · review 3, Next 4
+- Done Dec 12 · review 2 Next 9, 10, 11, 12 (name field), 13 (events in code; the Shift measurement entry waits in the notes folder because that file has another session's edits), 6 (handed to the /get-involved session); review 3 Next 1, 2, 3, 4
+From gate reviews 4 and 5 (docs/gate/2026-12-12-walk-audit-4.md, -5.md):
+- Done Dec 12 · results: rating lines count who rated; a real "wrap-ups with names" download; city file is the main button; Join right after the summary; the end line says "stop 3 (…)"; wrap-up opens at the top; listed walks before the picture on phones; picture retaken · review 4 must-fix 1, 2 and Next 1, 2, 3, 7
+- Done Dec 12 · hydration errors came from a dev server holding an old copy; restarted · review 5 Next 1
+- Mon Dec 14 · walk map · keep the start and spot pins clear of the zoom buttons on every route (padding is in; check a longer route) and show the map sooner · review 4 Next 4, review 5 Next 3
+- Mon Dec 14 · results counts · one count per stop ("N answered", "N of N said no" from the same people), "and 22 more" only past what was answered, crash line with years and radius and every cluster drawn · review 4 Next 5, review 5 Next 4
+- Tue Dec 15 · /walk-audits · one email form, a line for a new volunteer, all copy through the copy skill and a reader test · review 4 Next 7, review 5 Next 5
+- Tue Dec 15 · walk screen · the floating photo button must not cover the group line while scrolling (move it into the line or shrink it) · review 4 Next 6, review 5 Next 6
+- Wed Dec 16 · waiver · keep the "I agree" button still when the name error clears · review 5 Next 7
+- Wed Dec 16 · walk link · reader test on "walk audit" as the name people see; propose a plainer title to Keith if readers keep reading it as paperwork · review 5 Next 8
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1

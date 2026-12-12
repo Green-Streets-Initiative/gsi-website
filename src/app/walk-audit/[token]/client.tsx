@@ -520,7 +520,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             <VolunteerRouteMap
               routeCoordinates={routeCoordinates}
               center={locationCenter}
-              heightClass="h-56 sm:h-72"
+              heightClass="h-48 sm:h-60"
               stops={stops.map((st) => ({ lat: st.lat, lng: st.lng, name: st.name }))}
             />
             {audit.meet_place && (
