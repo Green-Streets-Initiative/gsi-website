@@ -131,7 +131,7 @@ From gate review 2 (docs/gate/2026-12-11-walk-audit-2.md, `## Next`):
 - Wed Dec 16 · /walk-audit/[token] wrap-up · the floating photo button must not cover the name field; the microphone must not cut off the placeholder · review 2, Next 12
 - Wed Dec 16 · measurement · add walk audits to the measurement plan; record a saved stop, an observation and a wrap-up · review 2, Next 13
 - Thu Dec 17 · /walk-audit/[token] · test a real photo upload from a phone · review 2, Next 14
-- Thu Dec 17 · /volunteer and /get-involved · a walk audits line in the page body (another session owns those pages: hand it over through the notes folder) · review 2, Next 6
+- Done Dec 12 · /get-involved · a walk audits line on the results for everyone whose steps don't include one · review 2, Next 6
 - Done Dec 11 · calendar length matches the page, "Saved" stays after reload, the form heads with what you get, the listed-walk card has no dot strip, Join says a safety agreement comes next · review 2, Next 1, 3, 4, 5, 8
 From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## Next`):
 - Mon Dec 14 · /walk-audit/[token] and results · number the map's spot pins so they match the count of spots on the same page · review 3, Next 1
@@ -150,3 +150,14 @@ From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## N
 - Done Dec 11 · changed-time email says "New time for your bike lesson … (was …)"; a rebook keeps the place typed before; the ask subject drops "free" · review 3 Next 1, 8, 3
 - Mon Dec 14 · ask email and offer page copy through the copy skill and reader test: "Put the code on your invoice" for instructors paid by invoice, "Add a time you and Dana agreed by email", the learner's riding level and a phone number for the day; the length line stays Keith's "as long as you think it needs" (2026-11-13) · review 3 Next 3
 - Mon Dec 14 · learner copy: "Which days could you do?" right after "What times work for you?", "they" where the name fits · review 3 Next 7
+
+## Volunteer sign-up (/get-involved, /get-involved/tools; gate reviews docs/gate/2026-12-1*-volunteer-signup*.md)
+- Mon Dec 14 · /get-involved and /get-involved/tools · their own 1200x630 share cards (the Medford route map for the sign-up, the printed neighborhood guide for the tools page) instead of the Shift Together card · review 2 Next 8
+- Mon Dec 14 · /get-involved/tools "Someone to go along" and the results' first-trip step · one true line on who the Shift Together guides are and how they're matched, from the /together page's own facts, through the copy skill · review 2 Next 9
+- Tue Dec 15 · results "Start a team challenge at work" · a few true words on what it is and who sets it up, through the copy skill and a reader test · review 3 Next 2
+- Tue Dec 15 · languages answer · say on the results that we'll match a Spanish (etc.) speaker with materials or neighbors in that language, only once that is true; until then store it for Keith · review 3 Next 4
+- Done Dec 12 · tools page "drive on foot" wording, "The next ones take minutes", "What to send" heading · review 3 Next 1, 3, 6
+- Done Dec 12 · each step jumps to its top at once (no smooth scroll) · review 3 Next 5
+- Wed Dec 16 · /get-involved · stronger look: richer brand colour on the route map or a real photo of the route, and one strong colour block · review 4 Next 1
+- Wed Dec 16 · /get-involved route map · redraw so the route line doesn't cross the MEDFORD label · review 4 Next 4
+- Done Dec 12 · shorter map on phones (16:9), no map on the results screen · review 4 Next 2, 3
