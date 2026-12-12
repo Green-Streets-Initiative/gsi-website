@@ -741,7 +741,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                   withChild === o.v ? 'border-2 border-blue bg-[#EBF0FD]' : 'border border-gray-300'
                 }`}
               >
-                <input type="radio" name="waiver-who" checked={withChild === o.v} onChange={() => { setSignError(null); setWithChild(o.v) }} className="h-4 w-4" />
+                <input type="radio" name="waiver-who" value={o.label} checked={withChild === o.v} onChange={() => { setSignError(null); setWithChild(o.v) }} className="h-4 w-4" />
                 {o.label}
               </label>
             ))}
@@ -1269,7 +1269,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
                   onClick={() => openStop(open)}
                   className="flex min-h-[52px] w-full items-center justify-between rounded-xl border-2 border-blue bg-white px-4 text-left text-[16px] font-semibold text-navy"
                 >
-                  <span>Stop {open + 1} is still open: {stops[open].name}</span>
+                  <span>Still time to check stop {open + 1}: {stops[open].name}</span>
                   <ArrowRight size={18} weight="bold" className="shrink-0 text-blue" />
                 </button>
               )
@@ -1302,8 +1302,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 </form>
               ))}
             </div>
-            <a href="/walk-audits" className="flex min-h-[52px] items-center justify-between rounded-xl bg-navy px-4 text-[16px] font-bold text-white">
-              Host a walk on your own street <ArrowRight size={18} weight="bold" className="text-lime" />
+            <a href="/walk-audits" className="flex min-h-[52px] items-center justify-between rounded-xl border-2 border-gray-300 bg-white px-4 text-[16px] font-semibold text-navy">
+              Host a walk on your own street <ArrowRight size={18} weight="bold" className="text-blue" />
             </a>
             <div className="flex flex-wrap justify-center gap-2.5">
               <button

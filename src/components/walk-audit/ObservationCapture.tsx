@@ -335,7 +335,7 @@ export default function ObservationCapture({
                   onClick={() => setKind(kind === k.id ? null : k.id)}
                   className={`min-h-[44px] rounded-lg border px-3 text-[15px] transition ${
                     kind === k.id
-                      ? 'border-blue bg-blue/10 font-semibold text-[#1D4FC4]'
+                      ? 'border-navy bg-navy font-semibold text-white'
                       : 'border-gray-400 bg-white text-wa-body'
                   }`}
                 >

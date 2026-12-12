@@ -112,7 +112,7 @@ export default function VolunteerRouteMap({
               }
               return {
                 bounds: [[minLng, minLat], [maxLng, maxLat]] as [[number, number], [number, number]],
-                fitBoundsOptions: { padding: { top: 48, bottom: 40, left: 40, right: 64 } },
+                fitBoundsOptions: { padding: { top: 48, bottom: 40, left: 90, right: 120 } },
               }
             })()
           : { center: [center!.lng, center!.lat] as [number, number], zoom: 16 }),
@@ -165,22 +165,30 @@ export default function VolunteerRouteMap({
         onMapClickRef.current?.(e.lngLat.lat, e.lngLat.lng)
       })
 
-      const endpoints: { label: string; popup: string; bg: string; coord: [number, number] }[] = hasRoute ? [
-        { label: 'Start', popup: 'Start', bg: '#BAF14D', coord: routeCoordinates[0] },
-        { label: 'End', popup: endLabel, bg: '#2966E5', coord: routeCoordinates[routeCoordinates.length - 1] },
+      const last = routeCoordinates.length - 1
+      const endpoints: { label: string; popup: string; bg: string; coord: [number, number]; toward: [number, number] }[] = hasRoute ? [
+        { label: 'Start', popup: 'Start', bg: '#BAF14D', coord: routeCoordinates[0], toward: routeCoordinates[Math.min(last, 3)] },
+        { label: 'End', popup: endLabel, bg: '#2966E5', coord: routeCoordinates[last], toward: routeCoordinates[Math.max(0, last - 3)] },
       ] : []
       const near = (c: [number, number]) => (stops ?? []).some(
         (st) => Math.hypot((st.lng - c[0]) * 82000, (st.lat - c[1]) * 111000) < 60,
       )
       for (const p of endpoints) {
-        // A stop at the start or end would cover the pill: lift the pill above it.
+        // With stops on the map, a stop near the start or end would cover the
+        // pill (the first stop is often a few doors from the start): set the
+        // pill beside the route's end, on the side away from the route, so
+        // neither covers the other (gate review 11 must-fix 1).
         const lifted = near(p.coord)
+        const routeGoesRight = p.toward[0] >= p.coord[0]
+        const side = routeGoesRight
+          ? { anchor: 'right' as const, offset: [-20, 0] as [number, number] }
+          : { anchor: 'left' as const, offset: [20, 0] as [number, number] }
         const el = document.createElement('div')
         el.style.cssText =
           `height:24px;padding:0 8px;border-radius:12px;background:${p.bg};border:2px solid #191A2E;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${p.bg === '#2966E5' ? '#fff' : '#191A2E'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
         el.textContent = p.label
         el.setAttribute('aria-label', p.popup === p.label ? p.label : `${p.label}: ${p.popup}`)
-        new maplibregl.Marker({ element: el, ...(lifted ? { anchor: 'bottom' as const, offset: [0, -18] as [number, number] } : {}) })
+        new maplibregl.Marker({ element: el, ...((lifted || (stops ?? []).length > 0) ? side : {}) })
           .setLngLat(p.coord)
           .setPopup(
             new maplibregl.Popup({ offset: 18, closeButton: false }).setHTML(

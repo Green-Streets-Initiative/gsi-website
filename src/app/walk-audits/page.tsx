@@ -32,6 +32,12 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: 'https://www.gogreenstreets.org/images/walk-audits/walk-audit-phone-v3.jpg', width: 1200, height: 630 }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Walk a street with neighbors and tell the city what needs fixing',
+    description: 'Walk a street with neighbors for about an hour. The organizer takes what you found to the city.',
+    images: ['https://www.gogreenstreets.org/images/walk-audits/walk-audit-phone-v3.jpg'],
+  },
 }
 
 
@@ -93,7 +99,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
 
   const phonePicture = (
     <figure className="md:hidden">
-      <div className="mx-auto h-[520px] w-full max-w-[340px] overflow-hidden rounded-2xl shadow-sm">
+      <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl shadow-sm">
         <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority={walks.length > 0} className="h-auto w-full" sizes="340px" />
       </div>
       <figcaption className="mt-2 text-center text-[15px] text-wa-body">At each stop: 8 quick questions and a photo</figcaption>
@@ -166,7 +172,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
             </p>
           </div>
           <figure className="mx-auto hidden w-full max-w-[420px] md:sticky md:top-24 md:block md:self-start">
-            <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} className="h-auto w-full rounded-2xl" sizes="(min-width: 768px) 420px, 360px" />
+            <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full rounded-2xl" sizes="(min-width: 768px) 420px, 360px" />
             <figcaption className="mt-2 text-center text-[15px] text-wa-body">At each stop: 8 quick questions and a photo</figcaption>
           </figure>
         </section>

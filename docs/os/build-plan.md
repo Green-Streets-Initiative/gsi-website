@@ -171,6 +171,11 @@ From gate review 10 (docs/gate/2026-12-12-walk-audit-10.md, PASS WITH NOTES):
 - Mon Dec 14 · repairs card (the repairs session's card) · group same-kind spots a few metres apart into one row with a count; "the city" for a city; say what the Save count covers; name each stop's street or intersection · review 10 Next 3
 - Tue Dec 15 · /walk-audits with no walk listed · the email form (or a button to it) above the picture on a phone; heading not "Walks near you" when there are none · review 10 Next 4 · DONE 2026-12-12
 - Tue Dec 15 · results on a phone · "Who walked" as two equal tiles side by side · review 10 Next 6 · DONE 2026-12-12
+From gate review 11 (docs/gate/2026-12-12-walk-audit-11.md, FAIL on the Start/End labels; fixed 2026-12-12 with Next 2, 3, 5, 6, 8 and the "still open" wording and quieter Host card from Next 4):
+- Mon Dec 14 · repairs card (the repairs session's card) · organizer reader: metres vs the crash line's miles; say Save does nothing until the town is on; "red dots on the map" when the map is far below on a phone; hide "Copy walking link" after the walk · review 11 Next 1
+- Tue Dec 15 · walk map on a phone · the orange photo bar pulls the thumb away from Start; one photo button per stop instead of two · review 11 Next 4
+- Tue Dec 15 · welcome · one line on why a walk has a waiver, through the copy skill (waiver text itself stays as Keith approved it) · review 11 Next 4
+- Wed Dec 16 · look · the board readers ranked ours the most template-made of four; a design round from references, mockups first (Keith's rule), not on production · review 11 Next 7
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1
