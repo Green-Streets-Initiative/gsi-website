@@ -378,14 +378,14 @@ function SignedIn({ session, preview = false }: { session: Session | null; previ
               onClick={() => downloadText(`walk-audits-${stamp}.csv`, '﻿' + toCsv([[...WALKMASS_FIELDS], ...shownWalks.map((w) => { const r = walkmassRow(w); return WALKMASS_FIELDS.map((f) => r[f]) })]), 'text/csv;charset=utf-8')}
               className={BTN}
             >
-              <DownloadSimple size={18} weight="bold" /> Download (WalkMass fields)
+              <DownloadSimple size={18} weight="bold" /> Spreadsheet
             </button>
             <button
               disabled={shownWalks.length === 0}
               onClick={() => downloadText(`walk-audits-${stamp}.geojson`, JSON.stringify(walksGeoJson(shownWalks)), 'application/geo+json')}
               className={BTN_LINE}
             >
-              <DownloadSimple size={16} weight="bold" /> Map file (GeoJSON)
+              <DownloadSimple size={16} weight="bold" /> Map file
             </button>
           </div>
           {shownWalks.length === 0 ? (
@@ -409,7 +409,7 @@ function SignedIn({ session, preview = false }: { session: Session | null; previ
               ]), 'text/csv;charset=utf-8')}
               className={BTN}
             >
-              <DownloadSimple size={18} weight="bold" /> Download (CSV)
+              <DownloadSimple size={18} weight="bold" /> Spreadsheet
             </button>
             <button
               disabled={shownSpots.length === 0}
@@ -419,7 +419,7 @@ function SignedIn({ session, preview = false }: { session: Session | null; previ
               }), 'application/geo+json')}
               className={BTN_LINE}
             >
-              <DownloadSimple size={16} weight="bold" /> Map file (GeoJSON)
+              <DownloadSimple size={16} weight="bold" /> Map file
             </button>
           </div>
           <p className="mt-3 text-[15px] text-navy/80">Reports cluster where people who use Shift walk, so a quiet street may just have fewer reports.</p>
@@ -446,7 +446,7 @@ function SignedIn({ session, preview = false }: { session: Session | null; previ
             ]), 'text/csv;charset=utf-8')}
             className={BTN}
           >
-            <DownloadSimple size={18} weight="bold" /> Download (CSV)
+            <DownloadSimple size={18} weight="bold" /> Spreadsheet
           </button>
           <Table
             head={['Path or lane', 'Stretch', 'Condition', 'Reported']}
@@ -510,7 +510,7 @@ function WalkCard({ walk: w, open: startOpen }: { walk: PortalWalk; open: boolea
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-[15px] font-bold text-navy">{w.stops.length} stops · {problems} problems</p>
+          <p className="text-[15px] font-bold text-navy">{w.stops.length} stops, {problems} {problems === 1 ? 'problem' : 'problems'}</p>
           {sent > 0 && (
             <div className="mt-1.5" aria-label={`${fixed} of ${sent} repairs fixed`}>
               <p className="text-[14px] text-navy/80">{fixed} of {sent} repairs fixed</p>

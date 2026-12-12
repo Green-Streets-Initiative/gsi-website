@@ -8,7 +8,7 @@
 // this card shows what the town did. Walker names never go to the town.
 
 import { useMemo, useState } from 'react'
-import { ArrowSquareOut, CheckCircle, Lightbulb, PaperPlaneTilt, Path, Snowflake, TrafficSignal, Wheelchair, Wrench } from '@phosphor-icons/react'
+import { ArrowSquareOut, CheckCircle, Footprints, Lightbulb, PaperPlaneTilt, Path, Snowflake, TrafficSignal, Wheelchair, Wrench } from '@phosphor-icons/react'
 import posthog from 'posthog-js'
 import PhotoLightbox from './PhotoLightbox'
 
@@ -32,6 +32,8 @@ export interface RepairsData {
   audit_id: string
   confirmed_at: string | null
   items: RepairItem[]
+  /** Items the organizer unticked when confirming (Shift 01982): never sent. */
+  skipped?: string[]
 }
 
 const LABELS: Record<string, string> = {
@@ -53,7 +55,8 @@ function KindIcon({ kind }: { kind: string }) {
   if (kind === 'walk_signal') return <TrafficSignal {...p} />
   if (kind === 'dark_at_night') return <Lightbulb {...p} />
   if (kind === 'snow_ice') return <Snowflake {...p} />
-  if (kind === 'crosswalk_faded' || kind.startsWith('sidewalk')) return <Path {...p} />
+  if (kind === 'crosswalk_faded') return <Path {...p} />
+  if (kind.startsWith('sidewalk')) return <Footprints {...p} />
   return <Wrench {...p} />
 }
 
@@ -61,8 +64,14 @@ export function repairLabel(kind: string, detail: string | null): string {
   return (detail && LABELS[`${kind}:${detail}`]) || LABELS[kind] || 'Repair'
 }
 
-function StatusChip({ it }: { it: RepairItem }) {
+function StatusChip({ it, kept, queued }: { it: RepairItem; kept: boolean; queued: boolean }) {
   const town = it.town ?? 'The city'
+  if (!it.status && kept) {
+    return <span className="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-[14px] font-semibold text-[#374151]">Not sending</span>
+  }
+  if (!it.status && queued) {
+    return <span className="inline-flex rounded-full bg-[#FFF4E0] px-2.5 py-1 text-[14px] font-semibold text-[#8A4B08]">Queued</span>
+  }
   if (it.status === 'fixed') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F4EA] px-2.5 py-1 text-[14px] font-bold text-[#1E6B34]">
@@ -91,7 +100,8 @@ export default function RepairsCard({ token, initial }: { token: string; initial
   // Before the organizer confirms, every unsent repair can be picked; a town
   // that isn't taking reports yet gets them from the daily sweep (Shift 01982).
   const ready = useMemo(() => items.filter((i) => !i.status && (i.town_on || !data.confirmed_at)), [items, data.confirmed_at])
-  const waiting = items.filter((i) => !i.status && !i.town_on && !!data.confirmed_at)
+  const skipped = new Set(data.skipped ?? [])
+  const waiting = items.filter((i) => !i.status && !i.town_on && !!data.confirmed_at && !skipped.has(i.item))
   const towns = useMemo(() => [...new Set(ready.map((i) => i.town).filter(Boolean))] as string[], [ready])
   const picked = ready.filter((i) => !unticked.has(i.item))
   const fixed = items.filter((i) => i.status === 'fixed').length
@@ -149,7 +159,9 @@ export default function RepairsCard({ token, initial }: { token: string; initial
           </div>
         )}
       </div>
-      <p className="mt-1 text-[15px] text-[#4B5563]">Where most walkers said no to something the town fixes.</p>
+      <p className="mt-1 text-[15px] text-[#4B5563]">
+        Where most walkers said no to something the town fixes. Every flagged spot is under Stop by stop.
+      </p>
 
       <ul className="mt-3 divide-y divide-gray-100">
         {items.map((it) => {
@@ -186,17 +198,21 @@ export default function RepairsCard({ token, initial }: { token: string; initial
               <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-bold text-[#191A2E]">{repairLabel(it.kind, it.detail)}</p>
-                <p className="text-[14px] text-[#4B5563]">
-                  {[it.place, it.source === 'stop' && it.answered > 1 ? `${it.nos} of ${it.answered} walkers flagged it` : null]
-                    .filter(Boolean)
-                    .join(' · ') || 'Marked on the walk'}
-                </p>
+                <p className="text-[14px] text-[#4B5563]">{it.place || 'Marked on the walk'}</p>
+                {it.source === 'stop' && it.answered > 1 && (
+                  <div className="mt-1 flex items-center gap-2" aria-label={`${it.nos} of ${it.answered} walkers flagged it`}>
+                    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-gray-100">
+                      <div className="h-full rounded-full bg-[#B45309]" style={{ width: `${(it.nos / it.answered) * 100}%` }} />
+                    </div>
+                    <span className="text-[14px] text-[#4B5563]">{it.nos} of {it.answered} walkers</span>
+                  </div>
+                )}
                 {it.city_note && (it.status === 'fixed' || it.status === 'closed' || it.status === 'sent' || it.status === 'combined') && (
                   <p className="mt-1 text-[14px] italic text-[#374151]">&ldquo;{it.city_note}&rdquo;</p>
                 )}
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 sm:flex-col sm:items-end">
-                <StatusChip it={it} />
+                <StatusChip it={it} kept={!!data.confirmed_at && skipped.has(it.item)} queued={waiting.includes(it)} />
                 {it.external_url && (
                   <a
                     href={it.external_url}
@@ -217,7 +233,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
       {waiting.length > 0 && (
         <p className="mt-2 flex items-start gap-2 border-t border-gray-100 pt-3 text-[15px] text-[#374151]">
           <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-[#2F9E55]" />
-          {`Done. We send ${waiting.length === 1 ? 'this' : 'these'} to ${offTown}'s 311 the day the town signs on with us, and email you when it answers.`}
+          {`Queued. The day ${offTown} signs on to take reports from Green Streets, ${waiting.length === 1 ? 'this goes' : `these ${waiting.length} go`} to its 311, and we email you when it answers. Nothing else for you to do.`}
         </p>
       )}
 
@@ -229,11 +245,12 @@ export default function RepairsCard({ token, initial }: { token: string; initial
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2966E5] px-4 py-3.5 text-[16px] font-bold text-white hover:bg-[#2966E5]/90 disabled:opacity-60 sm:w-auto"
           >
             <PaperPlaneTilt size={18} weight="bold" />
-            {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send' : `Send ${picked.length} to ${sendTown}`}
+            {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send'
+              : offMode ? `Queue ${picked.length} for ${sendTown}'s 311` : `Send ${picked.length} to ${sendTown}`}
           </button>
           <p className="mt-2 text-[15px] text-[#4B5563]">
             {offMode
-              ? `We file them in ${sendTown}'s 311 the day the town signs on with us. `
+              ? `${sendTown} hasn't signed on to take reports from Green Streets yet. The day it does, these go to its 311 under our name. `
               : `Green Streets files them in ${sendTown}'s 311 under our name. `}
             {`No walker names go with them${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
           </p>
