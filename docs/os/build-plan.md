@@ -176,3 +176,9 @@ From gate review round 4 (`## Next`):
 - Wed Dec 16 · /data?walk=<id> (the CSV "view" link) · signed out, name the walk and say why the sign-in is needed · r4 Next 7
 - Wed Dec 16 · /data share card · a wide share picture instead of the tall phone crop · r4 Next 8
 - Wed Dec 16 · Shift docs/programs/product/features.json · add the walk-audit-data-portal entry and the repairs event from the notes folder (walk-audit-features-entry.md) once another session's edits there are saved · r4 must-fix 2
+
+From gate review round 6 (PASS WITH NOTES, docs/gate/2026-12-12-walk-audit-repairs-data-round6.md, `## Next`):
+- Mon Dec 14 · /walk-audit/results/[token] · a stand-alone spot says which way from the stop (the street from the road lookup, or a small map pin) · r6 Next 2
+- Mon Dec 14 · /walk-audit/results/[token] · while the town is off, add that the organizer can call 311 themselves for anything urgent, through the copy skill and a reader test · r6 Next 3
+- Mon Dec 14 · /walk-audit/results/[token] · meters say "of the walkers who answered here" (reader: "four of four what?") · r6 Next 4
+- Tue Dec 15 · /walk-audit/results/[token] · round 5's other notes: meter totals vary by stop with no reason given · r5 Next
