@@ -41,7 +41,7 @@ export default async function WalkAuditResultsPage({
               town_on: true,
               status: (['fixed', 'sent', 'sent', 'closed'] as const)[i % 4],
               external_url: 'https://seeclickfix.com/',
-              city_note: i % 4 === 0 ? 'Sidewalk panel replaced Jan 6.' : i % 4 === 3 ? 'Scheduled for spring repainting.' : null,
+              city_note: i % 4 === 0 ? 'Repaired Jan 6.' : i % 4 === 3 ? 'Scheduled for spring repainting.' : null,
             },
       ),
     }

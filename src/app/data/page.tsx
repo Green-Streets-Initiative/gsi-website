@@ -6,7 +6,12 @@ import DataPortal from './DataPortal'
 
 export const metadata: Metadata = {
   title: 'Walk audit data for partners | Green Streets Initiative',
-  description: 'Walk audits, sidewalk reports and path conditions for the groups we share them with.',
+  description: 'What neighbors found on walk audits, stop by stop, plus the repairs sent to each town. Free for town committees and walking and biking groups.',
+  openGraph: {
+    title: 'Walk audit data | Green Streets Initiative',
+    description: 'What neighbors found on walk audits, stop by stop. Free for town committees and walking and biking groups.',
+    images: [{ url: '/images/walk-audits/stop-questions-phone.jpg', width: 914, height: 1564 }],
+  },
   robots: { index: false, follow: false },
 }
 

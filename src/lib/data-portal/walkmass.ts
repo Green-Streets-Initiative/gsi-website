@@ -9,6 +9,7 @@
 // status). Long term = design asks: the stop questions most walkers answered
 // "No" to that aren't repairs. Never walker names, notes or photos.
 
+import posthog from 'posthog-js'
 import { STOP_QUESTIONS } from '@/components/walk-audit/stopModel'
 import { repairLabel } from '@/components/walk-audit/RepairsCard'
 
@@ -188,4 +189,5 @@ export function downloadText(filename: string, text: string, type: string) {
   a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+  try { posthog.capture('data_portal_download', { file: filename.replace(/-\d{4}-\d{2}-\d{2}/, '') }) } catch { /* analytics never blocks */ }
 }

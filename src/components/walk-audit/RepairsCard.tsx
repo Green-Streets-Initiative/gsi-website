@@ -86,11 +86,14 @@ export default function RepairsCard({ token, initial }: { token: string; initial
   if (items.length === 0) return null
 
   const townName = towns.length === 1 ? towns[0] : 'the city'
+  const allTowns = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
+  const offTown = allTowns.length === 1 ? allTowns[0] : 'the city'
   const heading = (() => {
     const all = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
-    if (ready.length === 0 && sent === 0) return 'Problems your walk found'
-    if (ready.length === 0) return all.length === 1 ? `Problems sent to ${all[0]}` : 'Problems sent to the city'
-    return all.length === 1 ? `Problems to send to ${all[0]}` : 'Problems to send to the city'
+    const town = all.length === 1 ? all[0] : 'the city'
+    if (ready.length === 0 && sent === 0) return `Repairs for ${town}`
+    if (ready.length === 0) return `Repairs sent to ${town}`
+    return `Repairs to send to ${town}`
   })()
 
   async function send() {
@@ -115,7 +118,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
 
   return (
     <section id="repairs" className="rounded-xl bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="flex items-center gap-2 text-[17px] font-bold text-[#191A2E]">
           <Wrench size={20} weight="bold" className="text-[#B45309]" /> {heading}
         </h2>
@@ -161,6 +164,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                   <Wrench size={24} />
                 </div>
               )}
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-bold text-[#191A2E]">{repairLabel(it.kind, it.detail)}</p>
                 <p className="text-[14px] text-[#4B5563]">
@@ -172,7 +176,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                   <p className="mt-1 text-[14px] italic text-[#374151]">&ldquo;{it.city_note}&rdquo;</p>
                 )}
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-1">
+              <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 sm:flex-col sm:items-end">
                 <StatusChip it={it} />
                 {it.external_url && (
                   <a
@@ -185,6 +189,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                   </a>
                 )}
               </div>
+              </div>
             </li>
           )
         })}
@@ -192,7 +197,8 @@ export default function RepairsCard({ token, initial }: { token: string; initial
 
       {ready.length === 0 && sent === 0 && (
         <p className="mt-2 border-t border-gray-100 pt-3 text-[15px] text-[#4B5563]">
-          They&apos;re in the city file above, with no names.
+          Once {offTown} takes reports from us, you can send these in one tap from here. They&apos;re in the city file
+          above too.
         </p>
       )}
 
@@ -204,11 +210,11 @@ export default function RepairsCard({ token, initial }: { token: string; initial
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2966E5] px-4 py-3.5 text-[16px] font-bold text-white hover:bg-[#2966E5]/90 disabled:opacity-60 sm:w-auto"
           >
             <PaperPlaneTilt size={18} weight="bold" />
-            {sending ? 'Sending…' : `Send ${picked.length} to ${townName}`}
+            {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send' : `Send ${picked.length} to ${townName}`}
           </button>
           <p className="mt-2 text-[15px] text-[#4B5563]">
-            Green Streets files them in {townName}&apos;s 311 under our name, with your photos. No walker names go
-            with them. Untick any you&apos;d rather not send. We email you when {townName} answers.
+            Green Streets files them in {townName}&apos;s 311 under our name, with any photos walkers took. No walker
+            names go with them. Untick any you&apos;d rather not send. We email you when {townName} answers.
           </p>
           {error && <p className="mt-2 text-[15px] font-semibold text-red-700">{error}</p>}
         </div>

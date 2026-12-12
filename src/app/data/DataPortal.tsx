@@ -14,6 +14,7 @@ import { Suspense, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
 import type { Session } from '@supabase/supabase-js'
 import { DownloadSimple, MapPin, PersonSimpleWalk, Snowflake, Wrench } from '@phosphor-icons/react'
+import posthog from 'posthog-js'
 import { supabase } from '@/lib/supabase'
 import { toCsv } from '@/lib/csv'
 import { useTurnstile } from '@/lib/useTurnstile'
@@ -86,39 +87,54 @@ export default function DataPortal() {
 }
 
 function SignedOut() {
-  const [mode, setMode] = useState<'signin' | 'ask'>('signin')
+  const [mode, setMode] = useState<'ask' | 'signin'>('ask')
   return (
-    <div className="mx-auto w-full max-w-[560px] py-10 md:py-16">
-      <h1 className={`${HEAD} text-[clamp(30px,4.2vw,40px)] leading-[1.05]`}>Walk audit data</h1>
-      <p className="mt-3 text-[18px] leading-snug text-navy/85">
-        Neighborhood walk audits, sidewalk problem reports and path conditions after snow, from volunteers across
-        Greater Boston. Free for town committees and walking and biking groups.
-      </p>
-      <ul className="mt-5 grid gap-2 sm:grid-cols-3">
-        {[
-          { icon: <DownloadSimple size={20} />, text: 'CSV or GeoJSON, any town' },
-          { icon: <PersonSimpleWalk size={20} />, text: 'Fits WalkMass’s statewide audit list' },
-          { icon: <MapPin size={20} />, text: 'No names, no photos in downloads' },
-        ].map((f) => (
-          <li key={f.text} className="flex items-center gap-2 rounded-[14px] border border-navy/10 bg-white px-3 py-3 text-[15px] font-semibold text-navy">
-            <span className="text-[#2D6A4F]">{f.icon}</span>{f.text}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 flex gap-2" role="tablist">
-        {(['signin', 'ask'] as const).map((m) => (
-          <button
-            key={m}
-            role="tab"
-            aria-selected={mode === m}
-            onClick={() => setMode(m)}
-            className={`min-h-[44px] rounded-full px-5 text-[15px] font-semibold ${mode === m ? 'bg-navy text-white' : 'border border-navy/25 bg-white text-navy'}`}
-          >
-            {m === 'signin' ? 'Sign in' : 'Ask for access'}
-          </button>
-        ))}
+    <div className="grid items-start gap-10 py-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-14 md:py-16">
+      <div className="max-w-[560px]">
+        <h1 className={`${HEAD} text-[clamp(30px,4.2vw,40px)] leading-[1.05]`}>Walk audit data</h1>
+        <p className="mt-3 text-[18px] leading-snug text-navy/85">
+          What neighbors found on walk audits with Green Streets, stop by stop, plus the repairs sent to each town.
+          Free for town committees and walking and biking groups.
+        </p>
+        <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+          {[
+            { icon: <DownloadSimple size={20} />, text: 'Spreadsheet or map file' },
+            { icon: <PersonSimpleWalk size={20} />, text: 'New walks added as they finish' },
+            { icon: <MapPin size={20} />, text: 'No names, no photos in downloads' },
+          ].map((f) => (
+            <li key={f.text} className="flex items-center gap-2 rounded-[14px] border border-navy/10 bg-white px-3 py-3 text-[15px] font-semibold text-navy">
+              <span className="text-[#2D6A4F]">{f.icon}</span>{f.text}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex gap-2" role="tablist">
+          {(['ask', 'signin'] as const).map((m) => (
+            <button
+              key={m}
+              role="tab"
+              aria-selected={mode === m}
+              onClick={() => setMode(m)}
+              className={`min-h-[44px] rounded-full px-5 text-[15px] font-semibold ${mode === m ? 'bg-navy text-white' : 'border border-navy/25 bg-white text-navy'}`}
+            >
+              {m === 'signin' ? 'I have access' : 'Ask for access'}
+            </button>
+          ))}
+        </div>
+        {mode === 'signin' ? <SignIn onAsk={() => setMode('ask')} /> : <AskForAccess />}
       </div>
-      {mode === 'signin' ? <SignIn onAsk={() => setMode('ask')} /> : <AskForAccess />}
+      <figure className="mx-auto w-full max-w-[300px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/walk-audits/stop-questions-phone.jpg"
+          width={914}
+          height={1564}
+          alt="A phone showing stop 1 of a walk audit: yes-or-no questions about the sidewalk and the walk signal"
+          className="w-full rounded-[22px] border border-navy/10 shadow-sm"
+        />
+        <figcaption className="mt-3 text-[15px] leading-snug text-navy/80">
+          At each stop, every walker answers the same yes-or-no questions. That makes walks easy to compare.
+        </figcaption>
+      </figure>
     </div>
   )
 }
@@ -145,6 +161,7 @@ function SignIn({ onAsk }: { onAsk: () => void }) {
       return
     }
     setSent(addr)
+    try { posthog.capture('data_portal_signin_link_sent') } catch { /* analytics never blocks */ }
   }
 
   if (sent) {
@@ -196,13 +213,14 @@ function AskForAccess() {
     setBusy(false)
     if (!res?.ok) return setErr("That didn't go through. Try again, or email info@gogreenstreets.org.")
     setDone(true)
+    try { posthog.capture('data_portal_access_asked') } catch { /* analytics never blocks */ }
   }
 
   if (done) {
     return (
       <div className="mt-5 rounded-[18px] border border-navy/10 bg-white p-6">
         <p className={`${HEAD} text-[22px]`}>Thanks, we have it</p>
-        <p className="mt-2 text-[17px] leading-relaxed text-navy/85">Keith Anderson at Green Streets approves each group and will email you a link.</p>
+        <p className="mt-2 text-[17px] leading-relaxed text-navy/85">Keith Anderson at Green Streets approves each group and emails you a sign-in link.</p>
       </div>
     )
   }
