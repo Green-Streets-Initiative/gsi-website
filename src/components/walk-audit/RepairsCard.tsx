@@ -41,7 +41,7 @@ export interface RepairsData {
 const LABELS: Record<string, string> = {
   sidewalk_broken: 'Broken sidewalk',
   sidewalk_blocked: 'Blocked sidewalk',
-  curb_ramp: 'Curb ramp needed',
+  curb_ramp: 'Curb ramp problem',
   'curb_ramp:missing': 'Missing curb ramp',
   'curb_ramp:broken': 'Broken curb ramp',
   crosswalk_faded: 'Faded crosswalk',
