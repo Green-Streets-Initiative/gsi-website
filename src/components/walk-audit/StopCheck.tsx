@@ -196,10 +196,13 @@ export default function StopCheck({
   ]
 
   async function saveCheck(quiet = false): Promise<boolean> {
+    // Two presses in the same instant save once.
+    if (savingRef.current) return false
     if (Object.values(draft.photos).some((ph) => ph.status === 'uploading')) {
       if (!quiet) setError('A photo is still uploading. Give it a moment, then save.')
       return false
     }
+    savingRef.current = true
     setSaving(true)
     if (!quiet) setError(null)
     try {
@@ -260,6 +263,7 @@ export default function StopCheck({
       if (!quiet) setError("That didn't save. Check your signal and try again. Your answers are still here.")
       return false
     } finally {
+      savingRef.current = false
       setSaving(false)
     }
   }
@@ -279,6 +283,7 @@ export default function StopCheck({
 
   // Answers kept on the phone from a save that failed: send them now.
   const retried = useRef(false)
+  const savingRef = useRef(false)
   useEffect(() => {
     if (!loaded || retried.current || !draft.pending || draft.checked) return
     retried.current = true

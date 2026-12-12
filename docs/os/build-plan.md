@@ -164,6 +164,13 @@ From gate review 9 (docs/gate/2026-12-12-walk-audit-9.md):
 - Done Dec 12 · photo sheet stays still when a kind is picked; a double press saves once (waiver and spot); jump chips stay at the top; "not counted" line under each bar; spots show their severity word; "Open group notes"; "I looked: the rest are fine" sits after the questions; "places" on the end screen; "8 quick questions"; shorter Host button; full stop on the photo hint · review 9 Next 2, 3, 4, 5 (fine-at-a-glance, severity), 6, 7, 9, 10
 - Mon Dec 14 · /walk-audits form · a dev-only error preview so the reviewer can see the error beside its button without emailing Keith · review 9 Next 1
 - Mon Dec 14 · share picture (walk-audit-phone.jpg) · retake with "I looked: the rest are fine", under a new file name · review 9 Next 8
+From gate review 10 (docs/gate/2026-12-12-walk-audit-10.md, PASS WITH NOTES):
+- Done Dec 12 · a stop's Save answers saves once per press (same guard as the waiver and the spot) · review 10 Next 1
+- Mon Dec 14 · /walk-audits phone picture · retake at 2x from today's stop screen ("I looked: the rest are fine" under the questions), new file name; with the share picture · review 10 Next 2
+- Mon Dec 14 · walk map · spot pins without numbers so they never read as stop numbers; "places" on the walk screen as on the end screen; "1 of 3 stops you checked" reworded so it doesn't read as a fail; the "N people have answered" line only once the walk has started · review 10 Next 5
+- Mon Dec 14 · repairs card (the repairs session's card) · group same-kind spots a few metres apart into one row with a count; "the city" for a city; say what the Save count covers; name each stop's street or intersection · review 10 Next 3
+- Tue Dec 15 · /walk-audits with no walk listed · the email form (or a button to it) above the picture on a phone; heading not "Walks near you" when there are none · review 10 Next 4
+- Tue Dec 15 · results on a phone · "Who walked" as two equal tiles side by side · review 10 Next 6
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1
