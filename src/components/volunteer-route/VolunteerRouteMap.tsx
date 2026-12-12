@@ -25,6 +25,9 @@ interface Props {
   onStopClick?: (index: number) => void
   /** The walker's live position: a blue you-are-here dot. */
   me?: { lat: number; lng: number } | null
+  /** Plain dots instead of numbered spot pins, so spots never read as the
+   *  numbered stops (walk audits, gate review 10). Default numbered. */
+  plainSpots?: boolean
 }
 
 // The volunteer's map of the route they're walking. Same presentation
@@ -38,6 +41,7 @@ export default function VolunteerRouteMap({
   heightClass = 'h-56',
   endLabel = 'End',
   stops,
+  plainSpots = false,
   onStopClick,
   me,
 }: Props) {
@@ -225,6 +229,10 @@ export default function VolunteerRouteMap({
         // The spot being placed right now: a plain pin, not a numbered one.
         el.style.cssText = `width:22px;height:22px;border-radius:50%;background:${pin.color ?? '#B45309'};border:3px solid #fff;box-shadow:0 0 0 2px ${pin.color ?? '#B45309'},0 1px 4px rgba(0,0,0,0.5)`
         el.setAttribute('aria-label', 'This spot')
+      } else if (plainSpots) {
+        const light = pin.color === '#BAF14D'
+        el.style.cssText = `width:18px;height:18px;border-radius:50%;background:${pin.color ?? '#B45309'};border:2px solid ${light ? '#3D5407' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
+        el.setAttribute('aria-label', pin.note ? `Spot: ${pin.note}` : 'Spot')
       } else {
         spot += 1
         const light = pin.color === '#BAF14D'
@@ -247,7 +255,7 @@ export default function VolunteerRouteMap({
       if (pin.hazard) el.tabIndex = -1
       return marker
     })
-  }, [pins, mapReady])
+  }, [pins, mapReady, plainSpots])
 
   // You-are-here dot.
   useEffect(() => {

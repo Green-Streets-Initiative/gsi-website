@@ -24,6 +24,14 @@
   --color-green-deep: #1B4332;
   --color-ink-soft: #4A4D68;
 
+  /* Walk audits (/walk-audit, /walk-audits): body and secondary text on white,
+     problem amber, works-well green and the olive edge on lime pins. */
+  --color-wa-body: #374151;
+  --color-wa-muted: #4B5563;
+  --color-wa-problem: #B45309;
+  --color-wa-good: #2C7A52;
+  --color-wa-olive: #3D5407;
+
   /* System UI stack: stands in for the app's row/body text inside the Shift home mockup. */
   --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 

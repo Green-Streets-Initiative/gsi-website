@@ -52,7 +52,7 @@ function QuestionField({ q, value, onChange }: {
       const selected = (value as string[]) ?? []
       return (
         <div className="mb-4">
-          <p className="text-sm font-medium text-[#191A2E] mb-2">{q.label}</p>
+          <p className="text-sm font-medium text-navy mb-2">{q.label}</p>
           {q.options.map((opt) => (
             <label key={opt} className="flex items-center gap-2 py-1">
               <input
@@ -63,9 +63,9 @@ function QuestionField({ q, value, onChange }: {
                     e.target.checked ? [...selected, opt] : selected.filter((x) => x !== opt),
                   )
                 }
-                className="rounded border-gray-300 text-[#2966E5]"
+                className="rounded border-gray-300 text-blue"
               />
-              <span className="text-sm text-[#374151]">{opt}</span>
+              <span className="text-sm text-wa-body">{opt}</span>
             </label>
           ))}
         </div>
@@ -85,7 +85,7 @@ export default function ModuleForm({ module, answers, onChange }: {
       {module.blocks.map((block, i) => (
         <div key={i}>
           {block.title && (
-            <div className="bg-[#191A2E] rounded-lg px-4 py-2.5 mb-4 mt-6">
+            <div className="bg-navy rounded-lg px-4 py-2.5 mb-4 mt-6">
               <h3 className="text-sm font-bold text-white">{block.title}</h3>
             </div>
           )}

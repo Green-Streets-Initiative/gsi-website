@@ -22,6 +22,20 @@ interface Audit {
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const esc = (v: string) => v.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n')
+// Calendar files keep lines to 75 bytes; longer ones continue on a line that
+// starts with a space (RFC 5545 3.1). iPhone Calendar is strictest about this.
+const fold = (line: string) => {
+  const out: string[] = []
+  let rest = line
+  while (new TextEncoder().encode(rest).length > 75) {
+    let cut = Math.min(rest.length, out.length ? 74 : 75)
+    while (new TextEncoder().encode(rest.slice(0, cut)).length > (out.length ? 74 : 75)) cut--
+    out.push(rest.slice(0, cut))
+    rest = rest.slice(cut)
+  }
+  out.push(rest)
+  return out.join('\r\n ')
+}
 
 export async function GET(req: Request) {
   const token = new URL(req.url).searchParams.get('t') ?? ''
@@ -82,7 +96,7 @@ export async function GET(req: Request) {
     `URL:https://www.gogreenstreets.org/walk-audit/${token}`,
     'END:VEVENT',
     'END:VCALENDAR',
-  ].join('\r\n')
+  ].map(fold).join('\r\n')
 
   return new Response(ics, {
     headers: {

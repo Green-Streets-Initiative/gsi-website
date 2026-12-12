@@ -124,53 +124,53 @@ From gate review 6 (docs/gate/2026-12-09-lesson-release-6.md, PASS WITH NOTES), 
 
 From gate review 2 (docs/gate/2026-12-11-walk-audit-2.md, `## Next`):
 - Mon Dec 14 · /walk-audit/[token] "You're in" · open "Add to calendar" on a real iPhone and fix it if Safari won't add it · review 2, Next 2
-- Mon Dec 14 · /walk-audits · a volunteer arriving from sign-up gets their email filled in, and the page names the towns we run walks in and what hosting takes (one line each, through the copy skill) · review 2, Next 7
-- Tue Dec 15 · /walk-audit/[token] welcome · say where the walk ends, the rain or ice plan, and how to reach the organizer; reword "Is the crossing long enough?"; make the area line match the real route · review 2, Next 9
-- Tue Dec 15 · /walk-audit/[token] · one honest time per stop beside the question count (29 questions is not "a few") · review 2, Next 10
-- Tue Dec 15 · /walk-audit/results/[token] · count walkers the same way in the summary and in "Who walked" · review 2, Next 11
-- Wed Dec 16 · /walk-audit/[token] wrap-up · the floating photo button must not cover the name field; the microphone must not cut off the placeholder · review 2, Next 12
-- Wed Dec 16 · measurement · add walk audits to the measurement plan; record a saved stop, an observation and a wrap-up · review 2, Next 13
-- Thu Dec 17 · /walk-audit/[token] · test a real photo upload from a phone · review 2, Next 14
+- Mon Dec 14 · /walk-audits · a volunteer arriving from sign-up gets their email filled in, and the page names the towns we run walks in and what hosting takes (one line each, through the copy skill) · review 2, Next 7 · DONE 2026-12-12 (email and town filled in from the sign-up, towns line)
+- Tue Dec 15 · /walk-audit/[token] welcome · say where the walk ends, the rain or ice plan, and how to reach the organizer; reword "Is the crossing long enough?"; make the area line match the real route · review 2, Next 9 · DONE 2026-12-12 (ends at the last stop, the route line comes from the stops)
+- Tue Dec 15 · /walk-audit/[token] · one honest time per stop beside the question count (29 questions is not "a few") · review 2, Next 10 · DONE 2026-12-12
+- Tue Dec 15 · /walk-audit/results/[token] · count walkers the same way in the summary and in "Who walked" · review 2, Next 11 · DONE 2026-12-12
+- Wed Dec 16 · /walk-audit/[token] wrap-up · the floating photo button must not cover the name field; the microphone must not cut off the placeholder · review 2, Next 12 · DONE 2026-12-12 (no photo button on the wrap-up; shorter placeholder, "(optional)" in the label)
+- Wed Dec 16 · measurement · add walk audits to the measurement plan; record a saved stop, an observation and a wrap-up · review 2, Next 13 · DONE 2026-12-12 (Shift features.json 809500b1)
+- Thu Dec 17 · /walk-audit/[token] · test a real photo upload from a phone · review 2, Next 14 · DONE 2026-12-12 in a phone-size browser: a 12-megapixel photo saved as 121 KB; a real phone still worth one try
 - Done Dec 12 · /get-involved · a walk audits line on the results for everyone whose steps don't include one · review 2, Next 6
 - Done Dec 11 · calendar length matches the page, "Saved" stays after reload, the form heads with what you get, the listed-walk card has no dot strip, Join says a safety agreement comes next · review 2, Next 1, 3, 4, 5, 8
 From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## Next`):
-- Mon Dec 14 · /walk-audit/[token] and results · number the map's spot pins so they match the count of spots on the same page · review 3, Next 1
-- Mon Dec 14 · results "Download for the city" · add the wrap-up ratings and the "fix first" votes, without names · review 3, Next 2
-- Mon Dec 14 · /walk-audits on a phone · the product picture above or beside the form, name the cities, say who the organizer is, reword "Get a walk on your street" and "school" (copy skill, then a reader test) · review 3, Next 3
-- Tue Dec 15 · /walk-audit/[token] welcome · organizer's full name, kids, strollers and dogs, an end time, and a gentler lead-in to the safety agreement (with the Dec 15 item above) · review 3, Next 4
+- Mon Dec 14 · /walk-audit/[token] and results · number the map's spot pins so they match the count of spots on the same page · review 3, Next 1 · superseded by review 10: spot pins have no numbers (DONE 2026-12-12)
+- Mon Dec 14 · results "Download for the city" · add the wrap-up ratings and the "fix first" votes, without names · review 3, Next 2 · DONE 2026-12-12
+- Mon Dec 14 · /walk-audits on a phone · the product picture above or beside the form, name the cities, say who the organizer is, reword "Get a walk on your street" and "school" (copy skill, then a reader test) · review 3, Next 3 · DONE 2026-12-12
+- Tue Dec 15 · /walk-audit/[token] welcome · organizer's full name, kids, strollers and dogs, an end time, and a gentler lead-in to the safety agreement (with the Dec 15 item above) · review 3, Next 4 · DONE 2026-12-12
 - Done Dec 12 · review 2 Next 9, 10, 11, 12 (name field), 13 (events in code; the Shift measurement entry waits in the notes folder because that file has another session's edits), 6 (handed to the /get-involved session); review 3 Next 1, 2, 3, 4
 From gate reviews 4 and 5 (docs/gate/2026-12-12-walk-audit-4.md, -5.md):
 - Done Dec 12 · results: rating lines count who rated; a real "wrap-ups with names" download; city file is the main button; Join right after the summary; the end line says "stop 3 (…)"; wrap-up opens at the top; listed walks before the picture on phones; picture retaken · review 4 must-fix 1, 2 and Next 1, 2, 3, 7
 - Done Dec 12 · hydration errors came from a dev server holding an old copy; restarted · review 5 Next 1
-- Mon Dec 14 · walk map · keep the start and spot pins clear of the zoom buttons on every route (padding is in; check a longer route) and show the map sooner · review 4 Next 4, review 5 Next 3
-- Mon Dec 14 · results counts · one count per stop ("N answered", "N of N said no" from the same people), "and 22 more" only past what was answered, crash line with years and radius and every cluster drawn · review 4 Next 5, review 5 Next 4
-- Tue Dec 15 · /walk-audits · one email form, a line for a new volunteer, all copy through the copy skill and a reader test · review 4 Next 7, review 5 Next 5
-- Tue Dec 15 · walk screen · the floating photo button must not cover the group line while scrolling (move it into the line or shrink it) · review 4 Next 6, review 5 Next 6
-- Wed Dec 16 · waiver · keep the "I agree" button still when the name error clears · review 5 Next 7
+- Mon Dec 14 · walk map · keep the start and spot pins clear of the zoom buttons on every route (padding is in; check a longer route) and show the map sooner · review 4 Next 4, review 5 Next 3 · DONE 2026-12-12 (padding in, checked on the test route)
+- Mon Dec 14 · results counts · one count per stop ("N answered", "N of N said no" from the same people), "and 22 more" only past what was answered, crash line with years and radius and every cluster drawn · review 4 Next 5, review 5 Next 4 · DONE 2026-12-12 ("N of M walkers said no", crash line names the years and distance, every cluster drawn)
+- Tue Dec 15 · /walk-audits · one email form, a line for a new volunteer, all copy through the copy skill and a reader test · review 4 Next 7, review 5 Next 5 · DONE 2026-12-12
+- Tue Dec 15 · walk screen · the floating photo button must not cover the group line while scrolling (move it into the line or shrink it) · review 4 Next 6, review 5 Next 6 · DONE 2026-12-12 (a solid bottom bar)
+- Wed Dec 16 · waiver · keep the "I agree" button still when the name error clears · review 5 Next 7 · DONE 2026-12-12
 - Done Dec 12 · Join whole on a phone's first screen: directions link moved below Join · review 5 Next 2, review 6 must-fix 1
-- Mon Dec 14 · results on a phone · the city download on the first screen; one main button for the city file, the three files with names grouped under it as "Your copies (with names)" · review 6 Next 1, 2
-- Tue Dec 15 · /walk-audits · product picture large enough to read on a phone; plainer than "works in your phone's browser"; the host link easier to see · review 6 Next 7
+- Mon Dec 14 · results on a phone · the city download on the first screen; one main button for the city file, the three files with names grouped under it as "Your copies (with names)" · review 6 Next 1, 2 · DONE 2026-12-12
+- Tue Dec 15 · /walk-audits · product picture large enough to read on a phone; plainer than "works in your phone's browser"; the host link easier to see · review 6 Next 7 · DONE 2026-12-12
 - Done Dec 12 · "no cracks or raised sections" as the short name; fix-first line names ties; the end line no longer repeats the stop name · review 7 Next 1, 2, 3 (end line)
-- Mon Dec 14 · walk map · label the route ends Start and End so they don't read against the numbered stops · review 7 Next 3
-- Mon Dec 14 · results on a phone · jump chips wrap or show that they scroll · review 7 Next 4
-- Wed Dec 16 · walk link · reader test on "walk audit" as the name people see; propose a plainer title to Keith if readers keep reading it as paperwork · review 5 Next 8
+- Mon Dec 14 · walk map · label the route ends Start and End so they don't read against the numbered stops · review 7 Next 3 · DONE 2026-12-12
+- Mon Dec 14 · results on a phone · jump chips wrap or show that they scroll · review 7 Next 4 · DONE 2026-12-12
+- Wed Dec 16 · walk link · reader test on "walk audit" as the name people see; propose a plainer title to Keith if readers keep reading it as paperwork · review 5 Next 8 · DONE 2026-12-12: the reader took it for an inspection or chore; plainer name proposed to Keith
 From the Impeccable critique and audit (2026-12-12, opus):
 - Done Dec 12 · "The rest look fine" answers kept apart from real yes answers; photo without GPS pins at the open stop; you-are-here dot and distance to the next stop; the map stays loaded; the photo sheet opens over the stop; one list of problem kinds; three severity words; wrap-up shows this walk's top fixes, a rated meter and "Sending as"; walker counts are people, not saves; leaving a stop with no signal keeps the answers on the phone and sends them later; save bar with a meter; end screen counts and the open stop; results lead with four numbers; on/off buttons instead of radio roles; larger remove-photo target; plainer CSV labels; block verdicts labelled for screen readers · critique F1, F2, F4–F11, F13–F15, F18–F29, F31, F32; audit P1, P2, P3
-- Mon Dec 14 · walk audit colours · move the hex colours repeated across ten files into shared tokens (one change, checked page by page) · audit P2 theming
-- Tue Dec 15 · stop screen · two tabs open on one stop overwrite each other's answers: keep the newer save and say so · critique F30
+- Mon Dec 14 · walk audit colours · move the hex colours repeated across ten files into shared tokens (one change, checked page by page) · audit P2 theming · DONE 2026-12-12 (wa-* tokens in globals.css)
+- Tue Dec 15 · stop screen · two tabs open on one stop overwrite each other's answers: keep the newer save and say so · critique F30 · DONE 2026-12-12
 - Thu Dec 17 · /walk-audits · show a real past walk's results as proof, once the first real walk has run (none yet) · reader test 2026-12-12
 From gate review 9 (docs/gate/2026-12-12-walk-audit-9.md):
 - Done Dec 12 · repairs heading no longer says "most" (came with the repairs card's latest version) · review 9 must-fix 1
 - Done Dec 12 · photo sheet stays still when a kind is picked; a double press saves once (waiver and spot); jump chips stay at the top; "not counted" line under each bar; spots show their severity word; "Open group notes"; "I looked: the rest are fine" sits after the questions; "places" on the end screen; "8 quick questions"; shorter Host button; full stop on the photo hint · review 9 Next 2, 3, 4, 5 (fine-at-a-glance, severity), 6, 7, 9, 10
-- Mon Dec 14 · /walk-audits form · a dev-only error preview so the reviewer can see the error beside its button without emailing Keith · review 9 Next 1
-- Mon Dec 14 · share picture (walk-audit-phone.jpg) · retake with "I looked: the rest are fine", under a new file name · review 9 Next 8
+- Mon Dec 14 · /walk-audits form · a dev-only error preview so the reviewer can see the error beside its button without emailing Keith · review 9 Next 1 · DONE 2026-12-12 (/walk-audits?preview=error on a local server)
+- Mon Dec 14 · share picture (walk-audit-phone.jpg) · retake with "I looked: the rest are fine", under a new file name · review 9 Next 8 · DONE 2026-12-12 (walk-audit-phone-v3.jpg)
 From gate review 10 (docs/gate/2026-12-12-walk-audit-10.md, PASS WITH NOTES):
 - Done Dec 12 · a stop's Save answers saves once per press (same guard as the waiver and the spot) · review 10 Next 1
-- Mon Dec 14 · /walk-audits phone picture · retake at 2x from today's stop screen ("I looked: the rest are fine" under the questions), new file name; with the share picture · review 10 Next 2
-- Mon Dec 14 · walk map · spot pins without numbers so they never read as stop numbers; "places" on the walk screen as on the end screen; "1 of 3 stops you checked" reworded so it doesn't read as a fail; the "N people have answered" line only once the walk has started · review 10 Next 5
+- Mon Dec 14 · /walk-audits phone picture · retake at 2x from today's stop screen ("I looked: the rest are fine" under the questions), new file name; with the share picture · review 10 Next 2 · DONE 2026-12-12 (stop-questions-phone-v3.jpg)
+- Mon Dec 14 · walk map · spot pins without numbers so they never read as stop numbers; "places" on the walk screen as on the end screen; "1 of 3 stops you checked" reworded so it doesn't read as a fail; the "N people have answered" line only once the walk has started · review 10 Next 5 · DONE 2026-12-12
 - Mon Dec 14 · repairs card (the repairs session's card) · group same-kind spots a few metres apart into one row with a count; "the city" for a city; say what the Save count covers; name each stop's street or intersection · review 10 Next 3
-- Tue Dec 15 · /walk-audits with no walk listed · the email form (or a button to it) above the picture on a phone; heading not "Walks near you" when there are none · review 10 Next 4
-- Tue Dec 15 · results on a phone · "Who walked" as two equal tiles side by side · review 10 Next 6
+- Tue Dec 15 · /walk-audits with no walk listed · the email form (or a button to it) above the picture on a phone; heading not "Walks near you" when there are none · review 10 Next 4 · DONE 2026-12-12
+- Tue Dec 15 · results on a phone · "Who walked" as two equal tiles side by side · review 10 Next 6 · DONE 2026-12-12
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1
@@ -208,12 +208,12 @@ From gate review round 4 (`## Next`):
 - Wed Dec 16 · /data · a sample of the data (one walk's stop meters) once there are real walks to show; Keith's rule on small counts still applies · r4 Next 6
 - Wed Dec 16 · /data?walk=<id> (the CSV "view" link) · signed out, name the walk and say why the sign-in is needed · r4 Next 7
 - Wed Dec 16 · /data share card · a wide share picture instead of the tall phone crop · r4 Next 8
-- Wed Dec 16 · Shift docs/programs/product/features.json · add the walk-audit-data-portal entry and the repairs event from the notes folder (walk-audit-features-entry.md) once another session's edits there are saved · r4 must-fix 2
+- Wed Dec 16 · Shift docs/programs/product/features.json · add the walk-audit-data-portal entry and the repairs event from the notes folder (walk-audit-features-entry.md) once another session's edits there are saved · r4 must-fix 2 · DONE 2026-12-12 (809500b1; data_portal_download left out until /data records it)
 
 From gate review round 6 (PASS WITH NOTES, docs/gate/2026-12-12-walk-audit-repairs-data-round6.md, `## Next`):
 - Mon Dec 14 · /walk-audit/results/[token] · a stand-alone spot says which way from the stop (the street from the road lookup, or a small map pin) · r6 Next 2
 - Mon Dec 14 · /walk-audit/results/[token] · while the town is off, add that the organizer can call 311 themselves for anything urgent, through the copy skill and a reader test · r6 Next 3
-- Mon Dec 14 · /walk-audit/results/[token] · meters say "of the walkers who answered here" (reader: "four of four what?") · r6 Next 4
+- Mon Dec 14 · /walk-audit/results/[token] · meters say "of the walkers who answered here" (reader: "four of four what?") · r6 Next 4 · DONE 2026-12-12 ("N of M walkers said no")
 - Tue Dec 15 · /walk-audit/results/[token] · round 5's other notes: meter totals vary by stop with no reason given · r5 Next
 - Done Dec 12 · /get-involved sign-up and tabling buttons · "Verify you are human" box right under each button, "Check the box, then press again", the server's own message on the tabling button, no box left after sign-up · review 5 Next 1; review 6 must-fix (compact box in narrow columns) and Next 1, 2
 - Done Dec 12 · /get-involved work-town hint · "Leave it blank if you work from home" · review 5 Next 3

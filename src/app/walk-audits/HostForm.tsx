@@ -5,14 +5,27 @@ import posthog from 'posthog-js'
 import { useTurnstile } from '@/lib/useTurnstile'
 
 /** "Tell me about the next walk" or "I'd like to host one": the street and an email, sent to Keith. */
-export default function HostForm() {
+export default function HostForm({ previewError = false }: { previewError?: boolean }) {
   const [place, setPlace] = useState('')
   const [email, setEmail] = useState('')
   const [kind, setKind] = useState<'notify' | 'host'>('notify')
   const [website, setWebsite] = useState('')
-  const [state, setState] = useState<'idle' | 'busy' | 'sent' | 'error'>('idle')
+  // previewError: a local dev server only (?preview=error), so a reviewer can
+  // see the error beside its button without sending anything.
+  const [state, setState] = useState<'idle' | 'busy' | 'sent' | 'error'>(previewError ? 'error' : 'idle')
   const { boxRef, prime, token } = useTurnstile()
   const sentRef = useRef<HTMLParagraphElement>(null)
+  // A volunteer who just signed up at /get-involved (same tab) arrives with
+  // their email and town already given: fill them in (build plan, review 2 Next 7).
+  useEffect(() => {
+    try {
+      const done = JSON.parse(sessionStorage.getItem('gsi_volunteer_done') || '{}') as { d?: { email?: string; answers?: { liveTown?: string } } }
+      const e = done.d?.email?.trim()
+      const town = done.d?.answers?.liveTown?.trim()
+      if (e) setEmail((x) => x || e)
+      if (town) setPlace((x) => x || town)
+    } catch { /* storage blocked */ }
+  }, [])
   // On a phone the form collapses when it sends; bring the thank-you into view.
   useEffect(() => {
     if (state === 'sent') sentRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
@@ -60,14 +73,14 @@ export default function HostForm() {
             aria-pressed={kind === value}
             onClick={() => setKind(value)}
             className={`min-h-[52px] rounded-xl border-2 px-3 text-[16px] font-bold transition ${
-              kind === value ? 'border-[#2966E5] bg-[#2966E5] text-white' : 'border-gray-400 bg-white text-[#191A2E]'
+              kind === value ? 'border-blue bg-blue text-white' : 'border-gray-400 bg-white text-navy'
             }`}
           >
             {label}
           </button>
         ))}
       </div>
-      <p className="text-[15px] text-[#374151]">
+      <p className="text-[15px] text-wa-body">
         {kind === 'host'
           ? 'You pick the street and invite neighbors. We help you plan the route and go to the city with you.'
           : 'We email you once, when a walk is set near you.'}
@@ -83,7 +96,7 @@ export default function HostForm() {
           onChange={(e) => setPlace(e.target.value)}
           onFocus={prime}
           placeholder="e.g. Broadway near Ball Square"
-          className="w-full rounded-[10px] border border-gray-500 bg-white px-3 py-3 text-[16px] placeholder:text-[#6B7280] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
+          className="w-full rounded-[10px] border border-gray-500 bg-white px-3 py-3 text-[16px] placeholder:text-[#6B7280] focus:border-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/40"
         />
       </div>
       <div className="space-y-1.5">
@@ -96,7 +109,7 @@ export default function HostForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onFocus={prime}
-          className="w-full rounded-[10px] border border-gray-500 bg-white px-3 py-3 text-[16px] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40"
+          className="w-full rounded-[10px] border border-gray-500 bg-white px-3 py-3 text-[16px] focus:border-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/40"
         />
       </div>
       {/* People never fill this in; a bot that does is ignored. */}
@@ -105,7 +118,7 @@ export default function HostForm() {
         <button
           type="submit"
           disabled={state === 'busy'}
-          className="w-full rounded-xl bg-[#2966E5] py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
+          className="w-full rounded-xl bg-blue py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
         >
           {state === 'busy' ? 'Sending…' : kind === 'host' ? 'Ask to host a walk' : 'Email me when there\u2019s a walk'}
         </button>

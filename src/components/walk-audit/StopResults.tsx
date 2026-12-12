@@ -140,11 +140,11 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
   return (
     <div className="border-t border-gray-100 pt-5 first:border-0 first:pt-0">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#191A2E] text-base font-extrabold text-white">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-base font-extrabold text-white">
           {summary.index + 1}
         </span>
         <div className="min-w-0">
-          <h3 className="text-[17px] font-bold leading-tight text-[#191A2E]">{summary.stop.name}</h3>
+          <h3 className="text-[17px] font-bold leading-tight text-navy">{summary.stop.name}</h3>
         </div>
       </div>
 
@@ -155,34 +155,34 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
             return (
               <li key={t.key}>
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="text-[15px] text-[#191A2E] text-pretty">{stopQuestionSentence(t.key)}</p>
-                  <p className="shrink-0 text-right text-[15px] font-bold text-[#B45309]">
-                    {t.no} of {t.total} said no
+                  <p className="text-[15px] text-navy text-pretty">{stopQuestionSentence(t.key)}</p>
+                  <p className="shrink-0 text-right text-[15px] font-bold text-wa-problem">
+                    {t.no} of {t.total} {t.total === 1 ? 'walker' : 'walkers'} said no
                   </p>
                 </div>
                 <div
-                  className="mt-1.5 flex h-2.5 w-full overflow-hidden rounded-full bg-[#2C7A52]"
+                  className="mt-1.5 flex h-2.5 w-full overflow-hidden rounded-full bg-wa-good"
                   role="img"
                   aria-label={`${t.no} no, ${t.yes} yes`}
                 >
-                  <div className="h-full bg-[#B45309]" style={{ width: `${noPct}%` }} />
+                  <div className="h-full bg-wa-problem" style={{ width: `${noPct}%` }} />
                 </div>
                 {(t.unsure > 0 || t.glance > 0) && (
-                  <p className="mt-1 text-[14px] text-[#374151]">
+                  <p className="mt-1 text-[14px] text-wa-body">
                     Not counted: {[t.unsure > 0 ? `${t.unsure} not sure` : null, t.glance > 0 ? `${t.glance} said fine without checking` : null].filter(Boolean).join(', ')}
                   </p>
                 )}
                 {t.notes.slice(0, 4).map((note, i) => (
-                  <div key={i} className="mt-2 flex items-start gap-2.5 border-l-2 border-[#B45309]/50 pl-2.5">
+                  <div key={i} className="mt-2 flex items-start gap-2.5 border-l-2 border-wa-problem/50 pl-2.5">
                     {note.photoUrl && (
                       <button onClick={() => onPhoto(note.photoUrl!)} className="shrink-0" aria-label="Open the photo">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={note.photoUrl} alt="" loading="lazy" decoding="async" className="h-20 w-24 cursor-pointer rounded-lg object-cover" />
                       </button>
                     )}
-                    <p className="min-w-0 max-w-[60ch] text-[15px] text-[#374151] text-pretty">
+                    <p className="min-w-0 max-w-[60ch] text-[15px] text-wa-body text-pretty">
                       {note.text}
-                      {note.who && <span className="text-[#4B5563]">{note.text ? ` (${note.who})` : `Photo by ${note.who}`}</span>}
+                      {note.who && <span className="text-wa-muted">{note.text ? ` (${note.who})` : `Photo by ${note.who}`}</span>}
                     </p>
                   </div>
                 ))}
@@ -194,7 +194,7 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
       {problems.length > SHOWN_AT_FIRST && (
         <button
           onClick={() => setShowAll(!showAll)}
-          className="mt-2 min-h-[44px] text-[15px] font-semibold text-[#2966E5]"
+          className="mt-2 min-h-[44px] text-[15px] font-semibold text-blue"
         >
           {showAll ? 'Show fewer' : `Show all ${problems.length}`}
         </button>
@@ -203,7 +203,7 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
       {working.length > 0 && (
         <div className="mt-4">
           <p className="flex items-center gap-2 text-[15px] font-semibold text-[#2C6E49]">
-            <ThumbsUp size={16} weight="fill" className="text-[#2C7A52]" /> Everyone who answered said yes
+            <ThumbsUp size={16} weight="fill" className="text-wa-good" /> Everyone who answered said yes
           </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {(showAllYes ? working : working.slice(0, YES_SHOWN_AT_FIRST)).map((t) => (
@@ -215,7 +215,7 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
           {working.length > YES_SHOWN_AT_FIRST && (
             <button
               onClick={() => setShowAllYes(!showAllYes)}
-              className="mt-1 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#2966E5]"
+              className="mt-1 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-blue"
             >
               {showAllYes ? 'Show fewer' : `Show ${working.length - YES_SHOWN_AT_FIRST} more`}
             </button>
@@ -224,11 +224,11 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
       )}
 
       {summary.discussions.map((d, i) => (
-        <div key={i} className="mt-4 rounded-xl bg-[#F4F8EE] p-4">
-          <p className="flex items-center gap-2 text-[15px] font-semibold text-[#3D5407]">
+        <div key={i} className="mt-4 rounded-xl bg-cream p-4">
+          <p className="flex items-center gap-2 text-[15px] font-semibold text-wa-olive">
             <ChatsCircle size={16} weight="fill" /> What the group said{d.who ? `, noted by ${d.who}` : ''}
           </p>
-          <p className="mt-1.5 max-w-[60ch] whitespace-pre-wrap text-[15px] leading-relaxed text-[#191A2E] text-pretty">{d.notes}</p>
+          <p className="mt-1.5 max-w-[60ch] whitespace-pre-wrap text-[15px] leading-relaxed text-navy text-pretty">{d.notes}</p>
         </div>
       ))}
     </div>
@@ -245,10 +245,10 @@ export default function StopResults({ summaries, onDownload, onPhoto }: {
   return (
     <div id="stops" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-[18px] font-bold text-[#191A2E]">Stop by stop</h2>
-        <div className="flex items-center gap-3 text-[14px] text-[#4B5563]">
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#B45309]"></span> no</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#2C7A52]"></span> yes</span>
+        <h2 className="text-[18px] font-bold text-navy">Stop by stop</h2>
+        <div className="flex items-center gap-3 text-[14px] text-wa-muted">
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-wa-problem"></span> no</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-wa-good"></span> yes</span>
         </div>
       </div>
       <div className="space-y-5">
@@ -256,7 +256,7 @@ export default function StopResults({ summaries, onDownload, onPhoto }: {
       </div>
       <button
         onClick={onDownload}
-        className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+        className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 px-3 py-2 text-[15px] font-semibold text-navy hover:border-blue"
       >
         <DownloadSimple size={16} weight="bold" /> Stop answers with names (CSV)
       </button>

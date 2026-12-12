@@ -19,8 +19,8 @@ interface Props {
 }
 
 const VERDICT_COLORS: Record<string, string> = {
-  fine: 'bg-[#2C7A52] text-white',
-  soso: 'bg-[#B45309] text-white',
+  fine: 'bg-wa-good text-white',
+  soso: 'bg-wa-problem text-white',
   rough: 'bg-[#DC2626] text-white',
 }
 
@@ -36,7 +36,7 @@ export default function BlockStrip({ blocks, visitedBlocks, blockChecks, onTap }
 
   return (
     <div className="mt-3">
-      <p className="mb-1.5 text-[14px] font-medium text-[#4B5563]">Blocks</p>
+      <p className="mb-1.5 text-[14px] font-medium text-wa-muted">Blocks</p>
       <div className="flex gap-1 overflow-x-auto pb-1">
         {blocks.map((b) => {
           const verdict = checksByBlock.get(b.i)
@@ -46,9 +46,9 @@ export default function BlockStrip({ blocks, visitedBlocks, blockChecks, onTap }
           if (verdict) {
             className += VERDICT_COLORS[verdict]
           } else if (walked) {
-            className += 'border-2 border-[#2C7A52] bg-white text-[#2C6E49]'
+            className += 'border-2 border-wa-good bg-white text-[#2C6E49]'
           } else {
-            className += 'bg-gray-100 text-[#4B5563]'
+            className += 'bg-gray-100 text-wa-muted'
           }
           return (
             <button
