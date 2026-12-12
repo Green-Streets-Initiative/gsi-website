@@ -55,9 +55,9 @@ export async function POST(req: Request) {
         replyTo: 'keith@gogreenstreets.org',
         subject: 'Your walk audit data is ready',
         html: `<p>Hi ${escapeHtml(request.contact_name.split(' ')[0])},</p>
-<p>${escapeHtml(request.org_name)} can now see and download walk audits, sidewalk reports and path conditions from across Greater Boston.</p>
+<p>You can now see and download walk audits, sidewalk reports and path conditions after snow, for any town, as CSV or GeoJSON.</p>
 <p><a href="${SITE}/data" style="display:inline-block;background:#2966E5;color:#fff;padding:12px 20px;border-radius:10px;font-weight:bold;text-decoration:none">Open the data</a></p>
-<p>Sign in with this email address. We'll send you a link each time.</p>
+<p>Sign in with this email address and we'll send you a sign-in link. Others on your committee can ask for their own access at the same page.</p>
 <p>Keith Anderson<br>Executive Director, Green Streets Initiative</p>`,
       })
     } catch (e) {

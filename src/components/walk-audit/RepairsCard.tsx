@@ -62,7 +62,7 @@ function StatusChip({ it }: { it: RepairItem }) {
   const chip = (text: string, cls: string) => (
     <span className={`inline-flex rounded-full px-2.5 py-1 text-[14px] font-semibold ${cls}`}>{text}</span>
   )
-  if (it.status === 'closed') return chip(`Closed by ${town}`, 'bg-gray-100 text-[#374151]')
+  if (it.status === 'closed') return chip(it.city_note ? `${town} replied` : `Closed by ${town}`, 'bg-gray-100 text-[#374151]')
   if (it.status === 'sent' || it.status === 'combined') return chip(`Sent to ${town}`, 'bg-[#EBF0FD] text-[#1D4FBF]')
   if (it.status === 'held') return chip('State road', 'bg-gray-100 text-[#374151]')
   if (it.status === 'failed') return chip('Not sent', 'bg-red-50 text-red-700')
@@ -88,7 +88,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
   const townName = towns.length === 1 ? towns[0] : 'the city'
   const heading = (() => {
     const all = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
-    return all.length === 1 ? `Repairs for ${all[0]}` : 'Repairs for the city'
+    return all.length === 1 ? `Problems to send to ${all[0]}` : 'Problems to send to the city'
   })()
 
   async function send() {
@@ -162,7 +162,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-bold text-[#191A2E]">{repairLabel(it.kind, it.detail)}</p>
                 <p className="text-[14px] text-[#4B5563]">
-                  {[it.place, it.source === 'stop' && it.answered > 1 ? `${it.nos} of ${it.answered} walkers` : null]
+                  {[it.place, it.source === 'stop' && it.answered > 1 ? `${it.nos} of ${it.answered} walkers flagged it` : null]
                     .filter(Boolean)
                     .join(' · ') || 'Marked on the walk'}
                 </p>
@@ -179,7 +179,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#2966E5] hover:underline"
                   >
-                    See it <ArrowSquareOut size={13} />
+                    311 report <ArrowSquareOut size={13} />
                   </a>
                 )}
               </div>
@@ -199,7 +199,8 @@ export default function RepairsCard({ token, initial }: { token: string; initial
             {sending ? 'Sending…' : `Send ${picked.length} to ${townName}`}
           </button>
           <p className="mt-2 text-[15px] text-[#4B5563]">
-            We file them in {townName}&apos;s 311 for you, with photos and no names.
+            Green Streets files them in {townName}&apos;s 311 under our name, with your photos. No walker names go
+            with them. Untick any you&apos;d rather not send. We email you when {townName} answers.
           </p>
           {error && <p className="mt-2 text-[15px] font-semibold text-red-700">{error}</p>}
         </div>

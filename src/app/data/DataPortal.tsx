@@ -91,8 +91,20 @@ function SignedOut() {
     <div className="mx-auto w-full max-w-[560px] py-10 md:py-16">
       <h1 className={`${HEAD} text-[clamp(30px,4.2vw,40px)] leading-[1.05]`}>Walk audit data</h1>
       <p className="mt-3 text-[18px] leading-snug text-navy/85">
-        Walk audits, sidewalk reports and path conditions from across Greater Boston, ready to download.
+        Neighborhood walk audits, sidewalk problem reports and path conditions after snow, from volunteers across
+        Greater Boston. Free for town committees and walking and biking groups.
       </p>
+      <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+        {[
+          { icon: <DownloadSimple size={20} />, text: 'CSV or GeoJSON, any town' },
+          { icon: <PersonSimpleWalk size={20} />, text: 'Fits WalkMass’s statewide audit list' },
+          { icon: <MapPin size={20} />, text: 'No names, no photos in downloads' },
+        ].map((f) => (
+          <li key={f.text} className="flex items-center gap-2 rounded-[14px] border border-navy/10 bg-white px-3 py-3 text-[15px] font-semibold text-navy">
+            <span className="text-[#2D6A4F]">{f.icon}</span>{f.text}
+          </li>
+        ))}
+      </ul>
       <div className="mt-6 flex gap-2" role="tablist">
         {(['signin', 'ask'] as const).map((m) => (
           <button
@@ -190,14 +202,14 @@ function AskForAccess() {
     return (
       <div className="mt-5 rounded-[18px] border border-navy/10 bg-white p-6">
         <p className={`${HEAD} text-[22px]`}>Thanks, we have it</p>
-        <p className="mt-2 text-[17px] leading-relaxed text-navy/85">We&apos;ll email you when your access is ready.</p>
+        <p className="mt-2 text-[17px] leading-relaxed text-navy/85">Keith Anderson at Green Streets approves each group and will email you a link.</p>
       </div>
     )
   }
   return (
     <form onSubmit={submit} onFocus={prime} className="mt-5 grid gap-3 rounded-[18px] border border-navy/10 bg-white p-6">
       <label className="grid gap-1 text-[15px] font-semibold text-navy">Your group
-        <input value={form.org_name} onChange={set('org_name')} placeholder="Arlington Bicycle Advisory Committee" className={`font-normal ${INPUT}`} />
+        <input value={form.org_name} onChange={set('org_name')} placeholder="Your committee or group" className={`font-normal ${INPUT}`} />
       </label>
       <label className="grid gap-1 text-[15px] font-semibold text-navy">Your name
         <input value={form.contact_name} onChange={set('contact_name')} autoComplete="name" className={`font-normal ${INPUT}`} />
@@ -206,7 +218,7 @@ function AskForAccess() {
         <input type="email" value={form.email} onChange={set('email')} autoComplete="email" className={`font-normal ${INPUT}`} />
       </label>
       <label className="grid gap-1 text-[15px] font-semibold text-navy">Towns you work in (optional)
-        <input value={form.area} onChange={set('area')} placeholder="Arlington, Lexington" className={`font-normal ${INPUT}`} />
+        <input value={form.area} onChange={set('area')} placeholder="For example: Arlington, Lexington" className={`font-normal ${INPUT}`} />
       </label>
       <label className="grid gap-1 text-[15px] font-semibold text-navy">What you&apos;ll use it for (optional)
         <textarea value={form.use_for} onChange={set('use_for')} rows={2} className={`py-2 font-normal ${INPUT}`} />
