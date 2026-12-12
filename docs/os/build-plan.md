@@ -161,3 +161,18 @@ From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## N
 - Wed Dec 16 · /get-involved · stronger look: richer brand colour on the route map or a real photo of the route, and one strong colour block · review 4 Next 1
 - Wed Dec 16 · /get-involved route map · redraw so the route line doesn't cross the MEDFORD label · review 4 Next 4
 - Done Dec 12 · shorter map on phones (16:9), no map on the results screen · review 4 Next 2, 3
+
+## Walk audit repairs card and /data partner portal (gate reviews docs/gate/2026-12-12-walk-audit-repairs-data*.md)
+
+Blocking before ship: Shift 01982 (daily sweep + repairs_skipped) needs Keith's yes; then deploy walk-audit-file, check one test walk shows "Not sending" after Save, and gate again.
+
+From gate review round 4 (`## Next`):
+- Mon Dec 14 · /walk-audit/results/[token] · explanation above the button and "Save" instead of "Queue" · r4 Next 1 · DONE 2026-12-12; still open: say what Green Streets is doing to get the town on, once Keith sends the town notes
+- Mon Dec 14 · /walk-audit/results/[token] · a "Not sending" repair can be ticked back and saved again · r4 Next 2
+- Mon Dec 14 · /data/approve/[token] · one line under the buttons: what Approve gives (every walk, no walker names), that they get an email, and how to take access back (needs a revoke step) · r4 Next 3
+- Tue Dec 15 · /data signed in · plain names: "path reports" → "Paths after snow" to match the tab, say what opens a map file, walk card facts as chips instead of a dot strip · r4 Next 4
+- Tue Dec 15 · /data on a phone · Ask for access above the fold (smaller picture or after the form) · r4 Next 5
+- Wed Dec 16 · /data · a sample of the data (one walk's stop meters) once there are real walks to show; Keith's rule on small counts still applies · r4 Next 6
+- Wed Dec 16 · /data?walk=<id> (the CSV "view" link) · signed out, name the walk and say why the sign-in is needed · r4 Next 7
+- Wed Dec 16 · /data share card · a wide share picture instead of the tall phone crop · r4 Next 8
+- Wed Dec 16 · Shift docs/programs/product/features.json · add the walk-audit-data-portal entry and the repairs event from the notes folder (walk-audit-features-entry.md) once another session's edits there are saved · r4 must-fix 2
