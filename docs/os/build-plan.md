@@ -186,6 +186,12 @@ From gate review 13 (docs/gate/2026-12-12-walk-audit-13.md, FAIL on the repairs 
 - Tue Dec 15 · stop screen · a hint beside the greyed Save; "More questions, if you have time" without the count; "Your top fix for this street" on the wrap-up (copy skill) · review 13 Next 3
 - Tue Dec 15 · results · one line under each meter on who it counts; "city" throughout instead of mixing "town" (with the repairs session) · review 13 Next 4
 - Tue Dec 15 · /walk-audits · link "Ask us about your town"; frame the picture as "What you'll see on your phone"; one line on what hosting involves · review 13 Next 5
+From gate review 14 (docs/gate/2026-12-12-walk-audit-14.md, PASS WITH NOTES):
+- Mon Dec 14 · results · "Who the walk connected" lists each walker once · review 14 Next 1
+- Mon Dec 14 · question count · "up to 8 questions" everywhere (/walk-audits, walk link, picture caption) · review 14 Next 3
+- Tue Dec 15 · results · group the two surface questions ("smooth, even surface" and "no cracks or raised sections") so they don't read as opposite answers · review 14 Next 2
+- Tue Dec 15 · wrap-up · quieter send button until a rating is picked; one line on what each rating row means; a softer "who did you meet" (copy skill) · review 14 Next 4
+- Tue Dec 15 · /walk-audits · one plain line on what a walk audit is; a plainer link than "Get the walk audit data"; keep the walk-alert form clearly apart from the newsletter sign-up · review 14 Next 5
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1
