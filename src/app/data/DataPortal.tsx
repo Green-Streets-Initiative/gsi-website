@@ -76,7 +76,10 @@ export default function DataPortal() {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => sub.subscription.unsubscribe()
   }, [])
+  const preview = process.env.NODE_ENV === 'development' && typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('preview') === 'partner'
   if (session === undefined) return <p className="py-20 text-center text-[17px] text-navy/75">Loading…</p>
+  if (preview) return <Suspense fallback={null}><SignedIn session={null} preview /></Suspense>
   return session ? (
     <Suspense fallback={null}>
       <SignedIn session={session} />
@@ -89,7 +92,7 @@ export default function DataPortal() {
 function SignedOut() {
   const [mode, setMode] = useState<'ask' | 'signin'>('ask')
   return (
-    <div className="grid items-start gap-10 py-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-14 md:py-16">
+    <div className="grid items-start gap-8 py-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-14 md:py-16">
       <div className="max-w-[560px]">
         <h1 className={`${HEAD} text-[clamp(30px,4.2vw,40px)] leading-[1.05]`}>Walk audit data</h1>
         <p className="mt-3 text-[18px] leading-snug text-navy/85">
@@ -122,7 +125,7 @@ function SignedOut() {
         </div>
         {mode === 'signin' ? <SignIn onAsk={() => setMode('ask')} /> : <AskForAccess />}
       </div>
-      <figure className="mx-auto w-full max-w-[300px]">
+      <figure className="order-first mx-auto w-full max-w-[200px] md:order-none md:max-w-[300px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/walk-audits/stop-questions-phone.jpg"
@@ -220,7 +223,7 @@ function AskForAccess() {
     return (
       <div className="mt-5 rounded-[18px] border border-navy/10 bg-white p-6">
         <p className={`${HEAD} text-[22px]`}>Thanks, we have it</p>
-        <p className="mt-2 text-[17px] leading-relaxed text-navy/85">Keith Anderson at Green Streets approves each group and emails you a sign-in link.</p>
+        <p className="mt-2 text-[17px] leading-relaxed text-navy/85">We&apos;ll email you a sign-in link once Keith approves your group.</p>
       </div>
     )
   }
@@ -236,7 +239,7 @@ function AskForAccess() {
         <input type="email" value={form.email} onChange={set('email')} autoComplete="email" className={`font-normal ${INPUT}`} />
       </label>
       <label className="grid gap-1 text-[15px] font-semibold text-navy">Towns you work in (optional)
-        <input value={form.area} onChange={set('area')} placeholder="For example: Arlington, Lexington" className={`font-normal ${INPUT}`} />
+        <input value={form.area} onChange={set('area')} placeholder="e.g. Arlington" className={`font-normal ${INPUT}`} />
       </label>
       <label className="grid gap-1 text-[15px] font-semibold text-navy">What you&apos;ll use it for (optional)
         <textarea value={form.use_for} onChange={set('use_for')} rows={2} className={`py-2 font-normal ${INPUT}`} />
@@ -244,6 +247,9 @@ function AskForAccess() {
       <input value={form.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <div ref={boxRef} />
       {err && <p className="text-[15px] text-[#B42318]">{err}</p>}
+      <p className="text-[15px] leading-snug text-navy/80">
+        Keith Anderson at Green Streets approves each group, usually within a week, and emails you a sign-in link.
+      </p>
       <button type="submit" className={BTN} disabled={busy}>{busy ? 'Sending…' : 'Ask for access'}</button>
     </form>
   )
@@ -251,7 +257,7 @@ function AskForAccess() {
 
 type Tab = 'walks' | 'spots' | 'paths'
 
-function SignedIn({ session }: { session: Session }) {
+function SignedIn({ session, preview = false }: { session: Session | null; preview?: boolean }) {
   const params = useSearchParams()
   const [me, setMe] = useState<{ org_name: string } | null | undefined>(undefined)
   const [walks, setWalks] = useState<PortalWalk[]>([])
@@ -263,6 +269,14 @@ function SignedIn({ session }: { session: Session }) {
 
   useEffect(() => {
     let live = true
+    if (preview) {
+      import('./preview').then(({ PREVIEW_WALKS }) => {
+        if (!live) return
+        setMe({ org_name: 'Preview group' })
+        setWalks(PREVIEW_WALKS)
+      })
+      return () => { live = false }
+    }
     supabase.rpc('data_partner_me').then(async ({ data }) => {
       if (!live) return
       setMe(data ?? null)
@@ -278,7 +292,7 @@ function SignedIn({ session }: { session: Session }) {
       setPaths((p.data as PathReport[]) ?? [])
     })
     return () => { live = false }
-  }, [session.user.id])
+  }, [session?.user.id, preview])
 
   const towns = useMemo(
     () => [...new Set([...walks.map((w) => w.city), ...spots.map((s) => s.town), ...paths.map((p) => p.town)].filter(Boolean))].sort() as string[],
@@ -295,7 +309,7 @@ function SignedIn({ session }: { session: Session }) {
       <div className="mx-auto max-w-[560px] py-16">
         <h1 className={`${HEAD} text-[32px]`}>Not set up yet</h1>
         <p className="mt-3 text-[17px] text-navy/85">
-          {session.user.email} doesn&apos;t have access to the data yet. Ask for access, and we&apos;ll email you when it&apos;s ready.
+          {session?.user.email} doesn&apos;t have access to the data yet. Ask for access, and we&apos;ll email you when it&apos;s ready.
         </p>
         <button onClick={() => supabase.auth.signOut()} className={`mt-5 ${BTN_LINE}`}>Use a different email</button>
       </div>

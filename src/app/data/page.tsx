@@ -12,6 +12,12 @@ export const metadata: Metadata = {
     description: 'What neighbors found on walk audits, stop by stop. Free for town committees and walking and biking groups.',
     images: [{ url: '/images/walk-audits/stop-questions-phone.jpg', width: 914, height: 1564 }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Walk audit data | Green Streets Initiative',
+    description: 'What neighbors found on walk audits, stop by stop. Free for town committees and walking and biking groups.',
+    images: ['/images/walk-audits/stop-questions-phone.jpg'],
+  },
   robots: { index: false, follow: false },
 }
 

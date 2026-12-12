@@ -8,7 +8,8 @@
 // this card shows what the town did. Walker names never go to the town.
 
 import { useMemo, useState } from 'react'
-import { ArrowSquareOut, CheckCircle, PaperPlaneTilt, Wrench } from '@phosphor-icons/react'
+import { ArrowSquareOut, CheckCircle, Lightbulb, PaperPlaneTilt, Path, Snowflake, TrafficSignal, Wheelchair, Wrench } from '@phosphor-icons/react'
+import posthog from 'posthog-js'
 import PhotoLightbox from './PhotoLightbox'
 
 export interface RepairItem {
@@ -46,6 +47,16 @@ const LABELS: Record<string, string> = {
   snow_ice: 'Snow or ice',
 }
 
+function KindIcon({ kind }: { kind: string }) {
+  const p = { size: 24 }
+  if (kind === 'curb_ramp') return <Wheelchair {...p} />
+  if (kind === 'walk_signal') return <TrafficSignal {...p} />
+  if (kind === 'dark_at_night') return <Lightbulb {...p} />
+  if (kind === 'snow_ice') return <Snowflake {...p} />
+  if (kind === 'crosswalk_faded' || kind.startsWith('sidewalk')) return <Path {...p} />
+  return <Wrench {...p} />
+}
+
 export function repairLabel(kind: string, detail: string | null): string {
   return (detail && LABELS[`${kind}:${detail}`]) || LABELS[kind] || 'Repair'
 }
@@ -77,7 +88,10 @@ export default function RepairsCard({ token, initial }: { token: string; initial
   const [lightbox, setLightbox] = useState<string | null>(null)
 
   const items = data.items
-  const ready = useMemo(() => items.filter((i) => !i.status && i.town_on), [items])
+  // Before the organizer confirms, every unsent repair can be picked; a town
+  // that isn't taking reports yet gets them from the daily sweep (Shift 01982).
+  const ready = useMemo(() => items.filter((i) => !i.status && (i.town_on || !data.confirmed_at)), [items, data.confirmed_at])
+  const waiting = items.filter((i) => !i.status && !i.town_on && !!data.confirmed_at)
   const towns = useMemo(() => [...new Set(ready.map((i) => i.town).filter(Boolean))] as string[], [ready])
   const picked = ready.filter((i) => !unticked.has(i.item))
   const fixed = items.filter((i) => i.status === 'fixed').length
@@ -88,11 +102,14 @@ export default function RepairsCard({ token, initial }: { token: string; initial
   const townName = towns.length === 1 ? towns[0] : 'the city'
   const allTowns = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
   const offTown = allTowns.length === 1 ? allTowns[0] : 'the city'
+  const offMode = ready.length > 0 && ready.every((i) => !i.town_on)
+  const sendTown = towns.length === 1 ? townName : offTown
   const heading = (() => {
     const all = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
     const town = all.length === 1 ? all[0] : 'the city'
     if (ready.length === 0 && sent === 0) return `Repairs for ${town}`
-    if (ready.length === 0) return `Repairs sent to ${town}`
+    if (ready.length === 0 && waiting.length === 0) return `Repairs sent to ${town}`
+    if (ready.length === 0) return `Repairs for ${town}`
     return `Repairs to send to ${town}`
   })()
 
@@ -109,6 +126,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
       if (!res.ok || !out?.repairs) throw new Error()
       setData(out.repairs as RepairsData)
       setUnticked(new Set())
+      try { posthog.capture('walk_audit_repairs_sent', { picked: picked.length, town_on: picked.some((i) => i.town_on) }) } catch { /* analytics never blocks */ }
     } catch {
       setError("Those didn't go through. Try again in a minute.")
     } finally {
@@ -131,10 +149,11 @@ export default function RepairsCard({ token, initial }: { token: string; initial
           </div>
         )}
       </div>
+      <p className="mt-1 text-[15px] text-[#4B5563]">Where most walkers said no to something the town fixes.</p>
 
       <ul className="mt-3 divide-y divide-gray-100">
         {items.map((it) => {
-          const canPick = !it.status && it.town_on
+          const canPick = !it.status && (it.town_on || !data.confirmed_at)
           const on = canPick && !unticked.has(it.item)
           return (
             <li key={it.item} className="flex items-center gap-3 py-3">
@@ -161,7 +180,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                 </button>
               ) : (
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#FFF4E0] text-[#B45309]">
-                  <Wrench size={24} />
+                  <KindIcon kind={it.kind} />
                 </div>
               )}
               <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
@@ -195,10 +214,10 @@ export default function RepairsCard({ token, initial }: { token: string; initial
         })}
       </ul>
 
-      {ready.length === 0 && sent === 0 && (
-        <p className="mt-2 border-t border-gray-100 pt-3 text-[15px] text-[#4B5563]">
-          Once {offTown} takes reports from us, you can send these in one tap from here. They&apos;re in the city file
-          above too.
+      {waiting.length > 0 && (
+        <p className="mt-2 flex items-start gap-2 border-t border-gray-100 pt-3 text-[15px] text-[#374151]">
+          <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-[#2F9E55]" />
+          {`Done. We send ${waiting.length === 1 ? 'this' : 'these'} to ${offTown}'s 311 the day the town signs on with us, and email you when it answers.`}
         </p>
       )}
 
@@ -210,11 +229,13 @@ export default function RepairsCard({ token, initial }: { token: string; initial
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2966E5] px-4 py-3.5 text-[16px] font-bold text-white hover:bg-[#2966E5]/90 disabled:opacity-60 sm:w-auto"
           >
             <PaperPlaneTilt size={18} weight="bold" />
-            {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send' : `Send ${picked.length} to ${townName}`}
+            {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send' : `Send ${picked.length} to ${sendTown}`}
           </button>
           <p className="mt-2 text-[15px] text-[#4B5563]">
-            Green Streets files them in {townName}&apos;s 311 under our name, with any photos walkers took. No walker
-            names go with them. Untick any you&apos;d rather not send. We email you when {townName} answers.
+            {offMode
+              ? `We file them in ${sendTown}'s 311 the day the town signs on with us. `
+              : `Green Streets files them in ${sendTown}'s 311 under our name. `}
+            {`No walker names go with them${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
           </p>
           {error && <p className="mt-2 text-[15px] font-semibold text-red-700">{error}</p>}
         </div>
