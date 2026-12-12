@@ -88,6 +88,8 @@ export default function RepairsCard({ token, initial }: { token: string; initial
   const townName = towns.length === 1 ? towns[0] : 'the city'
   const heading = (() => {
     const all = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
+    if (ready.length === 0 && sent === 0) return 'Problems your walk found'
+    if (ready.length === 0) return all.length === 1 ? `Problems sent to ${all[0]}` : 'Problems sent to the city'
     return all.length === 1 ? `Problems to send to ${all[0]}` : 'Problems to send to the city'
   })()
 
@@ -187,6 +189,12 @@ export default function RepairsCard({ token, initial }: { token: string; initial
           )
         })}
       </ul>
+
+      {ready.length === 0 && sent === 0 && (
+        <p className="mt-2 border-t border-gray-100 pt-3 text-[15px] text-[#4B5563]">
+          They&apos;re in the city file above, with no names.
+        </p>
+      )}
 
       {ready.length > 0 && (
         <div className="mt-3 border-t border-gray-100 pt-4">
