@@ -114,6 +114,13 @@ export default function VolunteerSignup() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return setError('Enter your email address.')
     setSubmitting(true)
     const answers: VolunteerAnswers = { ...a, school: d.kids ? a.school : '', languages: languages() }
+    // Cloudflare's check gives no answer while it waits for a click: say so, beside the button, instead of sending
+    // something the server will refuse.
+    const turnstile = await token()
+    if (!turnstile) {
+      setSubmitting(false)
+      return setError(CHECK_FIRST)
+    }
     try {
       const res = await fetch('/api/volunteer', {
         method: 'POST',
@@ -124,7 +131,7 @@ export default function VolunteerSignup() {
           answers,
           newsletter: d.newsletter,
           website: honeypot || undefined,
-          turnstile: await token(),
+          turnstile,
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -147,10 +154,6 @@ export default function VolunteerSignup() {
     setSubmitting(false)
   }
 
-  // Cloudflare's person check sits outside both screens so its widget survives the switch to the results
-  // (the tabling button asks for a second token). Invisible unless it needs a click.
-  const turnstileBox = <div className="mx-auto w-full max-w-[1120px] px-5 lg:px-8"><div ref={boxRef} /></div>
-
   if (steps) {
     return (
       <>
@@ -160,6 +163,7 @@ export default function VolunteerSignup() {
           steps={steps}
           d={{ ...d, answers: { ...a, school: d.kids ? a.school : '', languages: languages() } }}
           token={token}
+          boxRef={boxRef}
           onRestart={() => {
             try { sessionStorage.removeItem(DONE_KEY) } catch { /* storage blocked */ }
             setSteps(null)
@@ -168,7 +172,6 @@ export default function VolunteerSignup() {
           }}
         />
       </Shell>
-      {turnstileBox}
       </>
     )
   }
@@ -198,7 +201,7 @@ export default function VolunteerSignup() {
           <label className="grid gap-1.5 text-[15px] font-semibold text-navy">
             Town you work in
             <input className={INPUT} value={a.workTown} onChange={(e) => set({ workTown: e.target.value })} />
-            <span className="text-[14px] font-normal text-navy/80">We’ll suggest a team challenge you could start there. Skip it if you work from home.</span>
+            <span className="text-[14px] font-normal text-navy/80">We’ll suggest a team challenge you could start there. Leave it blank if you work from home.</span>
           </label>
         </Question>
       )}
@@ -304,6 +307,8 @@ export default function VolunteerSignup() {
           <Nav onBack={() => go(QUESTIONS - 1)}>
             <button type="submit" className={`${BTN} flex-1`} disabled={submitting}>{submitting ? 'Sending…' : 'Show me ways to help'}</button>
           </Nav>
+          {/* Cloudflare's person check: invisible unless it needs a click, then it shows right under the button. */}
+          <div ref={boxRef} className="mt-3" />
         </form>
       ) : (
         <Nav onBack={d.step > 0 ? () => go(d.step - 1) : undefined}>
@@ -311,7 +316,6 @@ export default function VolunteerSignup() {
         </Nav>
       )}
     </Shell>
-    {turnstileBox}
     </>
   )
 }
@@ -326,6 +330,9 @@ function Shell({ children, map = true }: { children: ReactNode; map?: boolean })
     </div>
   )
 }
+
+/** Said beside the button when Cloudflare's check is waiting for a click. */
+const CHECK_FIRST = 'Tick the “Verify you are human” box, then press again. If you don’t see it, email info@gogreenstreets.org.'
 
 /** What each question still needs, said when Next is pressed too early. */
 const NEED = [
@@ -468,11 +475,12 @@ function introFor(steps: Step[], a: VolunteerAnswers): string {
 }
 
 function Results({
-  steps, d, token, headRef, onRestart,
+  steps, d, token, boxRef, headRef, onRestart,
 }: {
   steps: Step[]
   d: Draft
   token: () => Promise<string>
+  boxRef: React.RefObject<HTMLDivElement | null>
   onRestart: () => void
   headRef: React.RefObject<HTMLHeadingElement | null>
 }) {
@@ -481,19 +489,29 @@ function Results({
     try { return JSON.parse(sessionStorage.getItem(DONE_KEY) || '{}') as { table?: 'done'; trainingPath?: string | null } } catch { return {} }
   })()
   const [table, setTable] = useState<'idle' | 'sending' | 'done' | 'error'>(saved.table ?? 'idle')
+  const [tableError, setTableError] = useState('')
   const [trainingPath, setTrainingPath] = useState<string | null>(saved.trainingPath ?? null)
   const first = d.name.trim().split(/\s+/)[0]
 
   async function askToTable() {
     setTable('sending')
+    setTableError('')
+    const turnstile = await token()
+    if (!turnstile) {
+      setTableError(CHECK_FIRST)
+      return setTable('error')
+    }
     try {
       const res = await fetch('/api/volunteer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: d.name.trim(), email: d.email.trim(), answers: d.answers, roles: [TABLING_ROLE], turnstile: await token() }),
+        body: JSON.stringify({ name: d.name.trim(), email: d.email.trim(), answers: d.answers, roles: [TABLING_ROLE], turnstile }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok) return setTable('error')
+      if (!res.ok) {
+        setTableError(typeof data.error === 'string' ? data.error : '')
+        return setTable('error')
+      }
       const path = typeof data.trainingPath === 'string' ? data.trainingPath : null
       setTrainingPath(path)
       setTable('done')
@@ -565,7 +583,8 @@ function Results({
                 {table === 'sending' ? 'Sending…' : 'I’d like to table'}
               </button>
             )}
-            {table === 'error' && <p role="alert" className="text-[15px] text-[#B42318]">That didn&apos;t go through. Try again, or email info@gogreenstreets.org.</p>}
+            {table !== 'done' && <div ref={boxRef} />}
+            {table === 'error' && <p role="alert" className="text-[15px] text-[#B42318]">{tableError || 'That didn’t go through. Try again, or email info@gogreenstreets.org.'}</p>}
           </div>
         </li>
       </ol>

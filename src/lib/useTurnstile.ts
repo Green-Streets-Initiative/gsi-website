@@ -58,12 +58,23 @@ function load(): Promise<Turnstile | null> {
 export function useTurnstile() {
   const boxRef = useRef<HTMLDivElement>(null)
   const widget = useRef<string | null>(null)
+  // The element the widget was drawn in. A form that shows the box in a new
+  // place (the volunteer sign-up moves it from the email step to the results)
+  // gets a fresh widget there.
+  const drawnIn = useRef<HTMLElement | null>(null)
 
   /** Start the check in the background (call on focus). */
   const prime = useCallback(async () => {
-    if (!SITE_KEY || widget.current || !boxRef.current) return
+    if (!SITE_KEY || !boxRef.current) return
+    if (widget.current && drawnIn.current === boxRef.current) return
     const ts = await load()
-    if (!ts || widget.current || !boxRef.current) return
+    if (!ts || !boxRef.current) return
+    if (widget.current && drawnIn.current === boxRef.current) return
+    if (widget.current) {
+      try { ts.remove(widget.current) } catch { /* already gone with its element */ }
+      widget.current = null
+    }
+    drawnIn.current = boxRef.current
     widget.current = ts.render(boxRef.current, {
       sitekey: SITE_KEY,
       appearance: 'interaction-only',
