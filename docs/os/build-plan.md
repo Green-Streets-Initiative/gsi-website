@@ -186,6 +186,7 @@ From gate review 13 (docs/gate/2026-12-12-walk-audit-13.md, FAIL on the repairs 
 - Tue Dec 15 · stop screen · a hint beside the greyed Save; "More questions, if you have time" without the count; "Your top fix for this street" on the wrap-up (copy skill) · review 13 Next 3
 - Tue Dec 15 · results · one line under each meter on who it counts; "city" throughout instead of mixing "town" (with the repairs session) · review 13 Next 4
 - Tue Dec 15 · /walk-audits · link "Ask us about your town"; frame the picture as "What you'll see on your phone"; one line on what hosting involves · review 13 Next 5
+- DONE 2026-12-12 · /walk-audits headings say walk audit plainly (Keith: "Walks near you" read like casual calendar walks): "Walk audits coming up", "Bring a walk audit to your street", "No walk audit near you?"
 From gate review 14 (docs/gate/2026-12-12-walk-audit-14.md, PASS WITH NOTES):
 - Mon Dec 14 · results · "Who the walk connected" lists each walker once · review 14 Next 1
 - Mon Dec 14 · question count · "up to 8 questions" everywhere (/walk-audits, walk link, picture caption) · review 14 Next 3

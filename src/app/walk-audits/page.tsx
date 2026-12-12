@@ -86,7 +86,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
   const { data } = await db.rpc('get_listed_walk_audits')
   const walks = (Array.isArray(data) ? data : []) as ListedWalk[]
   // On a local dev server only, ?preview=1 lists the test audit so the
-  // "Coming up" list can be checked without listing a walk publicly.
+  // "Walk audits coming up" list can be checked without listing a walk publicly.
   if (process.env.NODE_ENV === 'development' && (await searchParams).preview === '1' && walks.length === 0) {
     const { data: t } = await db.from('walk_audits')
       .select('title, area_label, city, scheduled_for, starts_at, meet_place, organizer_name, org_name, participant_token')
@@ -121,7 +121,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
             </div>
             {walks.length > 0 && (
               <div>
-                <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">Coming up</h2>
+                <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">Walk audits coming up</h2>
                 <ul className="mt-4 space-y-3">
                   {walks.map((w) => {
                     const t = tile(w.scheduled_for)
@@ -159,7 +159,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
             {walks.length > 0 && phonePicture}
             <div className="rounded-2xl bg-[#F4F6FA] p-6">
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
-                {walks.length > 0 ? 'Nothing near you?' : 'Bring a walk to your street'}
+                {walks.length > 0 ? 'No walk audit near you?' : 'Bring a walk audit to your street'}
               </h2>
               <p className="mt-2 text-[16px] text-wa-body">We run walks in Somerville. Ask us about your town.</p>
               <HostForm previewError={previewError} />
