@@ -164,7 +164,7 @@ From gate review 3 (docs/gate/2026-12-11-walk-audit-3.md, PASS WITH NOTES, `## N
 
 ## Walk audit repairs card and /data partner portal (gate reviews docs/gate/2026-12-12-walk-audit-repairs-data*.md)
 
-Blocking before ship: Shift 01982 (daily sweep + repairs_skipped) needs Keith's yes; then deploy walk-audit-file, check one test walk shows "Not sending" after Save, and gate again.
+Shift 01982 (daily sweep + repairs_skipped) applied 2026-12-12 with Keith's yes; walk-audit-file deployed; the real Save path checked on the TEST walk (Saved / Not sending after reload).
 
 From gate review round 4 (`## Next`):
 - Mon Dec 14 · /walk-audit/results/[token] · explanation above the button and "Save" instead of "Queue" · r4 Next 1 · DONE 2026-12-12; still open: say what Green Streets is doing to get the town on, once Keith sends the town notes

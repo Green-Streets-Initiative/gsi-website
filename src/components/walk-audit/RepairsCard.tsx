@@ -91,7 +91,8 @@ function rowsOf(items: RepairItem[]): Row[] {
   })
   for (const sp of items.filter((i) => i.source === 'spot' && !absorbed.has(i.item))) {
     const near = stops.filter((st) => st.place).sort((a, b) => meters(a, sp) - meters(b, sp))[0]
-    rows.push({ main: sp, extra: [], place: sp.place ?? (near ? `Near ${near.place}` : null), photo: sp.photo_url })
+    const gap = near ? Math.max(10, Math.round(meters(near, sp) / 10) * 10) : 0
+    rows.push({ main: sp, extra: [], place: sp.place ?? (near ? `About ${gap} m from ${near.place}` : null), photo: sp.photo_url })
   }
   return rows
 }
@@ -200,7 +201,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
         )}
       </div>
       <p className="mt-1 text-[15px] text-[#4B5563]">
-        Where most walkers said no to something the town fixes.
+        Where walkers said no to something the town fixes.
       </p>
 
       <ul className="mt-3 divide-y divide-gray-100">
@@ -257,6 +258,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                     </span>
                   </div>
                 )}
+                {it.source === 'spot' && <p className="mt-1 text-[14px] text-[#4B5563]">A walker marked it here</p>}
                 {it.city_note && (it.status === 'fixed' || it.status === 'closed' || it.status === 'sent' || it.status === 'combined') && (
                   <p className="mt-1 text-[14px] italic text-[#374151]">&ldquo;{it.city_note}&rdquo;</p>
                 )}
@@ -292,14 +294,13 @@ export default function RepairsCard({ token, initial }: { token: string; initial
         <div className="mt-3 border-t border-gray-100 pt-4">
           <p className="mb-1 max-w-[60ch] text-[15px] text-[#374151]">
             {offMode
-              ? `Save these now and they go to ${sendTown}'s 311 the day the town signs on with Green Streets.`
+              ? `${sendTown} hasn't signed on with Green Streets yet. Save these and they go to its 311 the day it does.`
               : `Green Streets files them in ${sendTown}'s 311 for you.`}
           </p>
           <details className="mb-3 max-w-[60ch] text-[15px] text-[#4B5563]">
             <summary className="cursor-pointer py-2 font-semibold text-[#2966E5]">How it works</summary>
             <p>
               {`They go under Green Streets' name, with no walker names${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
-              {offMode ? ` ${sendTown} hasn't signed on to take reports from us yet; nothing else for you to do.` : ''}
             </p>
           </details>
           <button
