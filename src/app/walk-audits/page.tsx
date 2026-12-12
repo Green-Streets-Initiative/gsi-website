@@ -48,7 +48,7 @@ interface ListedWalk {
 }
 
 // The walk itself on a phone: stop 1's yes-or-no questions (a screenshot of
-// /walk-audit on the test audit, 2026-12-11).
+// /walk-audit on the test audit, retaken 2026-12-12).
 const PHONE = {
   src: '/images/walk-audits/stop-questions-phone.jpg',
   w: 914,
@@ -99,16 +99,9 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
                 Walk a street with neighbors and tell the city what needs fixing
               </h1>
               <p className="max-w-[34rem] text-[17px] leading-relaxed text-[#374151]">
-                About an hour. You stop at 3 to 5 places, tap yes or no on your phone and take photos. No app to download and no experience needed. Afterward, the neighbor who leads the walk takes what you found, with photos, to the city.
+                About an hour. You stop at 3 to 5 places, tap yes or no on your phone and take photos. It works in your phone&apos;s browser, and anyone can do it. Afterward, the neighbor who leads the walk takes what you found, with photos, to the city.
               </p>
             </div>
-            {/* Phones: the walk itself, before any form (gate review 3, Next 3). */}
-            <figure className="md:hidden">
-              <div className="mx-auto h-[340px] w-[250px] overflow-hidden rounded-2xl shadow-sm">
-                <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes="250px" />
-              </div>
-              <figcaption className="mt-2 text-center text-[14px] text-[#4B5563]">At each stop: yes-or-no questions and a photo</figcaption>
-            </figure>
             {walks.length > 0 && (
               <div>
                 <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">Coming up</h2>
@@ -143,6 +136,13 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
                 </ul>
               </div>
             )}
+            {/* Phones: the walk itself, after the listed walks and before the form (gate reviews 3 and 4). */}
+            <figure className="md:hidden">
+              <div className="mx-auto h-[340px] w-[250px] overflow-hidden rounded-2xl shadow-sm">
+                <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes="250px" />
+              </div>
+              <figcaption className="mt-2 text-center text-[14px] text-[#4B5563]">At each stop: yes-or-no questions and a photo</figcaption>
+            </figure>
             <div className="rounded-2xl bg-[#F4F6FA] p-6">
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
                 {walks.length > 0 ? 'Nothing near you?' : 'Hear about the next walk near you'}

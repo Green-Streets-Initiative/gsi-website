@@ -574,26 +574,6 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 <p className="text-[14px] text-[#374151]">in all</p>
               </div>
             </div>
-            <ul className="space-y-2.5">
-              {hasStops && (
-                <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
-                  <FlagCheckered size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
-                  <span>The walk ends at {stops[stops.length - 1].name}{routeMiles > 0 ? `, ${routeMiles.toFixed(1)} mi from where we start` : ''}</span>
-                </li>
-              )}
-              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
-                <Baby size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
-                <span>Kids welcome: you sign once for you and your child. Dogs on a leash too. Leave any time.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
-                <CloudRain size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
-                <span>We walk in light rain. If it&apos;s pouring or icy, we&apos;ll pick a new date and let you know.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
-                <EnvelopeSimple size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
-                <span>Questions? Email <a href="mailto:keith@gogreenstreets.org" className="font-semibold text-[#2966E5] underline">keith@gogreenstreets.org</a></span>
-              </li>
-            </ul>
             <p className="text-[15px] leading-relaxed text-[#374151]">
               It&apos;s free. {hasStops ? 'At each stop you answer' : 'Along the way you answer'} yes-or-no questions on your phone, like &ldquo;Is there enough time to cross?&rdquo;, and take photos.{' '}
               {leader ? `${leader} brings` : 'The organizer brings'} what the group found to {cityName ? `the city of ${cityName}` : 'the city'}.
@@ -617,6 +597,26 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 </div>
               </details>
             </div>
+            <ul className="space-y-2.5 border-t border-gray-200 pt-4">
+              {hasStops && (
+                <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                  <FlagCheckered size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                  <span>The walk ends at stop {stops.length} ({stops[stops.length - 1].name}){routeMiles > 0 ? `, ${routeMiles.toFixed(1)} mi from where we start` : ''}</span>
+                </li>
+              )}
+              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                <Baby size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                <span>Kids welcome: you sign once for you and your child. Dogs on a leash too. Leave any time.</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                <CloudRain size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                <span>We walk in light rain. If it&apos;s pouring or icy, we&apos;ll pick a new date and let you know.</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                <EnvelopeSimple size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                <span>Questions? Email <a href="mailto:keith@gogreenstreets.org" className="font-semibold text-[#2966E5] underline">keith@gogreenstreets.org</a></span>
+              </li>
+            </ul>
           </div>
         </div>
       )}
@@ -916,19 +916,19 @@ export default function WalkAuditClient({ token, audit }: Props) {
 
             {/* Collective stats */}
             <div className="mt-3 rounded-xl bg-white p-4 shadow-sm">
-              <p className="text-sm text-[#374151]">
-                Together: <strong>{observations.length}</strong> observation{observations.length === 1 ? '' : 's'}
+              <p className="text-[15px] text-[#374151]">
+                The group so far: <strong>{observations.length}</strong> spot{observations.length === 1 ? '' : 's'}
                 {observations.length > 0 && (
                   <span className="text-[#4B5563]">: {problemCount} problem{problemCount === 1 ? '' : 's'}, {goodCount} working well</span>
                 )}
-                {myCount > 0 && <span className="text-[#4B5563]"> · {myCount} yours</span>}
               </p>
+              {myCount > 0 && <p className="mt-0.5 text-[15px] text-[#4B5563]">You marked {myCount}.</p>}
             </div>
 
             {/* Wrap up + extras */}
             <div className="mt-3 space-y-2">
               <button
-                onClick={() => setView('wrapup')}
+                onClick={() => { setView('wrapup'); window.scrollTo({ top: 0 }) }}
                 className={`flex w-full items-center justify-between rounded-xl p-4 text-left shadow-sm transition ${
                   wrapDone ? 'bg-white' : 'bg-[#191A2E] text-white'
                 }`}

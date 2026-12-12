@@ -110,12 +110,6 @@ function n(count: number, singular: string, plural?: string): string {
   return `${count} ${plural ?? singular + 's'}`
 }
 
-function walkerPhrase(count: number): string {
-  if (count === 1) return 'the walker'
-  if (count === 2) return 'both walkers'
-  return `all ${count} walkers`
-}
-
 export default function WalkAuditResultsClient({ data }: { data: ResultsData }) {
   const { audit, observations, submissions, block_checks: blockChecks } = data
   const [copied, setCopied] = useState(false)
@@ -185,7 +179,6 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
 
   const verdictSentences = useMemo(() => {
     if (wrapUps.length === 0) return []
-    const wp = walkerPhrase(wrapUps.length)
     return Object.keys(LENS_LABELS).flatMap((lens) => {
       const votes = wrapUps
         .map((s) => (s.answers?.verdicts as Record<string, string> | undefined)?.[lens])
@@ -195,7 +188,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
       if (concerned > 0) {
         return [`${concerned} of ${votes.length} rated ${LENS_LABELS[lens].toLowerCase()} Mixed or Poor`]
       }
-      return [`${wp} rated ${LENS_LABELS[lens].toLowerCase()} ${votes.every((v) => v === 'great') ? 'Great' : 'Great or Acceptable'}`]
+      return [`${votes.length} of ${votes.length} rated ${LENS_LABELS[lens].toLowerCase()} ${votes.every((v) => v === 'great') ? 'Great' : 'Great or Acceptable'}`]
     })
   }, [wrapUps])
 
@@ -272,6 +265,20 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
       o.severity ?? '', o.note ?? '', o.photo?.url ?? '', o.lat, o.lng,
     ])
     downloadCsv(`walk-audit-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
+  }
+
+  function downloadWrapUps() {
+    const lenses = Object.keys(LENS_LABELS)
+    const header = ['when', 'who', ...lenses.map((l) => LENS_LABELS[l]), 'fix_first', 'fix_first_note', 'connected_with']
+    const rows = wrapUps.map((w) => {
+      const v = (w.answers?.verdicts ?? {}) as Record<string, string>
+      return [
+        w.submitted_at, w.observer_name ?? '',
+        ...lenses.map((l) => (v[l] ? VERDICT_LABELS[v[l]] ?? v[l] : '')),
+        (w.answers?.top_fix as string) ?? '', (w.answers?.top_fix_note as string) ?? '', (w.answers?.connected_with as string) ?? '',
+      ]
+    })
+    downloadCsv(`walk-audit-wrapups-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
   }
 
   /** The same rows without names: what the waiver lets us share with the city. */
@@ -384,14 +391,14 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
           ) : (
             <>
               <p className="text-[17px] leading-snug text-[#191A2E]">
-                <strong>{n(walkerCount, 'walker')}</strong> flagged{' '}
+                <strong>{walkerCount === 1 ? '1 person' : `${walkerCount} people`}</strong> walked. The group marked{' '}
                 <strong>{n(observations.length, 'spot')}</strong>
                 {observations.length > 0 && (
                   <>: <strong className="text-[#B45309]">{n(problems.length, 'problem')}</strong> and{' '}
                   <strong className="text-[#3D5407]">{goods.length} that work{goods.length === 1 ? 's' : ''} well</strong></>
                 )}
                 {topCategory && topCategory.count > 1 && (
-                  <>. The most-flagged issue: <strong>{topCategory.label.toLowerCase()}</strong> ({n(topCategory.count, 'flag')})</>
+                  <>. The most-marked problem: <strong>{topCategory.label.toLowerCase()}</strong> ({n(topCategory.count, 'spot')})</>
                 )}
                 .
               </p>
@@ -445,15 +452,23 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
             {observations.length > 0 && (
               <button
                 onClick={downloadObservations}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#2966E5] px-3 py-2 text-[15px] font-semibold text-white hover:bg-[#2966E5]/90"
+                className="order-3 inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
               >
-                <DownloadSimple size={14} weight="bold" /> Download with names (for you)
+                <DownloadSimple size={14} weight="bold" /> Download spots with names (for you)
+              </button>
+            )}
+            {wrapUps.length > 0 && (
+              <button
+                onClick={downloadWrapUps}
+                className="order-4 inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-[15px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
+              >
+                <DownloadSimple size={14} weight="bold" /> Download wrap-ups with names (for you)
               </button>
             )}
             {observations.length > 0 && (
               <button
                 onClick={downloadForCity}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2966E5] bg-white px-3 py-2 text-[15px] font-semibold text-[#2966E5] hover:bg-[#EBF0FD]"
+                className="order-first inline-flex items-center gap-1.5 rounded-lg bg-[#2966E5] px-3 py-2 text-[15px] font-semibold text-white hover:bg-[#2966E5]/90"
               >
                 <DownloadSimple size={14} weight="bold" /> Download for the city (no names)
               </button>
@@ -658,7 +673,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
               }}
               className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-[14px] font-semibold text-[#191A2E] hover:border-[#2966E5]"
             >
-              <DownloadSimple size={13} weight="bold" /> Download wrap-ups with names (CSV)
+              <DownloadSimple size={13} weight="bold" /> Download extra forms with names (CSV)
             </button>
           </div>
         )}

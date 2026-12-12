@@ -78,7 +78,7 @@ export default function VolunteerRouteMap({
               }
               return {
                 bounds: [[minLng, minLat], [maxLng, maxLat]] as [[number, number], [number, number]],
-                fitBoundsOptions: { padding: 40 },
+                fitBoundsOptions: { padding: { top: 48, bottom: 40, left: 40, right: 64 } },
               }
             })()
           : { center: [center!.lng, center!.lat] as [number, number], zoom: 16 }),
