@@ -1,7 +1,10 @@
 // Planned stops on a walk audit, and the yes/no questions walkers answer at
 // each one. The questions are adapted from Somerville PTAC's participant
 // checklist (public domain, itself adapted from AARP's walk audit worksheets),
-// with three biking questions added. Every question is worded so that "Yes"
+// with three biking questions added. On 2026-12-12 we checked them against
+// WalkMass's walk audit prompts (July 2025) and added lighting, crosswalks
+// where needed, sightlines, countdown timers, reachable push buttons,
+// comfort, shade and an easy walk to transit. Every question is worded so that "Yes"
 // means the street works, which lets the results page count the "No"s.
 
 export interface AuditStop {
@@ -61,6 +64,9 @@ export const STOP_SECTIONS: StopSection[] = [
       { key: 'street_controls', label: 'has stop signs or traffic lights drivers can clearly see', short: 'stop signs and lights' },
       { key: 'street_crosswalks', label: 'has crosswalks with clear markings', short: 'crosswalk markings' },
       { key: 'street_signage', label: 'has signs telling drivers to watch for people walking', short: 'signs for drivers' },
+      { key: 'street_crosswalk_where', label: 'has a crosswalk where people need to cross', short: 'crosswalks where needed' },
+      { key: 'street_sightlines', label: 'lets drivers see people before they step out', short: 'clear sightlines' },
+      { key: 'street_lit', label: 'is lit well enough to walk at night', short: 'street lighting' },
     ],
   },
   {
@@ -75,6 +81,8 @@ export const STOP_SECTIONS: StopSection[] = [
       { key: 'signal_placement', label: 'are where people actually cross', short: 'signal placement' },
       { key: 'signal_time', label: 'give enough time to get across', short: 'time to cross' },
       { key: 'signal_wait', label: 'come soon enough that the wait feels fair', short: 'a short wait' },
+      { key: 'signal_countdown', label: 'count down the seconds left to cross', short: 'countdown timers' },
+      { key: 'signal_button', label: 'have a push button that’s easy to reach, with a raised arrow', short: 'reachable push buttons' },
     ],
   },
   {
@@ -93,11 +101,14 @@ export const STOP_SECTIONS: StopSection[] = [
     lead: 'This spot…',
     questions: [
       { key: 'spot_safe', label: 'feels safe to walk through', short: 'feeling safe' },
+      { key: 'spot_comfortable', label: 'feels comfortable to walk through', short: 'comfort' },
       { key: 'spot_direct', label: 'lets me walk straight to where I’m going', short: 'a direct path' },
       { key: 'spot_speed', label: 'has drivers keeping to the speed limit', short: 'driver speeds' },
       { key: 'spot_obey', label: 'has drivers stopping for signals and signs', short: 'drivers stopping' },
       { key: 'spot_green', label: 'has trees or plantings', short: 'trees' },
       { key: 'spot_seating', label: 'has benches or somewhere to sit', short: 'seating' },
+      { key: 'spot_shade', label: 'has shade on hot days', short: 'shade' },
+      { key: 'spot_transit', label: 'is an easy walk to a bus stop, T station or bike share', short: 'nearby transit' },
       { key: 'spot_art', label: 'has public art', short: 'public art' },
       { key: 'spot_linger', label: 'is somewhere I’d want to spend time', short: 'a place to linger' },
     ],

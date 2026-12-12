@@ -6,6 +6,7 @@ import { moduleById } from '@/components/walk-audit/moduleModel'
 import VolunteerRouteMap from '@/components/volunteer-route/VolunteerRouteMap'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
 import { downloadCsv } from '@/lib/csv'
+import RepairsCard, { type RepairsData } from '@/components/walk-audit/RepairsCard'
 import StopResults, { summarizeStops } from '@/components/walk-audit/StopResults'
 import { cleanStops, STOP_QUESTIONS, stopQuestionSentence, type AuditStop } from '@/components/walk-audit/stopModel'
 
@@ -116,7 +117,9 @@ function walkerPhrase(count: number): string {
   return `all ${count} walkers`
 }
 
-export default function WalkAuditResultsClient({ data }: { data: ResultsData }) {
+export default function WalkAuditResultsClient({
+  data, token, repairs,
+}: { data: ResultsData; token: string; repairs: RepairsData | null }) {
   const { audit, observations, submissions, block_checks: blockChecks } = data
   const [copied, setCopied] = useState(false)
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
@@ -447,6 +450,8 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
             )}
           </div>
         </div>
+
+        {repairs && repairs.items.length > 0 && <RepairsCard token={token} initial={repairs} />}
 
         {/* Who walked: everyone who agreed to the waiver (Keith 2026-12-11) */}
         <div className="rounded-xl bg-white p-5 shadow-sm">

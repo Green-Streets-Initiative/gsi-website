@@ -16,9 +16,13 @@ export default async function WalkAuditResultsPage({
 }) {
   const { token } = await params
   const supabase = createServerSupabaseClient()
-  const { data } = await supabase.rpc('get_walk_audit_results', { p_organizer_token: token })
+  const [{ data }, { data: repairs }] = await Promise.all([
+    supabase.rpc('get_walk_audit_results', { p_organizer_token: token }),
+    // Repairs the town can fix (Shift 01979); null if that isn't live yet.
+    supabase.rpc('walk_audit_repairs', { p_organizer_token: token }),
+  ])
 
   if (!data || !data.audit) return notFound()
 
-  return <WalkAuditResultsClient data={data} />
+  return <WalkAuditResultsClient data={data} token={token} repairs={repairs?.items ? repairs : null} />
 }
