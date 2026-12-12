@@ -6,6 +6,7 @@ import { moduleById } from '@/components/walk-audit/moduleModel'
 import VolunteerRouteMap from '@/components/volunteer-route/VolunteerRouteMap'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
 import { downloadCsv } from '@/lib/csv'
+import RepairsCard, { type RepairsData } from '@/components/walk-audit/RepairsCard'
 import StopResults, { summarizeStops } from '@/components/walk-audit/StopResults'
 import { cleanStops, STOP_QUESTIONS, stopQuestionSentence, type AuditStop } from '@/components/walk-audit/stopModel'
 
@@ -149,7 +150,9 @@ function n(count: number, singular: string, plural?: string): string {
   return `${count} ${plural ?? singular + 's'}`
 }
 
-export default function WalkAuditResultsClient({ data }: { data: ResultsData }) {
+export default function WalkAuditResultsClient({
+  data, token, repairs,
+}: { data: ResultsData; token: string; repairs: RepairsData | null }) {
   const { audit, observations, submissions, block_checks: blockChecks } = data
   const [copied, setCopied] = useState(false)
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
@@ -489,6 +492,8 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
             </div>
           )}
         </div>
+
+        {repairs && repairs.items.length > 0 && <RepairsCard token={token} initial={repairs} />}
 
         {/* How the group rated it, and what to fix first (Impeccable F3: bars, not sentences) */}
         {(ratingRows.length > 0 || topFixes.length > 0) && (

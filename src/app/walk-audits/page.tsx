@@ -149,6 +149,10 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
               </h2>
               <HostForm />
             </div>
+            <p className="text-[15px] text-[#374151]">
+              On a town committee or a walking or biking group?{' '}
+              <Link href="/data" className="font-semibold text-[#2966E5] underline underline-offset-2">Get the walk audit data</Link>
+            </p>
           </div>
           <figure className="mx-auto hidden w-full max-w-[420px] md:sticky md:top-24 md:block md:self-start">
             <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} className="h-auto w-full rounded-2xl" sizes="(min-width: 768px) 420px, 360px" />

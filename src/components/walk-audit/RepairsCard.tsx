@@ -1,0 +1,264 @@
+'use client'
+
+// Repairs a walk found, and sending them to the town (Shift 01979).
+// The list comes from walk_audit_repairs: stops where walkers said "No" to a
+// question a town fixes from a work order, and problem spots a walker marked
+// as a repair. Where the town has switched filing on, the organizer sends
+// them all in one tap; Shift files each in the town's 311 (SeeClickFix) and
+// this card shows what the town did. Walker names never go to the town.
+
+import { useMemo, useState } from 'react'
+import { ArrowSquareOut, CheckCircle, Footprints, Lightbulb, PaperPlaneTilt, Path, Snowflake, TrafficSignal, Wheelchair, Wrench } from '@phosphor-icons/react'
+import posthog from 'posthog-js'
+import PhotoLightbox from './PhotoLightbox'
+
+export interface RepairItem {
+  item: string
+  source: 'stop' | 'spot'
+  kind: string
+  detail: string | null
+  place: string | null
+  nos: number
+  answered: number
+  photo_url: string | null
+  town: string | null
+  town_on: boolean
+  status: null | 'sent' | 'combined' | 'held' | 'failed' | 'fixed' | 'closed'
+  external_url: string | null
+  city_note: string | null
+}
+
+export interface RepairsData {
+  audit_id: string
+  confirmed_at: string | null
+  items: RepairItem[]
+  /** Items the organizer unticked when confirming (Shift 01982): never sent. */
+  skipped?: string[]
+}
+
+const LABELS: Record<string, string> = {
+  sidewalk_broken: 'Broken sidewalk',
+  sidewalk_blocked: 'Blocked sidewalk',
+  curb_ramp: 'Curb ramp needed',
+  'curb_ramp:missing': 'Missing curb ramp',
+  'curb_ramp:broken': 'Broken curb ramp',
+  crosswalk_faded: 'Faded crosswalk',
+  walk_signal: 'Walk signal broken',
+  'walk_signal:too_short': 'Walk signal too short',
+  dark_at_night: 'Streetlight out',
+  snow_ice: 'Snow or ice',
+}
+
+function KindIcon({ kind }: { kind: string }) {
+  const p = { size: 24 }
+  if (kind === 'curb_ramp') return <Wheelchair {...p} />
+  if (kind === 'walk_signal') return <TrafficSignal {...p} />
+  if (kind === 'dark_at_night') return <Lightbulb {...p} />
+  if (kind === 'snow_ice') return <Snowflake {...p} />
+  if (kind === 'crosswalk_faded') return <Path {...p} />
+  if (kind.startsWith('sidewalk')) return <Footprints {...p} />
+  return <Wrench {...p} />
+}
+
+export function repairLabel(kind: string, detail: string | null): string {
+  return (detail && LABELS[`${kind}:${detail}`]) || LABELS[kind] || 'Repair'
+}
+
+function StatusChip({ it, kept, queued }: { it: RepairItem; kept: boolean; queued: boolean }) {
+  const town = it.town ?? 'The city'
+  if (!it.status && kept) {
+    return <span className="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-[14px] font-semibold text-[#374151]">Not sending</span>
+  }
+  if (!it.status && queued) {
+    return <span className="inline-flex rounded-full bg-[#FFF4E0] px-2.5 py-1 text-[14px] font-semibold text-[#8A4B08]">Queued</span>
+  }
+  if (it.status === 'fixed') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F4EA] px-2.5 py-1 text-[14px] font-bold text-[#1E6B34]">
+        <CheckCircle size={15} weight="fill" /> Fixed
+      </span>
+    )
+  }
+  const chip = (text: string, cls: string) => (
+    <span className={`inline-flex rounded-full px-2.5 py-1 text-[14px] font-semibold ${cls}`}>{text}</span>
+  )
+  if (it.status === 'closed') return chip(it.city_note ? `${town} replied` : `Closed by ${town}`, 'bg-gray-100 text-[#374151]')
+  if (it.status === 'sent' || it.status === 'combined') return chip(`Sent to ${town}`, 'bg-[#EBF0FD] text-[#1D4FBF]')
+  if (it.status === 'held') return chip('State road', 'bg-gray-100 text-[#374151]')
+  if (it.status === 'failed') return chip('Not sent', 'bg-red-50 text-red-700')
+  return null
+}
+
+export default function RepairsCard({ token, initial }: { token: string; initial: RepairsData }) {
+  const [data, setData] = useState(initial)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [unticked, setUnticked] = useState<Set<string>>(new Set())
+  const [lightbox, setLightbox] = useState<string | null>(null)
+
+  const items = data.items
+  // Before the organizer confirms, every unsent repair can be picked; a town
+  // that isn't taking reports yet gets them from the daily sweep (Shift 01982).
+  const ready = useMemo(() => items.filter((i) => !i.status && (i.town_on || !data.confirmed_at)), [items, data.confirmed_at])
+  const skipped = new Set(data.skipped ?? [])
+  const waiting = items.filter((i) => !i.status && !i.town_on && !!data.confirmed_at && !skipped.has(i.item))
+  const towns = useMemo(() => [...new Set(ready.map((i) => i.town).filter(Boolean))] as string[], [ready])
+  const picked = ready.filter((i) => !unticked.has(i.item))
+  const fixed = items.filter((i) => i.status === 'fixed').length
+  const sent = items.filter((i) => i.status && i.status !== 'held' && i.status !== 'failed').length
+
+  if (items.length === 0) return null
+
+  const townName = towns.length === 1 ? towns[0] : 'the city'
+  const allTowns = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
+  const offTown = allTowns.length === 1 ? allTowns[0] : 'the city'
+  const offMode = ready.length > 0 && ready.every((i) => !i.town_on)
+  const sendTown = towns.length === 1 ? townName : offTown
+  const heading = (() => {
+    const all = [...new Set(items.map((i) => i.town).filter(Boolean))] as string[]
+    const town = all.length === 1 ? all[0] : 'the city'
+    if (ready.length === 0 && sent === 0) return `Repairs for ${town}`
+    if (ready.length === 0 && waiting.length === 0) return `Repairs sent to ${town}`
+    if (ready.length === 0) return `Repairs for ${town}`
+    return `Repairs to send to ${town}`
+  })()
+
+  async function send() {
+    setSending(true)
+    setError(null)
+    try {
+      const res = await fetch('/api/walk-audits/repairs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, items: picked.map((i) => i.item) }),
+      })
+      const out = await res.json().catch(() => ({}))
+      if (!res.ok || !out?.repairs) throw new Error()
+      setData(out.repairs as RepairsData)
+      setUnticked(new Set())
+      try { posthog.capture('walk_audit_repairs_sent', { picked: picked.length, town_on: picked.some((i) => i.town_on) }) } catch { /* analytics never blocks */ }
+    } catch {
+      setError("Those didn't go through. Try again in a minute.")
+    } finally {
+      setSending(false)
+    }
+  }
+
+  return (
+    <section id="repairs" className="rounded-xl bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-[17px] font-bold text-[#191A2E]">
+          <Wrench size={20} weight="bold" className="text-[#B45309]" /> {heading}
+        </h2>
+        {sent > 0 && (
+          <div className="shrink-0 text-right" aria-label={`${fixed} of ${sent} fixed`}>
+            <p className="text-[15px] font-bold text-[#191A2E]">{fixed} of {sent} fixed</p>
+            <div className="mt-1 h-2 w-28 overflow-hidden rounded-full bg-gray-100">
+              <div className="h-full rounded-full bg-[#2F9E55]" style={{ width: `${sent ? (fixed / sent) * 100 : 0}%` }} />
+            </div>
+          </div>
+        )}
+      </div>
+      <p className="mt-1 text-[15px] text-[#4B5563]">
+        Where most walkers said no to something the town fixes. Every flagged spot is under Stop by stop.
+      </p>
+
+      <ul className="mt-3 divide-y divide-gray-100">
+        {items.map((it) => {
+          const canPick = !it.status && (it.town_on || !data.confirmed_at)
+          const on = canPick && !unticked.has(it.item)
+          return (
+            <li key={it.item} className="flex items-center gap-3 py-3">
+              {canPick && (
+                <input
+                  type="checkbox"
+                  checked={on}
+                  onChange={() =>
+                    setUnticked((prev) => {
+                      const next = new Set(prev)
+                      if (next.has(it.item)) next.delete(it.item)
+                      else next.add(it.item)
+                      return next
+                    })
+                  }
+                  aria-label={`Send ${repairLabel(it.kind, it.detail)}`}
+                  className="h-5 w-5 shrink-0 accent-[#2966E5]"
+                />
+              )}
+              {it.photo_url ? (
+                <button onClick={() => setLightbox(it.photo_url)} className="shrink-0" aria-label="See the photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={it.photo_url} alt="" className="h-14 w-14 rounded-lg object-cover" />
+                </button>
+              ) : (
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#FFF4E0] text-[#B45309]">
+                  <KindIcon kind={it.kind} />
+                </div>
+              )}
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] font-bold text-[#191A2E]">{repairLabel(it.kind, it.detail)}</p>
+                <p className="text-[14px] text-[#4B5563]">{it.place || 'Marked on the walk'}</p>
+                {it.source === 'stop' && it.answered > 1 && (
+                  <div className="mt-1 flex items-center gap-2" aria-label={`${it.nos} of ${it.answered} walkers flagged it`}>
+                    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-gray-100">
+                      <div className="h-full rounded-full bg-[#B45309]" style={{ width: `${(it.nos / it.answered) * 100}%` }} />
+                    </div>
+                    <span className="text-[14px] text-[#4B5563]">{it.nos} of {it.answered} walkers</span>
+                  </div>
+                )}
+                {it.city_note && (it.status === 'fixed' || it.status === 'closed' || it.status === 'sent' || it.status === 'combined') && (
+                  <p className="mt-1 text-[14px] italic text-[#374151]">&ldquo;{it.city_note}&rdquo;</p>
+                )}
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 sm:flex-col sm:items-end">
+                <StatusChip it={it} kept={!!data.confirmed_at && skipped.has(it.item)} queued={waiting.includes(it)} />
+                {it.external_url && (
+                  <a
+                    href={it.external_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#2966E5] hover:underline"
+                  >
+                    311 report <ArrowSquareOut size={13} />
+                  </a>
+                )}
+              </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+
+      {waiting.length > 0 && (
+        <p className="mt-2 flex items-start gap-2 border-t border-gray-100 pt-3 text-[15px] text-[#374151]">
+          <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-[#2F9E55]" />
+          {`Queued. The day ${offTown} signs on to take reports from Green Streets, ${waiting.length === 1 ? 'this goes' : `these ${waiting.length} go`} to its 311, and we email you when it answers. Nothing else for you to do.`}
+        </p>
+      )}
+
+      {ready.length > 0 && (
+        <div className="mt-3 border-t border-gray-100 pt-4">
+          <button
+            onClick={send}
+            disabled={sending || picked.length === 0}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2966E5] px-4 py-3.5 text-[16px] font-bold text-white hover:bg-[#2966E5]/90 disabled:opacity-60 sm:w-auto"
+          >
+            <PaperPlaneTilt size={18} weight="bold" />
+            {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send'
+              : offMode ? `Queue ${picked.length} for ${sendTown}'s 311` : `Send ${picked.length} to ${sendTown}`}
+          </button>
+          <p className="mt-2 text-[15px] text-[#4B5563]">
+            {offMode
+              ? `${sendTown} hasn't signed on to take reports from Green Streets yet. The day it does, these go to its 311 under our name. `
+              : `Green Streets files them in ${sendTown}'s 311 under our name. `}
+            {`No walker names go with them${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
+          </p>
+          {error && <p className="mt-2 text-[15px] font-semibold text-red-700">{error}</p>}
+        </div>
+      )}
+
+      {lightbox && <PhotoLightbox src={lightbox} onClose={() => setLightbox(null)} />}
+    </section>
+  )
+}

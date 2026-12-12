@@ -20,7 +20,7 @@ import { clientIp } from '@/lib/signup-guard'
 const VERIFY_URL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/turnstile-verify`
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || 'phc_tZDqVkUx4TmwYokjRBVLpEBpycp4PZWCr9bWEbN3SBpb'
 
-export type FormName = 'contact' | 'volunteer' | 'send_to_phone' | 'town_kit' | 'walk_audit_host'
+export type FormName = 'contact' | 'volunteer' | 'send_to_phone' | 'town_kit' | 'walk_audit_host' | 'data_access'
 
 /** True when the request is a person (or the check couldn't run); false to refuse it. */
 export async function passesHumanCheck(req: Request, token: unknown, form: FormName): Promise<boolean> {

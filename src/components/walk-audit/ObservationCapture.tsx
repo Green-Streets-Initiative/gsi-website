@@ -35,6 +35,18 @@ const CATEGORIES = [
   { value: 'other', label: 'Other' },
 ]
 
+// A problem a town fixes from a work order (Report a spot kinds, Shift 01979).
+// The organizer sends these to the town in one step from the results page.
+const REPAIRS = [
+  { kind: 'sidewalk_broken', label: 'Broken sidewalk' },
+  { kind: 'sidewalk_blocked', label: 'Blocked sidewalk' },
+  { kind: 'curb_ramp', label: 'Curb ramp' },
+  { kind: 'crosswalk_faded', label: 'Faded crosswalk' },
+  { kind: 'walk_signal', label: 'Walk signal broken' },
+  { kind: 'dark_at_night', label: 'Streetlight out' },
+  { kind: 'snow_ice', label: 'Snow or ice' },
+]
+
 const SEVERITY_ICONS = [Smiley, SmileyMeh, SmileyNervous, SmileySad, SmileyXEyes]
 
 interface Props {
@@ -63,6 +75,7 @@ export default function ObservationCapture({
   const [valence, setValence] = useState<'good' | 'problem' | null>(null)
   const [severity, setSeverity] = useState<number | null>(null)
   const [category, setCategory] = useState<string | null>(null)
+  const [repair, setRepair] = useState<string | null>(null)
   const [note, setNote] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -134,7 +147,7 @@ export default function ObservationCapture({
     setSaving(true)
     setError(null)
     try {
-      const { data, error: rpcErr } = await supabase.rpc('submit_walk_audit_observation', {
+      const args = {
         p_token: token,
         p_observer: observer,
         p_lat: pos.lat,
@@ -144,7 +157,15 @@ export default function ObservationCapture({
         p_severity: valence === 'problem' ? severity : null,
         p_note: note,
         p_photo: photo.status === 'done' ? { url: photo.url, path: photo.path } : null,
-      })
+      }
+      const kind = valence === 'problem' ? repair : null
+      let { data, error: rpcErr } = kind
+        ? await supabase.rpc('submit_walk_audit_observation', { ...args, p_report_kind: kind, p_report_detail: null })
+        : await supabase.rpc('submit_walk_audit_observation', args)
+      // An older database without the repair tap: save the spot anyway.
+      if (rpcErr && kind && /function|PGRST202/i.test(`${rpcErr.code ?? ''} ${rpcErr.message}`)) {
+        ;({ data, error: rpcErr } = await supabase.rpc('submit_walk_audit_observation', args))
+      }
       if (rpcErr) throw rpcErr
       if (!data) {
         setError('This walk link is no longer active. Check with your organizer.')
@@ -281,6 +302,30 @@ export default function ObservationCapture({
             <Warning size={18} weight={valence === 'problem' ? 'fill' : 'regular'} /> Problem
           </button>
         </div>
+
+        {/* Repair (problems only): what the town fixes */}
+        {valence === 'problem' && (
+          <div className="mb-3">
+            <p id="spot-repair" className="mb-1.5 text-[15px] font-semibold text-[#191A2E]">Needs a repair? (optional)</p>
+            <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-labelledby="spot-repair">
+              {REPAIRS.map((r) => (
+                <button
+                  key={r.kind}
+                  role="radio"
+                  onClick={() => setRepair(repair === r.kind ? null : r.kind)}
+                  aria-checked={repair === r.kind}
+                  className={`min-h-[44px] rounded-lg border px-3 text-[15px] transition ${
+                    repair === r.kind
+                      ? 'border-[#B45309] bg-[#B45309]/15 font-semibold text-[#92400E]'
+                      : 'border-gray-400 bg-white text-[#374151]'
+                  }`}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Severity (problems only) */}
         {valence === 'problem' && (

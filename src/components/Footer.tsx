@@ -45,19 +45,24 @@ const THEME: Record<Variant, {
  * `locale`: a translated page passes its language, which also shows the
  * language switch. Every other page leaves it out and stays English.
  */
-export default function Footer({ variant = 'dark', locale }: { variant?: Variant; locale?: SiteLocale } = {}) {
+export default function Footer({ variant = 'dark', street = false, locale, newsletter = true }: { variant?: Variant; street?: boolean; locale?: SiteLocale; /** false on pages whose own form asks about the newsletter. */ newsletter?: boolean } = {}) {
   const t = THEME[variant]
   const lang = locale ?? 'en'
   const tr = translator(chromeStrings, lang)
   const href = (h: string) => withLang(h, lang)
+  // Street-sign look: Overpass for the one headline, sentence-case column
+  // heads instead of spaced caps.
+  const h3Cls = street ? 'font-headline text-2xl font-extrabold sm:text-3xl' : 'text-2xl font-bold sm:text-3xl'
+  const h4Cls = street ? 'mb-4 text-[15px] font-bold' : 'mb-4 text-xs font-semibold uppercase tracking-widest'
   return (
     <footer className={`${t.shell} px-8 pb-8 pt-14`}>
       <div className="mx-auto max-w-[1120px]">
         {/* Newsletter signup strip */}
+        {newsletter && (
         <div id="newsletter" className={`scroll-mt-24 mb-12 border-b ${t.rule} pb-12 md:mb-14 md:pb-14`}>
           <div className="grid gap-8 md:grid-cols-2 md:items-center md:gap-12">
             <div>
-              <h3 className={`text-2xl font-bold ${t.heading} sm:text-3xl`}>{tr('footer.stay_title')}</h3>
+              <h3 className={`${h3Cls} ${t.heading}`}>{tr('footer.stay_title')}</h3>
               <p className={`mt-3 text-sm leading-relaxed ${t.body}`}>
                 {tr('footer.stay_body')}
               </p>
@@ -65,6 +70,7 @@ export default function Footer({ variant = 'dark', locale }: { variant?: Variant
             <NewsletterSignupForm variant={variant} locale={lang} />
           </div>
         </div>
+        )}
 
         <div className="grid gap-12 md:grid-cols-5">
           {/* Brand */}
@@ -82,7 +88,7 @@ export default function Footer({ variant = 'dark', locale }: { variant?: Variant
 
           {/* Shift app */}
           <div>
-            <h4 className={`mb-4 text-xs font-semibold uppercase tracking-widest ${t.heading}`}>
+            <h4 className={`${h4Cls} ${t.heading}`}>
               {tr('footer.shift_app')}
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -141,7 +147,7 @@ export default function Footer({ variant = 'dark', locale }: { variant?: Variant
 
           {/* Shift Towns — civic pages; also crawler equity */}
           <div>
-            <h4 className={`mb-4 text-xs font-semibold uppercase tracking-widest ${t.heading}`}>
+            <h4 className={`${h4Cls} ${t.heading}`}>
               {tr('footer.towns')}
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -200,7 +206,7 @@ export default function Footer({ variant = 'dark', locale }: { variant?: Variant
 
           {/* Programs */}
           <div>
-            <h4 className={`mb-4 text-xs font-semibold uppercase tracking-widest ${t.heading}`}>
+            <h4 className={`${h4Cls} ${t.heading}`}>
               {tr('footer.programs')}
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -239,7 +245,7 @@ export default function Footer({ variant = 'dark', locale }: { variant?: Variant
 
           {/* Organization */}
           <div>
-            <h4 className={`mb-4 text-xs font-semibold uppercase tracking-widest ${t.heading}`}>
+            <h4 className={`${h4Cls} ${t.heading}`}>
               {tr('footer.organization')}
             </h4>
             <ul className="flex flex-col gap-2.5">
