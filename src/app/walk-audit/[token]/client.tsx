@@ -388,7 +388,11 @@ export default function WalkAuditClient({ token, audit }: Props) {
     }
   }
 
+  // Two presses in the same instant send one wrap-up (review 13 Next 1).
+  const wrapSendingRef = useRef(false)
   async function submitWrapUp() {
+    if (wrapSendingRef.current) return
+    wrapSendingRef.current = true
     setSubmitting(true)
     setSubmitError(null)
     try {
@@ -421,6 +425,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       console.error(err)
       setSubmitError("That didn't send. Check your signal and try again. Your answers are still here.")
     } finally {
+      wrapSendingRef.current = false
       setSubmitting(false)
     }
   }

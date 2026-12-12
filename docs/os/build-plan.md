@@ -181,6 +181,11 @@ From gate review 12 (docs/gate/2026-12-12-walk-audit-12.md, FAIL on a stale loca
 - Tue Dec 15 · results · the top jump pills look like buttons; "Sidewalks: 8 spots" and "8 of 11 walkers" reworded so the two 8s don't read as one count · review 12 Next 2
 - Tue Dec 15 · /walk-audits · "Email me" / "Host a walk" styled as a two-way switch, not two action buttons · review 12 Next 3
 - Tue Dec 15 · walk link · one line on who the organizer is (a neighbor, not the city), and a calmer Host row and "still time" line on the end screen, through the copy skill · review 12 Next 1
+From gate review 13 (docs/gate/2026-12-12-walk-audit-13.md, FAIL on the repairs meter; fixed 2026-12-12 with the one-send wrap-up, "Download a spreadsheet for the city", and the spreadsheet's how-bad column in the three words):
+- Mon Dec 14 · walk screen on desktop · bottom padding the photo bar's height so it never covers "Done walking? Wrap up" · review 13 Next 2
+- Tue Dec 15 · stop screen · a hint beside the greyed Save; "More questions, if you have time" without the count; "Your top fix for this street" on the wrap-up (copy skill) · review 13 Next 3
+- Tue Dec 15 · results · one line under each meter on who it counts; "city" throughout instead of mixing "town" (with the repairs session) · review 13 Next 4
+- Tue Dec 15 · /walk-audits · link "Ask us about your town"; frame the picture as "What you'll see on your phone"; one line on what hosting involves · review 13 Next 5
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1

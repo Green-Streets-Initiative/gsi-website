@@ -300,11 +300,11 @@ export default function WalkAuditResultsClient({
   )
 
   function downloadObservations() {
-    const header = ['when', 'who', 'good_or_problem', 'what_kind', 'how_bad_1to5', 'note', 'photo', 'lat', 'lng']
+    const header = ['when', 'who', 'good_or_problem', 'what_kind', 'how_bad', 'note', 'photo', 'lat', 'lng']
     const rows = observations.map((o) => [
       o.created_at, o.observer_name ?? '', o.valence,
       o.category ? (CATEGORY_LABELS[o.category] ?? o.category) : '',
-      o.severity ?? '', o.note ?? '', o.photo?.url ?? '', o.lat, o.lng,
+      (o.severity ? severityWord(o.severity) : ''), o.note ?? '', o.photo?.url ?? '', o.lat, o.lng,
     ])
     downloadCsv(`walk-audit-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
   }
@@ -325,11 +325,11 @@ export default function WalkAuditResultsClient({
 
   /** The same rows without names: what the waiver lets us share with the city. */
   function downloadForCity() {
-    const header = ['what', 'stop', 'when', 'question_or_kind', 'answer', 'how_bad_1to5', 'note', 'photo', 'lat', 'lng']
+    const header = ['what', 'stop', 'when', 'question_or_kind', 'answer', 'how_bad', 'note', 'photo', 'lat', 'lng']
     const rows: unknown[][] = observations.map((o) => [
       o.valence === 'good' ? 'Spot that works well' : 'Problem spot', '', o.created_at,
       o.category ? (CATEGORY_LABELS[o.category] ?? o.category) : '', '',
-      o.severity ?? '', o.note ?? '', o.photo?.url ?? '', o.lat, o.lng,
+      (o.severity ? severityWord(o.severity) : ''), o.note ?? '', o.photo?.url ?? '', o.lat, o.lng,
     ])
     for (const sub of submissions) {
       if (sub.module === 'stop_check') {
@@ -455,7 +455,7 @@ export default function WalkAuditResultsClient({
                 onClick={downloadForCity}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-blue bg-white px-4 text-[16px] font-bold text-[#1D4FC4] hover:bg-[#EBF0FD]"
               >
-                <DownloadSimple size={18} weight="bold" /> Download the city’s spreadsheet
+                <DownloadSimple size={18} weight="bold" /> Download a spreadsheet for the city
               </button>
               <p className="mt-1.5 text-[15px] text-wa-body">
                 No names in it. Send it to {audit.city ? `${audit.city}'s` : 'your city\'s'} transportation or public works office.

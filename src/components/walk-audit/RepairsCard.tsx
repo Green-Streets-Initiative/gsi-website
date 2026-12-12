@@ -250,7 +250,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                 <p className="text-[14px] text-[#4B5563]">{place || 'Marked on the walk'}</p>
                 {it.source === 'stop' && it.answered > 1 && (
                   <div className="mt-1 flex items-center gap-2">
-                    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-gray-100" aria-hidden>
+                    <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-gray-200" aria-hidden>
                       <div className="h-full rounded-full bg-[#B45309]" style={{ width: `${(it.nos / it.answered) * 100}%` }} />
                     </div>
                     <span className="text-[14px] text-[#4B5563]">
