@@ -164,9 +164,14 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
     for (const s of submissions) {
       if (s.module === 'stop_check' && s.observer_name) names.add(s.observer_name)
     }
+    // Everyone who walks signs first, so the waiver list is the head count
+    // (adults plus the children they signed for), the same number "Who walked"
+    // shows. Walks from before the waiver fall back to the names on answers.
+    const signed = data.waivers ?? []
+    if (signed.length > 0) return signed.length + signed.filter((w) => w.child_name).length
     const mostAtOneStop = Math.max(0, ...stopSummaries.map((st) => st.people))
     return Math.max(names.size + (anonymous > 0 ? 1 : 0), wrapUps.length, mostAtOneStop, 1)
-  }, [observations, wrapUps, submissions, stopSummaries])
+  }, [observations, wrapUps, submissions, stopSummaries, data.waivers])
 
   const topCategory = useMemo(() => {
     const counts: Record<string, number> = {}
@@ -246,7 +251,7 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
       ...(audit.hazard_context?.crash_clusters ?? []).slice(0, 12).map((c) => ({
         lat: c.lat, lng: c.lng,
         note: `${c.crashCount ?? 1} reported crash${(c.crashCount ?? 1) === 1 ? '' : 'es'} near here (MassDOT)`,
-        category: null, color: '#DC2626',
+        category: null, color: '#DC2626', hazard: true,
       })),
       ...observations.map((o) => ({
         lat: o.lat, lng: o.lng,
@@ -288,7 +293,15 @@ export default function WalkAuditResultsClient({ data }: { data: ResultsData }) 
         }
       } else if (sub.module === 'stop_discussion' && sub.answers?.notes) {
         rows.push(['Group notes', sub.answers?.stop_name ?? '', sub.submitted_at, '', '', '', sub.answers.notes, '', '', ''])
+      } else if (sub.module === 'wrap_up') {
+        const verdicts = (sub.answers?.verdicts ?? {}) as Record<string, string>
+        for (const lens of Object.keys(LENS_LABELS)) {
+          if (verdicts[lens]) rows.push(['Overall rating', '', sub.submitted_at, LENS_LABELS[lens], VERDICT_LABELS[verdicts[lens]] ?? verdicts[lens], '', '', '', '', ''])
+        }
       }
+    }
+    for (const [fix, votes] of topFixes) {
+      rows.push(['Fix first (votes)', '', '', fix, votes, '', '', '', '', ''])
     }
     downloadCsv(`walk-audit-for-the-city-${audit.title.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, [header, ...rows])
   }

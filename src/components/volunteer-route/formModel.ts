@@ -23,6 +23,9 @@ export interface ProblemPin {
   /** Observation-first capture (v3): a spot can be something that works well,
    *  not only a problem. Older pins have no valence and read as problems. */
   valence?: 'good' | 'problem'
+  /** A context marker (reported crashes), drawn as a plain dot with no number
+   *  so the numbered pins match the count of spots people marked. */
+  hazard?: boolean
   /** 1 (minor) … 5 (impassable); problems only. */
   severity?: number | null
   /** Photo taken at this spot (uploaded to route-assessment-photos). */

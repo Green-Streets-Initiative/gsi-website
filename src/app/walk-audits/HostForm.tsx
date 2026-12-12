@@ -42,32 +42,15 @@ export default function HostForm() {
       <p ref={sentRef} role="status" className="mt-5 scroll-mt-24 text-[16px] font-semibold text-[#1F6B45]">
         {kind === 'host'
           ? 'Thanks. We\u2019ll email you within a week to plan the route.'
-          : 'Thanks. We\u2019ll email you when a walk is set near you.'}
+          : 'Thanks. We\u2019ll email you when a walk is scheduled near you.'}
       </p>
     )
   }
 
   return (
     <form onSubmit={submit} className="mt-5 space-y-4">
-      <fieldset className="space-y-2">
-        <legend className="pb-1.5 text-[15px] font-bold">What would you like?</legend>
-        {([
-          { v: 'notify', label: 'Tell me when there\u2019s a walk near me' },
-          { v: 'host', label: 'I\u2019d like to host one on my street' },
-        ] as const).map((o) => (
-          <label
-            key={o.v}
-            className={`flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-[10px] bg-white px-3 py-3 text-[16px] ${
-              kind === o.v ? 'border-2 border-[#2966E5]' : 'border border-gray-300'
-            }`}
-          >
-            <input type="radio" name="walk-kind" checked={kind === o.v} onChange={() => setKind(o.v)} className="h-4 w-4" />
-            {o.label}
-          </label>
-        ))}
-      </fieldset>
       <div className="space-y-1.5">
-        <label htmlFor="host-place" className="block text-[15px] font-bold">Your street or school</label>
+        <label htmlFor="host-place" className="block text-[15px] font-bold">{kind === 'host' ? 'The street you\u2019d like to walk' : 'Your neighborhood or nearest corner'}</label>
         <input
           id="host-place"
           required
@@ -100,13 +83,20 @@ export default function HostForm() {
         disabled={state === 'busy'}
         className="w-full rounded-xl bg-[#2966E5] py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
       >
-        {state === 'busy' ? 'Sending…' : 'Send'}
+        {state === 'busy' ? 'Sending…' : kind === 'host' ? 'I\u2019d like to host a walk' : 'Email me about walks near me'}
       </button>
       <p className="text-[14px] text-[#4B5563]">
         {kind === 'host'
-          ? 'We write back within a week to plan the route with you.'
-          : 'One email when a walk is set near you. Nothing else.'}
+          ? 'You pick the street and get a few neighbors together. We set up the route and the questions, and help you take the results to the city. We\u2019ll write back within a week.'
+          : 'One email when a walk is scheduled near you. Nothing else.'}
       </p>
+      <button
+        type="button"
+        onClick={() => setKind(kind === 'host' ? 'notify' : 'host')}
+        className="min-h-[44px] text-[15px] font-semibold text-[#2966E5] underline"
+      >
+        {kind === 'host' ? 'Just email me when there\u2019s a walk instead' : 'Or host a walk on your street'}
+      </button>
       {state === 'error' && (
         <p role="alert" className="text-[15px] text-red-700">That didn&apos;t send. Try again, or email keith@gogreenstreets.org.</p>
       )}

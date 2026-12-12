@@ -1,5 +1,6 @@
 'use client'
 
+import posthog from 'posthog-js'
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import {
@@ -137,6 +138,7 @@ export default function ObservationCapture({
         setError('This walk link is no longer active. Check with your organizer.')
         return
       }
+      try { posthog.capture('walk_audit_spot_saved', { valence, has_photo: photo.status === 'done', category }) } catch { /* analytics never blocks */ }
       onSaved(data as AuditObservation)
       onClose()
     } catch (err) {

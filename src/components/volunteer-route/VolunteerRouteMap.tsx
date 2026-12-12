@@ -166,11 +166,18 @@ export default function VolunteerRouteMap({
     const maplibregl = maplibreRef.current
     if (!map || !maplibregl) return
     for (const m of pinMarkersRef.current) m.remove()
-    pinMarkersRef.current = (pins ?? []).map((pin, i) => {
+    let spot = 0
+    pinMarkersRef.current = (pins ?? []).map((pin) => {
       const el = document.createElement('div')
-      el.style.cssText =
-        `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#D97706'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${pin.color === '#BAF14D' ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
-      el.textContent = String(i + 1)
+      if (pin.hazard) {
+        // Context only: a small plain dot, never numbered.
+        el.style.cssText = `width:14px;height:14px;border-radius:50%;background:${pin.color ?? '#DC2626'};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.45)`
+      } else {
+        spot += 1
+        el.style.cssText =
+          `width:24px;height:24px;border-radius:50%;background:${pin.color ?? '#D97706'};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:${pin.color === '#BAF14D' ? '#191A2E' : '#fff'};box-shadow:0 1px 4px rgba(0,0,0,0.5)`
+        el.textContent = String(spot)
+      }
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([pin.lng, pin.lat])
       if (pin.note) {

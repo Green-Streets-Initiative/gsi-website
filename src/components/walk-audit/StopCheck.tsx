@@ -1,5 +1,6 @@
 'use client'
 
+import posthog from 'posthog-js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import {
@@ -228,6 +229,7 @@ export default function StopCheck({
         setError('This audit link is no longer active. Check with your organizer.')
         return
       }
+      try { posthog.capture('walk_audit_stop_saved', { stop: index + 1, answered: Object.keys(checks).length, photos: Object.keys(photos).length }) } catch { /* analytics never blocks */ }
       update({ checked: true })
       onChecked(stop.id)
       window.scrollTo({ top: 0 })
@@ -261,6 +263,7 @@ export default function StopCheck({
         setError('This audit link is no longer active. Check with your organizer.')
         return
       }
+      try { posthog.capture('walk_audit_group_notes_saved', { stop: index + 1 }) } catch { /* analytics never blocks */ }
       update({ discussionSaved: true })
       setTakingNotes(false)
       onNotesSaved(stop.id)
@@ -435,7 +438,7 @@ export default function StopCheck({
     <>
       {header}
       <p className="mt-3 text-[15px] text-[#374151]">
-        About {STOP_CHECK_MINUTES} minutes, alone or with a partner. Answer what you can see from here.
+        {STOP_QUESTIONS.length} yes-or-no questions, about {STOP_CHECK_MINUTES} minutes. Answer what you can see from here.
         {othersChecked > 0 && (
           <span className="text-[#4B5563]"> {othersChecked} {othersChecked === 1 ? 'person has' : 'people have'} answered so far.</span>
         )}

@@ -7,6 +7,7 @@ import { WAIVER_PARAGRAPHS, WAIVER_TITLE, WAIVER_VERSION, waiverKey, waiverText 
 import {
   ArrowLeft, ArrowRight, Binoculars, Camera, CheckCircle, Clock, Eye,
   HandHeart, MapPin, Microphone, PersonSimpleWalk, Phone, Signpost, X,
+  Baby, CloudRain, EnvelopeSimple, FlagCheckered,
 } from '@phosphor-icons/react'
 import { ROLLUP_OPTIONS, moduleById } from '@/components/walk-audit/moduleModel'
 import ModuleForm, { type Answers } from '@/components/walk-audit/ModuleForm'
@@ -141,6 +142,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       note: `${c.crashCount ?? 1} reported crash${(c.crashCount ?? 1) === 1 ? '' : 'es'} near here. Worth a close look`,
       category: null,
       color: '#DC2626',
+      hazard: true,
     }))
   }, [audit.hazards])
 
@@ -366,6 +368,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       try {
         localStorage.setItem(`shift-walk-audit-wrapped:${token}`, '1')
       } catch { /* ignore */ }
+      try { posthog.capture('walk_audit_wrapup_sent', { top_fix: topFix || null }) } catch { /* analytics never blocks */ }
       setWrapDone(true)
       setView('done')
       window.scrollTo({ top: 0 })
@@ -478,7 +481,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
     },
   ]
 
-  const when = walkWhen(audit.scheduled_for, audit.starts_at)
+  const when = walkWhen(audit.scheduled_for, audit.starts_at, routeMiles > 0 ? estMinutes : null)
   const leader = audit.organizer_name?.trim() || audit.org_name?.trim() || null
   const cityName = audit.city?.trim() || null
 
@@ -527,7 +530,12 @@ export default function WalkAuditClient({ token, audit }: Props) {
             )}
           </div>
           <div className="space-y-4 px-5 pt-5">
-            <h1 className="font-(family-name:--font-headline) text-[28px] font-extrabold leading-tight text-[#191A2E]">{audit.title}</h1>
+            <div>
+              <h1 className="font-(family-name:--font-headline) text-[28px] font-extrabold leading-tight text-[#191A2E]">{audit.title}</h1>
+              <p className="mt-1 text-[15px] text-[#374151]">
+                {audit.organizer_name?.trim() ? `Led by ${audit.organizer_name.trim()} with` : 'Run by'} Green Streets Initiative, a Somerville nonprofit
+              </p>
+            </div>
             {when && (
               <div className="flex items-center gap-3.5">
                 <div className="w-[60px] shrink-0 overflow-hidden rounded-[10px] border-2 border-[#191A2E] text-center" aria-hidden>
@@ -566,8 +574,28 @@ export default function WalkAuditClient({ token, audit }: Props) {
                 <p className="text-[14px] text-[#374151]">in all</p>
               </div>
             </div>
+            <ul className="space-y-2.5">
+              {hasStops && (
+                <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                  <FlagCheckered size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                  <span>The walk ends at {stops[stops.length - 1].name}{routeMiles > 0 ? `, ${routeMiles.toFixed(1)} mi from where we start` : ''}</span>
+                </li>
+              )}
+              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                <Baby size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                <span>Kids welcome: you sign once for you and your child. Dogs on a leash too. Leave any time.</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                <CloudRain size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                <span>We walk in light rain. If it&apos;s pouring or icy, we&apos;ll pick a new date and let you know.</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-[15px] text-[#374151]">
+                <EnvelopeSimple size={20} weight="fill" className="mt-0.5 shrink-0 text-[#191A2E]" />
+                <span>Questions? Email <a href="mailto:keith@gogreenstreets.org" className="font-semibold text-[#2966E5] underline">keith@gogreenstreets.org</a></span>
+              </li>
+            </ul>
             <p className="text-[15px] leading-relaxed text-[#374151]">
-              Free. {hasStops ? 'At each stop you answer' : 'Along the way you answer'} yes-or-no questions on your phone, like &ldquo;Is the crossing long enough?&rdquo;, and take photos.{' '}
+              It&apos;s free. {hasStops ? 'At each stop you answer' : 'Along the way you answer'} yes-or-no questions on your phone, like &ldquo;Is there enough time to cross?&rdquo;, and take photos.{' '}
               {leader ? `${leader} brings` : 'The organizer brings'} what the group found to {cityName ? `the city of ${cityName}` : 'the city'}.
             </p>
             <button
@@ -580,10 +608,15 @@ export default function WalkAuditClient({ token, audit }: Props) {
             >
               Join this walk
             </button>
-            <p className="text-center text-[15px] text-[#374151]">Next: a short safety agreement to sign, then you&apos;re in.</p>
-            <p className="text-center text-[14px] text-[#4B5563]">
-              {audit.organizer_name?.trim() ? `Led by ${audit.organizer_name.trim()} with` : 'Run by'} Green Streets Initiative, a Somerville nonprofit
-            </p>
+            <div className="text-center text-[15px] text-[#374151]">
+              <p>Next: sign a one-page waiver, then add the walk to your calendar.</p>
+              <details className="mt-1 text-left">
+                <summary className="mx-auto w-fit cursor-pointer list-none font-semibold text-[#2966E5] underline">Read the waiver first</summary>
+                <div className="mt-3 space-y-2 rounded-xl border border-gray-200 bg-[#F9FAFB] p-4 text-[15px] leading-relaxed text-[#374151]">
+                  {WAIVER_PARAGRAPHS.map((para, i) => <p key={i}>{para}</p>)}
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       )}
@@ -682,10 +715,9 @@ export default function WalkAuditClient({ token, audit }: Props) {
             </div>
           )}
           <div className="flex flex-wrap gap-2.5">
-            {calendarHref(audit, when, token, estMinutes) && (
+            {audit.scheduled_for && audit.starts_at && (
               <a
-                href={calendarHref(audit, when, token, estMinutes)!}
-                download="walk-audit.ics"
+                href={`/api/walk-audits/ics?t=${token}`}
                 className="inline-flex min-h-[48px] items-center rounded-xl border border-gray-300 px-4 text-[15px] font-bold text-[#191A2E]"
               >
                 Add to calendar
@@ -984,14 +1016,14 @@ export default function WalkAuditClient({ token, audit }: Props) {
             )}
 
             <div className="relative mb-4">
-              <p className="mb-1 flex items-center gap-1.5 text-sm font-medium text-[#191A2E]">
+              <p className="mb-1 flex items-center gap-1.5 text-[15px] font-medium text-[#191A2E]">
                 <HandHeart size={15} weight="regular" className="text-[#52B788]" /> Who did you connect with on this walk?
               </p>
               <div className="relative">
                 <input
                   value={connectedWith}
                   onChange={(e) => setConnectedWith(e.target.value)}
-                  placeholder="Neighbors, a shop owner, a councilor… (optional)"
+                  placeholder="Neighbors, a shop owner… (optional)"
                   className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 pr-10 text-[16px] focus:border-[#2966E5] focus:outline-none"
                 />
                 {connectedDictation.supported && (
@@ -1125,7 +1157,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       </div>
 
       {/* Flag-a-spot button */}
-      {!intro && view !== 'briefing' && view !== 'capture' && view !== 'stop' && (
+      {!intro && view !== 'briefing' && view !== 'capture' && view !== 'stop' && view !== 'wrapup' && (
         <button
           onClick={() => {
             setCaptureReturn('walk')
@@ -1240,17 +1272,28 @@ function PersonSimpleWalkIcon() {
 }
 
 /** "Saturday, 10 AM" plus the calendar tile, from the audit's date and start time. */
-function walkWhen(date: string | null, startsAt: string | null | undefined) {
+function walkWhen(date: string | null, startsAt: string | null | undefined, minutes: number | null = null) {
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
   const [y, m, d] = date.split('-').map(Number)
   const day = new Date(y, m - 1, d)
   const weekday = day.toLocaleDateString('en-US', { weekday: 'long' })
   let time = ''
   const t = startsAt?.match(/^(\d{1,2}):(\d{2})/)
+  const clock = (total: number) => {
+    const h = Math.floor(total / 60) % 24
+    const mm = total % 60
+    return { text: `${h % 12 || 12}${mm === 0 ? '' : `:${String(mm).padStart(2, '0')}`}`, half: h < 12 ? 'AM' : 'PM' }
+  }
   if (t) {
-    const h = Number(t[1])
-    const min = t[2]
-    time = `${h % 12 || 12}${min === '00' ? '' : `:${min}`} ${h < 12 ? 'AM' : 'PM'}`
+    const startMin = Number(t[1]) * 60 + Number(t[2])
+    const a = clock(startMin)
+    if (minutes && minutes > 0) {
+      // Start to end, rounded to 5 minutes: "10 to 10:55 AM".
+      const b = clock(startMin + Math.round(minutes / 5) * 5)
+      time = a.half === b.half ? `${a.text} to ${b.text} ${b.half}` : `${a.text} ${a.half} to ${b.text} ${b.half}`
+    } else {
+      time = `${a.text} ${a.half}`
+    }
   }
   return {
     month: day.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
@@ -1265,33 +1308,4 @@ function walkIsLater(date: string | null): boolean {
   const now = new Date()
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   return date > today
-}
-
-/** A calendar file for the walk (date and start time required). */
-function calendarHref(
-  audit: WalkAuditMeta,
-  when: ReturnType<typeof walkWhen>,
-  token: string,
-  minutes: number,
-): string | null {
-  const t = audit.starts_at?.match(/^(\d{1,2}):(\d{2})/)
-  if (!when || !audit.scheduled_for || !t) return null
-  const d = audit.scheduled_for.replace(/-/g, '')
-  const start = `${d}T${t[1].padStart(2, '0')}${t[2]}00`
-  const endDate = new Date(Number(d.slice(0, 4)), Number(d.slice(4, 6)) - 1, Number(d.slice(6, 8)), Number(t[1]), Number(t[2]) + Math.max(30, Math.round(minutes / 5) * 5))
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const end = `${endDate.getFullYear()}${pad(endDate.getMonth() + 1)}${pad(endDate.getDate())}T${pad(endDate.getHours())}${pad(endDate.getMinutes())}00`
-  const esc = (v: string) => v.replace(/([,;\\])/g, '\\$1')
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Green Streets Initiative//Walk audit//EN',
-    'BEGIN:VEVENT',
-    `UID:walk-audit-${token}@gogreenstreets.org`,
-    `DTSTART;TZID=America/New_York:${start}`,
-    `DTEND;TZID=America/New_York:${end}`,
-    `SUMMARY:${esc(audit.title)}`,
-    `LOCATION:${esc([audit.meet_place, audit.city].filter(Boolean).join(', '))}`,
-    `DESCRIPTION:Open this link on your phone on the day: https://www.gogreenstreets.org/walk-audit/${token}`,
-    'END:VEVENT', 'END:VCALENDAR',
-  ].join('\r\n')
-  return `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`
 }
