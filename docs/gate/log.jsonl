@@ -35,3 +35,7 @@
 {"when": "2026-12-12 12:31", "verdict": "fail", "record": "docs/gate/2026-12-12-walk-audit-repairs-data-round3.md"}
 {"when": "2026-12-12 12:35", "verdict": "fail", "record": "docs/gate/2026-12-12-walk-audit-repairs-data-round4.md"}
 {"when": "2026-12-12 13:18", "verdict": "fail", "record": "docs/gate/2026-12-12-walk-audit-9.md"}
+{"when": "2026-12-12 13:06", "verdict": "fail", "record": "docs/gate/2026-12-12-walk-audit-repairs-data-round5.md"}
+{"when": "2026-12-12 13:08", "verdict": "notes", "record": "docs/gate/2026-12-12-walk-audit-repairs-data-round6.md"}
+{"when": "2026-12-12 11:52", "verdict": "fail", "record": "docs/gate/2026-12-12-volunteer-signup-6.md"}
+{"when": "2026-12-12 12:01", "verdict": "notes", "record": "docs/gate/2026-12-12-volunteer-signup-7.md"}

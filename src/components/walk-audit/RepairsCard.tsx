@@ -18,6 +18,8 @@ export interface RepairItem {
   kind: string
   detail: string | null
   place: string | null
+  lat: number
+  lng: number
   nos: number
   answered: number
   photo_url: string | null
@@ -58,6 +60,41 @@ function KindIcon({ kind }: { kind: string }) {
   if (kind === 'crosswalk_faded') return <Path {...p} />
   if (kind.startsWith('sidewalk')) return <Footprints {...p} />
   return <Wrench {...p} />
+}
+
+function meters(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const k = 111_320
+  const dx = (a.lng - b.lng) * k * Math.cos((a.lat * Math.PI) / 180)
+  const dy = (a.lat - b.lat) * k
+  return Math.hypot(dx, dy)
+}
+
+interface Row {
+  main: RepairItem
+  /** Spots a walker marked for the same repair near this stop: sent with it, as one report. */
+  extra: RepairItem[]
+  place: string | null
+  photo: string | null
+}
+
+/** One row per repair: a spot of the same kind within 40 m of a stop joins that stop's row. */
+function rowsOf(items: RepairItem[]): Row[] {
+  const stops = items.filter((i) => i.source === 'stop')
+  const absorbed = new Set<string>()
+  const rows: Row[] = stops.map((st) => {
+    const extra = items.filter(
+      (sp) => sp.source === 'spot' && !absorbed.has(sp.item) && sp.kind === st.kind
+        && !sp.status === !st.status && meters(sp, st) <= 40,
+    )
+    extra.forEach((e) => absorbed.add(e.item))
+    return { main: st, extra, place: st.place, photo: st.photo_url ?? extra.find((e) => e.photo_url)?.photo_url ?? null }
+  })
+  for (const sp of items.filter((i) => i.source === 'spot' && !absorbed.has(i.item))) {
+    const near = stops.filter((st) => st.place).sort((a, b) => meters(a, sp) - meters(b, sp))[0]
+    const gap = near ? Math.max(10, Math.round(meters(near, sp) / 10) * 10) : 0
+    rows.push({ main: sp, extra: [], place: sp.place ?? (near ? `About ${gap} m from ${near.place}` : null), photo: sp.photo_url })
+  }
+  return rows
 }
 
 export function repairLabel(kind: string, detail: string | null): string {
@@ -103,9 +140,13 @@ export default function RepairsCard({ token, initial }: { token: string; initial
   const skipped = new Set(data.skipped ?? [])
   const waiting = items.filter((i) => !i.status && !i.town_on && !!data.confirmed_at && !skipped.has(i.item))
   const towns = useMemo(() => [...new Set(ready.map((i) => i.town).filter(Boolean))] as string[], [ready])
-  const picked = ready.filter((i) => !unticked.has(i.item))
-  const fixed = items.filter((i) => i.status === 'fixed').length
-  const sent = items.filter((i) => i.status && i.status !== 'held' && i.status !== 'failed').length
+  const rows = useMemo(() => rowsOf(items), [items])
+  const readyRows = rows.filter((r) => ready.includes(r.main))
+  const pickedRows = readyRows.filter((r) => !unticked.has(r.main.item))
+  const picked = pickedRows.flatMap((r) => [r.main, ...r.extra])
+  const fixed = rows.filter((r) => r.main.status === 'fixed').length
+  const sent = rows.filter((r) => r.main.status && r.main.status !== 'held' && r.main.status !== 'failed').length
+  const waitingRows = rows.filter((r) => waiting.includes(r.main)).length
 
   if (items.length === 0) return null
 
@@ -136,7 +177,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
       if (!res.ok || !out?.repairs) throw new Error()
       setData(out.repairs as RepairsData)
       setUnticked(new Set())
-      try { posthog.capture('walk_audit_repairs_sent', { picked: picked.length, town_on: picked.some((i) => i.town_on) }) } catch { /* analytics never blocks */ }
+      try { posthog.capture('walk_audit_repairs_sent', { picked: pickedRows.length, town_on: picked.some((i) => i.town_on) }) } catch { /* analytics never blocks */ }
     } catch {
       setError("Those didn't go through. Try again in a minute.")
     } finally {
@@ -151,7 +192,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
           <Wrench size={20} weight="bold" className="text-[#B45309]" /> {heading}
         </h2>
         {sent > 0 && (
-          <div className="shrink-0 text-right" aria-label={`${fixed} of ${sent} fixed`}>
+          <div className="shrink-0 text-right" role="img" aria-label={`${fixed} of ${sent} fixed`}>
             <p className="text-[15px] font-bold text-[#191A2E]">{fixed} of {sent} fixed</p>
             <div className="mt-1 h-2 w-28 overflow-hidden rounded-full bg-gray-100">
               <div className="h-full rounded-full bg-[#2F9E55]" style={{ width: `${sent ? (fixed / sent) * 100 : 0}%` }} />
@@ -160,15 +201,18 @@ export default function RepairsCard({ token, initial }: { token: string; initial
         )}
       </div>
       <p className="mt-1 text-[15px] text-[#4B5563]">
-        Where most walkers said no to something the town fixes. Every flagged spot is under Stop by stop.
+        Where walkers said no to something the town fixes.
       </p>
 
       <ul className="mt-3 divide-y divide-gray-100">
-        {items.map((it) => {
+        {rows.map(({ main: it, extra, place, photo }) => {
           const canPick = !it.status && (it.town_on || !data.confirmed_at)
           const on = canPick && !unticked.has(it.item)
+          const label = repairLabel(it.kind, it.detail)
+          const Row = canPick ? 'label' : 'div'
           return (
-            <li key={it.item} className="flex items-center gap-3 py-3">
+            <li key={it.item}>
+              <Row className={`flex min-h-[44px] items-center gap-3 py-3 ${canPick ? 'cursor-pointer' : ''}`}>
               {canPick && (
                 <input
                   type="checkbox"
@@ -181,32 +225,40 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                       return next
                     })
                   }
-                  aria-label={`Send ${repairLabel(it.kind, it.detail)}`}
-                  className="h-5 w-5 shrink-0 accent-[#2966E5]"
+                  aria-label={`Send ${label}`}
+                  className="h-6 w-6 shrink-0 accent-[#2966E5]"
                 />
               )}
-              {it.photo_url ? (
-                <button onClick={() => setLightbox(it.photo_url)} className="shrink-0" aria-label="See the photo">
+              {photo ? (
+                <button
+                  type="button"
+                  onClick={(e) => { e.preventDefault(); setLightbox(photo) }}
+                  className="shrink-0"
+                  aria-label={`See the photo of the ${label.toLowerCase()}`}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={it.photo_url} alt="" className="h-14 w-14 rounded-lg object-cover" />
+                  <img src={photo} alt="" className="h-14 w-14 rounded-lg object-cover" />
                 </button>
               ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#FFF4E0] text-[#B45309]">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#FFF4E0] text-[#B45309]" aria-hidden>
                   <KindIcon kind={it.kind} />
                 </div>
               )}
               <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
               <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-bold text-[#191A2E]">{repairLabel(it.kind, it.detail)}</p>
-                <p className="text-[14px] text-[#4B5563]">{it.place || 'Marked on the walk'}</p>
+                <p className="text-[15px] font-bold text-[#191A2E]">{label}</p>
+                <p className="text-[14px] text-[#4B5563]">{place || 'Marked on the walk'}</p>
                 {it.source === 'stop' && it.answered > 1 && (
-                  <div className="mt-1 flex items-center gap-2" aria-label={`${it.nos} of ${it.answered} walkers flagged it`}>
-                    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-gray-100">
+                  <div className="mt-1 flex items-center gap-2">
+                    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-gray-100" aria-hidden>
                       <div className="h-full rounded-full bg-[#B45309]" style={{ width: `${(it.nos / it.answered) * 100}%` }} />
                     </div>
-                    <span className="text-[14px] text-[#4B5563]">{it.nos} of {it.answered} walkers</span>
+                    <span className="text-[14px] text-[#4B5563]">
+                      {it.nos} of {it.answered} walkers{extra.length > 0 ? ', and marked on the walk' : ''}
+                    </span>
                   </div>
                 )}
+                {it.source === 'spot' && <p className="mt-1 text-[14px] text-[#4B5563]">A walker marked it here</p>}
                 {it.city_note && (it.status === 'fixed' || it.status === 'closed' || it.status === 'sent' || it.status === 'combined') && (
                   <p className="mt-1 text-[14px] italic text-[#374151]">&ldquo;{it.city_note}&rdquo;</p>
                 )}
@@ -225,6 +277,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                 )}
               </div>
               </div>
+              </Row>
             </li>
           )
         })}
@@ -233,29 +286,34 @@ export default function RepairsCard({ token, initial }: { token: string; initial
       {waiting.length > 0 && (
         <p className="mt-2 flex items-start gap-2 border-t border-gray-100 pt-3 text-[15px] text-[#374151]">
           <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-[#2F9E55]" />
-          {`Saved. The day ${offTown} signs on to take reports from Green Streets, ${waiting.length === 1 ? 'this goes' : `these ${waiting.length} go`} to its 311, and we email you when it answers. Nothing else for you to do.`}
+          {`Saved. The day ${offTown} signs on to take reports from Green Streets, ${waitingRows === 1 ? 'this goes' : `these ${waitingRows} go`} to its 311, and we email you when it answers. Nothing else for you to do.`}
         </p>
       )}
 
       {ready.length > 0 && (
         <div className="mt-3 border-t border-gray-100 pt-4">
-          <p className="mb-3 text-[15px] text-[#4B5563]">
+          <p className="mb-1 max-w-[60ch] text-[15px] text-[#374151]">
             {offMode
-              ? `${sendTown} hasn't signed on to take reports from Green Streets yet. Save these now and they go to its 311 under our name the day it does. `
-              : `Green Streets files them in ${sendTown}'s 311 under our name. `}
-            {`No walker names go with them${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
+              ? `${sendTown} hasn't signed on with Green Streets yet. Save these and they go to its 311 the day it does.`
+              : `Green Streets files them in ${sendTown}'s 311 for you.`}
           </p>
+          <details className="mb-3 max-w-[60ch] text-[15px] text-[#4B5563]">
+            <summary className="cursor-pointer py-2 font-semibold text-[#2966E5]">How it works</summary>
+            <p>
+              {`They go under Green Streets' name, with no walker names${picked.some((i) => i.photo_url) ? ', just the photos' : ''}. Untick any you'd rather not send. We email you when ${sendTown} answers.`}
+            </p>
+          </details>
           <button
             onClick={send}
             disabled={sending || picked.length === 0}
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2966E5] px-4 py-3.5 text-[16px] font-bold text-white hover:bg-[#2966E5]/90 disabled:opacity-60 sm:w-auto"
           >
             <PaperPlaneTilt size={18} weight="bold" />
-            {sending ? 'Sending…' : picked.length === 0 ? 'Tick one to send'
-              : offMode ? `Save ${picked.length} for ${sendTown}'s 311` : `Send ${picked.length} to ${sendTown}`}
+            {sending ? 'Sending…' : pickedRows.length === 0 ? 'Tick one to send'
+              : offMode ? `Save ${pickedRows.length} for ${sendTown}'s 311` : `Send ${pickedRows.length} to ${sendTown}`}
           </button>
 
-          {error && <p className="mt-2 text-[15px] font-semibold text-red-700">{error}</p>}
+          {error && <p role="alert" className="mt-2 text-[15px] font-semibold text-red-700">{error}</p>}
         </div>
       )}
 

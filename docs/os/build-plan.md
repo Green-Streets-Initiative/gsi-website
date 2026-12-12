@@ -185,7 +185,7 @@ From the Impeccable critique and audit (2026-12-12, opus):
 
 ## Walk audit repairs card and /data partner portal (gate reviews docs/gate/2026-12-12-walk-audit-repairs-data*.md)
 
-Blocking before ship: Shift 01982 (daily sweep + repairs_skipped) needs Keith's yes; then deploy walk-audit-file, check one test walk shows "Not sending" after Save, and gate again.
+Shift 01982 (daily sweep + repairs_skipped) applied 2026-12-12 with Keith's yes; walk-audit-file deployed; the real Save path checked on the TEST walk (Saved / Not sending after reload).
 
 From gate review round 4 (`## Next`):
 - Mon Dec 14 · /walk-audit/results/[token] · explanation above the button and "Save" instead of "Queue" · r4 Next 1 · DONE 2026-12-12; still open: say what Green Streets is doing to get the town on, once Keith sends the town notes
@@ -197,3 +197,14 @@ From gate review round 4 (`## Next`):
 - Wed Dec 16 · /data?walk=<id> (the CSV "view" link) · signed out, name the walk and say why the sign-in is needed · r4 Next 7
 - Wed Dec 16 · /data share card · a wide share picture instead of the tall phone crop · r4 Next 8
 - Wed Dec 16 · Shift docs/programs/product/features.json · add the walk-audit-data-portal entry and the repairs event from the notes folder (walk-audit-features-entry.md) once another session's edits there are saved · r4 must-fix 2
+
+From gate review round 6 (PASS WITH NOTES, docs/gate/2026-12-12-walk-audit-repairs-data-round6.md, `## Next`):
+- Mon Dec 14 · /walk-audit/results/[token] · a stand-alone spot says which way from the stop (the street from the road lookup, or a small map pin) · r6 Next 2
+- Mon Dec 14 · /walk-audit/results/[token] · while the town is off, add that the organizer can call 311 themselves for anything urgent, through the copy skill and a reader test · r6 Next 3
+- Mon Dec 14 · /walk-audit/results/[token] · meters say "of the walkers who answered here" (reader: "four of four what?") · r6 Next 4
+- Tue Dec 15 · /walk-audit/results/[token] · round 5's other notes: meter totals vary by stop with no reason given · r5 Next
+- Done Dec 12 · /get-involved sign-up and tabling buttons · "Verify you are human" box right under each button, "Check the box, then press again", the server's own message on the tabling button, no box left after sign-up · review 5 Next 1; review 6 must-fix (compact box in narrow columns) and Next 1, 2
+- Done Dec 12 · /get-involved work-town hint · "Leave it blank if you work from home" · review 5 Next 3
+- Tue Dec 15 · /get-involved/tools buttons · rename "Send the link" / "See it" so they read apart, through the copy skill and a reader test · review 5 Next 2
+- Wed Dec 16 · /get-involved results on desktop · fill the empty right half (picture for the first matched step, or centre the column), with the Dec 16 look work · review 5 Next 4
+- Tue Dec 15 · /get-involved results · rename "I'd like to table" (readers suggested "Staff our table") and one line on why the check can ask again, through the copy skill and a reader test, with the tools-page buttons · review 6 Next 3
