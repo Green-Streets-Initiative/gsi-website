@@ -70,7 +70,7 @@ export default function HostForm() {
       </div>
       <p className="text-[15px] text-[#374151]">
         {kind === 'host'
-          ? 'You pick the street and invite neighbors. We draw the route, set the questions and take the results to the city with you.'
+          ? 'You pick the street and invite neighbors. We help you plan the route and go to the city with you.'
           : 'We email you once, when a walk is set near you.'}
       </p>
       <div className="space-y-1.5">

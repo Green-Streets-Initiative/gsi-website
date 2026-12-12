@@ -99,7 +99,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
                 Walk a street with neighbors and tell the city what needs fixing
               </h1>
               <p className="max-w-[34rem] text-[17px] leading-relaxed text-[#374151]">
-                About an hour. You stop at 3 to 5 places, answer a few yes-or-no questions on your phone and take photos. No app to download. Afterward, the neighbor who leads the walk takes what you found to the city.
+                About an hour. You stop at 3 to 5 places, answer a few yes-or-no questions on your phone and take photos. No app to download. Afterward, the walk&apos;s leader takes what the group found to the city.
               </p>
             </div>
             {walks.length > 0 && (
@@ -145,7 +145,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
             </figure>
             <div className="rounded-2xl bg-[#F4F6FA] p-6">
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
-                {walks.length > 0 ? 'Nothing near you?' : 'Bring a walk to your street'}
+                {walks.length > 0 ? 'Nothing near you?' : 'Walks near you'}
               </h2>
               <HostForm />
             </div>

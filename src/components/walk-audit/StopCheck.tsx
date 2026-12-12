@@ -587,7 +587,7 @@ export default function StopCheck({
             onClick={allYes}
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gray-400 bg-white px-4 text-[15px] font-semibold text-[#191A2E]"
           >
-            <CheckCircle size={18} weight="fill" className="text-[#2C7A52]" /> Yes to the rest
+            <CheckCircle size={18} weight="fill" className="text-[#2C7A52]" /> The rest look fine
           </button>
         )}
       </div>
@@ -611,7 +611,7 @@ export default function StopCheck({
 
       <details className="group mt-3 overflow-hidden rounded-2xl bg-white shadow-sm">
         <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between px-4 text-[16px] font-semibold text-[#191A2E]">
-          More about this spot ({morePicked.length} optional)
+          More questions, if you have time ({morePicked.length})
           <ArrowRight size={16} weight="bold" className="text-[#4B5563] transition group-open:rotate-90" />
         </summary>
         {STOP_SECTIONS.map((section) => {

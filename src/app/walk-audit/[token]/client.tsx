@@ -1169,13 +1169,13 @@ export default function WalkAuditClient({ token, audit }: Props) {
           <div className="space-y-5 pt-4">
             <div className="text-center">
               <CheckCircle size={48} weight="fill" className="mx-auto mb-3 text-[#2C7A52]" />
-              <h2 tabIndex={-1} data-view-heading className="font-(family-name:--font-headline) text-[26px] font-extrabold text-[#191A2E] outline-none">That&apos;s a wrap. Thank you!</h2>
+              <h2 tabIndex={-1} data-view-heading className="font-(family-name:--font-headline) text-[26px] font-extrabold text-[#191A2E] outline-none">Thanks for walking</h2>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
                 { n: doneStops.size, label: doneStops.size === 1 ? 'stop you checked' : 'stops you checked' },
                 { n: myCount, label: myCount === 1 ? 'photo you took' : 'photos you took' },
-                { n: observations.length, label: 'spots the group marked' },
+                { n: observations.length, label: 'photos and notes from the group' },
               ].filter((t) => hasStops || t.label !== 'stops you checked').map((t) => (
                 <div key={t.label} className="rounded-xl bg-white p-3 shadow-sm">
                   <p className="font-(family-name:--font-headline) text-[26px] font-extrabold text-[#191A2E]">{t.n}</p>
@@ -1187,7 +1187,6 @@ export default function WalkAuditClient({ token, audit }: Props) {
               <h3 className="text-[17px] font-bold text-[#191A2E]">What happens next</h3>
               <p className="mt-1 text-[15px] text-[#374151]">
                 {leader ?? 'The organizer'} puts the group&apos;s answers and photos into one report and takes it to {cityName ? `the city of ${cityName}` : 'the city'}.
-                {' '}Repairs like a broken sidewalk go to the city&apos;s repair line.
               </p>
               {waiverId && (emailState === 'saved' ? (
                 <p role="status" className="mt-3 text-[15px] font-semibold text-[#1F6B45]">We&apos;ll email you what comes of it.</p>
