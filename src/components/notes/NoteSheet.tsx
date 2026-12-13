@@ -45,7 +45,7 @@ import { gsiMapStyle } from '@/lib/maps/drawn/style'
  */
 
 type Spot = LatLng
-type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'too_many'
+type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'too_many' | 'closed'
 type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } | { status: 'ready'; blob: Blob; url: string }
 /** Where a town work order goes (01818): the town's own report page, or why the town can't fix it. */
 type NoteTown = { town: string; url: string | null }
@@ -195,6 +195,8 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const [email, setEmail] = useState('')
   const [fileKinds, setFileKinds] = useState<string[] | null>(null)
   const [fileTown, setFileTown] = useState<string | null>(null)
+  // After Send, focus moves to the title that says what happened.
+  const titleRef = useRef<HTMLHeadingElement>(null)
   const [emailChecked, setEmailChecked] = useState(false)
   const [photo, setPhoto] = useState<Photo>({ status: 'none' })
   const [osm, setOsm] = useState(false)
@@ -297,7 +299,11 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   // Dev only: show the email field in a town that is still off, to test a dry run.
   const testFiling = toTown && process.env.NODE_ENV !== 'production' &&
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test')
-  const canSend = !!kind && state !== 'sending' && !working && !needsDetail
+  useEffect(() => { if (state === 'sent') titleRef.current?.focus() }, [state])
+  // Before a pick: say up front that street problems go to the town.
+  const townFiles = (fileKinds?.length ?? 0) > 0 || (process.env.NODE_ENV !== 'production' &&
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test'))
+  const canSend = !!kind && state !== 'sending' && state !== 'closed' && !working && !needsDetail
   const bikeChoices = sheetChoices(reportKinds, 'bike', (k) => hasWords(`notes.kind_${k}`)) as NoteSheetKind[]
   const choices: NoteSheetKind[] = bikeChoices.length > 0 ? bikeChoices : [...NOTE_KINDS]
 
@@ -305,7 +311,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     if (!kind || state === 'sending' || working || needsDetail) return
     if ((willFile || testFiling) && emailProblem(email)) {
       setEmailChecked(true)
-      document.getElementById(`${titleId}-email`)?.focus()
+      const field = document.getElementById(`${titleId}-email`)
+      field?.focus()
+      field?.scrollIntoView({ block: 'center' })
       return
     }
     setState('sending')
@@ -319,6 +327,8 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       osm: canOsm && osm,
       segment: { lat: Number(at.lat.toFixed(6)), lng: Number(at.lng.toFixed(6)), ...(street ? { label: street.slice(0, 120) } : {}) },
       ...((willFile || testFiling) && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
+      // Dev only: the server sends it as the test member, a dry run (api/notes/add).
+      ...(testFiling ? { filing_test: true } : {}),
     }
     const form = new FormData()
     form.append('note', JSON.stringify(body))
@@ -363,7 +373,8 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
         })
         return
       }
-      setState(res.status === 429 ? 'too_many' : 'error')
+      // The route_notes switch is off for this caller: retrying can't help.
+      setState(res.status === 429 ? 'too_many' : (data as { error?: unknown } | null)?.error === 'notes_off' ? 'closed' : 'error')
       track('note_add_failed', { surface, status: res.status })
     } catch {
       setState('error')
@@ -426,12 +437,12 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       <div className="flex max-h-[94vh] flex-col">
         <div className="flex items-start justify-between gap-3 border-b border-[rgba(25,26,46,0.08)] px-5 pb-3 pt-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-[1.0625rem] font-extrabold leading-snug">
+            <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-[1.0625rem] font-extrabold leading-snug outline-none">
               {state === 'sent'
                 ? sentTo?.filed && !sentTo.filed.combined ? t('notes.filed_title', { town: sentTo.filed.town }) : t('notes.thanks_title')
                 : t('notes.sheet_title')}
             </h2>
-            {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{t('notes.sheet_sub')}</p>}
+            {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{townFiles && fileTown ? t('notes.sheet_sub_file', { town: fileTown }) : t('notes.sheet_sub')}</p>}
           </div>
           <button
             type="button"
@@ -677,9 +688,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
             </div>
 
             <div className="border-t border-[rgba(25,26,46,0.08)] px-5 pt-3" style={{ paddingBottom: 'max(14px, env(safe-area-inset-bottom))' }}>
-              {state === 'error' || state === 'too_many' ? (
+              {state === 'error' || state === 'too_many' || state === 'closed' ? (
                 <p role="alert" className="mb-2 text-[0.9375rem] text-[#9B2C2C]">
-                  {state === 'too_many' ? t('route_report.too_many') : t('route_report.failed')}
+                  {state === 'too_many' ? t('route_report.too_many') : state === 'closed' ? t('notes.closed') : t('route_report.failed')}
                 </p>
               ) : (
                 <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{kind === 'map_wrong' ? t('notes.next_map') : (willFile || testFiling) && fileTown ? t('notes.next_file', { town: fileTown }) : toTown ? t('notes.next_town') : t('notes.next')}</p>

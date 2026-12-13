@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { stripJpegMetadata } from '@/lib/photo/strip-jpeg'
-import { forwardRouteIssue, routeIssueConfigured, routeIssueStatus, siteVersion } from '@/lib/server/route-issue'
+import { devTesterToken, forwardRouteIssue, routeIssueConfigured, routeIssueStatus, siteVersion } from '@/lib/server/route-issue'
 
 /**
  * "Add a note" (route notes, Shift 01763): the website's server half. Takes
@@ -102,7 +102,9 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { status, data } = await forwardRouteIssue(req, body)
+    // Development only: ?filing_test sends as the test member, a dry run.
+    const tester = process.env.NODE_ENV === 'development' && n.filing_test === true ? await devTesterToken() : null
+    const { status, data } = await forwardRouteIssue(req, body, tester ?? undefined)
     if (status >= 200 && status < 300 && data.ok) {
       return NextResponse.json({
         ok: true,

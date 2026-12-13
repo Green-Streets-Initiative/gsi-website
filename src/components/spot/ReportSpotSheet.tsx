@@ -212,6 +212,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   const [place, setPlace] = useState<string | null>(label ?? null)
   const [state, setState] = useState<SendState>('idle')
   const [answer, setAnswer] = useState<Answer | null>(null)
+  // After Send, focus moves to what happened, not the page body.
+  const sentRef = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (state === 'sent') sentRef.current?.focus() }, [state])
   const [copyFailed, setCopyFailed] = useState(false)
   const [canTakePhoto, setCanTakePhoto] = useState(false)
 
@@ -345,7 +348,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
     if (!choice || needsDetail || state === 'sending' || photo.status === 'working') return
     if (isMember === false && (willFile || testFiling) && emailProblem(email)) {
       setEmailChecked(true)
-      document.getElementById(`${titleId}-email`)?.focus()
+      const field = document.getElementById(`${titleId}-email`)
+      field?.focus()
+      field?.scrollIntoView({ block: 'center' })
       return
     }
     setState('sending')
@@ -513,7 +518,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           </div>
 
           {state === 'sent' ? (
-            <div className="px-5 pb-2 pt-6" role="status">
+            <div ref={sentRef} tabIndex={-1} className="px-5 pb-2 pt-6 outline-none" role="status">
               {choice === 'map_wrong' ? (
                 <p className="text-[1.0625rem] font-bold">{tr('spot.thanks_map')}</p>
               ) : answer?.held ? (
