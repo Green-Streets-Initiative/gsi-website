@@ -764,7 +764,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   disabled={!choice || needsDetail || state === 'sending' || photo.status === 'working'}
                   className={primary}
                 >
-                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : tr('spot.send')}
+                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : (willFile || testFiling) && dest ? tr('spot.send_file', { town: dest.town }) : tr('spot.send')}
                 </button>
               </div>
             </>
