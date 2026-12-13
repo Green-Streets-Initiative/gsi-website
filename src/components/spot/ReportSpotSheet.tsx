@@ -374,8 +374,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
         const held: SpotHeld | null = h && (h.owner === 'massdot' || h.owner === 'dcr' || h.owner === 'state')
           ? { owner: h.owner, street: typeof h.street === 'string' ? h.street : null }
           : null
-        const f = data.filed as { town?: unknown; combined?: unknown } | null | undefined
-        const filed: SpotFiled | null = f && typeof f.town === 'string' ? { town: f.town, combined: f.combined === true } : null
+        const f = data.filed as { town?: unknown; combined?: unknown; url?: unknown } | null | undefined
+        const filed: SpotFiled | null = f && typeof f.town === 'string'
+          ? { town: f.town, combined: f.combined === true, url: safeUrl(typeof f.url === 'string' ? f.url : null) }
+          : null
         setAnswer({
           id: typeof data.id === 'string' ? data.id : null,
           destination: d && typeof d.town === 'string' ? d : null,
@@ -392,6 +394,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           held: held?.owner ?? null,
           has_photo: photo.status === 'ready',
           has_note: !!note.trim(),
+          has_email: isMember === false && !!email.trim(),
           has_town: !!d?.town,
           has_town_page: !!safeUrl(d?.url),
           filed: filed ? (filed.combined ? 'combined' : 'filed') : 'no',
@@ -443,8 +446,12 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   // Dev only: show this sheet as a visitor sees it once the town is on (the
   // email field and the filing words), in a town that is still off, to test
   // a dry run with a test account's email (Shift 01988).
-  const testFiling = process.env.NODE_ENV !== 'production' && !!choice && isSpotKind(choice) && !notForTown && !stateRoad &&
+  const testParam = process.env.NODE_ENV !== 'production' &&
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test')
+  const testFiling = testParam && !!choice && isSpotKind(choice) && !notForTown && !stateRoad
+  // Before a pick: this town takes reports from Green Streets, so the sheet
+  // promises the same thing from its first line to Send (gate 2026-12-13).
+  const townFiles = !!dest && ((dest.file_kinds?.length ?? 0) > 0 || testParam)
 
   // The line above Send: what happens next.
   const nextLine = choice === 'map_wrong'
@@ -453,7 +460,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       ? tr('spot.next_no_town')
     : stateRoad
       ? tr('spot.next_held', { street: road?.street ?? tr('spot.this_street'), town: dest?.town ?? tr('spot.the_town') })
-    : (willFile || testFiling) && dest
+    : (willFile || testFiling || (!choice && townFiles)) && dest
       ? tr('spot.next_file', { town: dest.town })
     : dest && safeUrl(dest.url)
       ? tr('spot.next_town', { town: dest.town })
@@ -491,7 +498,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
               <h2 id={titleId} className="text-[1.0625rem] font-extrabold leading-snug">{tr('spot.title')}</h2>
               {state !== 'sent' && (
                 <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">
-                  {tr('spot.sub')}
+                  {townFiles ? tr('spot.sub_file') : tr('spot.sub')}
                 </p>
               )}
             </div>
@@ -530,6 +537,16 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   </p>
                   {answer.filed.combined && isMember === false && email.trim() && (
                     <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">{tr('spot.filed_body_email', { town: answer.filed.town })}</p>
+                  )}
+                  {answer.filed.url && (
+                    <a
+                      href={answer.filed.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex min-h-[44px] items-center text-[0.9375rem] font-semibold text-[#2D6A4F] underline underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F]"
+                    >
+                      {tr('spot.filed_link', { town: answer.filed.town })}
+                    </a>
                   )}
                 </>
               ) : townUrl && town ? (
@@ -633,11 +650,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     role="radio"
                     aria-checked={choice === 'map_wrong'}
                     onClick={() => { setChoice('map_wrong'); setDetail(null) }}
-                    className={`mt-2 inline-flex min-h-[44px] cursor-pointer items-center rounded-full px-1 text-[0.9375rem] font-semibold underline underline-offset-[3px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
-                      choice === 'map_wrong' ? 'text-[#2D6A4F] decoration-[#2D6A4F]' : 'text-[#4A4D68] decoration-[rgba(74,77,104,0.45)] hover:text-[#191A2E]'
-                    }`}
+                    // A choice like the others, not a link (gate 2026-12-13: readers took it for one).
+                    className={`mt-2 ${chip(choice === 'map_wrong')}`}
                   >
-                    {choice === 'map_wrong' ? '✓ ' : ''}{tr('spot.kind_map_wrong')}
+                    {tr('spot.kind_map_wrong')}
                   </button>
                   )}
                   </div>

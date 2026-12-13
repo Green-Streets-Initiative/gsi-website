@@ -50,7 +50,7 @@ export function EmailField({ id, value, onChange, checked, onBlur, label, option
       {bad && (
         <p id={`${id}-error`} role="alert" className="mt-1 text-[0.9375rem] text-[#9B2C2C]">{error}</p>
       )}
-      <p id={`${id}-hint`} className="mt-1 text-[0.875rem] leading-snug text-[#4A4D68]">{hint}</p>
+      <p id={`${id}-hint`} className="mt-1 text-pretty text-[0.875rem] leading-snug text-[#4A4D68]">{hint}</p>
     </div>
   )
 }

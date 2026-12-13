@@ -108,6 +108,8 @@ export interface SpotDestination {
 export interface SpotFiled {
   town: string
   combined: boolean
+  /** The town's own page for the report, when it gave one. */
+  url?: string | null
 }
 
 /** Whether Shift files this choice in the destination's town (the app's
