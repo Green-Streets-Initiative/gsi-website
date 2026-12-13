@@ -428,8 +428,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
 
   // Shift files it with the town for this member (version 2, as in the app).
   const willFile = !!choice && isSpotKind(choice) && !notForTown && !stateRoad && filesHere(dest, choice, detail)
-  // Dev only: show the visitor's email field in a town that is still off,
-  // to test a dry run with a test account's email (Shift 01988).
+  // Dev only: show this sheet as a visitor sees it once the town is on (the
+  // email field and the filing words), in a town that is still off, to test
+  // a dry run with a test account's email (Shift 01988).
   const testFiling = process.env.NODE_ENV !== 'production' && !!choice && isSpotKind(choice) && !notForTown && !stateRoad &&
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test')
 
@@ -440,7 +441,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       ? tr('spot.next_no_town')
     : stateRoad
       ? tr('spot.next_held', { street: road?.street ?? tr('spot.this_street'), town: dest?.town ?? tr('spot.the_town') })
-    : willFile && dest
+    : (willFile || testFiling) && dest
       ? tr('spot.next_file', { town: dest.town })
     : dest && safeUrl(dest.url)
       ? tr('spot.next_town', { town: dest.town })
@@ -718,7 +719,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                         </button>
                       </div>
                       <p className="mt-1.5 text-[0.875rem] text-[#4A4D68]">
-                        {willFile && dest ? tr('spot.photo_hint_filed', { town: dest.town }) : tr('spot.photo_hint')}
+                        {(willFile || testFiling) && dest ? tr('spot.photo_hint_filed', { town: dest.town }) : tr('spot.photo_hint')}
                       </p>
                       {photo.status === 'failed' && (
                         <p role="alert" className="mt-1 text-[0.9375rem] text-[#9B2C2C]">{tr('spot.photo_failed')}</p>
