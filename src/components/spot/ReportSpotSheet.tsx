@@ -8,6 +8,7 @@ import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import { haversineMeters } from '@/lib/geo/measure'
 import { resolvePlaceLabel } from '@/lib/nearby/neighborhood'
 import { supabase } from '@/lib/supabase'
+import { EmailField, emailProblem } from '@/components/spot/EmailField'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
 import { toJpeg } from '@/lib/photo/to-jpeg'
 import { useNearbyT } from '@/components/nearby/NearbyI18n'
@@ -201,7 +202,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   // A visitor (not signed in) leaves an email to hear back (Shift 01988);
   // a member hears in the app.
   const [email, setEmail] = useState('')
-  const [isMember, setIsMember] = useState(false)
+  // null until the sign-in check answers, so a member never sees the field flash.
+  const [isMember, setIsMember] = useState<boolean | null>(null)
+  const [emailChecked, setEmailChecked] = useState(false)
   const [note, setNote] = useState('')
   const [pin, setPin] = useState<Spot>(spot)
   const [dest, setDest] = useState<SpotDestination | null>(null)
@@ -223,6 +226,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
     setDetail(null)
     setAccess(false)
     setNote('')
+    // A fresh email each time: a shared computer never carries one person's address to the next report.
+    setEmail('')
+    setEmailChecked(false)
+    setIsMember(null)
     void memberToken().then((t) => setIsMember(!!t))
     setPin(spot)
     setDest(null)
@@ -336,6 +343,11 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
 
   const send = async () => {
     if (!choice || needsDetail || state === 'sending' || photo.status === 'working') return
+    if (isMember === false && (willFile || testFiling) && emailProblem(email)) {
+      setEmailChecked(true)
+      document.getElementById(`${titleId}-email`)?.focus()
+      return
+    }
     setState('sending')
     const form = new FormData()
     form.append('report', JSON.stringify({
@@ -344,7 +356,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       detail: choice === 'map_wrong' ? null : detail,
       access_barrier: choice !== 'map_wrong' && access,
       note: note.trim() || null,
-      ...(!isMember && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
+      ...(isMember === false && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
       segment: { lat: Number(pin.lat.toFixed(6)), lng: Number(pin.lng.toFixed(6)), ...(place ? { label: place.slice(0, 120) } : {}) },
     }))
     if (photo.status === 'ready') form.append('photo', photo.blob, 'spot.jpg')
@@ -514,9 +526,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">
                     {answer.filed.combined
                       ? tr('spot.filed_combined_body', { town: answer.filed.town })
-                      : tr(!isMember && email.trim() ? 'spot.filed_body_email' : 'spot.filed_body_web', { town: answer.filed.town })}
+                      : tr(isMember === false && email.trim() ? 'spot.filed_body_email' : 'spot.filed_body_web', { town: answer.filed.town })}
                   </p>
-                  {answer.filed.combined && !isMember && email.trim() && (
+                  {answer.filed.combined && isMember === false && email.trim() && (
                     <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">{tr('spot.filed_body_email', { town: answer.filed.town })}</p>
                   )}
                 </>
@@ -667,29 +679,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   {tr('spot.left', { n: NOTE_MAX - note.length })}
                 </p>
 
-                {/* Email (optional, visitors): how they hear back once it's filed */}
-                {!isMember && (willFile || testFiling) && (
-                  <>
-                    <label className="mt-3 block text-[0.9375rem] font-bold" htmlFor={`${titleId}-email`}>
-                      {tr('spot.email_label')} <span className="font-normal text-[#4A4D68]">{tr('spot.optional')}</span>
-                    </label>
-                    <input
-                      id={`${titleId}-email`}
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value.slice(0, 254))}
-                      aria-describedby={`${titleId}-email-hint`}
-                      className="mt-1.5 block w-full rounded-[10px] border-[1.5px] border-[rgba(25,26,46,0.15)] bg-white px-3 py-2.5 text-[1rem] text-[#191A2E] outline-none focus:border-[#2D6A4F]"
-                    />
-                    <p id={`${titleId}-email-hint`} className="mt-1 text-[0.875rem] text-[#4A4D68]">
-                      {dest?.town ? tr('spot.email_hint', { town: dest.town }) : tr('spot.email_hint_any')}
-                    </p>
-                  </>
-                )}
-
-                {/* Photo (optional): last, since towns get the words and the spot */}
+                {/* Photo (optional), then the email: towns get the words and the spot */}
                 <div className="mt-4">
                   {photo.status === 'ready' ? (
                     <div className="flex items-center gap-3">
@@ -727,6 +717,21 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     </div>
                   )}
                 </div>
+
+                {/* Email (optional, visitors), last before Send: how they hear back once it's filed */}
+                {isMember === false && (willFile || testFiling) && (
+                  <EmailField
+                    id={`${titleId}-email`}
+                    value={email}
+                    onChange={setEmail}
+                    checked={emailChecked}
+                    onBlur={() => setEmailChecked(true)}
+                    label={tr('spot.email_label')}
+                    optional={tr('spot.optional')}
+                    hint={dest?.town ? tr('spot.email_hint', { town: dest.town }) : tr('spot.email_hint_any')}
+                    error={tr('spot.email_bad')}
+                  />
+                )}
               </div>
 
               <div className="border-t border-[rgba(25,26,46,0.08)] px-5 pt-3" style={{ paddingBottom: 'max(14px, env(safe-area-inset-bottom))' }}>

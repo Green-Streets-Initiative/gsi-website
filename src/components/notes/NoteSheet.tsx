@@ -14,6 +14,7 @@ import { notesStrings, type NotesKey } from '@/lib/site-strings/notes'
 import { copyText, detailsOf, forTown, kindRow, safeUrl, sheetChoices, useReportKinds } from '@/lib/street-reports'
 import { mapsLink } from '@/components/spot/spotCopy'
 import { supabase } from '@/lib/supabase'
+import { EmailField, emailProblem } from '@/components/spot/EmailField'
 import { defaultTrack, type Track } from './NoteDetail'
 import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
@@ -193,6 +194,8 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   // for them, and an email is how they hear back.
   const [email, setEmail] = useState('')
   const [fileKinds, setFileKinds] = useState<string[] | null>(null)
+  const [fileTown, setFileTown] = useState<string | null>(null)
+  const [emailChecked, setEmailChecked] = useState(false)
   const [photo, setPhoto] = useState<Photo>({ status: 'none' })
   const [osm, setOsm] = useState(false)
   const [state, setState] = useState<SendState>('idle')
@@ -239,8 +242,10 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       // Which choices this town takes from Green Streets right here.
       void Promise.resolve(supabase.rpc('report_spot_destination', { p_lat: spot.lat, p_lng: spot.lng })).then(({ data }) => {
         if (seq !== askSeq.current) return
-        const k = (data as { file_kinds?: unknown } | null)?.file_kinds
+        const d = data as { file_kinds?: unknown; town?: unknown } | null
+        const k = d?.file_kinds
         setFileKinds(Array.isArray(k) ? k.filter((x): x is string => typeof x === 'string') : [])
+        setFileTown(typeof d?.town === 'string' ? d.town : null)
       }).catch(() => {})
     }, 450)
   }
@@ -298,6 +303,11 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
 
   const send = async () => {
     if (!kind || state === 'sending' || working || needsDetail) return
+    if ((willFile || testFiling) && emailProblem(email)) {
+      setEmailChecked(true)
+      document.getElementById(`${titleId}-email`)?.focus()
+      return
+    }
     setState('sending')
     const body = {
       surface,
@@ -412,7 +422,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
         <div className="flex items-start justify-between gap-3 border-b border-[rgba(25,26,46,0.08)] px-5 pb-3 pt-4">
           <div className="min-w-0">
             <h2 id={titleId} className="text-[1.0625rem] font-extrabold leading-snug">
-              {state === 'sent' ? t('notes.thanks_title') : t('notes.sheet_title')}
+              {state === 'sent'
+                ? sentTo?.filed && !sentTo.filed.combined ? t('notes.filed_title', { town: sentTo.filed.town }) : t('notes.thanks_title')
+                : t('notes.sheet_title')}
             </h2>
             {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{t('notes.sheet_sub')}</p>}
           </div>
@@ -434,9 +446,14 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
             )}
             {sentWith.osm && <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{t('notes.thanks_osm_web')}</p>}
             {sentTo?.filed ? (
-              <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">
-                {t(sentTo.filed.combined ? 'notes.filed_combined_body' : email.trim() ? 'notes.filed_body_email' : 'notes.filed_body', { town: sentTo.filed.town })}
-              </p>
+              <>
+                {sentTo.filed.combined && (
+                  <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t('notes.filed_combined_body', { town: sentTo.filed.town })}</p>
+                )}
+                {email.trim() && (
+                  <p className="mt-2 text-[1rem] leading-snug text-[#191A2E]">{t('notes.filed_body_email', { town: sentTo.filed.town })}</p>
+                )}
+              </>
             ) : sentTo?.held ? (
               <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">
                 {t('notes.held_body', {
@@ -577,26 +594,6 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                     {t('route_report.left', { count: NOTE_MAX - Array.from(note).length })}
                   </p>
 
-                  {/* Email (optional): how they hear back once it's filed with the town */}
-                  {(willFile || testFiling) && (
-                    <>
-                      <label className="mt-3 block text-[0.9375rem] font-bold" htmlFor={`${titleId}-email`}>
-                        {t('notes.email_label')} <span className="font-normal text-[#4A4D68]">{t('notes.optional')}</span>
-                      </label>
-                      <input
-                        id={`${titleId}-email`}
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value.slice(0, 254))}
-                        aria-describedby={`${titleId}-email-hint`}
-                        className="mt-1.5 block w-full rounded-[10px] border-[1.5px] border-[rgba(25,26,46,0.15)] bg-white px-3 py-2.5 text-[1rem] text-[#191A2E] outline-none focus:border-[#2D6A4F]"
-                      />
-                      <p id={`${titleId}-email-hint`} className="mt-1 text-[0.875rem] text-[#4A4D68]">{t('notes.email_hint')}</p>
-                    </>
-                  )}
-
                   {/* One photo (optional) */}
                   <input ref={takeRef} type="file" accept="image/*" capture="environment" className="hidden"
                     onChange={(e) => { void pickPhoto(e.target.files?.[0]); e.target.value = '' }} />
@@ -636,6 +633,21 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                     )}
                   </div>
 
+                  {/* Email (optional), last before Send: how they hear back once it's filed */}
+                  {(willFile || testFiling) && (
+                    <EmailField
+                      id={`${titleId}-email`}
+                      value={email}
+                      onChange={setEmail}
+                      checked={emailChecked}
+                      onBlur={() => setEmailChecked(true)}
+                      label={t('notes.email_label')}
+                      optional={t('notes.optional')}
+                      hint={fileTown ? t('notes.email_hint', { town: fileTown }) : t('notes.email_hint_any')}
+                      error={t('notes.email_bad')}
+                    />
+                  )}
+
                   {/* A map fact can also go to OpenStreetMap, in their words */}
                   {osmKind && (
                     <label className={`mt-4 flex min-h-[44px] items-center gap-3 text-[0.9375rem] leading-snug ${canOsm ? 'cursor-pointer text-[#191A2E]' : 'text-[#4A4D68]'}`}>
@@ -659,7 +671,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                   {state === 'too_many' ? t('route_report.too_many') : t('route_report.failed')}
                 </p>
               ) : (
-                <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{kind === 'map_wrong' ? t('notes.next_map') : toTown ? t('notes.next_town') : t('notes.next')}</p>
+                <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{kind === 'map_wrong' ? t('notes.next_map') : (willFile || testFiling) && fileTown ? t('notes.next_file', { town: fileTown }) : toTown ? t('notes.next_town') : t('notes.next')}</p>
               )}
               <button type="button" onClick={() => void send()} disabled={!canSend} className={primary}>
                 {state === 'sending' || working ? (
