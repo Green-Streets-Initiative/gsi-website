@@ -1,8 +1,9 @@
 {
   "_comment": "Run state for the SEO/AEO routine. Updated each run. Baselines are a cache; the authoritative time series is the committed seo/data/gsc/ files.",
-  "last_run": "2026-12-06",
+  "last_run": "2026-12-13",
   "last_deep_dive": "2026-12",
-  "serp_rotation_index": 37,
+  "serp_rotation_index": 40,
+  "_serp_rotation_note_2026_12_13": "Index 37 -> clusters 3,4,5 at query 2 would have repeated two of 12-06's queries, so new-to-boston and family-logistics used query 3 ('best Boston neighborhoods for walking', 'how do families bike to school'); year-round-weather query 2 'biking to work in the rain'. GSI absent on all 6 (mass.gov Cambridge bike-train case study tops the families query). Next 40 -> (40,41,42) mod 17 = 6,7,8 = students-campus / roams-trails / events-programs, query floor(40/17)=2.",
   "_serp_rotation_note_2026_12_06": "Index 34 selected used-car-to-ebike / new-to-boston / family-logistics, query 2: 'e-bike total cost of ownership' (Tern, Upway, TST, Bicycle NSW), 'getting around Boston without a car' (Lonely Planet, Uber, Tufts grad guide, CityPASS), 'bike trailer vs cargo bike' (Thule, Burley, BikeRadar, Upway). GSI absent on all 6. n is now 17 non-sentinel clusters: fed-up was added BEFORE brand-navigational (index 15), so clusters 0-14 keep their positions and brand moves to 16. Next 37 -> (37,38,39) mod 17 = 3,4,5 = new-to-boston / family-logistics / year-round-weather, query floor(37/17)=2.",
   "_serp_rotation_note_2026_11_29": "Index 31 selected brand-navigational / venue-parking / white-stadium, query 1: 'greenstreets' (EPA, Toronto, FEMA, NYC: generic stormwater term), 'td garden parking' (tdgarden.com, NHL, SpotHero, parking.com, StubHub), 'white stadium boston' (Wikipedia, boston.gov, stadiumdb, Stantec, Legacy FC). Sentinels as before. GSI absent on all 6. Next 34 -> (34,35,36) mod 16 = 2,3,4 = used-car-to-ebike / new-to-boston / family-logistics, query floor(34/16)=2.",
   "_serp_rotation_note_2026_11_22": "Index 28 selected employers-rto / schools-wellness / local-business-partners, query 1: 'workplace commuter challenge ideas' (Sustrans, WWF, CDOT, RideAmigos, U Alberta), 'walking school bus how to start' (portland.gov x many, pedbikeinfo, Streetsblog 2023), 'partner with local nonprofit Boston' (TBF, Boston Cares, TSNE, BMC). Sentinels: cheapest way (Harvard College, remitly, freetoursbyfoot, Lonely Planet), winter biking (boston.gov, Streetsblog 2022, BCU, GBH 2014), need a car (viatravelers, Fodor's, bostonpads, Budget, boston.com). GSI absent on all 6. Next 31 -> (31,32,33) mod 16 = 15,0,1 = brand-navigational / venue-parking / white-stadium, query floor(31/16)=1.",
@@ -17,6 +18,14 @@
   "_serp_rotation_note": "Index selects clusters (excluding aeo-sentinels) in portfolio order: for k in 0..2, cluster[(index+k) % n], query[floor(index/n) % len]. History: 0 = used-car-to-ebike / new-to-boston / family-logistics; 3 = year-round-weather / town-commuters / ebike-curious; 6 = employers-rto / schools-wellness / local-business-partners; 9-11 hand-advanced on 2026-09-14 to students-campus / drive-time-conversion / brand-navigational and the index parked at 12. On 2026-09-21 n was 13 (roams-trails shipped), so 12 wrapped to 0 on its own and the hand-correction that note predicted was NOT needed — the cycle restarted cleanly at used-car-to-ebike / new-to-boston / family-logistics. Index now 3. NOTE: if item 3 of 2026-09-21 ships, events-programs takes n from 13 to 14 and the cycle shifts again; the point is coverage over time, not a fixed cycle, so hand-correct and say so.",
   "stagnant_weeks": 0,
   "north_star": {
+    "week_of_2026_11_30": 8,
+    "by_channel_week_of_2026_11_30": {
+      "organic_search": { "sessions": 237, "activated": 13, "app_intent": 2 },
+      "paid_search": { "sessions": 376, "activated": 16, "app_intent": 1 },
+      "paid_other": { "sessions": 241, "activated": 1, "app_intent": 5 },
+      "answer_engine": { "sessions": 3, "activated": 1, "app_intent": 0 }
+    },
+    "_note_2026_12_13": "North star 8 (prior-4 mean 12.0, -33%). Ad Grants sessions 376 (+104%) at 0.3% intent but 4.3% activated, mostly trails and guides. Landing outcomes (12-wk): organic /events 726 / 72 / 1, home 106 / 3 / 7, towns 80 / 3 / 2, guides 198 / 6 / 2, trails 212 / 9 / 2; paid guides 1,196 / 48 / 23, paid trails 372 / 18 / 1. gclid 355 landings/7d vs grant 501 clicks Dec 1-9 (~390/wk): ~0.9x, first time reconciled. Meta 7d: shift-downloads 182, lessons-boston 155, together-learners 117, commercial-break 90.",
     "week_of_2026_11_23": 8,
     "by_channel_week_of_2026_11_23": {
       "organic_search": { "sessions": 177, "activated": 4, "app_intent": 0 },
@@ -125,10 +134,14 @@
     "_note": "paid_other is almost entirely the Reddit 'semester' campaign (rdt_cid, 393 landings in 7d, mostly /shift-your-semester/<school>). paid_search (gclid) shows 9-11 sessions/wk while the Ad Grants snapshot shows 1 click MTD at 2026-09-24 — unreconciled; gclid may include Google Ads traffic outside the grant account. Report the gap, don't pick a side."
   },
   "baselines": {
-    "clicks_4wk": 130.75,
-    "clicks_12wk": 102.67,
-    "impressions_4wk": 15180.0,
-    "impressions_12wk": 9162.5,
+    "clicks_4wk": 150.5,
+    "clicks_12wk": 114.75,
+    "impressions_4wk": 18511.3,
+    "impressions_12wk": 10888.3,
+    "_cache_2026_12_13": "Week to 2026-12-11 (pulled --end-lag 2, contiguous): clicks 179, impressions 24,000 (record), CTR 0.75%, pos 8.7. Cache INCLUDES this week. Comparison baselines excluding it: 130.75 / 102.67 clicks, 15,180.0 / 9,162.5 impr. US ONLY: 19,401 / 172 (prior 17,785 / 176). Trailing-4 US 14,498.5. Non-brand (context) 788 on a 3.3% sample. Classes: /guides 7,189 / 37, /trails 4,744 / 53 (33 urls), /parking 3,224 / 6, /events 2,280 / 42, es 1,274 / 0, towns 813 / 6, /logan 363 / 1 (10 urls). T guide 1,914 / 12 at 7.3. weekly-2026-12-10.json is an emptied overlap stub, not committed, safe to delete.",
+    "us_impressions_wk_2026_12_11": 19401,
+    "us_clicks_wk_2026_12_11": 172,
+    "us_impressions_trailing4_2026_12_11": 14498.5,
     "_cache_2026_12_06": "Week to 2026-12-04 (pulled --end-lag 2, contiguous): clicks 184 (record), impressions 22,628 (record), CTR 0.81%, pos 9.2. Cache INCLUDES this week. Comparison baselines excluding it: 114.0 / 89.08 clicks, 12,172.5 / 7,607.3 impr. US ONLY: 17,785 / 176 (prior 10,995 / 111: +62% / +59%). STAGNATION BASIS IS NOW US IMPRESSIONS (methodology.md 2026-12-06): series 7,982 / 9,813 / 10,995 / 17,785 (weeks to 11-13..12-04), trailing-4 11,643.8; first full 4-over-4 read week to 2027-01-08. Non-brand (context) 582 on a 2.6% sample, trailing 773.0 vs 1,639.3. Coverage 53% -> 81% after the portfolio pass. Classes: /guides 6,608 / 36, /trails 3,359 / 58 (25 urls), /events 2,676 / 55, /parking 2,431 / 2, es 1,295 / 4, towns 758 / 5. T guide 1,563 / 5 at 7.1 (0 before the 11-29 request). 28 days: 512 / 58,732. weekly-2026-12-03.json is an emptied overlap stub (no site_totals), not committed, safe to delete.",
     "us_impressions_wk_2026_12_04": 17785,
     "us_clicks_wk_2026_12_04": 176,
@@ -198,8 +211,9 @@
     "_aeo_referral_note": "THREE answer-engine referral sessions in the 7 days to 2026-09-21 — chatgpt.com 1, www.perplexity.ai 1, gemini.google.com 1 — against 0 for the two prior runs. n=3 is noise and must not be reported as a trend. What is new is the SHAPE: one session each from three different engines, where every previous answer-engine referral came from one engine pointing at one contest-rules page and stopped when the contest ended. First weekly pulse after the Roams and Campus sections landed in llms.txt (79 -> 122 links); both facts are true and neither proves the other. Watch whether it persists."
   },
   "health": {
-    "sitemap_loc_count": 576,
-    "sitemap_non_event_loc_count": 372,
+    "sitemap_loc_count": 597,
+    "sitemap_non_event_loc_count": 380,
+    "_sitemap_2026_12_13": "597 = 217 events + 380 non-event (trails 78 -> 84, towns 93 -> 94, /walk-audits new). llms.txt 421 links / 14 sections, no class missing (Logan section live). Robots unchanged 3c9f1fe9. Key pages 200, canonical ok, JSON-LD as expected. IndexNow 200, 597 URLs.",
     "_sitemap_2026_12_06": "576 = 204 events + 372 non-event (+13 /logan school pages live 12-02, trails 78, towns 93). llms.txt 400 links / 13 sections; health-check flags /logan (13) missing from llms.txt (play 4). Robots unchanged 3c9f1fe9. Key pages 200, canonical ok, JSON-LD as expected. IndexNow 200, 576 URLs.",
     "_sitemap_2026_11_29": "550 = 193 events + 357 non-event. Non-event 312 -> 357: trails 33 -> 77 (park pages added, e.g. the 10 Parks and Paths ad destinations); a rise, not a blip. Locale 29 each. llms.txt 399 links / 13 sections. Robots unchanged 3c9f1fe9. Key pages 200, canonical ok. IndexNow 200, 550 URLs.",
     "_sitemap_2026_11_22": "491 = 179 events + 312 non-event. Non-event 224 -> 312: the translated guides are back (es / pt-BR / zh-Hans 29 each) plus trails 33, guides 35, parking 5, together 2, trip 1. Events 205 (ship day 11-15) -> 179 is the season. llms.txt 354 links / 13 sections. Robots hash changed 09755d6b -> 3c9f1fe9: benign, 7196c2ea (11-19) keeps /today out. Key pages 200, canonical ok. IndexNow 200, 491 URLs.",
@@ -210,11 +224,11 @@
     "_sitemap_2026_10_12": "264 = 119 events + 145 non-event (+2 incl. the winter guide). llms.txt 188 links / 8 sections. Robots unchanged. Winter + cargo guides verified in sitemap, llms.txt and /guides (inspect.mjs listed).",
     "_sitemap_2026_10_05": "261 = 118 events + 143 non-event (+2: cargo guide, Brandeis page). llms.txt 184 links / 8 sections. Robots unchanged. Event URLs now readable slugs (b2efdef/111f37c, 2026-09-30); legacy ids 308.",
     "_sitemap_2026_09_28": "293 = 152 events + 141 non-event. Non-event is the stable fingerprint (was ~142). llms.txt 182 links / 8 sections unchanged; robots hash unchanged.",
-    "llms_txt_link_count": 400,
-    "llms_txt_section_count": 13,
+    "llms_txt_link_count": 421,
+    "llms_txt_section_count": 14,
     "_llms_note": "/llms.txt is generated per request, so its hash changes whenever content is published — treat hash drift as expected; link and section counts are the meaningful signals. 2026-09-22 after SEO item 2: 8 sections, 182 links (60 of them the capped 'What is on' event list). The sitemap count is now EVENT-DRIVEN and will swing week to week as events are added and pass — a fall is not automatically a regression. Read the non-event portion (~142) as the stable fingerprint and treat a drop THERE as the DB-blip signal.",
     "robots_hash": "3c9f1fe9c5ce (prefix as printed by health-check.mjs 2026-11-22; before: 09755d6b9c0b)",
-    "_last_fingerprint_update": "2026-12-06",
+    "_last_fingerprint_update": "2026-12-13",
     "_llms_gap_note": "The 2026-09-14 Roams gap is CLOSED — health-check.mjs now groups two segments deep under /shift and reports no missing class. A residual blind spot remains and is item 2: the check is satisfied at CLASS level by the single /events hub line in llms.txt, while 33 individual event pages — the best-converting class on the site — are listed in neither llms.txt nor the sitemap.",
     "_robots_note": "Hash changed 2026-09-21 and the cause is benign: commit 228e503 ('Challenges goes live') added `Disallow: /preview` for the review harnesses, which also carry noindex. Not a regression.",
     "llms_txt_hash": null,
@@ -434,17 +448,8 @@
       "do_not": "Do not assume a guide is discoverable just because its own /guides/<slug> URL returns 200. After shipping a guide, check the /guides index, sitemap.xml and llms.txt too — the slug route is dynamic and will 200 well before the index catches up."
     }
   ],
-  "pending": [
-    {
-      "report_date": "2026-12-06",
-      "item_n": 1,
-      "type": "Search Console (browser)",
-      "hyp": "hyp-28",
-      "experiment_id": "exp-2026-12-1",
-      "title": "Finish the request-indexing list: /logan/brandeis, /logan/lesley, /logan/simmons, then /trails/bruce-freeman-rail-trail, /trails/beaver-brook-reservation, /trails/quincy-shore",
-      "ship_steps": "Search Console URL inspection -> Request indexing (the daily quota stopped at 10 on 2026-12-06). Record the date in exp-2026-12-1."
-    }
-  ],
+  "pending": [],
+  "_pending_aged_2026_12_13": "Pending item 1 of 2026-12-06 rolled into item 1 of 2026-12-13 (3 Logan pages + Bruce Freeman); the other two trail re-requests were overtaken (Beaver Brook 392 impr, Quincy Shore 94 in 28 days).",
   "_shipped_2026_11_08": "exp-2026-11-4 (SEO item 1 of 2026-11-08, Boston in the translated guides' titles) shipped straight to main 2026-11-08 in an interactive session; 79 of 84 titles changed. Verdict 2026-12-20 on locale-page CTR (base 16 / 2,912 = 0.55%).",
   "_shipped_2026_11_15": "SEO items 1, 3 and 4 of 2026-11-15 shipped straight to main in an interactive session (d207784d). Sitemap now 513 URLs: events 205 (36 of them series pages), es / pt-BR / zh-Hans 29 each. Item 2 (request indexing for the five pages) done the same day in Search Console. Later the same day (250c71f9): past one-off rides and walks canonical to their host's page, host pages retitled \"<host>: upcoming group rides and schedule\"; indexing requested by hand for /events/organizers/boston-cafe-bikers and four series pages (critical-mass-boston, wednesday-wheelers, the Fresh Pond sunset walk, the Arnold Arboretum nature walk). Ten hand requests used on 2026-11-15.",
   "superseded_pending": [

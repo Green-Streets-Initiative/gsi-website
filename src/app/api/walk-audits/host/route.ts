@@ -66,7 +66,7 @@ export async function POST(req: Request) {
         html:
           `<p style="font-family:sans-serif;font-size:16px;">${kind === 'host' ? 'Someone wants to host a walk audit.' : 'Someone wants to hear about the next walk audit near them.'}</p>` +
           `<p style="font-family:sans-serif;font-size:16px;"><b>Where:</b> ${escapeHtml(place)}<br><b>Email:</b> ${escapeHtml(email)}</p>` +
-          `<p style="font-family:sans-serif;font-size:15px;color:#4A4D68;">${kind === 'host' ? 'Reply to plan the route. They were told you\'d write within a week.' : 'They were told they\'d get one email when a walk is set near them.'}</p>`,
+          `<p style="font-family:sans-serif;font-size:15px;color:#4A4D68;">${kind === 'host' ? 'Reply to plan the route. They were told you\'d write within a week.' : 'They were told they\'d get one email when a walk is scheduled near them.'}</p>`,
       })
     } catch (e) {
       console.error('[walk-audit-host] email failed:', (e as Error).message)

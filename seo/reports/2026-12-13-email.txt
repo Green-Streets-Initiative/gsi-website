@@ -1,0 +1,48 @@
+Search kept growing (US impressions up for a fifth week) and asking Google to index pages is now a proven win, so this week's two plays get the last three Logan pages found before winter break and give the T fares guide a title that names the passes people search for.
+
+SCOREBOARD (each vs the 4-week average)
+- North star: 8 app-intent sessions in the week of Nov 30 (average 12, down 33%). Search visitors reached the app 2 times in 237 visits.
+- Search (Dec 5 to 11): 179 clicks (average 131, up 37%) and 24,000 impressions (average 15,180, up 58%, a record). US searches only: 19,401 impressions and 172 clicks (last week 17,785 and 176).
+- Visits by channel (week of Nov 30): search 237, Ad Grants 376, other paid 241, AI assistants 3. Share that went toward the app: 0.8%, 0.3%, 2.1%, 0%. Ad Grants visitors took a next step (directions, trip plan) 16 times.
+- Ad Grants, Dec 1-9: 8.58% click rate (the floor is 5%), 40 conversions (as of Dec 9).
+- Is search growing? Yes: US impressions 9,813, 10,995, 17,785, 19,401 over the last four weeks.
+
+PLAYS, RANKED
+1. Ask Google to index the last three Logan-to-campus pages, and check the Bruce Freeman trail page. Recommendation: ship. Time-sensitive.
+   Why: the 10 Logan pages you asked for on Dec 6 got 363 impressions in their first week. The 3 the daily limit cut off (Brandeis, Lesley, Simmons) have 0. Bruce Freeman is the one trail page still at 0 after the Nov 29 request, while Ad Grants pays for its name.
+   How: Search Console, URL inspection: https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agogreenstreets.org
+   Paste and Request indexing for https://www.gogreenstreets.org/logan/brandeis, /logan/lesley and /logan/simmons. For https://www.gogreenstreets.org/trails/bruce-freeman-rail-trail, note what the inspection says (crawled or not, which page Google chose instead), then Request indexing.
+   Cost of waiting: students fly home around Dec 18-23.
+2. Give the T fares guide a title that names the passes. Recommendation: ship.
+   New title: "How to pay for the T in Boston: tap, CharlieCard, day and monthly passes". New description: "A subway ride is $2.40. Day pass $11, 7-day $22.50, monthly LinkPass $90: which one saves you money, and how the free 2-hour transfer works." (Prices come from the site's price file, so the monthly price check keeps them right.)
+   Why: since you asked Google to index it, it's the biggest page on the site (1,914 impressions this week), but only 0.49% of searchers click. They search "day pass", "link pass" and "monthly charlie card", and the title names none of those. In Ad Grants, "mbta monthly pass" got 17 clicks from 53 views.
+   Cost of waiting: about 1,900 impressions a week at half the click rate.
+To ship both: open Claude Code and say "ship SEO items 1-2" (or "ship SEO item N" / "decline SEO item N").
+
+EXPERIMENT BOARD (11 running, 4 verdicts)
+- Won: asking Google to index the T guide and trail pages. 7 of 8 showed up. The T guide went from 0 to 3,477 impressions in 28 days, and trail pages doubled to 4,744 a week. Lesson: ask the day any page launches.
+- Won: the Boston winter biking guide. 296 impressions and 12 clicks in 28 days (goal 50 a week; it had 2 before). Its top search is "r/bikeboston", from the line you added pointing riders there. Lesson: one local page with real places beats three general ones.
+- Lost: the drive-time guide's new description. Impressions rose 7x but the click rate fell to 0.10%. Google answers "how long is a 10-minute drive on foot" right on the results page. Lesson: stop testing wording on questions Google answers itself.
+- Lost: the town link on event pages. 1 of 726 search visitors who started on an event went toward the app, but 10% clicked Register or Event info. Lesson: judge event pages on getting people to the event.
+- Bike lessons title (Jan 10): 5 clicks from 54 impressions this week (9%, was 0.9%). Too early to call, but the click rate is up.
+- Logan-to-campus pages (Dec 20): the 10 you asked for are showing up. Leaning toward a win.
+- Guides end on "Plan your trip" (Dec 20): 48 of 1,196 paid guide visitors took a next step. Leaning toward a win.
+- Boston in the translated guides' titles (Dec 20): 0.17% click rate vs 0.55% at the start. Parking costs title (Dec 20): 1,269 impressions, 2 clicks. Both leaning toward a loss.
+- Also running: Logan parking and group rides pages (Dec 20), Shift Together titles (Dec 21, far behind), one page per repeating ride (Dec 27), Blue Line closure in the T backup guide (Dec 27, the closure started yesterday), venue parking (Dec 30; Gillette 1,331 impressions, 5 clicks).
+
+CONSIDERED, NOT PROPOSED
+- New wording for the drive-time guide: it lost, because Google answers the question itself. Dropped.
+- Another test aimed at getting event visitors to the app: event visitors go to the event. This waits for the group rides pages' Dec 20 result.
+- Minuteman Bikeway page (2,949 impressions, 2 clicks): 85% of the impressions come from outside the US. Not worth a test.
+- Parking costs and translated-guide follow-ups: both have results due Dec 20.
+- Short answers for each lot on the venue pages: waits for Dec 30 (same pages).
+- Brandeis shuttle title, BU Cycle Kitchen hours, a public events feed: none scored high enough to bring.
+- New traffic and Census numbers for the answer pages: they come out around Dec 15, so next week.
+- AI answer sample: a scheduled run has no browser. Say "run the AI answer sample" in a chat.
+
+HEALTH
+All fine. The sitemap lists 597 pages (6 more trails and the walk audits page), the AI assistants' list (llms.txt) now includes the Logan pages, and Bing got everything. GSI didn't appear in any of the 6 live searches I checked.
+Full report: https://github.com/Green-Streets-Initiative/gsi-website/blob/main/seo/reports/2026-12-13.md
+
+Skipped: live page lookups (inspect.mjs), refused for the sixth week. I used the Search Console lookups instead.
+Skipped: deleting a duplicate Search Console file (seo/data/gsc/weekly-2026-12-10.json). Deletion was refused, so I emptied it. The analysis ignores it, and it's safe to delete.

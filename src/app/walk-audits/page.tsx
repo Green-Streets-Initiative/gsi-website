@@ -22,7 +22,7 @@ import HostForm from './HostForm'
 export const metadata: Metadata = {
   title: 'Walk audits: walk a street with neighbors | Green Streets Initiative',
   description:
-    'Walk a street with neighbors for about an hour, answer yes-or-no questions on your phone, and the organizer takes what you found to the city. Join a walk, or ask about one near you.',
+    'Walk a street with neighbors for about an hour, answer 8 quick questions at each stop on your phone, and the organizer takes what you found to the city. Join a walk, or ask about one near you.',
   alternates: { canonical: 'https://www.gogreenstreets.org/walk-audits' },
   openGraph: {
     title: 'Walk a street with neighbors and tell the city what needs fixing',
@@ -30,7 +30,13 @@ export const metadata: Metadata = {
     url: 'https://www.gogreenstreets.org/walk-audits',
     siteName: 'Green Streets Initiative',
     type: 'website',
-    images: [{ url: 'https://www.gogreenstreets.org/images/walk-audits/walk-audit-phone.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.gogreenstreets.org/images/walk-audits/walk-audit-phone-v3.jpg', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Walk a street with neighbors and tell the city what needs fixing',
+    description: 'Walk a street with neighbors for about an hour. The organizer takes what you found to the city.',
+    images: ['https://www.gogreenstreets.org/images/walk-audits/walk-audit-phone-v3.jpg'],
   },
 }
 
@@ -48,12 +54,12 @@ interface ListedWalk {
 }
 
 // The walk itself on a phone: stop 1's yes-or-no questions (a screenshot of
-// /walk-audit on the test audit, 2026-12-11).
+// /walk-audit on the test audit, retaken 2026-12-12; cropped above the second question so it ends cleanly).
 const PHONE = {
-  src: '/images/walk-audits/stop-questions-phone.jpg',
+  src: '/images/walk-audits/stop-questions-phone-v4.jpg',
   w: 914,
-  h: 1564,
-  alt: 'A phone showing stop 1 of a walk audit: watch how long the walk signal gives people to cross, then yes-or-no questions about the sidewalk',
+  h: 1182,
+  alt: 'A phone showing stop 1 of a walk audit: the first yes-or-no question about the corner, answered Yes',
 }
 
 const TEST_AUDIT_ID = 'a709603b-1edb-4d3a-becd-9168373e56a3'
@@ -80,13 +86,24 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
   const { data } = await db.rpc('get_listed_walk_audits')
   const walks = (Array.isArray(data) ? data : []) as ListedWalk[]
   // On a local dev server only, ?preview=1 lists the test audit so the
-  // "Coming up" list can be checked without listing a walk publicly.
+  // "Walk audits coming up" list can be checked without listing a walk publicly.
   if (process.env.NODE_ENV === 'development' && (await searchParams).preview === '1' && walks.length === 0) {
     const { data: t } = await db.from('walk_audits')
       .select('title, area_label, city, scheduled_for, starts_at, meet_place, organizer_name, org_name, participant_token')
       .eq('id', TEST_AUDIT_ID).maybeSingle()
     if (t?.scheduled_for) walks.push(t as ListedWalk)
   }
+
+  // Local dev only: ?preview=error shows the form's error line without sending.
+  const previewError = process.env.NODE_ENV === 'development' && (await searchParams).preview === 'error'
+
+  const phonePicture = (
+    <figure className="md:hidden">
+      <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl shadow-sm">
+        <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes="340px" />
+      </div>
+    </figure>
+  )
 
   return (
     <>
@@ -98,13 +115,13 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
               <h1 className="font-(family-name:--font-headline) text-[2rem] font-extrabold leading-[1.1] md:text-[2.75rem]">
                 Walk a street with neighbors and tell the city what needs fixing
               </h1>
-              <p className="max-w-[34rem] text-[17px] leading-relaxed text-[#374151]">
-                About an hour. You stop at a few spots, answer questions on your phone and take photos. No app to download. Afterward, the organizer takes what you found, with photos, to the city.
+              <p className="max-w-[34rem] text-[17px] leading-relaxed text-wa-body">
+                About an hour. You stop at 3 to 5 places, answer 8 quick questions at each one on your phone and take photos. No app to download. Afterward, the walk&apos;s leader takes what the group found to the city.
               </p>
             </div>
             {walks.length > 0 && (
               <div>
-                <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">Coming up</h2>
+                <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">Walk audits coming up</h2>
                 <ul className="mt-4 space-y-3">
                   {walks.map((w) => {
                     const t = tile(w.scheduled_for)
@@ -113,7 +130,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
                       <li key={w.participant_token}>
                         <Link
                           href={`/walk-audit/${w.participant_token}`}
-                          className="flex items-center gap-4 rounded-2xl border border-gray-300 p-4 transition-colors hover:border-[#2966E5]"
+                          className="flex items-center gap-4 rounded-2xl border border-gray-300 p-4 transition-colors hover:border-blue"
                         >
                           <div className="w-[58px] shrink-0 overflow-hidden rounded-[10px] border-2 border-navy text-center" aria-hidden>
                             <div className="bg-navy py-0.5 text-[13px] font-bold text-white">{t.month}</div>
@@ -121,14 +138,14 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-[17px] font-bold">{w.title}</p>
-                            <p className="text-[15px] font-semibold text-[#191A2E]">{t.weekday}{time ? ` at ${time}` : ''}</p>
+                            <p className="text-[15px] font-semibold text-navy">{t.weekday}{time ? ` at ${time}` : ''}</p>
                             {(w.meet_place || w.area_label) && (
-                              <p className="text-[15px] text-[#374151]">
+                              <p className="text-[15px] text-wa-body">
                                 Meet at {w.meet_place ?? w.area_label}{w.city ? `, ${w.city}` : ''}
                               </p>
                             )}
                           </div>
-                          <span className="shrink-0 text-[15px] font-bold text-[#2966E5]">Join</span>
+                          <span className="shrink-0 text-[15px] font-bold text-blue">Join</span>
                         </Link>
                       </li>
                     )
@@ -136,24 +153,26 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
                 </ul>
               </div>
             )}
+            {/* Phones: the walk itself. With walks listed it sits between them and
+                the form (gate reviews 3 and 4); with none, the form comes first
+                so the one thing to do is on the first screen (review 10 Next 4). */}
+            {walks.length > 0 && phonePicture}
             <div className="rounded-2xl bg-[#F4F6FA] p-6">
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
-                {walks.length > 0 ? 'Nothing near you?' : 'Get a walk on your street'}
+                {walks.length > 0 ? 'No walk audit near you?' : 'Bring a walk audit to your street'}
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#374151]">
-                Tell us your street. We&apos;ll email you when a walk is set near it, or help you host one.
-              </p>
-              <HostForm />
+              <p className="mt-2 text-[16px] text-wa-body">We run walks in Somerville. Ask us about your town.</p>
+              <HostForm previewError={previewError} />
             </div>
-            <p className="text-[15px] text-[#374151]">
+            {walks.length === 0 && phonePicture}
+            <p className="text-[15px] text-wa-body">
               On a town committee or a walking or biking group?{' '}
-              <Link href="/data" className="font-semibold text-[#2966E5] underline underline-offset-2">Get the walk audit data</Link>
+              <Link href="/data" className="font-semibold text-blue underline underline-offset-2">Get the walk audit data</Link>
             </p>
           </div>
-          <figure className="mx-auto w-full max-w-[360px] md:sticky md:top-24 md:max-w-[420px] md:self-start">
+          <figure className="mx-auto hidden w-full max-w-[420px] md:sticky md:top-24 md:block md:self-start">
             <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full rounded-2xl" sizes="(min-width: 768px) 420px, 360px" />
-            <figcaption className="mt-2 text-center text-[14px] text-[#4B5563]">At each stop: yes-or-no questions and a photo</figcaption>
-          </figure>
+                </figure>
         </section>
       </main>
       <Footer variant="light" />
