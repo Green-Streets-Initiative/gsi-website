@@ -37,7 +37,8 @@ export async function forwardRouteIssue(
           ...(ip ? { 'x-advisor-client-ip': ip } : {}),
         },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10000),
+    // The function answers within about 6 s of filing (Shift 01990); room for a cold start.
+    signal: AbortSignal.timeout(15000),
   })
   const data = await res.json().catch(() => ({}))
   return { status: res.status, data: data && typeof data === 'object' ? (data as Record<string, unknown>) : {} }

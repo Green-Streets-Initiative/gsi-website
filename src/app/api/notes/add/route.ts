@@ -116,6 +116,8 @@ export async function POST(req: NextRequest) {
         held: data.held && typeof data.held === 'object' ? data.held : null,
         // 01988: Shift filed it with the town.
         filed: data.filed && typeof data.filed === 'object' ? data.filed : null,
+        // 01990: still being sent; the sheet says so, never "sent".
+        pending: data.pending && typeof data.pending === 'object' ? data.pending : null,
       })
     }
     // Not saved: the photo has nothing to belong to.

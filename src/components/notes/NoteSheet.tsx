@@ -50,7 +50,7 @@ type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } |
 /** Where a town work order goes (01818): the town's own report page, or why the town can't fix it. */
 type NoteTown = { town: string; url: string | null }
 type NoteHeld = { owner: 'massdot' | 'dcr' | 'state'; street: string | null }
-type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; filed: { town: string; combined: boolean; url: string | null } | null; text: string }
+type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; filed: { town: string; combined: boolean; url: string | null; pending?: boolean } | null; text: string }
 
 /** Whether this site has words for a key (the app's i18n.exists). */
 const hasWords = (key: string): boolean => key in notesStrings.en
@@ -336,7 +336,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     try {
       const res = await fetch('/api/notes/add', { method: 'POST', body: form })
       const data = (await res.json().catch(() => null)) as
-        { ok?: boolean; id?: unknown; destination?: { town?: unknown; url?: unknown } | null; held?: { owner?: unknown; street?: unknown } | null; filed?: { town?: unknown; combined?: unknown; url?: unknown } | null } | null
+        { ok?: boolean; id?: unknown; destination?: { town?: unknown; url?: unknown } | null; held?: { owner?: unknown; street?: unknown } | null; filed?: { town?: unknown; combined?: unknown; url?: unknown } | null; pending?: { town?: unknown } | null } | null
       if (res.ok && data?.ok) {
         setSentWith({ words: !!body.note, photo: photo.status === 'ready', osm: body.osm })
         // A town work order: where to send it, or why the town can't fix it.
@@ -348,7 +348,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
           : noteKindLabel(enT, kind)
         const sentFiled = data.filed && typeof data.filed.town === 'string'
           ? { town: data.filed.town, combined: data.filed.combined === true, url: safeUrl(typeof data.filed.url === 'string' ? data.filed.url : null) }
-          : null
+          : data.pending && typeof data.pending.town === 'string' ? { town: data.pending.town, combined: false, url: null, pending: true } : null
         setSentTo({
           id: typeof data.id === 'string' ? data.id : null,
           town: d && typeof d.town === 'string' ? { town: d.town, url: safeUrl(typeof d.url === 'string' ? d.url : null) } : null,
@@ -367,7 +367,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
           has_note: !!body.note,
           has_photo: photo.status === 'ready',
           has_email: !!body.email,
-          filed: sentFiled ? (sentFiled.combined ? 'combined' : 'filed') : 'no',
+          filed: sentFiled ? (sentFiled.pending ? 'pending' : sentFiled.combined ? 'combined' : 'filed') : 'no',
           osm: body.osm,
           seconds_on_screen: Math.round((Date.now() - openedAt.current) / 1000),
         })
@@ -439,7 +439,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
           <div className="min-w-0">
             <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-[1.0625rem] font-extrabold leading-snug outline-none">
               {state === 'sent'
-                ? sentTo?.filed && !sentTo.filed.combined ? t('notes.filed_title', { town: sentTo.filed.town }) : t('notes.thanks_title')
+                ? sentTo?.filed && !sentTo.filed.combined ? t(sentTo.filed.pending ? 'notes.pending_title' : 'notes.filed_title', { town: sentTo.filed.town }) : t('notes.thanks_title')
                 : t('notes.sheet_title')}
             </h2>
             {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{townFiles && fileTown ? t('notes.sheet_sub_file', { town: fileTown }) : t('notes.sheet_sub')}</p>}
@@ -463,6 +463,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
             {sentWith.osm && <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{t('notes.thanks_osm_web')}</p>}
             {sentTo?.filed ? (
               <>
+                {sentTo.filed.pending && (
+                  <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t('notes.pending_body')}</p>
+                )}
                 {sentTo.filed.combined && (
                   <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t('notes.filed_combined_body', { town: sentTo.filed.town })}</p>
                 )}

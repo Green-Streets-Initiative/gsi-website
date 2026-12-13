@@ -78,7 +78,8 @@ async function forward(req: NextRequest, body: Record<string, unknown>, member: 
         }),
     },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10000),
+    // The function answers within about 6 s of filing (Shift 01990); room for a cold start.
+    signal: AbortSignal.timeout(15000),
   })
   const data = await res.json().catch(() => ({}))
   return { status: res.status, data: data && typeof data === 'object' ? data as Record<string, unknown> : {} }
@@ -208,6 +209,8 @@ export async function POST(req: NextRequest) {
         ...(data.destination !== undefined ? { destination: data.destination } : {}),
         ...(data.held ? { held: data.held } : {}),
         ...(data.filed ? { filed: data.filed } : {}),
+        // Shift 01990: still being sent.
+        ...(data.pending ? { pending: data.pending } : {}),
       })
     }
     // Not saved: the photo has nothing to belong to.

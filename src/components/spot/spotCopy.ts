@@ -110,6 +110,8 @@ export interface SpotFiled {
   combined: boolean
   /** The town's own page for the report, when it gave one. */
   url?: string | null
+  /** Still being sent (Shift 01990): say "sending", never "sent". */
+  pending?: boolean
 }
 
 /** Whether Shift files this choice in the destination's town (the app's

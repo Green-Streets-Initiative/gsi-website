@@ -380,9 +380,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           ? { owner: h.owner, street: typeof h.street === 'string' ? h.street : null }
           : null
         const f = data.filed as { town?: unknown; combined?: unknown; url?: unknown } | null | undefined
+        const p = data.pending as { town?: unknown } | null | undefined
         const filed: SpotFiled | null = f && typeof f.town === 'string'
           ? { town: f.town, combined: f.combined === true, url: safeUrl(typeof f.url === 'string' ? f.url : null) }
-          : null
+          : p && typeof p.town === 'string' ? { town: p.town, combined: false, url: null, pending: true } : null
         setAnswer({
           id: typeof data.id === 'string' ? data.id : null,
           destination: d && typeof d.town === 'string' ? d : null,
@@ -402,7 +403,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           has_email: isMember === false && !!email.trim(),
           has_town: !!d?.town,
           has_town_page: !!safeUrl(d?.url),
-          filed: filed ? (filed.combined ? 'combined' : 'filed') : 'no',
+          filed: filed ? (filed.pending ? 'pending' : filed.combined ? 'combined' : 'filed') : 'no',
           seconds_on_screen: Math.round((Date.now() - openedAt.current) / 1000),
         })
         return
@@ -534,7 +535,8 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                 </>
               ) : answer?.filed ? (
                 <>
-                  <p className="text-[1.0625rem] font-bold">{tr('spot.filed_title', { town: answer.filed.town })}</p>
+                  <p className="text-[1.0625rem] font-bold">{tr(answer.filed.pending ? 'spot.pending_title' : 'spot.filed_title', { town: answer.filed.town })}</p>
+                  {answer.filed.pending && <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">{tr('spot.pending_body')}</p>}
                   <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">
                     {answer.filed.combined
                       ? tr('spot.filed_combined_body', { town: answer.filed.town })
