@@ -448,26 +448,7 @@
       "do_not": "Do not assume a guide is discoverable just because its own /guides/<slug> URL returns 200. After shipping a guide, check the /guides index, sitemap.xml and llms.txt too — the slug route is dynamic and will 200 well before the index catches up."
     }
   ],
-  "pending": [
-    {
-      "report_date": "2026-12-13",
-      "item_n": 1,
-      "type": "Search Console (browser)",
-      "hyp": "hyp-32",
-      "experiment_id": "exp-2026-12-1",
-      "title": "Request indexing for /logan/brandeis, /logan/lesley, /logan/simmons; URL-inspect and re-request /trails/bruce-freeman-rail-trail",
-      "ship_steps": "Search Console (Keith's Chrome) URL inspection -> Request indexing for the three Logan pages. For Bruce Freeman, record what inspection reports (crawled? Google-selected canonical? errors), then Request indexing. Record the date in exp-2026-12-1. Supersedes pending item 1 of 2026-12-06 (Beaver Brook and Quincy Shore now show impressions; no re-request needed)."
-    },
-    {
-      "report_date": "2026-12-13",
-      "item_n": 2,
-      "type": "page edit",
-      "hyp": "hyp-31",
-      "title": "T fares guide search title and description name the passes and prices",
-      "ref": "not yet built (exact text in the 2026-12-13 report)",
-      "ship_steps": "Edit the existing English search override for how-to-pay-for-the-t (set by exp-2026-10-2 in 5862843; find it in src/components/guides/GuideView.tsx searchMeta or src/app/guides/[slug]/page.tsx): title 'How to pay for the T in Boston: tap, CharlieCard, day and monthly passes'; description built from prices.json mbta.subwaySingle / dayPass / weekPass / linkPassMonthly: 'A subway ride is $2.40. Day pass $11, 7-day $22.50, monthly LinkPass $90: which one saves you money, and how the free 2-hour transfer works.' Heading and body unchanged. Typecheck, ship, inspect.mjs meta --expect, IndexNow the path, add exp row (verdict 2027-01-24, base 3,477 impr / 17 clicks = 0.49% at 7.2, 28 days to 12-11). Check the transfer pilot (ends 2027-03-01) wording before then."
-    }
-  ],
+  "pending": [],
   "_pending_aged_2026_12_13": "Pending item 1 of 2026-12-06 rolled into item 1 of 2026-12-13 (3 Logan pages + Bruce Freeman); the other two trail re-requests were overtaken (Beaver Brook 392 impr, Quincy Shore 94 in 28 days).",
   "_shipped_2026_11_08": "exp-2026-11-4 (SEO item 1 of 2026-11-08, Boston in the translated guides' titles) shipped straight to main 2026-11-08 in an interactive session; 79 of 84 titles changed. Verdict 2026-12-20 on locale-page CTR (base 16 / 2,912 = 0.55%).",
   "_shipped_2026_11_15": "SEO items 1, 3 and 4 of 2026-11-15 shipped straight to main in an interactive session (d207784d). Sitemap now 513 URLs: events 205 (36 of them series pages), es / pt-BR / zh-Hans 29 each. Item 2 (request indexing for the five pages) done the same day in Search Console. Later the same day (250c71f9): past one-off rides and walks canonical to their host's page, host pages retitled \"<host>: upcoming group rides and schedule\"; indexing requested by hand for /events/organizers/boston-cafe-bikers and four series pages (critical-mass-boston, wednesday-wheelers, the Fresh Pond sunset walk, the Arnold Arboretum nature walk). Ten hand requests used on 2026-11-15.",
