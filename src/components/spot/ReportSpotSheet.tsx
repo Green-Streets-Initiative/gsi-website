@@ -198,6 +198,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   const [choice, setChoice] = useState<SpotChoice | null>(null)
   const [detail, setDetail] = useState<string | null>(null)
   const [access, setAccess] = useState(false)
+  // A visitor (not signed in) leaves an email to hear back (Shift 01988);
+  // a member hears in the app.
+  const [email, setEmail] = useState('')
+  const [isMember, setIsMember] = useState(false)
   const [note, setNote] = useState('')
   const [pin, setPin] = useState<Spot>(spot)
   const [dest, setDest] = useState<SpotDestination | null>(null)
@@ -219,6 +223,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
     setDetail(null)
     setAccess(false)
     setNote('')
+    void memberToken().then((t) => setIsMember(!!t))
     setPin(spot)
     setDest(null)
     setRoad(null)
@@ -339,6 +344,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       detail: choice === 'map_wrong' ? null : detail,
       access_barrier: choice !== 'map_wrong' && access,
       note: note.trim() || null,
+      ...(!isMember && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
       segment: { lat: Number(pin.lat.toFixed(6)), lng: Number(pin.lng.toFixed(6)), ...(place ? { label: place.slice(0, 120) } : {}) },
     }))
     if (photo.status === 'ready') form.append('photo', photo.blob, 'spot.jpg')
@@ -422,6 +428,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
 
   // Shift files it with the town for this member (version 2, as in the app).
   const willFile = !!choice && isSpotKind(choice) && !notForTown && !stateRoad && filesHere(dest, choice, detail)
+  // Dev only: show the visitor's email field in a town that is still off,
+  // to test a dry run with a test account's email (Shift 01988).
+  const testFiling = process.env.NODE_ENV !== 'production' && !!choice && isSpotKind(choice) && !notForTown && !stateRoad &&
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test')
 
   // The line above Send: what happens next.
   const nextLine = choice === 'map_wrong'
@@ -501,8 +511,13 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                 <>
                   <p className="text-[1.0625rem] font-bold">{tr('spot.filed_title', { town: answer.filed.town })}</p>
                   <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">
-                    {tr(answer.filed.combined ? 'spot.filed_combined_body' : 'spot.filed_body_web', { town: answer.filed.town })}
+                    {answer.filed.combined
+                      ? tr('spot.filed_combined_body', { town: answer.filed.town })
+                      : tr(!isMember && email.trim() ? 'spot.filed_body_email' : 'spot.filed_body_web', { town: answer.filed.town })}
                   </p>
+                  {answer.filed.combined && !isMember && email.trim() && (
+                    <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">{tr('spot.filed_body_email', { town: answer.filed.town })}</p>
+                  )}
                 </>
               ) : townUrl && town ? (
                 <>
@@ -650,6 +665,28 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                 <p id={`${titleId}-count`} className="mt-1 text-right text-[0.875rem] tabular-nums text-[#4A4D68]">
                   {tr('spot.left', { n: NOTE_MAX - note.length })}
                 </p>
+
+                {/* Email (optional, visitors): how they hear back once it's filed */}
+                {!isMember && (willFile || testFiling) && (
+                  <>
+                    <label className="mt-3 block text-[0.9375rem] font-bold" htmlFor={`${titleId}-email`}>
+                      {tr('spot.email_label')} <span className="font-normal text-[#4A4D68]">{tr('spot.optional')}</span>
+                    </label>
+                    <input
+                      id={`${titleId}-email`}
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value.slice(0, 254))}
+                      aria-describedby={`${titleId}-email-hint`}
+                      className="mt-1.5 block w-full rounded-[10px] border-[1.5px] border-[rgba(25,26,46,0.15)] bg-white px-3 py-2.5 text-[1rem] text-[#191A2E] outline-none focus:border-[#2D6A4F]"
+                    />
+                    <p id={`${titleId}-email-hint`} className="mt-1 text-[0.875rem] text-[#4A4D68]">
+                      {dest?.town ? tr('spot.email_hint', { town: dest.town }) : tr('spot.email_hint_any')}
+                    </p>
+                  </>
+                )}
 
                 {/* Photo (optional): last, since towns get the words and the spot */}
                 <div className="mt-4">

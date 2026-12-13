@@ -95,6 +95,8 @@ export async function POST(req: NextRequest) {
     both_ways: n.both_ways === true,
     osm: n.osm === true,
     segment: n.segment,
+    // How a visitor hears back once it's filed with the town (Shift 01988).
+    ...(typeof n.email === 'string' && n.email.trim() ? { email: n.email.trim().slice(0, 254) } : {}),
     photo_path: photoPath,
     app_version: siteVersion(),
   }
@@ -110,6 +112,8 @@ export async function POST(req: NextRequest) {
         // 01818: only for a town work order.
         destination: data.destination && typeof data.destination === 'object' ? data.destination : null,
         held: data.held && typeof data.held === 'object' ? data.held : null,
+        // 01988: Shift filed it with the town.
+        filed: data.filed && typeof data.filed === 'object' ? data.filed : null,
       })
     }
     // Not saved: the photo has nothing to belong to.

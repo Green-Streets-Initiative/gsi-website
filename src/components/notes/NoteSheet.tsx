@@ -13,6 +13,7 @@ import {
 import { notesStrings, type NotesKey } from '@/lib/site-strings/notes'
 import { copyText, detailsOf, forTown, kindRow, safeUrl, sheetChoices, useReportKinds } from '@/lib/street-reports'
 import { mapsLink } from '@/components/spot/spotCopy'
+import { supabase } from '@/lib/supabase'
 import { defaultTrack, type Track } from './NoteDetail'
 import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
@@ -48,7 +49,7 @@ type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } |
 /** Where a town work order goes (01818): the town's own report page, or why the town can't fix it. */
 type NoteTown = { town: string; url: string | null }
 type NoteHeld = { owner: 'massdot' | 'dcr' | 'state'; street: string | null }
-type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; text: string }
+type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; filed: { town: string; combined: boolean } | null; text: string }
 
 /** Whether this site has words for a key (the app's i18n.exists). */
 const hasWords = (key: string): boolean => key in notesStrings.en
@@ -188,6 +189,10 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const [copyFailed, setCopyFailed] = useState(false)
   const [bothWays, setBothWays] = useState(false)
   const [note, setNote] = useState('')
+  // A town work order the town takes from Green Streets (Shift 01988): filed
+  // for them, and an email is how they hear back.
+  const [email, setEmail] = useState('')
+  const [fileKinds, setFileKinds] = useState<string[] | null>(null)
   const [photo, setPhoto] = useState<Photo>({ status: 'none' })
   const [osm, setOsm] = useState(false)
   const [state, setState] = useState<SendState>('idle')
@@ -227,9 +232,16 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     settleTimer.current = setTimeout(() => {
       const seq = ++askSeq.current
       const near = usable.length >= 2 ? nearestOnLine(usable, p) : null
-      void streetAt(near && near.metres <= ON_LINE_M ? near.at : p).then((name) => {
+      const spot = near && near.metres <= ON_LINE_M ? near.at : p
+      void streetAt(spot).then((name) => {
         if (seq === askSeq.current) setStreet(name)
       })
+      // Which choices this town takes from Green Streets right here.
+      void Promise.resolve(supabase.rpc('report_spot_destination', { p_lat: spot.lat, p_lng: spot.lng })).then(({ data }) => {
+        if (seq !== askSeq.current) return
+        const k = (data as { file_kinds?: unknown } | null)?.file_kinds
+        setFileKinds(Array.isArray(k) ? k.filter((x): x is string => typeof x === 'string') : [])
+      }).catch(() => {})
     }, 450)
   }
 
@@ -275,6 +287,11 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const details = detailsOf(reportKinds, kind, (k, d) => hasWords(`notes.detail_${k}_${d}`))
   const needsDetail = details.length > 0 && !detail
   const toTown = forTown(row, detail)
+  const fileKey = kind ? (detail ? `${kind}:${detail}` : kind) : ''
+  const willFile = toTown && !!kind && !!fileKinds && (fileKinds.includes(fileKey) || fileKinds.includes(kind))
+  // Dev only: show the email field in a town that is still off, to test a dry run.
+  const testFiling = toTown && process.env.NODE_ENV !== 'production' &&
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test')
   const canSend = !!kind && state !== 'sending' && !working && !needsDetail
   const bikeChoices = sheetChoices(reportKinds, 'bike', (k) => hasWords(`notes.kind_${k}`)) as NoteSheetKind[]
   const choices: NoteSheetKind[] = bikeChoices.length > 0 ? bikeChoices : [...NOTE_KINDS]
@@ -291,6 +308,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       both_ways: both,
       osm: canOsm && osm,
       segment: { lat: Number(at.lat.toFixed(6)), lng: Number(at.lng.toFixed(6)), ...(street ? { label: street.slice(0, 120) } : {}) },
+      ...((willFile || testFiling) && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
     }
     const form = new FormData()
     form.append('note', JSON.stringify(body))
@@ -298,7 +316,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     try {
       const res = await fetch('/api/notes/add', { method: 'POST', body: form })
       const data = (await res.json().catch(() => null)) as
-        { ok?: boolean; id?: unknown; destination?: { town?: unknown; url?: unknown } | null; held?: { owner?: unknown; street?: unknown } | null } | null
+        { ok?: boolean; id?: unknown; destination?: { town?: unknown; url?: unknown } | null; held?: { owner?: unknown; street?: unknown } | null; filed?: { town?: unknown; combined?: unknown } | null } | null
       if (res.ok && data?.ok) {
         setSentWith({ words: !!body.note, photo: photo.status === 'ready', osm: body.osm })
         // A town work order: where to send it, or why the town can't fix it.
@@ -312,6 +330,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
           id: typeof data.id === 'string' ? data.id : null,
           town: d && typeof d.town === 'string' ? { town: d.town, url: safeUrl(typeof d.url === 'string' ? d.url : null) } : null,
           held: owner ? { owner, street: typeof h?.street === 'string' ? h.street : null } : null,
+          filed: data.filed && typeof data.filed.town === 'string' ? { town: data.filed.town, combined: data.filed.combined === true } : null,
           text: [street ? `${problem} near ${street}.` : `${problem}.`, words, `Map: ${mapsLink(at.lat, at.lng)}`].filter(Boolean).join(' '),
         })
         setState('sent')
@@ -414,7 +433,11 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
               <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{sentWith.photo ? t('notes.thanks_photo') : t('notes.thanks_words')}</p>
             )}
             {sentWith.osm && <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{t('notes.thanks_osm_web')}</p>}
-            {sentTo?.held ? (
+            {sentTo?.filed ? (
+              <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">
+                {t(sentTo.filed.combined ? 'notes.filed_combined_body' : email.trim() ? 'notes.filed_body_email' : 'notes.filed_body', { town: sentTo.filed.town })}
+              </p>
+            ) : sentTo?.held ? (
               <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">
                 {t('notes.held_body', {
                   street: sentTo.held.street ?? t('spot_report.this_street'),
@@ -553,6 +576,26 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                   <p id={`${titleId}-count`} className="mt-1 text-right text-[0.875rem] tabular-nums text-[#4A4D68]">
                     {t('route_report.left', { count: NOTE_MAX - Array.from(note).length })}
                   </p>
+
+                  {/* Email (optional): how they hear back once it's filed with the town */}
+                  {(willFile || testFiling) && (
+                    <>
+                      <label className="mt-3 block text-[0.9375rem] font-bold" htmlFor={`${titleId}-email`}>
+                        {t('notes.email_label')} <span className="font-normal text-[#4A4D68]">{t('notes.optional')}</span>
+                      </label>
+                      <input
+                        id={`${titleId}-email`}
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value.slice(0, 254))}
+                        aria-describedby={`${titleId}-email-hint`}
+                        className="mt-1.5 block w-full rounded-[10px] border-[1.5px] border-[rgba(25,26,46,0.15)] bg-white px-3 py-2.5 text-[1rem] text-[#191A2E] outline-none focus:border-[#2D6A4F]"
+                      />
+                      <p id={`${titleId}-email-hint`} className="mt-1 text-[0.875rem] text-[#4A4D68]">{t('notes.email_hint')}</p>
+                    </>
+                  )}
 
                   {/* One photo (optional) */}
                   <input ref={takeRef} type="file" accept="image/*" capture="environment" className="hidden"

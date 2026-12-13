@@ -192,6 +192,8 @@ export async function POST(req: NextRequest) {
     detail: report.detail,
     access_barrier: report.access_barrier === true,
     note: report.note,
+    // A visitor's email, to hear back once it's filed (Shift 01988); the function checks it.
+    ...(typeof report.email === 'string' && report.email.trim() ? { email: report.email.trim().slice(0, 254) } : {}),
     segment: report.segment,
     photo_path: photoPath,
     app_version: sha ? `web-${sha.slice(0, 7)}` : 'web',
