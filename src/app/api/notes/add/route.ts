@@ -103,7 +103,10 @@ export async function POST(req: NextRequest) {
 
   try {
     // Development only: ?filing_test sends as the test member, a dry run.
-    const tester = process.env.NODE_ENV === 'development' && n.filing_test === true ? await devTesterToken() : null
+    const dev = process.env.NODE_ENV === 'development'
+    const tester = dev && (n.filing_test === 'on' || n.filing_test === 'pending') ? await devTesterToken() : null
+    // ?filing_test=pending: the "sending" answer a slow filing gets.
+    const devPending = dev && n.filing_test === 'pending'
     const { status, data } = await forwardRouteIssue(req, body, tester ?? undefined)
     if (status >= 200 && status < 300 && data.ok) {
       return NextResponse.json({
@@ -115,9 +118,10 @@ export async function POST(req: NextRequest) {
         destination: data.destination && typeof data.destination === 'object' ? data.destination : null,
         held: data.held && typeof data.held === 'object' ? data.held : null,
         // 01988: Shift filed it with the town.
-        filed: data.filed && typeof data.filed === 'object' ? data.filed : null,
+        filed: data.filed && typeof data.filed === 'object' && !devPending ? data.filed : null,
         // 01990: still being sent; the sheet says so, never "sent".
-        pending: data.pending && typeof data.pending === 'object' ? data.pending : null,
+        pending: data.pending && typeof data.pending === 'object' ? data.pending
+          : devPending && data.filed && typeof data.filed === 'object' ? { town: (data.filed as { town?: unknown }).town } : null,
       })
     }
     // Not saved: the photo has nothing to belong to.

@@ -9,6 +9,7 @@ import { haversineMeters } from '@/lib/geo/measure'
 import { resolvePlaceLabel } from '@/lib/nearby/neighborhood'
 import { supabase } from '@/lib/supabase'
 import { EmailField, emailProblem } from '@/components/spot/EmailField'
+import { devFileKinds, filingTest } from '@/lib/dev/filing-test'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
 import { toJpeg } from '@/lib/photo/to-jpeg'
 import { useNearbyT } from '@/components/nearby/NearbyI18n'
@@ -54,7 +55,7 @@ export interface ReportSpotSheetProps {
 
 type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'too_many'
 type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } | { status: 'ready'; blob: Blob; url: string }
-type Answer = { id: string | null; destination: SpotDestination | null; held: SpotHeld | null; filed: SpotFiled | null }
+type Answer = { id: string | null; destination: SpotDestination | null; held: SpotHeld | null; filed: SpotFiled | null; promised?: boolean }
 
 /** The label passed in names the starting spot; past this, the pin is somewhere else. */
 const LABEL_RADIUS_M = 75
@@ -293,6 +294,8 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
         }
       }
     } catch { /* no town: the sheet still saves */ }
+    // Dev only (?filing_test): the town's real filing choices while it is off.
+    if (d && (d.file_kinds?.length ?? 0) === 0 && filingTest()) d.file_kinds = await devFileKinds(d.town)
     if (seq !== askSeq.current) return
     setDest(d)
 
@@ -346,7 +349,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
 
   const send = async () => {
     if (!choice || needsDetail || state === 'sending' || photo.status === 'working') return
-    if (isMember === false && (willFile || testFiling) && emailProblem(email)) {
+    if (isMember === false && willFile && emailProblem(email)) {
       setEmailChecked(true)
       const field = document.getElementById(`${titleId}-email`)
       field?.focus()
@@ -363,6 +366,8 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       note: note.trim() || null,
       ...(isMember === false && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
       segment: { lat: Number(pin.lat.toFixed(6)), lng: Number(pin.lng.toFixed(6)), ...(place ? { label: place.slice(0, 120) } : {}) },
+      // Dev only: show the "sending" screen a slow filing gets.
+      ...(willFile && filingTest() === 'pending' ? { filing_test: 'pending' } : {}),
     }))
     if (photo.status === 'ready') form.append('photo', photo.blob, 'spot.jpg')
     try {
@@ -389,6 +394,8 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           destination: d && typeof d.town === 'string' ? d : null,
           held,
           filed,
+          // The sheet said "Send to <town>": if it didn't go, say so (gate 2026-12-13).
+          promised: willFile,
         })
         setState('sent')
         // Never the note: what was picked, and what came with it.
@@ -449,15 +456,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
 
   // Shift files it with the town for this member (version 2, as in the app).
   const willFile = !!choice && isSpotKind(choice) && !notForTown && !stateRoad && filesHere(dest, choice, detail)
-  // Dev only: show this sheet as a visitor sees it once the town is on (the
-  // email field and the filing words), in a town that is still off, to test
-  // a dry run with a test account's email (Shift 01988).
-  const testParam = process.env.NODE_ENV !== 'production' &&
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test')
-  const testFiling = testParam && !!choice && isSpotKind(choice) && !notForTown && !stateRoad
   // Before a pick: this town takes reports from Green Streets, so the sheet
   // promises the same thing from its first line to Send (gate 2026-12-13).
-  const townFiles = !!dest && ((dest.file_kinds?.length ?? 0) > 0 || testParam)
+  const townFiles = !!dest && (dest.file_kinds?.length ?? 0) > 0
 
   // The line above Send: what happens next.
   const nextLine = choice === 'map_wrong'
@@ -466,7 +467,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       ? tr('spot.next_no_town')
     : stateRoad
       ? tr('spot.next_held', { street: road?.street ?? tr('spot.this_street'), town: dest?.town ?? tr('spot.the_town') })
-    : (willFile || testFiling || (!choice && townFiles)) && dest
+    : (willFile || (!choice && townFiles)) && dest
       ? tr('spot.next_file', { town: dest.town })
     : dest && safeUrl(dest.url)
       ? tr('spot.next_town', { town: dest.town })
@@ -560,7 +561,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                 <>
                   <p className="text-[1.0625rem] font-bold">{tr('spot.thanks_town_title', { town })}</p>
                   <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">
-                    {tr('spot.thanks_town_body', { town })}
+                    {tr(answer?.promised ? 'spot.not_filed' : 'spot.thanks_town_body', { town })}
                   </p>
                   <a
                     href={townUrl}
@@ -732,7 +733,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                         </button>
                       </div>
                       <p className="mt-1.5 text-[0.875rem] text-[#4A4D68]">
-                        {(willFile || testFiling) && dest ? tr('spot.photo_hint_filed', { town: dest.town }) : tr('spot.photo_hint')}
+                        {willFile && dest ? tr('spot.photo_hint_filed', { town: dest.town }) : tr('spot.photo_hint')}
                       </p>
                       {photo.status === 'failed' && (
                         <p role="alert" className="mt-1 text-[0.9375rem] text-[#9B2C2C]">{tr('spot.photo_failed')}</p>
@@ -742,7 +743,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                 </div>
 
                 {/* Email (optional, visitors), last before Send: how they hear back once it's filed */}
-                {isMember === false && (willFile || testFiling) && (
+                {isMember === false && willFile && (
                   <EmailField
                     id={`${titleId}-email`}
                     value={email}
@@ -771,7 +772,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   disabled={!choice || needsDetail || state === 'sending' || photo.status === 'working'}
                   className={primary}
                 >
-                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : (willFile || testFiling) && dest ? tr('spot.send_file', { town: dest.town }) : tr('spot.send')}
+                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : willFile && dest ? tr('spot.send_file', { town: dest.town }) : tr('spot.send')}
                 </button>
               </div>
             </>

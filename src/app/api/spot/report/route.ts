@@ -201,6 +201,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    const devPending = process.env.NODE_ENV === 'development' && (report as { filing_test?: unknown }).filing_test === 'pending'
     const { status, data } = await forward(req, body, member)
     if (status >= 200 && status < 300 && data.ok) {
       return NextResponse.json({
@@ -208,9 +209,10 @@ export async function POST(req: NextRequest) {
         ...(data.id !== undefined ? { id: data.id } : {}),
         ...(data.destination !== undefined ? { destination: data.destination } : {}),
         ...(data.held ? { held: data.held } : {}),
-        ...(data.filed ? { filed: data.filed } : {}),
+        // Dev only (?filing_test=pending): the "sending" answer a slow filing gets.
+        ...(data.filed && !devPending ? { filed: data.filed } : {}),
         // Shift 01990: still being sent.
-        ...(data.pending ? { pending: data.pending } : {}),
+        ...(data.pending ? { pending: data.pending } : devPending && data.filed ? { pending: { town: (data.filed as { town?: unknown }).town } } : {}),
       })
     }
     // Not saved: the photo has nothing to belong to.

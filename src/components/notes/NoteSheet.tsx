@@ -15,6 +15,7 @@ import { copyText, detailsOf, forTown, kindRow, safeUrl, sheetChoices, useReport
 import { mapsLink } from '@/components/spot/spotCopy'
 import { supabase } from '@/lib/supabase'
 import { EmailField, emailProblem } from '@/components/spot/EmailField'
+import { devFileKinds, filingTest } from '@/lib/dev/filing-test'
 import { defaultTrack, type Track } from './NoteDetail'
 import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
@@ -50,7 +51,7 @@ type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } |
 /** Where a town work order goes (01818): the town's own report page, or why the town can't fix it. */
 type NoteTown = { town: string; url: string | null }
 type NoteHeld = { owner: 'massdot' | 'dcr' | 'state'; street: string | null }
-type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; filed: { town: string; combined: boolean; url: string | null; pending?: boolean } | null; text: string }
+type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; filed: { town: string; combined: boolean; url: string | null; pending?: boolean } | null; text: string; promised?: boolean }
 
 /** Whether this site has words for a key (the app's i18n.exists). */
 const hasWords = (key: string): boolean => key in notesStrings.en
@@ -246,8 +247,13 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
         if (seq !== askSeq.current) return
         const d = data as { file_kinds?: unknown; town?: unknown } | null
         const k = d?.file_kinds
-        setFileKinds(Array.isArray(k) ? k.filter((x): x is string => typeof x === 'string') : [])
-        setFileTown(typeof d?.town === 'string' ? d.town : null)
+        const kinds = Array.isArray(k) ? k.filter((x): x is string => typeof x === 'string') : []
+        const town = typeof d?.town === 'string' ? d.town : null
+        setFileTown(town)
+        // Dev only (?filing_test): the town's real filing choices while it is off.
+        if (kinds.length === 0 && town && filingTest()) {
+          void devFileKinds(town).then((dk) => { if (seq === askSeq.current) setFileKinds(dk) })
+        } else setFileKinds(kinds)
       }).catch(() => {})
     }, 450)
   }
@@ -296,20 +302,16 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const toTown = forTown(row, detail)
   const fileKey = kind ? (detail ? `${kind}:${detail}` : kind) : ''
   const willFile = toTown && !!kind && !!fileKinds && (fileKinds.includes(fileKey) || fileKinds.includes(kind))
-  // Dev only: show the email field in a town that is still off, to test a dry run.
-  const testFiling = toTown && process.env.NODE_ENV !== 'production' &&
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test')
   useEffect(() => { if (state === 'sent') titleRef.current?.focus() }, [state])
   // Before a pick: say up front that street problems go to the town.
-  const townFiles = (fileKinds?.length ?? 0) > 0 || (process.env.NODE_ENV !== 'production' &&
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('filing_test'))
+  const townFiles = (fileKinds?.length ?? 0) > 0
   const canSend = !!kind && state !== 'sending' && state !== 'closed' && !working && !needsDetail
   const bikeChoices = sheetChoices(reportKinds, 'bike', (k) => hasWords(`notes.kind_${k}`)) as NoteSheetKind[]
   const choices: NoteSheetKind[] = bikeChoices.length > 0 ? bikeChoices : [...NOTE_KINDS]
 
   const send = async () => {
     if (!kind || state === 'sending' || working || needsDetail) return
-    if ((willFile || testFiling) && emailProblem(email)) {
+    if (willFile && emailProblem(email)) {
       setEmailChecked(true)
       const field = document.getElementById(`${titleId}-email`)
       field?.focus()
@@ -326,9 +328,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       both_ways: both,
       osm: canOsm && osm,
       segment: { lat: Number(at.lat.toFixed(6)), lng: Number(at.lng.toFixed(6)), ...(street ? { label: street.slice(0, 120) } : {}) },
-      ...((willFile || testFiling) && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
+      ...(willFile && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
       // Dev only: the server sends it as the test member, a dry run (api/notes/add).
-      ...(testFiling ? { filing_test: true } : {}),
+      ...(willFile && filingTest() ? { filing_test: filingTest() } : {}),
     }
     const form = new FormData()
     form.append('note', JSON.stringify(body))
@@ -354,6 +356,8 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
           town: d && typeof d.town === 'string' ? { town: d.town, url: safeUrl(typeof d.url === 'string' ? d.url : null) } : null,
           held: owner ? { owner, street: typeof h?.street === 'string' ? h.street : null } : null,
           filed: sentFiled,
+          // The sheet said "Send to <town>": if it didn't go, say so (gate 2026-12-13).
+          promised: willFile,
           text: [street ? `${problem} near ${street}.` : `${problem}.`, words, `Map: ${mapsLink(at.lat, at.lng)}`].filter(Boolean).join(' '),
         })
         setState('sent')
@@ -489,7 +493,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
               </p>
             ) : sentTo?.town?.url ? (
               <>
-                <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t('notes.thanks_town_body', { town: sentTo.town.town })}</p>
+                <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t(sentTo.promised ? 'notes.not_filed' : 'notes.thanks_town_body', { town: sentTo.town.town })}</p>
                 <a
                   href={sentTo.town.url}
                   target="_blank"
@@ -650,7 +654,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                             <ImageIcon size={18} aria-hidden /> {t('spot_report.photo_choose')}
                           </button>
                         </div>
-                        <p className="mt-1.5 text-[0.875rem] leading-snug text-[#4A4D68]">{(willFile || testFiling) && fileTown ? t('notes.photo_hint_filed', { town: fileTown }) : t('notes.photo_hint')}</p>
+                        <p className="mt-1.5 text-[0.875rem] leading-snug text-[#4A4D68]">{willFile && fileTown ? t('notes.photo_hint_filed', { town: fileTown }) : t('notes.photo_hint')}</p>
                         {photo.status === 'failed' && (
                           <p role="alert" className="mt-1 text-[0.9375rem] text-[#9B2C2C]">{t('spot_report.photo_failed')}</p>
                         )}
@@ -659,7 +663,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                   </div>
 
                   {/* Email (optional), last before Send: how they hear back once it's filed */}
-                  {(willFile || testFiling) && (
+                  {willFile && (
                     <EmailField
                       id={`${titleId}-email`}
                       value={email}
@@ -696,12 +700,12 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                   {state === 'too_many' ? t('route_report.too_many') : state === 'closed' ? t('notes.closed') : t('route_report.failed')}
                 </p>
               ) : (
-                <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{kind === 'map_wrong' ? t('notes.next_map') : (willFile || testFiling) && fileTown ? t('notes.next_file', { town: fileTown }) : toTown ? t('notes.next_town') : t('notes.next')}</p>
+                <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{kind === 'map_wrong' ? t('notes.next_map') : willFile && fileTown ? t('notes.next_file', { town: fileTown }) : toTown ? t('notes.next_town') : t('notes.next')}</p>
               )}
               <button type="button" onClick={() => void send()} disabled={!canSend} className={primary}>
                 {state === 'sending' || working ? (
                   <span role="status" aria-label={t('notes.send')} className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-[rgba(25,26,46,0.2)] border-t-[#191A2E] align-middle" />
-                ) : !kind ? t('notes.send_pick_first') : needsDetail ? t('spot_report.send_pick_detail') : (willFile || testFiling) && fileTown ? t('notes.send_file', { town: fileTown }) : t('notes.send')}
+                ) : !kind ? t('notes.send_pick_first') : needsDetail ? t('spot_report.send_pick_detail') : willFile && fileTown ? t('notes.send_file', { town: fileTown }) : t('notes.send')}
               </button>
             </div>
           </>
