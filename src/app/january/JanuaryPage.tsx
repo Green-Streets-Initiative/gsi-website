@@ -6,7 +6,6 @@ import { Clock, CurrencyDollar, Heartbeat } from '@phosphor-icons/react'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import PhotoCredit from '@/components/PhotoCredit'
-import StoreBadges from '@/components/StoreBadges'
 import EmailSignup from '@/components/email/EmailSignup'
 import AdvisorFlow, { PLAN_STEP, type PlanContext } from '@/components/commute/AdvisorFlow'
 import JanuaryNumbers, { januaryPick } from '@/components/january/JanuaryNumbers'
@@ -67,7 +66,7 @@ function KeepGoing({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
   const key = januaryPick(ctx)
   const line = key === 'transit' || key === 'bus' ? ctx.plan.transit_legs[0]?.route_name ?? null : null
   return (
-    <div className={`${toneClass('light')} grid gap-3`}>
+    <div className={toneClass('light')}>
       <EmailSignup
         topic="january_checkins"
         source="january"
@@ -79,12 +78,6 @@ function KeepGoing({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
         track={{ way: key, goals: goals.join(',') }}
         className="!bg-white"
       />
-      <div className="rounded-2xl border border-[rgba(25,26,46,0.12)] bg-white p-4">
-        <p className="text-[15px] leading-relaxed text-[#191A2E]">
-          <span className="font-bold">Want to see your January add up?</span> Shift, our free app, adds up your walks, rides and T trips.
-        </p>
-        <StoreBadges placement="january" className="mt-3" />
-      </div>
     </div>
   )
 }

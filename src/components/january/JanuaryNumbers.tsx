@@ -108,7 +108,9 @@ export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals
       tiles.push({
         goal,
         big: `${weekly} minutes a week ${how}`,
-        line: `${where}${Math.min(weekly, WEEKLY_ACTIVE_GOAL)} of the ${WEEKLY_ACTIVE_GOAL} minutes a week health guidelines suggest.`,
+        line: weekly > WEEKLY_ACTIVE_GOAL
+          ? `${where}${where ? 'more' : 'More'} than the ${WEEKLY_ACTIVE_GOAL} minutes a week health guidelines suggest.`
+          : `${where}${weekly} of the ${WEEKLY_ACTIVE_GOAL} minutes a week health guidelines suggest.`,
         meter: Math.min(1, weekly / WEEKLY_ACTIVE_GOAL),
       })
     }
