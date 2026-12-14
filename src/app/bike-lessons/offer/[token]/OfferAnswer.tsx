@@ -1086,6 +1086,12 @@ export default function OfferAnswer({
       <PayDetails
         pay={pay}
         email={view.email ?? null}
+        ids={{ token }}
+        onView={(d) => {
+          if (!(d as { state?: string } | null)?.state) return false
+          setView(d as typeof view)
+          return true
+        }}
         save={async (d) => {
           const res = await fetch('/api/free-lesson', {
             method: 'POST',

@@ -372,6 +372,13 @@ export default function TeachHours({ token }: { token: string }) {
           <PayDetails
             pay={pay}
             email={extra.email ?? null}
+            ids={{ manage: token }}
+            onView={(d) => {
+              const data = d as { teacher?: unknown; pay?: Pay | null; email?: string | null; lessons?: Lesson[] } | null
+              if (!data?.teacher) return false
+              setExtra({ pay: data.pay ?? null, email: data.email ?? null, lessons: data.lessons ?? [] })
+              return true
+            }}
             save={async (d) => {
               const res = await fetch('/api/free-lesson', {
                 method: 'POST',

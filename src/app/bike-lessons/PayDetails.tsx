@@ -1,14 +1,14 @@
 'use client'
 
-import { useState } from 'react'
-import { MAIL_TO, PAYER, W9_URL, type Pay } from './pay-words'
+import { useRef, useState } from 'react'
+import { W9_URL, type Pay } from './pay-words'
 
 /*
  * "How should we pay you?" (Shift 01940). PayPal to an email or phone, or a
  * check our bank mails: no bank account numbers, no tax ID. Asked once, on
  * the lesson page after the first report, and kept on the instructor's
  * teaching page to change. The W-9 is asked here but never holds pay (Keith
- * 2026-12-06).
+ * 2026-12-06); since Shift 01993 they upload it here, into private storage.
  */
 
 type Method = 'paypal' | 'check'
@@ -20,7 +20,7 @@ const FIELD =
 
 const METHODS: { id: Method; title: string; line: string }[] = [
   { id: 'paypal', title: 'PayPal', line: 'To the email or phone number on your PayPal account. It arrives the day we send it.' },
-  { id: 'check', title: 'Check in the mail', line: 'Our bank mails it on the Monday we pay. It usually arrives within a week.' },
+  { id: 'check', title: 'Check in the mail', line: 'We mail it on the Monday we pay. It usually arrives within a week.' },
 ]
 
 const ERRORS: Record<string, string> = {
@@ -35,6 +35,8 @@ export default function PayDetails({
   email,
   save,
   lead = false,
+  ids,
+  onView,
 }: {
   pay: Pay
   /** Their email on file, to start the PayPal box with. */
@@ -42,6 +44,10 @@ export default function PayDetails({
   /** Saves; resolves to false when the server refused a field. */
   save: (d: { method: Method; to: string; name: string }) => Promise<'ok' | 'to' | 'name' | 'failed'>
   lead?: boolean
+  /** Which page this is, for the W-9 upload: the lesson page's token or the teaching page's. */
+  ids: { token: string } | { manage: string }
+  /** The page's fresh view after the W-9 is saved; false when it isn't one. */
+  onView: (data: unknown) => boolean
 }) {
   const [editing, setEditing] = useState(!pay.method)
   const [method, setMethod] = useState<Method | null>(pay.method ?? 'paypal')
@@ -67,14 +73,7 @@ export default function PayDetails({
     else setError(out === 'to' ? method : out)
   }
 
-  const w9 = !pay.w9 && (
-    <p className="mt-5 border-t border-navy/10 pt-4 text-[0.9375rem] leading-relaxed text-navy">
-      We need a W-9 from you so we can send you a 1099 tax form in January. Fill in{' '}
-      <a href={W9_URL} target="_blank" rel="noopener noreferrer" className={LINK}>the IRS form</a>{' '}
-      and email it to <a href={`mailto:${PAYER}?subject=W-9`} className={LINK}>{PAYER}</a>, or mail it to {MAIL_TO}. We pay
-      you every Monday whether or not it’s in.
-    </p>
-  )
+  const w9 = !pay.w9 && <W9Upload ids={ids} onView={onView} />
 
   if (!editing && pay.method && pay.to) {
     return (
@@ -193,6 +192,70 @@ export default function PayDetails({
         {error ? ERRORS[error] : null}
       </p>
       {w9}
+    </div>
+  )
+}
+
+const W9_TYPES: Record<string, string> = {
+  pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', webp: 'image/webp',
+}
+
+/** The W-9: a PDF or a photo, straight into Green Streets' private storage. */
+function W9Upload({ ids, onView }: { ids: { token: string } | { manage: string }; onView: (data: unknown) => boolean }) {
+  const input = useRef<HTMLInputElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function send(file: File) {
+    const type = W9_TYPES[file.name.split('.').pop()?.toLowerCase() ?? ''] ?? file.type
+    if (!Object.values(W9_TYPES).includes(type)) return setError('Upload a PDF or a photo of the form.')
+    if (file.size > 10 * 1024 * 1024) return setError('That file is over 10 MB. Try a PDF or a smaller photo.')
+    setBusy(true)
+    setError(null)
+    const post = (body: object) =>
+      fetch('/api/free-lesson', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...ids, ...body }) })
+        .then((r) => r.json())
+    try {
+      const start = await post({ action: 'w9_start', type })
+      if (!start?.url) throw new Error('start')
+      const put = await fetch(start.url, { method: 'PUT', headers: { 'Content-Type': type }, body: file })
+      if (!put.ok) throw new Error('upload')
+      if (!onView(await post({ action: 'w9_done', path: start.path }))) throw new Error('done')
+    } catch {
+      setError('That didn’t upload. Please try again.')
+    } finally {
+      setBusy(false)
+      if (input.current) input.current.value = ''
+    }
+  }
+
+  return (
+    <div className="mt-5 border-t border-navy/10 pt-4">
+      <p className="text-[1.0625rem] font-bold text-navy">Your W-9</p>
+      <p className="mt-1 text-[0.9375rem] leading-relaxed text-navy">
+        We keep one on file for our tax records. We pay you every Monday either way.
+      </p>
+      <input
+        ref={input}
+        id="w9-file"
+        type="file"
+        accept="application/pdf,image/*,.heic"
+        className="sr-only"
+        onChange={(e) => e.target.files?.[0] && send(e.target.files[0])}
+      />
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => input.current?.click()}
+        className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-2xl border-2 border-forest px-5 text-[1.0625rem] font-bold text-forest transition-opacity hover:opacity-80 disabled:opacity-50 sm:w-auto"
+      >
+        {busy ? 'Uploading…' : 'Upload your W-9'}
+      </button>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy/80">
+        A PDF or a photo works. Need a blank one?{' '}
+        <a href={W9_URL} target="_blank" rel="noopener noreferrer" className={LINK}>Get it from the IRS</a>
+      </p>
+      <p className="mt-2 min-h-[1px] text-[0.9375rem] font-semibold text-[#B42318]" role="alert">{error}</p>
     </div>
   )
 }
