@@ -585,7 +585,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                 <p className="text-[0.9375rem] font-semibold leading-snug text-[#191A2E]" aria-live="polite">{where}</p>
                 {heading != null && (
                   <div role="radiogroup" aria-labelledby={`${titleId}-side`} className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                    <span id={`${titleId}-side`} className="w-full text-[0.875rem] font-semibold text-[#4A4D68] min-[420px]:w-auto">{t('notes.which_side')}</span>
+                    <span id={`${titleId}-side`} className="w-full text-[0.875rem] font-semibold text-[#4A4D68] min-[420px]:w-auto">{t(street ? 'notes.which_side' : 'notes.which_side_path')}</span>
                     {([false, true] as const).map((b) => (
                       <button
                         key={String(b)}
