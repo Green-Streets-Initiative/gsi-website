@@ -89,16 +89,18 @@ export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals
     if (goal === 'money') {
       const parking = plan.costs.parking_per_day ?? 0
       const month = januaryCost(way, key, days)
-      const driveMonth = drive ? drive.cost_per_day * days : null
+      month.dollars = Math.round(month.dollars)
+      // Whole dollars on each side, so the two figures shown subtract to the saving shown.
+      const driveMonth = drive ? Math.round(drive.cost_per_day * days) : null
       const saved = driveMonth != null ? driveMonth - month.dollars : 0
+      const parkAsk = parking > 0 ? '' : ' Paying to park? Tap Change something to add it.'
       const over = weekdays ? `Over ${days} weekdays` : `Over ${days} days of trips`
       const driveWhat = parking > 0 ? `gas, car wear and ${fmtMoney(parking)} a day parking` : 'gas and car wear'
       if (driveMonth != null && saved >= 5) {
-        tiles.push({ goal, big: `${fmtMoney(saved)} saved`, line: `${over}: ${fmtMoney(month.dollars)} ${month.how}, against ${fmtMoney(driveMonth)} driving (${driveWhat}).` })
+        tiles.push({ goal, big: `${fmtMoney(saved)} saved`, line: `${over}: ${fmtMoney(month.dollars)} ${month.how}, against ${fmtMoney(driveMonth)} driving (${driveWhat}).${parkAsk}` })
       } else if (driveMonth != null && month.dollars > 0) {
         // Driving only looks cheaper because parking isn't in it yet.
-        const ask = parking > 0 ? '' : ' Paying to park? Tap Change something to add it.'
-        tiles.push({ goal, big: `${fmtMoney(month.dollars)} for January`, line: `${month.how[0].toUpperCase()}${month.how.slice(1)}. Driving costs ${fmtMoney(driveMonth)} in ${driveWhat}.${ask}` })
+        tiles.push({ goal, big: `${fmtMoney(month.dollars)} for January`, line: `${month.how[0].toUpperCase()}${month.how.slice(1)}. Driving costs ${fmtMoney(driveMonth)} in ${driveWhat}.${parkAsk}` })
       } else if (month.dollars > 0) {
         tiles.push({ goal, big: `${fmtMoney(month.dollars)} for January`, line: `${over}, ${month.how}.` })
       } else {

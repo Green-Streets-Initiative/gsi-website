@@ -355,6 +355,8 @@ export default function AdvisorFlow({
   const [bikeParking, setBikeParking] = useState<BikeParkingSpot[]>([])
   const flowRef = useRef<HTMLDivElement>(null)
   const headlineRef = useRef<HTMLHeadingElement>(null)
+  /** What a host page puts above the plan (planTop); a new plan opens there when there is one. */
+  const planTopRef = useRef<HTMLDivElement>(null)
   const restoredRef = useRef(false)
 
   /* ── Scroll: every step opens at its top, the plan at its headline ──
@@ -373,7 +375,7 @@ export default function AdvisorFlow({
   useEffect(() => {
     const has = !!result
     if (has && !hadPlanRef.current && step === PLAN_STEP) {
-      scrollUnderNav(headlineRef.current)
+      scrollUnderNav(planTopRef.current ?? headlineRef.current)
       // Screen readers hear the new plan; preventScroll keeps the position
       // just set. Nothing lower on the page ever takes focus on its own.
       headlineRef.current?.focus({ preventScroll: true })
@@ -1041,7 +1043,7 @@ export default function AdvisorFlow({
     if (!plan || !home || !office || !office4Links) return null
     return (
       <>
-              {planTop?.(planCtx(plan))}
+              {planTop && <div ref={planTopRef}>{planTop(planCtx(plan))}</div>}
               {/* Headline: the winner and the tradeoff, arrive-by, the chips */}
               <div className="mb-3">
                 {/* The host page's header already names the company on the plan; this says what the block is. */}

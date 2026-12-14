@@ -118,8 +118,6 @@ export default function JanuaryPage() {
     try { localStorage.setItem(GOALS_KEY, JSON.stringify(next)) } catch { /* private mode */ }
     return next
   })
-  // On the plan the January card leads, so the page opens at the top.
-  useEffect(() => { if (onPlan) window.scrollTo({ top: 0 }) }, [onPlan])
 
   return (
     <div className="street advisor-root">
@@ -144,7 +142,7 @@ export default function JanuaryPage() {
                 <ArrowDown size={18} weight="bold" aria-hidden />
               </a>
             </div>
-            <figure className="relative m-0 lg:pb-24">
+            <figure className="m-0">
               <Image
                 src="/images/january/davis-square-january.jpg"
                 alt="Davis Square in Somerville on a sunny January day, the brick sidewalk shoveled clear"
@@ -152,16 +150,16 @@ export default function JanuaryPage() {
                 height={750}
                 priority
                 sizes="(min-width: 1024px) 520px, 100vw"
-                className="hidden aspect-[4/3] w-full rounded-[14px] object-cover lg:block lg:w-[82%]"
+                className="hidden aspect-[16/10] w-[88%] rounded-[14px] object-cover lg:block"
               />
               <JanuaryCard
                 id="january-sample"
                 heading="A January on a bike"
                 tiles={SAMPLE}
                 oneColumn
-                className="!mb-0 shadow-[0_18px_40px_rgba(25,26,46,0.22)] lg:absolute lg:bottom-0 lg:right-0 lg:w-[64%] [&_dt]:!text-[1.5rem] [&_h2]:!text-[1.375rem]"
+                className="relative !mb-0 shadow-[0_18px_40px_rgba(25,26,46,0.22)] lg:-mt-28 lg:ml-auto lg:w-[72%] [&_dt]:!text-[1.5rem] [&_h2]:!text-[1.375rem]"
               />
-              <figcaption className="mt-2 text-[13px] leading-snug text-[#5B6075] lg:mt-3 lg:max-w-[34%]">
+              <figcaption className="mt-2 text-[13px] leading-snug text-[#5B6075] lg:mt-3">
                 Davis station to Kendall/MIT station by bike, arriving at 9 on a weekday.{' '}
                 <span className="hidden lg:inline">
                   Davis Square in January.{' '}
