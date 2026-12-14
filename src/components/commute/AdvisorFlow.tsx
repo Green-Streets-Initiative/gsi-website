@@ -119,10 +119,18 @@ export interface AdvisorFlowProps {
   step1Top?: ReactNode
   /** Set by the host page (/january's first goal): wins over a restored session and follows the page. */
   presetMotivation?: Motivation | null
+  /** A host page's own parking question: dollars a day (0 = free); null or left out leaves the costs box's value alone. */
+  presetParking?: number | null
   /** Step 1 opens with the car, parking and days a week showing (/january: the dollars depend on them). */
   costsOpenAtStart?: boolean
   /** Step 1's labels and button, when the host page words them its own way. */
-  labels?: { title?: string; home?: string; homePlaceholder?: string; work?: string; workPlaceholder?: string; button?: string }
+  labels?: { title?: string; home?: string; homePlaceholder?: string; work?: string; workPlaceholder?: string; button?: string; pick?: string; emissions?: string }
+  /** On the printed sheet under the recommendation, given the plan on screen (/january: the January numbers). */
+  printTop?: (ctx: PlanContext) => ReactNode
+  /** Winter trips (/january): the Wear stage says winter wear. */
+  winter?: boolean
+  /** The way in the plan's headline measures against (/january: 'drive'), in place of the fastest. */
+  compareWith?: string | null
   /** Under the plan's next steps, given the trip on screen: the public page's "Ask about this trip" box. */
   askAboutTrip?: (trip: AskTrip) => ReactNode
   companyName?: string | null
@@ -266,6 +274,10 @@ export default function AdvisorFlow({
   planTop,
   step1Top,
   presetMotivation,
+  presetParking,
+  printTop,
+  winter = false,
+  compareWith = null,
   costsOpenAtStart = false,
   labels,
   askAboutTrip,
@@ -421,6 +433,9 @@ export default function AdvisorFlow({
   useEffect(() => {
     if (presetMotivation !== undefined) setMotivation(presetMotivation)
   }, [presetMotivation])
+  useEffect(() => {
+    if (presetParking != null) setParkingPerDay(presetParking)
+  }, [presetParking])
 
   useEffect(() => {
     if (!persistSession || !restoredRef.current) return
@@ -638,9 +653,9 @@ export default function AdvisorFlow({
     // reused as long as nothing changed since. The leave-by fallback and a
     // chip tapped on the plan re-run the same function the route uses.
     // The route's headline is English; other languages always rebuild it here.
-    if (locale === 'en' && plan.motivation === motivation && engineLeaveBy && plan.headline) return plan.headline
-    return headlineFor(plan, motivation, locale)
-  }, [plan, motivation, engineLeaveBy, locale])
+    if (!compareWith && locale === 'en' && plan.motivation === motivation && engineLeaveBy && plan.headline) return plan.headline
+    return headlineFor(plan, motivation, locale, compareWith)
+  }, [plan, motivation, engineLeaveBy, locale, compareWith])
   const office4Links = office && workAddress ? { lat: office.lat, lng: office.lng, label: officeOptions.find((l) => l.id === locationId)?.name ?? workAddress.split(',')[0] } : null
   const nearbyUrl = plan?.nearby_url
     ?? (variant === 'employer' && group?.slug && office4Links ? employerNearbyUrl(group.slug, locationAsOffice({ address: workAddress, lat: office4Links.lat, lng: office4Links.lng })) : null)
@@ -896,7 +911,7 @@ export default function AdvisorFlow({
         costPerDay: m.cost_per_day,
         emissionsPct: m.emissions_share_pct,
         weather: chipFor(w, mode, locale),
-        stages: stagesFor(mode, plan, benefits, { calm, bikeParking, lineName, combo: m.combo ?? null, weather: w }, locale),
+        stages: stagesFor(mode, plan, benefits, { calm, bikeParking, lineName, combo: m.combo ?? null, weather: w, winter }, locale),
         ...stageGuidesFor(mode),
         // Path conditions: how the trails and protected lanes on the bike route are today (01784).
         // Report a spot: open reports along the walking route, as the app's walk preview and Nearby's walk legs show them.
@@ -918,7 +933,7 @@ export default function AdvisorFlow({
         costPerDay: 0,
         emissionsPct: null,
         weather: chipFor(shuttleWeather, 'shuttle', locale),
-        stages: stagesFor('shuttle', plan, benefits, { shuttle: s.from_stop ? { stopName: s.from_stop, distanceMiles: 0 } : null, weather: shuttleWeather }, locale),
+        stages: stagesFor('shuttle', plan, benefits, { shuttle: s.from_stop ? { stopName: s.from_stop, distanceMiles: 0 } : null, weather: shuttleWeather, winter }, locale),
         drawer: <EmployerShuttleDrawer route={s} companyName={companyName} locale={locale} />,
       })
     })
@@ -934,7 +949,7 @@ export default function AdvisorFlow({
         costLabel: s.access === 'public-fare' ? t('flow.fare') : null,
         emissionsPct: null,
         weather: chipFor(shuttleWeather, 'shuttle', locale),
-        stages: stagesFor('shuttle', plan, benefits, { shuttle: { stopName: s.stopName, distanceMiles: s.distanceMiles }, weather: shuttleWeather }, locale),
+        stages: stagesFor('shuttle', plan, benefits, { shuttle: { stopName: s.stopName, distanceMiles: s.distanceMiles }, weather: shuttleWeather, winter }, locale),
         drawer: <ShuttleDrawer line={s} officeName={officeLabel} highlightedLeg={highlightedLeg} onLegTap={(leg) => tapLeg(s.key, leg)} locale={locale} />,
       })
     }
@@ -958,7 +973,7 @@ export default function AdvisorFlow({
         costPerDay: Math.round(s.fare_per_trip * 2 * 100) / 100,
         emissionsPct: null,
         weather: chipFor(w, 'shuttle', locale),
-        stages: stagesFor('shuttle', plan, benefits, { shuttle: { stopName: s.board_stop.name, distanceMiles: 0 }, weather: w }, locale),
+        stages: stagesFor('shuttle', plan, benefits, { shuttle: { stopName: s.board_stop.name, distanceMiles: 0 }, weather: w, winter }, locale),
         drawer: <ShuttleTransferDrawer s={s} plan={plan} officeName={officeLabel} companyName={companyName} locale={locale} />,
       })
     }
@@ -1128,10 +1143,10 @@ export default function AdvisorFlow({
 
               {/* The grid; on a wide screen the map beside it, on a phone the map is the stage behind this sheet */}
               {inSheet ? (
-                <PlanGrid rows={rows} expanded={expanded} onToggle={toggleRow} stickyTopClass="top-0" onGuideEvent={track} locale={locale} />
+                <PlanGrid rows={rows} expanded={expanded} onToggle={toggleRow} stickyTopClass="top-0" onGuideEvent={track} locale={locale} labels={{ pick: labels?.pick, emissions: labels?.emissions }} />
               ) : (
               <div className="grid items-start gap-3.5 min-[900px]:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-                  <PlanGrid rows={rows} expanded={expanded} onToggle={toggleRow} onGuideEvent={track} locale={locale} />
+                  <PlanGrid rows={rows} expanded={expanded} onToggle={toggleRow} onGuideEvent={track} locale={locale} labels={{ pick: labels?.pick, emissions: labels?.emissions }} />
                   <div className="min-w-0 min-[900px]:sticky min-[900px]:top-[72px]">
                     <AdvisorMap
                       key={`${home.lat},${home.lng}-${office.lat},${office.lng}`}
@@ -1332,7 +1347,7 @@ export default function AdvisorFlow({
                 parkingPerDay={parkingPerDay}
                 onParkingPerDay={setParkingPerDay}
                 parkingHint={parkingDefault.hint}
-                parkingFree={!!benefits.free_parking}
+                parkingFree={!!benefits.free_parking || presetParking === 0}
                 daysPerWeek={daysPerWeek}
                 onDaysPerWeek={setDaysPerWeek}
                 locale={locale}
@@ -1435,7 +1450,8 @@ export default function AdvisorFlow({
                 const repeatsHeadline = snap !== 'peek' && pick?.key === plan.recommended_mode
                 return (
                   <div className="px-4 pb-2.5">
-                    <div className="text-[0.9375rem] font-bold text-[#2D6A4F]">{t('flow.your_plan')}</div>
+                    {/* A host page's own card (planTop) heads the sheet instead. */}
+                    {!planTop && <div className="text-[0.9375rem] font-bold text-[#2D6A4F]">{t('flow.your_plan')}</div>}
                     {!repeatsHeadline && (
                       <div className="truncate text-[1.0625rem] font-extrabold leading-snug text-[#191A2E]">
                         {pick ? (pick.leaveBy ? t('flow.sheet_pick_leave', { name: pick.name, time: pick.leaveBy }) : pick.name) : headline}
@@ -1484,6 +1500,8 @@ export default function AdvisorFlow({
           joinLink={joinLink}
           motivation={motivation}
           locale={locale}
+          printTop={printTop?.(planCtx(plan))}
+          compareWith={compareWith}
         />
       )}
     </div>

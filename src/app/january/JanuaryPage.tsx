@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowDown, Clock, CurrencyDollar, Heartbeat } from '@phosphor-icons/react'
 import Nav from '@/components/Nav'
@@ -8,7 +8,7 @@ import Footer from '@/components/Footer'
 import PhotoCredit from '@/components/PhotoCredit'
 import EmailSignup from '@/components/email/EmailSignup'
 import AdvisorFlow, { PLAN_STEP, type PlanContext } from '@/components/commute/AdvisorFlow'
-import JanuaryNumbers, { JanuaryCard, januaryPick, type JanuaryTile } from '@/components/january/JanuaryNumbers'
+import JanuaryNumbers, { JanuaryCard, JanuaryPrint, januaryPick, type JanuaryTile } from '@/components/january/JanuaryNumbers'
 import { toneClass } from '@/components/events/EventsTone'
 import '@/components/events/events-tone.css'
 import type { Motivation } from '@/lib/types/commute'
@@ -35,6 +35,7 @@ const GOALS: { value: Motivation; label: string; Icon: typeof Clock }[] = [
 
 const TRACK = { advisor_page: 'january' }
 const GOALS_KEY = 'january-goals'
+const PARKING_KEY = 'january-parking'
 
 /*
  * The first screen's sample: a real trip, Davis Square to Kendall/MIT by
@@ -82,6 +83,42 @@ function GoalChips({ goals, onToggle }: { goals: Motivation[]; onToggle: (g: Mot
   )
 }
 
+/** What parking costs at the other end, a day: what the money answer turns on. */
+const PARKING: { value: number; label: string }[] = [
+  { value: 0, label: 'Free' },
+  { value: 10, label: '$10' },
+  { value: 20, label: '$20' },
+  { value: 30, label: '$30' },
+  { value: 40, label: '$40' },
+]
+
+function ParkingChips({ value, onPick }: { value: number | null; onPick: (v: number) => void }) {
+  return (
+    <fieldset className="mb-6">
+      <legend className="mb-1 text-[1.125rem] font-bold text-[#191A2E]">If you drove, what would parking cost a day?</legend>
+      <p className="mb-3 text-[15px] leading-snug text-[#4A4D68]">At the place you go most. Pick the closest.</p>
+      <div className="flex flex-wrap gap-2">
+        {PARKING.map((p) => {
+          const on = value === p.value
+          return (
+            <button
+              key={p.value}
+              type="button"
+              aria-pressed={on}
+              onClick={() => onPick(p.value)}
+              className={`inline-flex min-h-[44px] min-w-[64px] items-center justify-center rounded-full border-[1.5px] px-4 text-[1rem] font-semibold transition-colors ${
+                on ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white' : 'border-[rgba(25,26,46,0.18)] bg-white text-[#191A2E] hover:border-[rgba(25,26,46,0.35)]'
+              }`}
+            >
+              {p.label}
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}
+
 function KeepGoing({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
   const key = januaryPick(ctx)
   const line = key === 'transit' || key === 'bus' ? ctx.plan.transit_legs[0]?.route_name ?? null : null
@@ -105,14 +142,33 @@ function KeepGoing({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
 export default function JanuaryPage() {
   const [goals, setGoals] = useState<Motivation[]>([])
   const [step, setStep] = useState(1)
+  const [parking, setParking] = useState<number | null>(null)
   const onPlan = step === PLAN_STEP
+  // Back from the plan ("Change something"), the hero comes back above the
+  // form, so the flow's own scroll lands at the page top: go to the form.
+  const wasOnPlan = useRef(false)
+  useEffect(() => {
+    if (wasOnPlan.current && !onPlan) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById('your-trip')
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'instant' })
+      })
+    }
+    wasOnPlan.current = onPlan
+  }, [onPlan])
   // A returning visitor keeps their goals (the trip itself is the advisor's saved session).
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(GOALS_KEY) ?? '[]')
       if (Array.isArray(saved)) setGoals(saved.filter((g): g is Motivation => GOALS.some((x) => x.value === g)))
+      const park = Number(localStorage.getItem(PARKING_KEY))
+      if (localStorage.getItem(PARKING_KEY) != null && PARKING.some((p) => p.value === park)) setParking(park)
     } catch { /* nothing saved */ }
   }, [])
+  const pickParking = (v: number) => {
+    setParking(v)
+    try { localStorage.setItem(PARKING_KEY, String(v)) } catch { /* private mode */ }
+  }
   const toggle = (g: Motivation) => setGoals((cur) => {
     const next = cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g]
     try { localStorage.setItem(GOALS_KEY, JSON.stringify(next)) } catch { /* private mode */ }
@@ -154,7 +210,7 @@ export default function JanuaryPage() {
               />
               <JanuaryCard
                 id="january-sample"
-                heading="A January on a bike"
+                heading="Davis to Kendall by bike, in January"
                 tiles={SAMPLE}
                 oneColumn
                 className="relative !mb-0 shadow-[0_18px_40px_rgba(25,26,46,0.22)] lg:-mt-28 lg:ml-auto lg:w-[72%] [&_dt]:!text-[1.5rem] [&_h2]:!text-[1.375rem]"
@@ -180,8 +236,13 @@ export default function JanuaryPage() {
           trackProps={TRACK}
           onStepChange={setStep}
           presetMotivation={goals[0] ?? null}
-          costsOpenAtStart
-          step1Top={<GoalChips goals={goals} onToggle={toggle} />}
+          step1Top={(
+            <>
+              <GoalChips goals={goals} onToggle={toggle} />
+              {goals.includes('money') && <ParkingChips value={parking} onPick={pickParking} />}
+            </>
+          )}
+          presetParking={parking}
           labels={{
             title: 'Your trip',
             home: 'Where you start',
@@ -189,7 +250,12 @@ export default function JanuaryPage() {
             work: 'Where you go most',
             workPlaceholder: 'Work, school or the gym',
             button: 'Try my trip',
+            pick: 'Best for your goal',
+            emissions: 'Pollution cut',
           }}
+          winter
+          compareWith="drive"
+          printTop={(ctx) => <JanuaryPrint ctx={ctx} goals={goals} />}
           planTop={(ctx) => <JanuaryNumbers ctx={ctx} goals={goals} />}
           afterPlan={(ctx) => <KeepGoing ctx={ctx} goals={goals} />}
         />

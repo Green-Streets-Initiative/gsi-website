@@ -346,7 +346,7 @@ export function BikeDrawer({
     ? t(homeDock.num_bikes_available === 1 ? 'drawer.dock_home_one' : 'drawer.dock_home', { count: homeDock.num_bikes_available, dock: homeDock.name })
     : null
   const officePart = docks.length > 0
-    ? t('drawer.docks_office', { list: docks.map((d) => t(d.num_docks_available === 1 ? 'drawer.dock_open_one' : 'drawer.dock_open', { dock: d.name, count: d.num_docks_available })).join(', ') })
+    ? t(companyName ? 'drawer.docks_office' : 'drawer.docks_there', { list: docks.map((d) => t(d.num_docks_available === 1 ? 'drawer.dock_open_one' : 'drawer.dock_open', { dock: d.name, count: d.num_docks_available })).join(', ') })
     : null
   // A stretch's comfort in words: the shared labels in English, else the reader's language.
   const comfortWord = (rating: string) => (locale === 'en' ? (COMFORT_LABELS[rating] ?? rating) : comfortLabel(rating, locale)).toLowerCase()

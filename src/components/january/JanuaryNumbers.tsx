@@ -75,7 +75,8 @@ function januaryCost(way: AdvisorResult['modes'][string], key: string, days: num
 
 const DEFAULT_GOALS: Motivation[] = ['money', 'time', 'health']
 
-export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
+/** The January card's heading and tiles for the plan on screen; null when there is nothing to show. */
+export function januaryTiles(ctx: PlanContext, goals: Motivation[]): { heading: string; tiles: JanuaryTile[] } | null {
   const { plan, daysPerWeek, noCar } = ctx
   const key = januaryPick(ctx)
   if (!key) return null
@@ -142,8 +143,31 @@ export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals
     }
   }
   if (tiles.length === 0) return null
+  return { heading: `Your January ${modePhrase(key, plan.transit_legs, way.combo)}`, tiles }
+}
 
-  return <JanuaryCard id="january-numbers" heading={`Your January ${modePhrase(key, plan.transit_legs, way.combo)}`} tiles={tiles} />
+export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
+  const out = januaryTiles(ctx, goals)
+  return out ? <JanuaryCard id="january-numbers" heading={out.heading} tiles={out.tiles} /> : null
+}
+
+/** The same numbers on the printed sheet: dark ink on white, so any printer shows them. */
+export function JanuaryPrint({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
+  const out = januaryTiles(ctx, goals)
+  if (!out) return null
+  return (
+    <section className="plan-section mb-3 rounded-[14px] border border-[rgba(25,26,46,0.12)] bg-white px-5 py-3.5">
+      <h2 className="font-headline text-[18px] font-extrabold leading-tight text-[#191A2E]">{out.heading}</h2>
+      <dl className={`mt-2 grid gap-4 ${['', '', 'grid-cols-2', 'grid-cols-3'][Math.min(3, out.tiles.length)]}`}>
+        {out.tiles.map((tile) => (
+          <div key={tile.goal}>
+            <dt className="text-[16px] font-extrabold leading-tight text-[#1B4332]">{tile.big}</dt>
+            <dd className="mt-1 text-[12.5px] leading-snug text-[#2B2D42]">{tile.line.replace(' Paying to park? Tap Change something to add it.', '')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
 }
 
 export interface JanuaryTile { goal: Motivation; big: string; line: string; meter?: number }

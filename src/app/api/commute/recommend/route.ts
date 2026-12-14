@@ -9,6 +9,7 @@ import { tryItFor } from '@/lib/commute/try-it-event'
 import { eventModeForRow } from '@/components/commute/event-card'
 import {
   CAR_MODES,
+  HEALTH_ORDER,
   WORKDAYS,
   PARK_WALK_MINUTES,
   BIKE_LOCK_MINUTES,
@@ -375,9 +376,8 @@ function buildModes(
 
 /** The cheapest way in without a car within 20 minutes of the fastest way and at most an hour door to door; the engine's pick when none is cheaper. */
 function cheapestSensible(modes: Record<string, AdvisorMode>, fallback: string): string {
-  const timed = Object.values(modes).map((m) => m.minutes).filter((n): n is number => n != null)
-  if (timed.length === 0) return fallback
-  const limit = Math.min(60, Math.min(...timed) + 20)
+  const limit = sensibleLimit(modes)
+  if (limit == null) return fallback
   const sensible = Object.entries(modes)
     .filter(([k, m]) => !CAR_MODES.includes(k) && m.minutes != null && m.minutes <= limit)
     .sort(([, a], [, b]) => a.cost_per_day - b.cost_per_day || (a.minutes ?? 0) - (b.minutes ?? 0))
@@ -387,6 +387,23 @@ function cheapestSensible(modes: Record<string, AdvisorMode>, fallback: string):
   // Keep the engine's pick when it costs the same (within a cent).
   if (base && !CAR_MODES.includes(fallback) && base.cost_per_day <= m.cost_per_day + 0.01) return fallback
   return best
+}
+
+/** The most active way in (walk, then bike, then bike-to-train...) within the sensible limit; the engine's pick when none is more active. */
+function mostActiveSensible(modes: Record<string, AdvisorMode>, fallback: string): string {
+  const limit = sensibleLimit(modes)
+  if (limit == null) return fallback
+  const rank = (k: string) => { const i = HEALTH_ORDER.indexOf(k); return i === -1 ? HEALTH_ORDER.length : i }
+  const best = Object.entries(modes)
+    .filter(([k, m]) => !CAR_MODES.includes(k) && m.minutes != null && m.minutes <= limit)
+    .sort(([a], [b]) => rank(a) - rank(b))[0]?.[0]
+  return best && rank(best) < rank(fallback) ? best : fallback
+}
+
+/** Within 20 minutes of the fastest way and at most an hour door to door; null when nothing has a time. */
+function sensibleLimit(modes: Record<string, AdvisorMode>): number | null {
+  const timed = Object.values(modes).map((m) => m.minutes).filter((n): n is number => n != null)
+  return timed.length === 0 ? null : Math.min(60, Math.min(...timed) + 20)
 }
 
 /** A combo as compare returns it with include_combos: its transit legs are
@@ -695,7 +712,12 @@ export async function GET(req: NextRequest) {
     // sensible trip (within 20 minutes of the fastest and an hour door to
     // door), so the plan never answers a money question with the dearer way
     // (gate 2026-12-14: Red Line at "$2 a day more" over a $0.72 bike).
-    const recommendedMode = motivation === 'money' ? cheapestSensible(modes, engineRecommended) : engineRecommended
+    // "Be more active" asked: the most active way that is still a sensible
+    // trip, by the same limit (gate 2026-12-14: a Red Line pick with "20
+    // minutes a week on foot" over a 24-minute bike ride).
+    const recommendedMode = motivation === 'money' ? cheapestSensible(modes, engineRecommended)
+      : motivation === 'health' ? mostActiveSensible(modes, engineRecommended)
+      : engineRecommended
 
     // Website additions, all at once: guide (by mode and barrier), the
     // "Try it with others" card for the recommended way in (the page

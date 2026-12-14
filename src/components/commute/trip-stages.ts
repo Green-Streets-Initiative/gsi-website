@@ -39,6 +39,8 @@ export interface StageExtras {
   combo?: AdvisorCombo | null
   /** The forecast for this way in's leave-by (src/lib/commute/weather.ts); the Wear stage reads it. */
   weather?: MorningWeather | null
+  /** The page is about winter trips (/january): the Wear stage says winter wear whatever tomorrow's forecast. */
+  winter?: boolean
 }
 
 /** Over this, a ride or a walk is long enough that the weather matters. */
@@ -76,7 +78,8 @@ export function stageLabel(label: StageLabel, locale: SiteLocale = 'en'): string
  * when the Weather Service can't answer, the Boston cold months stand in:
  * November through March.
  */
-function waitWear(mode: string, weather: MorningWeather | null | undefined, t: AdvisorT, locale: SiteLocale, now: Date = new Date()): string {
+function waitWear(mode: string, weather: MorningWeather | null | undefined, t: AdvisorT, locale: SiteLocale, winter = false, now: Date = new Date()): string {
+  if (winter) return t('stage.wear_wait')
   const forecast = wearFor(weather, mode, locale)
   if (forecast) return forecast
   const m = now.getMonth()
@@ -84,7 +87,8 @@ function waitWear(mode: string, weather: MorningWeather | null | undefined, t: A
 }
 
 /** What to wear for a ride or a walk: the forecast, else layers and rain gear on a long one. */
-function activeWear(mode: string, weather: MorningWeather | null | undefined, long: boolean, t: AdvisorT, locale: SiteLocale): string {
+function activeWear(mode: string, weather: MorningWeather | null | undefined, long: boolean, t: AdvisorT, locale: SiteLocale, winter = false): string {
+  if (winter) return t('wx.wear_cold')
   return wearFor(weather, mode, locale) ?? (long ? t('stage.wear_long') : t('stage.wear_anything'))
 }
 
@@ -169,7 +173,7 @@ export function stagesFor(mode: string, result: AdvisorResult, benefits: Employe
         ? benefits.bike_parking_details ? short(benefits.bike_parking_details) : t('stage.lock_inside')
         : racks.some((r) => r.covered) ? t('stage.lock_inside') : t('stage.u_lock_outside')
       return [
-        stage('Wear', activeWear(mode, extras.weather, longEnough, t, locale)),
+        stage('Wear', activeWear(mode, extras.weather, longEnough, t, locale, extras.winter)),
         stage('Vehicle', result.nearby.docks_home.length > 0 ? t('stage.your_bike_or_share') : t('stage.your_bike')),
         stage('Cargo', t('stage.pannier_basket')),
         stage('Route', routeSummaryWord(extras.calm, locale) ?? (mi(miles) ? t('stage.miles', { miles: mi(miles) }) : t('stage.calm_route'))),
@@ -179,7 +183,7 @@ export function stagesFor(mode: string, result: AdvisorResult, benefits: Employe
     }
     case 'walk':
       return [
-        stage('Wear', activeWear('walk', extras.weather, longEnough, t, locale)),
+        stage('Wear', activeWear('walk', extras.weather, longEnough, t, locale, extras.winter)),
         stage('Vehicle', t('stage.none_needed'), true),
         stage('Cargo', t('stage.backpack')),
         stage('Route', mi(miles) ? t('stage.miles', { miles: mi(miles) }) : t('stage.on_foot')),
@@ -223,7 +227,7 @@ export function stagesFor(mode: string, result: AdvisorResult, benefits: Employe
             ? spaces ? t('stage.free_lot_spaces', { spaces }) : t('stage.free_lot')
             : spaces ? t('stage.lot_at_spaces', { station, spaces }) : t('stage.lot_at', { station })
         return [
-          stage('Wear', waitWear('park_ride', extras.weather, t, locale)),
+          stage('Wear', waitWear('park_ride', extras.weather, t, locale, extras.winter)),
           stage('Vehicle', t('stage.car_to', { station })),
           stage('Cargo', t('stage.bag_tote')),
           stage('Route', firstMiles ? t('stage.miles_then', { miles: firstMiles, line }) : t('stage.then_line', { line })),
@@ -233,7 +237,7 @@ export function stagesFor(mode: string, result: AdvisorResult, benefits: Employe
       }
       const bikeLong = c != null && c.first_leg.miles > LAYERS_OVER_MILES
       return [
-        stage('Wear', activeWear('bike_ride', extras.weather, bikeLong, t, locale)),
+        stage('Wear', activeWear('bike_ride', extras.weather, bikeLong, t, locale, extras.winter)),
         stage('Vehicle', t('stage.bike_to', { station })),
         stage('Cargo', t('stage.pannier_backpack')),
         stage('Route', firstMiles ? t('stage.miles_then', { miles: firstMiles, line }) : t('stage.then_line', { line })),
@@ -245,7 +249,7 @@ export function stagesFor(mode: string, result: AdvisorResult, benefits: Employe
       const s = extras.shuttle
       const walk = s ? Math.max(1, Math.round(s.distanceMiles * WALK_MINUTES_PER_MILE)) : null
       return [
-        stage('Wear', waitWear('shuttle', extras.weather, t, locale)),
+        stage('Wear', waitWear('shuttle', extras.weather, t, locale, extras.winter)),
         stage('Vehicle', t('stage.none_needed'), true),
         stage('Cargo', t('stage.bag_tote')),
         stage('Route', s ? t('stage.stops_at', { stop: s.stopName }) : t('stage.shuttle')),
@@ -277,7 +281,7 @@ export function stagesFor(mode: string, result: AdvisorResult, benefits: Employe
           : t(rail ? 'stage.from_the_station' : 'stage.from_the_stop')
         : t('stage.walk_from_stop')
       return [
-        stage('Wear', waitWear('transit', extras.weather, t, locale)),
+        stage('Wear', waitWear('transit', extras.weather, t, locale, extras.winter)),
         stage('Vehicle', t('stage.none_needed'), true),
         stage('Cargo', t('stage.bag_tote')),
         stage('Route', route),
