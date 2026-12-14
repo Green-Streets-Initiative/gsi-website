@@ -293,7 +293,7 @@ export default function TeachHours({ token }: { token: string }) {
     <div className="flex flex-col gap-4">
       {!certDone && certCard}
       <div className={CARD}>
-        <h1 className={`${HEAD} text-[2rem]`}>Hi {teacher.hello}. When do you usually teach?</h1>
+        <h1 className={`${HEAD} text-[2rem]`}>Hi {teacher.hello}. When do you teach?</h1>
         <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
           We only ask you about people who are free at these times.
         </p>
@@ -372,6 +372,13 @@ export default function TeachHours({ token }: { token: string }) {
           <PayDetails
             pay={pay}
             email={extra.email ?? null}
+            ids={{ manage: token }}
+            onView={(d) => {
+              const data = d as { teacher?: unknown; pay?: Pay | null; email?: string | null; lessons?: Lesson[] } | null
+              if (!data?.teacher) return false
+              setExtra({ pay: data.pay ?? null, email: data.email ?? null, lessons: data.lessons ?? [] })
+              return true
+            }}
             save={async (d) => {
               const res = await fetch('/api/free-lesson', {
                 method: 'POST',

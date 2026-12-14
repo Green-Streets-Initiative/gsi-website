@@ -8,6 +8,9 @@ import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import { haversineMeters } from '@/lib/geo/measure'
 import { resolvePlaceLabel } from '@/lib/nearby/neighborhood'
 import { supabase } from '@/lib/supabase'
+import { EmailField, emailProblem } from '@/components/spot/EmailField'
+import { devFileKinds, filingTest } from '@/lib/dev/filing-test'
+import { fetchTownLimit, readLimit, type TownLimit } from '@/lib/town-limit'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
 import { toJpeg } from '@/lib/photo/to-jpeg'
 import { useNearbyT } from '@/components/nearby/NearbyI18n'
@@ -53,7 +56,7 @@ export interface ReportSpotSheetProps {
 
 type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'too_many'
 type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } | { status: 'ready'; blob: Blob; url: string }
-type Answer = { id: string | null; destination: SpotDestination | null; held: SpotHeld | null; filed: SpotFiled | null }
+type Answer = { id: string | null; destination: SpotDestination | null; held: SpotHeld | null; filed: SpotFiled | null; promised?: boolean; limit?: TownLimit | null }
 
 /** The label passed in names the starting spot; past this, the pin is somewhere else. */
 const LABEL_RADIUS_M = 75
@@ -198,13 +201,24 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   const [choice, setChoice] = useState<SpotChoice | null>(null)
   const [detail, setDetail] = useState<string | null>(null)
   const [access, setAccess] = useState(false)
+  // A visitor (not signed in) leaves an email to hear back (Shift 01988);
+  // a member hears in the app.
+  const [email, setEmail] = useState('')
+  // null until the sign-in check answers, so a member never sees the field flash.
+  const [isMember, setIsMember] = useState<boolean | null>(null)
+  const [emailChecked, setEmailChecked] = useState(false)
   const [note, setNote] = useState('')
   const [pin, setPin] = useState<Spot>(spot)
   const [dest, setDest] = useState<SpotDestination | null>(null)
   const [road, setRoad] = useState<Road | null>(null)
+  // Used up the town's daily sends: offer its page instead (gate 6).
+  const [limit, setLimit] = useState<TownLimit | null>(null)
   const [place, setPlace] = useState<string | null>(label ?? null)
   const [state, setState] = useState<SendState>('idle')
   const [answer, setAnswer] = useState<Answer | null>(null)
+  // After Send, focus moves to what happened, not the page body.
+  const sentRef = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (state === 'sent') sentRef.current?.focus() }, [state])
   const [copyFailed, setCopyFailed] = useState(false)
   const [canTakePhoto, setCanTakePhoto] = useState(false)
 
@@ -219,6 +233,11 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
     setDetail(null)
     setAccess(false)
     setNote('')
+    // A fresh email each time: a shared computer never carries one person's address to the next report.
+    setEmail('')
+    setEmailChecked(false)
+    setIsMember(null)
+    void memberToken().then((t) => setIsMember(!!t))
     setPin(spot)
     setDest(null)
     setRoad(null)
@@ -278,8 +297,14 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
         }
       }
     } catch { /* no town: the sheet still saves */ }
+    // Dev only (?filing_test): the town's real filing choices while it is off.
+    if (d && (d.file_kinds?.length ?? 0) === 0 && filingTest()) d.file_kinds = await devFileKinds(d.town)
     if (seq !== askSeq.current) return
     setDest(d)
+    setLimit(null)
+    if (d && (d.file_kinds?.length ?? 0) > 0) {
+      void fetchTownLimit(p, d.town).then((l) => { if (seq === askSeq.current) setLimit(l) })
+    }
 
     if (label && nearStart) {
       setPlace(label)
@@ -331,6 +356,13 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
 
   const send = async () => {
     if (!choice || needsDetail || state === 'sending' || photo.status === 'working') return
+    if (isMember === false && willFile && emailProblem(email)) {
+      setEmailChecked(true)
+      const field = document.getElementById(`${titleId}-email`)
+      field?.focus()
+      field?.scrollIntoView({ block: 'center' })
+      return
+    }
     setState('sending')
     const form = new FormData()
     form.append('report', JSON.stringify({
@@ -339,7 +371,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       detail: choice === 'map_wrong' ? null : detail,
       access_barrier: choice !== 'map_wrong' && access,
       note: note.trim() || null,
+      ...(isMember === false && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
       segment: { lat: Number(pin.lat.toFixed(6)), lng: Number(pin.lng.toFixed(6)), ...(place ? { label: place.slice(0, 120) } : {}) },
+      // Dev only: show the "sending" screen a slow filing gets.
+      ...(filingTest() ? { filing_test: filingTest() } : {}),
     }))
     if (photo.status === 'ready') form.append('photo', photo.blob, 'spot.jpg')
     try {
@@ -356,14 +391,21 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
         const held: SpotHeld | null = h && (h.owner === 'massdot' || h.owner === 'dcr' || h.owner === 'state')
           ? { owner: h.owner, street: typeof h.street === 'string' ? h.street : null }
           : null
-        const f = data.filed as { town?: unknown; combined?: unknown } | null | undefined
-        const filed: SpotFiled | null = f && typeof f.town === 'string' ? { town: f.town, combined: f.combined === true } : null
+        const f = data.filed as { town?: unknown; combined?: unknown; url?: unknown } | null | undefined
+        const p = data.pending as { town?: unknown } | null | undefined
+        const filed: SpotFiled | null = f && typeof f.town === 'string'
+          ? { town: f.town, combined: f.combined === true, url: safeUrl(typeof f.url === 'string' ? f.url : null) }
+          : p && typeof p.town === 'string' ? { town: p.town, combined: false, url: null, pending: true } : null
         setAnswer({
           id: typeof data.id === 'string' ? data.id : null,
           destination: d && typeof d.town === 'string' ? d : null,
           held,
           filed,
+          // The sheet said "Send to <town>": if it didn't go, say so (gate 2026-12-13).
+          promised: willFile,
+          limit: readLimit(data.limit),
         })
+        if (data.limit) setLimit(readLimit(data.limit))
         setState('sent')
         // Never the note: what was picked, and what came with it.
         posthog.capture('spot_reported', {
@@ -374,9 +416,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           held: held?.owner ?? null,
           has_photo: photo.status === 'ready',
           has_note: !!note.trim(),
+          has_email: isMember === false && !!email.trim(),
           has_town: !!d?.town,
           has_town_page: !!safeUrl(d?.url),
-          filed: filed ? (filed.combined ? 'combined' : 'filed') : 'no',
+          filed: filed ? (filed.pending ? 'pending' : filed.combined ? 'combined' : 'filed') : 'no',
           seconds_on_screen: Math.round((Date.now() - openedAt.current) / 1000),
         })
         return
@@ -421,22 +464,34 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   const placeShown = road?.street && dest && place !== label ? `${road.street}, ${dest.town}` : place
 
   // Shift files it with the town for this member (version 2, as in the app).
-  const willFile = !!choice && isSpotKind(choice) && !notForTown && !stateRoad && filesHere(dest, choice, detail)
+  const atLimit = !!limit && !!dest && limit.town.toLowerCase() === dest.town.toLowerCase()
+  const willFile = !!choice && isSpotKind(choice) && !notForTown && !stateRoad && !atLimit && filesHere(dest, choice, detail)
+  // Before a pick: this town takes reports from Green Streets, so the sheet
+  // promises the same thing from its first line to Send (gate 2026-12-13).
+  const townFiles = !!dest && (dest.file_kinds?.length ?? 0) > 0 && !atLimit
 
   // The line above Send: what happens next.
   const nextLine = choice === 'map_wrong'
     ? tr('spot.next_map')
+    // Nothing promised until the pick is complete (gate 5).
+    : !choice || needsDetail
+      ? null
     : notForTown
       ? tr('spot.next_no_town')
     : stateRoad
       ? tr('spot.next_held', { street: road?.street ?? tr('spot.this_street'), town: dest?.town ?? tr('spot.the_town') })
     : willFile && dest
       ? tr('spot.next_file', { town: dest.town })
+    : atLimit && dest && safeUrl(dest.url)
+      ? tr('spot.next_limit', { town: dest.town, cap: String(limit?.cap ?? '') })
     : dest && safeUrl(dest.url)
       ? tr('spot.next_town', { town: dest.town })
       : dest
         ? tr('spot.next_no_page', { town: dest.town })
         : tr('spot.next_no_town')
+
+  // The person sends it themselves: the button says so.
+  const handOffNext = !!choice && !needsDetail && choice !== 'map_wrong' && !notForTown && !stateRoad && !willFile && !!dest && !!safeUrl(dest.url)
 
   const chip = (on: boolean) =>
     `min-h-[44px] cursor-pointer rounded-full border px-3.5 text-left text-[0.9375rem] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
@@ -468,7 +523,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
               <h2 id={titleId} className="text-[1.0625rem] font-extrabold leading-snug">{tr('spot.title')}</h2>
               {state !== 'sent' && (
                 <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">
-                  {tr('spot.sub')}
+                  {townFiles && (!choice || needsDetail || willFile) ? tr('spot.sub_file') : tr('spot.sub')}
                 </p>
               )}
             </div>
@@ -483,7 +538,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           </div>
 
           {state === 'sent' ? (
-            <div className="px-5 pb-2 pt-6" role="status">
+            <div ref={sentRef} tabIndex={-1} className="px-5 pb-2 pt-6 outline-none" role="status">
               {choice === 'map_wrong' ? (
                 <p className="text-[1.0625rem] font-bold">{tr('spot.thanks_map')}</p>
               ) : answer?.held ? (
@@ -499,16 +554,34 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                 </>
               ) : answer?.filed ? (
                 <>
-                  <p className="text-[1.0625rem] font-bold">{tr('spot.filed_title', { town: answer.filed.town })}</p>
+                  <p className="text-[1.0625rem] font-bold">{tr(answer.filed.pending ? 'spot.pending_title' : 'spot.filed_title', { town: answer.filed.town })}</p>
+                  {answer.filed.pending && <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">{tr('spot.pending_body')}</p>}
                   <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">
-                    {tr(answer.filed.combined ? 'spot.filed_combined_body' : 'spot.filed_body_web', { town: answer.filed.town })}
+                    {answer.filed.combined
+                      ? tr('spot.filed_combined_body', { town: answer.filed.town })
+                      : tr(isMember === false && email.trim() ? 'spot.filed_body_email' : 'spot.filed_body_web', { town: answer.filed.town })}
                   </p>
+                  {answer.filed.combined && isMember === false && email.trim() && (
+                    <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">{tr('spot.filed_body_email', { town: answer.filed.town })}</p>
+                  )}
+                  {answer.filed.url && (
+                    <a
+                      href={answer.filed.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex min-h-[44px] items-center text-[0.9375rem] font-semibold text-[#2D6A4F] underline underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F]"
+                    >
+                      {tr('spot.filed_link', { town: answer.filed.town })}
+                    </a>
+                  )}
                 </>
               ) : townUrl && town ? (
                 <>
                   <p className="text-[1.0625rem] font-bold">{tr('spot.thanks_town_title', { town })}</p>
                   <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">
-                    {tr('spot.thanks_town_body', { town })}
+                    {answer?.limit
+                      ? tr('spot.limit_body', { town, cap: String(answer.limit.cap) })
+                      : tr(answer?.promised ? 'spot.not_filed' : 'spot.thanks_town_body', { town })}
                   </p>
                   <a
                     href={townUrl}
@@ -520,7 +593,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     {tr('spot.open_town', { town })}
                   </a>
                   <p className="mt-2 text-center text-[0.875rem] text-[#4A4D68]">
-                    {tr('spot.copied_done')}
+                    {tr('spot.copied_done', { town })}
                   </p>
                   {copyFailed && (
                     <textarea
@@ -605,11 +678,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     role="radio"
                     aria-checked={choice === 'map_wrong'}
                     onClick={() => { setChoice('map_wrong'); setDetail(null) }}
-                    className={`mt-2 inline-flex min-h-[44px] cursor-pointer items-center rounded-full px-1 text-[0.9375rem] font-semibold underline underline-offset-[3px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
-                      choice === 'map_wrong' ? 'text-[#2D6A4F] decoration-[#2D6A4F]' : 'text-[#4A4D68] decoration-[rgba(74,77,104,0.45)] hover:text-[#191A2E]'
-                    }`}
+                    // A choice like the others, not a link (gate 2026-12-13: readers took it for one).
+                    className={`mt-2 ${chip(choice === 'map_wrong')}`}
                   >
-                    {choice === 'map_wrong' ? '✓ ' : ''}{tr('spot.kind_map_wrong')}
+                    {tr('spot.kind_map_wrong')}
                   </button>
                   )}
                   </div>
@@ -651,7 +723,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   {tr('spot.left', { n: NOTE_MAX - note.length })}
                 </p>
 
-                {/* Photo (optional): last, since towns get the words and the spot */}
+                {/* Photo (optional), then the email: towns get the words and the spot */}
                 <div className="mt-4">
                   {photo.status === 'ready' ? (
                     <div className="flex items-center gap-3">
@@ -689,6 +761,21 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     </div>
                   )}
                 </div>
+
+                {/* Email (optional, visitors), last before Send: how they hear back once it's filed */}
+                {isMember === false && willFile && (
+                  <EmailField
+                    id={`${titleId}-email`}
+                    value={email}
+                    onChange={setEmail}
+                    checked={emailChecked}
+                    onBlur={() => setEmailChecked(true)}
+                    label={tr('spot.email_label')}
+                    optional={tr('spot.optional')}
+                    hint={dest?.town ? tr('spot.email_hint', { town: dest.town }) : tr('spot.email_hint_any')}
+                    error={tr('spot.email_bad')}
+                  />
+                )}
               </div>
 
               <div className="border-t border-[rgba(25,26,46,0.08)] px-5 pt-3" style={{ paddingBottom: 'max(14px, env(safe-area-inset-bottom))' }}>
@@ -697,7 +784,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     {state === 'too_many' ? tr('spot.too_many') : tr('spot.failed')}
                   </p>
                 ) : (
-                  <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{nextLine}</p>
+                  nextLine && <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{nextLine}</p>
                 )}
                 <button
                   type="button"
@@ -705,7 +792,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   disabled={!choice || needsDetail || state === 'sending' || photo.status === 'working'}
                   className={primary}
                 >
-                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : tr('spot.send')}
+                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : willFile && dest ? tr('spot.send_file', { town: dest.town }) : handOffNext && dest ? tr('spot.send_town', { town: dest.town }) : tr('spot.send')}
                 </button>
               </div>
             </>

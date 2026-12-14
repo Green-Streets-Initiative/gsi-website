@@ -55,7 +55,8 @@ export const breakEs: Dict = {
   'hero.brief_1': 'Haz que trate de caminar, la bici, o el autobús o el tren.',
   'hero.brief_2': 'Que den ganas de probarlo. Puede ser divertido o serio.',
   'hero.brief_3': 'Hazlo en tu teléfono o computadora y súbelo aquí. No necesitas cuenta.',
-  'hero.runby': 'Green Streets Initiative, una organización sin fines de lucro de Somerville que ayuda a la gente a caminar, andar en bici y usar el transporte público, organiza el concurso y paga el espacio publicitario.',
+  'hero.runby': 'Green Streets Initiative, una organización sin fines de lucro de Somerville, le paga a Facebook e Instagram para que muestren los seis anuncios ganadores.',
+  'flyer.who': 'Somos una organización sin fines de lucro de Somerville y le pagamos a Facebook e Instagram para que muestren los seis anuncios ganadores.',
 
   // Links down the page
   'nav.aria': 'En esta página',
@@ -215,7 +216,9 @@ export const breakEs: Dict = {
 
   // Pass it on
   'share.title': '¿Conoces a alguien que hace videos, fotos o diseños?',
-  'share.lede': 'Mándale esta página. Abajo están el enlace, dos imágenes y una publicación corta que puedes copiar.',
+  'share.lede': 'Mándale esta página.',
+  'share.email': 'Correo',
+  'share.flyer': 'Imprimir un volante',
   'share.copy_link': 'Copiar enlace',
   'share.save_square': 'Guardar para una publicación',
   'share.save_story': 'Guardar para una historia',
@@ -305,7 +308,8 @@ export const breakPtBR: Dict = {
   'hero.brief_1': 'Faça sobre caminhada, bicicleta, ou ônibus ou trem.',
   'hero.brief_2': 'Dê vontade de experimentar. Pode ser engraçado ou sério.',
   'hero.brief_3': 'Faça no celular ou no computador e envie aqui. Não precisa de conta.',
-  'hero.runby': 'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville que ajuda as pessoas a caminhar, pedalar e usar o transporte público, organiza o concurso e paga o espaço publicitário.',
+  'hero.runby': 'A Green Streets Initiative, uma organização sem fins lucrativos de Somerville, paga o Facebook e o Instagram para exibir os seis anúncios vencedores.',
+  'flyer.who': 'Somos uma organização sem fins lucrativos de Somerville e pagamos o Facebook e o Instagram para exibir os seis anúncios vencedores.',
 
   // Links down the page
   'nav.aria': 'Nesta página',
@@ -464,8 +468,9 @@ export const breakPtBR: Dict = {
 
   // Pass it on
   'share.title': 'Conhece alguém que faz vídeos, fotos ou designs?',
-  'share.lede':
-    'Mande esta página para essa pessoa. Abaixo estão o link, duas imagens e um post curto que você pode copiar.',
+  'share.lede': 'Mande esta página para essa pessoa.',
+  'share.email': 'E-mail',
+  'share.flyer': 'Imprimir um panfleto',
   'share.copy_link': 'Copiar link',
   'share.save_square': 'Salvar para um post',
   'share.save_story': 'Salvar para um story',
@@ -553,7 +558,8 @@ export const breakZhHans: Dict = {
   'hero.brief_1': '主题是步行、骑车，或公交、火车。',
   'hero.brief_2': '让人想去试试。搞笑或严肃都行。',
   'hero.brief_3': '用手机或电脑做，然后在这里上传。不需要注册账号。',
-  'hero.runby': '比赛由 Green Streets Initiative 主办并出钱购买广告位。它是萨默维尔的一家非营利组织，帮助人们步行、骑车和乘坐公共交通。',
+  'hero.runby': 'Green Streets Initiative 是萨默维尔的一家非营利组织，我们出钱在 Facebook 和 Instagram 上投放六个获奖广告。',
+  'flyer.who': '我们是萨默维尔的一家非营利组织，我们出钱在 Facebook 和 Instagram 上投放六个获奖广告。',
 
   // Links down the page
   'nav.aria': '本页内容',
@@ -707,7 +713,9 @@ export const breakZhHans: Dict = {
 
   // Pass it on
   'share.title': '认识拍视频、拍照片或做设计的人吗？',
-  'share.lede': '把这个页面发给对方。下面有链接、两张图片和一段可以复制的短帖。',
+  'share.lede': '把这个页面发给对方。',
+  'share.email': '邮件',
+  'share.flyer': '打印传单',
   'share.copy_link': '复制链接',
   'share.save_square': '保存为帖子图',
   'share.save_story': '保存为快拍图',

@@ -21,7 +21,11 @@ const LINK = 'font-bold text-forest underline underline-offset-4 hover:opacity-8
 
 
 
-type View = { state: 'loading' } | { state: 'missing' } | { state: 'ok'; first: string | null; teacher: string | null; area: string | null; league: string | null; signed: boolean }
+type View = { state: 'loading' } | { state: 'missing' } | { state: 'ok'; first: string | null; teacher: string | null; area: string | null; league: string | null; signed: boolean; at?: string | null; place?: string | null; suggested?: boolean }
+
+// Where the lesson stands (gate review 7): booked, times suggested by email, or not set yet.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const toView = (d: any): View => ({ state: 'ok', first: d.first ?? null, teacher: d.teacher ?? null, area: d.area ?? null, league: d.league ?? null, signed: !!d.signed, at: d.at ?? null, place: d.place ?? null, suggested: !!d.suggested })
 
 export default function ReleaseAgree({ token, locale = 'en' }: { token?: string; locale?: SiteLocale }) {
   const t = translator(bikeLessonsStrings, locale)
@@ -41,7 +45,7 @@ export default function ReleaseAgree({ token, locale = 'en' }: { token?: string;
       body: JSON.stringify({ action: 'release_get', token }),
     })
       .then((r) => r.json())
-      .then((d) => setView(d?.ok ? { state: 'ok', first: d.first ?? null, teacher: d.teacher ?? null, area: d.area ?? null, league: d.league ?? null, signed: !!d.signed } : { state: 'missing' }))
+      .then((d) => setView(d?.ok ? toView(d) : { state: 'missing' }))
       .catch(() => setView({ state: 'missing' }))
   }, [token])
 
@@ -69,7 +73,7 @@ export default function ReleaseAgree({ token, locale = 'en' }: { token?: string;
       })
       const d = await res.json().catch(() => null)
       if (res.ok && d?.ok) {
-        setView({ state: 'ok', first: d.first ?? null, teacher: d.teacher ?? null, area: d.area ?? null, league: d.league ?? null, signed: !!d.signed })
+        setView(toView(d))
         try {
           posthog.capture('lesson_release_agreed', { source: 'page', signer: 'self', terms: release.id })
         } catch {
@@ -90,12 +94,30 @@ export default function ReleaseAgree({ token, locale = 'en' }: { token?: string;
   if (!release) return <p className="text-[1rem] leading-[1.55] text-navy">{t('lessons.release_missing')}</p>
 
   const teacher = view.state === 'ok' ? view.teacher : null
+  const at = view.state === 'ok' && view.at ? view.at : null
+  const place = view.state === 'ok' && view.place ? view.place : null
+  const when = at ? siteDate(locale, at, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) : null
+  const suggested = view.state === 'ok' && !at && !!view.suggested
+  const nextLine = teacher && when
+    ? (place ? t('lessons.release_booked_at', { teacher, when, place }) : t('lessons.release_booked', { teacher, when }))
+    : teacher && suggested ? t('lessons.release_suggested', { teacher })
+    : teacher ? t('lessons.release_next_named', { teacher }) : t('lessons.release_next')
+  const doneLine = teacher && when
+    ? (place ? t('lessons.release_done_booked_at', { teacher, when, place }) : t('lessons.release_done_booked', { teacher, when }))
+    : teacher && suggested ? t('lessons.release_done_suggested', { teacher })
+    : teacher ? t('lessons.release_done_named', { teacher }) : t('lessons.release_done_body')
   if (token && view.signed) {
     return (
       <div className="rounded-2xl border border-forest/30 bg-forest/10 px-5 py-4">
         <p className="text-[1.125rem] font-bold leading-snug text-forest">{t('lessons.release_done')}</p>
         <p className="mt-2 text-[1rem] leading-[1.55] text-navy">
-          {teacher ? t('lessons.release_done_named', { teacher }) : t('lessons.release_done_body')}
+          {doneLine}
+        </p>
+        <p className="mt-2 text-[1rem] leading-[1.55] text-navy">
+          {t('lessons.release_again')}{' '}
+          <a href={withLang('/bike-lessons/release', locale)} className="font-semibold text-forest underline underline-offset-2">
+            gogreenstreets.org/bike-lessons/release
+          </a>
         </p>
       </div>
     )
@@ -163,6 +185,9 @@ export default function ReleaseAgree({ token, locale = 'en' }: { token?: string;
               {error}
             </p>
           )}
+          <p className="mt-4 text-[1rem] leading-[1.55] text-navy">
+            {nextLine}
+          </p>
           <button
             type="submit"
             disabled={sending}

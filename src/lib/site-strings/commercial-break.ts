@@ -60,7 +60,9 @@ export const breakEn = {
   'hero.brief_1': 'Make it about walking, biking, or a bus or train.',
   'hero.brief_2': 'Make people want to try it. Funny or serious both work.',
   'hero.brief_3': 'Make it on your phone or computer and upload it here. No account needed.',
-  'hero.runby': 'Green Streets Initiative, a nonprofit in Somerville that helps people walk, bike and take transit, runs the contest and pays for the ad space.',
+  // Keith 2026-12-11: the old line read like computerspeak; rewritten through the copy skill and three blind reader rounds (a mission clause read as boilerplate, naming the app read as "free ad for their app", "pays" read as paying the winners). flyer.who sits under the wordmark on the printed flyer.
+  'hero.runby': 'Green Streets Initiative, a Somerville nonprofit, pays Facebook and Instagram to run the six winning ads.',
+  'flyer.who': 'We’re a Somerville nonprofit, and we pay Facebook and Instagram to run the six winning ads.',
 
   // Links down the page
   'nav.aria': 'On this page',
@@ -214,7 +216,9 @@ export const breakEn = {
 
   // Pass it on
   'share.title': 'Know someone who makes videos, photos or designs?',
-  'share.lede': 'Send them this page. Below are the link, two pictures and a short post you can copy.',
+  'share.lede': 'Send them this page.',
+  'share.email': 'Email',
+  'share.flyer': 'Print a flyer',
   'share.copy_link': 'Copy link',
   'share.save_square': 'Save for a post',
   'share.save_story': 'Save for a story',

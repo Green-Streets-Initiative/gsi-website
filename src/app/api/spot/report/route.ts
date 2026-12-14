@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { stripJpegMetadata } from '@/lib/photo/strip-jpeg'
+import { devTesterToken } from '@/lib/server/route-issue'
 
 /**
  * "Report a spot" (version 1): the website's server half. Takes one report
@@ -60,6 +61,14 @@ async function memberFrom(req: NextRequest): Promise<Member | null> {
   }
 }
 
+/** Development only: the test member keith+demo, so a ?filing_test report is a dry run. */
+async function devMember(): Promise<Member | null> {
+  const token = await devTesterToken()
+  if (!token) return null
+  const { data } = await createServerSupabaseClient().auth.getUser(token)
+  return data?.user?.id ? { token, userId: data.user.id } : null
+}
+
 async function forward(req: NextRequest, body: Record<string, unknown>, member: Member | null = null): Promise<{ status: number; data: Record<string, unknown> }> {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!
@@ -78,7 +87,8 @@ async function forward(req: NextRequest, body: Record<string, unknown>, member: 
         }),
     },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10000),
+    // The function answers within about 6 s of filing (Shift 01990); room for a cold start.
+    signal: AbortSignal.timeout(15000),
   })
   const data = await res.json().catch(() => ({}))
   return { status: res.status, data: data && typeof data === 'object' ? data as Record<string, unknown> : {} }
@@ -112,9 +122,14 @@ export async function POST(req: NextRequest) {
       const r = body.road as Record<string, unknown>
       if (typeof r.lat !== 'number' || typeof r.lng !== 'number') return NextResponse.json({ error: 'bad_road' }, { status: 400 })
       try {
-        const { status, data } = await forward(req, { road: { lat: r.lat, lng: r.lng } })
+        const town = typeof r.town === 'string' ? r.town.slice(0, 80) : null
+        // The daily cap is counted for whoever sends: a member, or (dev) the test member.
+        const ft = (body as { filing_test?: unknown }).filing_test
+        const devTest = process.env.NODE_ENV === 'development' && (ft === 'on' || ft === 'pending')
+        const who = town ? (await memberFrom(req)) ?? (devTest ? await devMember() : null) : null
+        const { status, data } = await forward(req, { road: { lat: r.lat, lng: r.lng, ...(town ? { town } : {}) } }, who)
         if (status < 200 || status >= 300) return failure(status, data)
-        return NextResponse.json({ road: data.road ?? null, state_road: data.state_road === true, town_takes: Array.isArray(data.town_takes) ? data.town_takes : [] })
+        return NextResponse.json({ road: data.road ?? null, state_road: data.state_road === true, town_takes: Array.isArray(data.town_takes) ? data.town_takes : [], limit: data.limit ?? null })
       } catch {
         return NextResponse.json({ error: 'unavailable' }, { status: 502 })
       }
@@ -169,7 +184,10 @@ export async function POST(req: NextRequest) {
   }
 
   const db = createServerSupabaseClient()
-  const member = await memberFrom(req)
+  // Development only: ?filing_test sends every report as the test member, a dry run.
+  const ft = (report as { filing_test?: unknown }).filing_test
+  const devTest = process.env.NODE_ENV === 'development' && (ft === 'on' || ft === 'pending')
+  const member = (await memberFrom(req)) ?? (devTest ? await devMember() : null)
   let photoPath: string | null = null
   if (photo) {
     // A member's photo goes in their own folder, as the app's does (the function checks it).
@@ -192,12 +210,15 @@ export async function POST(req: NextRequest) {
     detail: report.detail,
     access_barrier: report.access_barrier === true,
     note: report.note,
+    // A visitor's email, to hear back once it's filed (Shift 01988); the function checks it.
+    ...(typeof report.email === 'string' && report.email.trim() ? { email: report.email.trim().slice(0, 254) } : {}),
     segment: report.segment,
     photo_path: photoPath,
     app_version: sha ? `web-${sha.slice(0, 7)}` : 'web',
   }
 
   try {
+    const devPending = devTest && ft === 'pending'
     const { status, data } = await forward(req, body, member)
     if (status >= 200 && status < 300 && data.ok) {
       return NextResponse.json({
@@ -205,7 +226,12 @@ export async function POST(req: NextRequest) {
         ...(data.id !== undefined ? { id: data.id } : {}),
         ...(data.destination !== undefined ? { destination: data.destination } : {}),
         ...(data.held ? { held: data.held } : {}),
-        ...(data.filed ? { filed: data.filed } : {}),
+        // Dev only (?filing_test=pending): the "sending" answer a slow filing gets.
+        ...(data.filed && !devPending ? { filed: data.filed } : {}),
+        // Shift 01990: still being sent.
+        ...(data.pending ? { pending: data.pending } : devPending && data.filed ? { pending: { town: (data.filed as { town?: unknown }).town } } : {}),
+        // Not sent: this person reached the town's daily cap.
+        ...(data.limit ? { limit: data.limit } : {}),
       })
     }
     // Not saved: the photo has nothing to belong to.

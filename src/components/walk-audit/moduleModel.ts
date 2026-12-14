@@ -252,9 +252,10 @@ export const AUDIT_MODULES: AuditModule[] = [
 ]
 
 export const ROLLUP_OPTIONS = [
+  // Best to worst, so the order reads as a scale (Impeccable critique F12).
   { value: 'great', label: 'Great' },
-  { value: 'acceptable', label: 'Acceptable' },
-  { value: 'mixed', label: 'Mixed' },
+  { value: 'acceptable', label: 'OK' },
+  { value: 'mixed', label: 'Not great' },
   { value: 'poor', label: 'Poor' },
 ]
 

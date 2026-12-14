@@ -24,6 +24,8 @@ type View = {
   suggested?: string[]
   days?: string[]
   pickable?: Day[]
+  /** The learner's weekly times ('sat-am' …), when the function sends them: days outside them are gray, as on the form. */
+  cells?: string[]
   wait_until?: string | null
   plan?: string
   error?: string
@@ -35,11 +37,14 @@ const CARD = 'rounded-3xl bg-white p-6 shadow-[0_1px_0_rgba(25,26,46,0.08)] sm:p
 const BTN =
   'flex min-h-[56px] w-full items-center justify-center rounded-2xl px-6 text-[1.0625rem] font-bold transition-opacity hover:opacity-90 disabled:opacity-50'
 const LINK = 'font-bold text-forest underline underline-offset-4 hover:opacity-80'
+/** A text link people act on: a 48px tall hit area around the 24px line, drawn by nothing (gate review 2, Next 3). */
+const TAP = "relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']"
 const BODY = 'text-[1.0625rem] leading-relaxed text-navy'
 const NOTE = 'text-[0.9375rem] leading-relaxed text-navy/80'
 
 const ET = 'America/New_York'
 const etToday = () => new Date().toLocaleDateString('en-CA', { timeZone: ET })
+const WEEKDAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
 const plusDays = (day: string, n: number) => {
   const d = new Date(`${day}T12:00:00Z`)
   d.setUTCDate(d.getUTCDate() + n)
@@ -75,13 +80,15 @@ async function call(body: Record<string, unknown>): Promise<View> {
 function DateTile({ at }: { at: string }) {
   const w = when(at)
   return (
-    <div className="flex items-center gap-4">
-      <div className="flex h-[76px] w-[68px] shrink-0 flex-col items-center justify-center rounded-2xl bg-forest text-white">
+    // The tile grows with the text, and at large text the date moves under it and wraps, so 200% text
+    // isn't clipped (gate review 2, Next 4). 11rem keeps it beside the tile at normal size on a 375px phone.
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+      <div className="flex min-h-[76px] min-w-[68px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl bg-forest px-2 py-2 text-white">
         <span className="text-[0.8125rem] font-bold tracking-wide">{w.month}</span>
         <span className="text-[2rem] font-extrabold leading-none tabular-nums">{w.num}</span>
       </div>
-      <div>
-        <p className="text-[1.25rem] font-extrabold leading-snug text-navy">{w.weekday}, <span className="whitespace-nowrap">{w.date}</span></p>
+      <div className="min-w-0 flex-[1_1_11rem]">
+        <p className="break-words text-[1.25rem] font-extrabold leading-snug text-navy">{w.weekday}, <span className="inline-block max-w-full">{w.date}</span></p>
         <p className="text-[1.125rem] font-semibold text-navy">at {w.time}</p>
       </div>
     </div>
@@ -139,26 +146,49 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
   if (!view) return <div className={`${CARD} h-[320px] animate-pulse`} aria-busy="true" />
 
   const teacher = view.teacher?.name ?? 'your instructor'
+  const Teacher = teacher.charAt(0).toUpperCase() + teacher.slice(1)
   const error = failed && (
     <p className="mt-4 text-[0.9375rem] font-semibold text-[#B42318]" role="alert">{failed}</p>
   )
 
-  // The days they can pick: three weeks, on days the instructor teaches.
+  // The days they can pick: three weeks, the form's rule (gate review 2, Next 6): a part of the day the
+  // instructor teaches that is also one of the learner's weekly times, when we have those. Moving a booked
+  // lesson, its own day is gray: that's the day they can't make.
   const pickable = view.pickable ?? []
-  const open = new Map(pickable.map((d) => [d.day, d.parts]))
+  const parts = new Map(pickable.map((d) => [d.day, d.parts]))
+  const cells = view.cells ?? []
+  const bookedDay = view.state === 'booked' && view.at ? new Date(view.at).toLocaleDateString('en-CA', { timeZone: ET }) : null
+  const dayOpen = (d: string) => {
+    if (d === bookedDay) return false
+    const wd = WEEKDAY[new Date(`${d}T12:00:00Z`).getUTCDay()]
+    return (parts.get(d) ?? []).some((p) => !cells.length || cells.includes(`${wd}-${p}`))
+  }
   const from = plusDays(etToday(), 2)
   const to = pickable.length ? pickable[pickable.length - 1].day : plusDays(etToday(), 22)
-  const picked = [...days].filter((d) => (open.get(d)?.length ?? 0) > 0).sort()
+  const picked = [...days].filter(dayOpen).sort()
+  const noTeach = pickable.some((d) => d.parts.length === 0)
+  const bookedGray = !!bookedDay && pickable.some((d) => d.day === bookedDay)
+  const outsideTimes = cells.length > 0 && pickable.some((d) => d.day !== bookedDay && d.parts.length > 0 && !dayOpen(d.day))
   const dayPicker = (
     <div>
       <p className={`${BODY} mb-3`}>
-        Pick two or three days you could do. {teacher} will choose one and we’ll email you the time.
-        {pickable.some((d) => d.parts.length === 0) && ` Gray days are days ${teacher} doesn’t teach.`}
+        {/* The form's words (gate 2026-12-11 #3, #11): the same ask, and the other times said up front. */}
+        Tap the days you could do, two or three if you can. {Teacher} will pick one, or send you a few other times if none of
+        them work. You’ll hear by email.
+        {outsideTimes
+          ? ` Gray days don’t work for you or for ${teacher}.`
+          : noTeach && bookedGray
+            ? ` Gray days are your lesson day and days ${teacher} doesn’t teach.`
+            : noTeach
+              ? ` Gray days are days ${teacher} doesn’t teach.`
+              : bookedGray
+                ? ' You can’t pick the day of your current lesson, so it’s gray.'
+                : null}
       </p>
       <DayCalendar
         from={from}
         to={to}
-        open={(d) => (open.get(d)?.length ?? 0) > 0}
+        open={dayOpen}
         picked={days}
         onToggle={(d) =>
           setDays((prev) => {
@@ -169,7 +199,7 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
           })
         }
         dayLetters={['M', 'T', 'W', 'T', 'F', 'S', 'S']}
-        month={(d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}
+        month={(d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' })}
         label={longDate}
       />
       {picked.length > 0 && (
@@ -197,7 +227,7 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
       <p className={`${lead ? `${BODY} mt-2` : NOTE}`}>
         {lead ? `We’ll let ${teacher} know, and write to you in April so you can pick days.` : 'Rather wait until spring? '}
         {!lead && (
-          <button type="button" disabled={busy} onClick={() => act({ action: 'time_wait' }, 'lesson_wait_spring', { from: view.state })} className={LINK}>
+          <button type="button" disabled={busy} onClick={() => act({ action: 'time_wait' }, 'lesson_wait_spring', { from: view.state })} className={`${TAP} ${LINK}`}>
             Remind me in April
           </button>
         )}
@@ -264,7 +294,7 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
             {!picking && (
               <p className={`${NOTE} mt-5 border-t border-navy/10 pt-5`}>
                 Can’t make {w.weekday}, or the weather looks bad?{' '}
-                <button type="button" onClick={() => setPicking(true)} className={LINK}>Move your lesson</button>
+                <button type="button" onClick={() => setPicking(true)} className={`${TAP} ${LINK}`}>Move your lesson</button>
               </p>
             )}
           </div>
@@ -315,7 +345,7 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
             {!picking && (
               <p className={`${NOTE} mt-5`}>
                 None of these work?{' '}
-                <button type="button" onClick={() => setPicking(true)} className={LINK}>Pick other days</button>
+                <button type="button" onClick={() => setPicking(true)} className={`${TAP} ${LINK}`}>Pick other days</button>
               </p>
             )}
           </div>
@@ -339,12 +369,12 @@ export default function LessonTimePage({ token, at, move, wait }: { token: strin
                 <li key={d} className="text-[1.0625rem] font-bold text-navy">{longDate(d)}</li>
               ))}
             </ul>
-            <p className={`${BODY} mt-4`}>We’ll email you the day and time as soon as {teacher} books it.</p>
+            <p className={`${BODY} mt-4`}>We’ll email you as soon as {teacher} books one, or sends you a few other times to choose from.</p>
             {error}
             {!picking && (
               <p className={`${NOTE} mt-5 border-t border-navy/10 pt-5`}>
                 Plans changed?{' '}
-                <button type="button" onClick={() => setPicking(true)} className={LINK}>Pick different days</button>
+                <button type="button" onClick={() => setPicking(true)} className={`${TAP} ${LINK}`}>Pick different days</button>
               </p>
             )}
           </div>

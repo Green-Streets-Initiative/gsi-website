@@ -69,10 +69,20 @@ export const searchMeta: Record<string, { title?: string; description: string; h
   // siblings; the organic page had 0 impressions with no "Boston" or "MBTA".
   // 2026-10-14: the heading says the same thing the search title does, so an ad
   // visitor sees the words they typed.
+  // 2026-12-13: indexed since 11-29 and now the site's biggest page (1,914
+  // impressions a week) at 0.49% CTR; its searches name passes ("day pass",
+  // "link pass", "monthly charlie card"). Title and description name them with
+  // prices from prices.json. Experiment exp-2026-12-3. The transfer line
+  // follows the MBTA's 2-hour transfer pilot and drops it when the pilot ends.
   'how-to-pay-for-the-t': {
-    title: 'How to pay for the T in Boston: tap, CharlieCard or a pass',
-    description:
-      'Tap your phone or a contactless card, or load a CharlieCard pass if you ride most workdays. MBTA transfers, Commuter Rail and reduced fares in plain language.',
+    title: 'How to pay for the T in Boston: tap, CharlieCard, day and monthly passes',
+    get description() {
+      const transfer =
+        bostonToday() < PRICES.mbta.transferPilotEnds
+          ? 'and how the free 2-hour transfer works'
+          : 'and how transfers work'
+      return `A subway ride is ${usd(PRICES.mbta.subwaySingle)}. Day pass ${usd(PRICES.mbta.dayPass)}, 7-day ${usd(PRICES.mbta.weekPass)}, monthly LinkPass ${usd(PRICES.mbta.linkPassMonthly)}: which one saves you money, ${transfer}.`
+    },
     heading: 'How to pay for the T in Boston',
   },
   // 2026-11-01: 732 impressions a week at position 6.6 and 0.27% CTR, because

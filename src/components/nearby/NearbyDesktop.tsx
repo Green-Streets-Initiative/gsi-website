@@ -541,12 +541,12 @@ export default function NearbyDesktop({
                 extraFitPoints={accessPoints}
                 focusPoint={model.selectionPoint}
                 focusPadding={focusPadding}
-                controls={{ attribution: 'top-left' }}
+                controls={{ attribution: 'bottom-right' }}
                 heightClass="h-full"
               />
 
               {/* Report a spot, where people can see it (press and hold and right-click still work) */}
-              {spotPress.button && <div className="absolute bottom-3 left-3 z-10">{spotPress.button}</div>}
+              {spotPress.button && <div className="absolute left-3 top-3 z-10">{spotPress.button}</div>}
 
               {/* Left of the map's own recenter and zoom buttons */}
               {isV2 && (

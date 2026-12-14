@@ -58,7 +58,7 @@ export async function trailCard(o: {
               </span>
             ))}
           </div>
-          <div style={{ display: 'flex', marginTop: 'auto', color: INK_SOFT, fontSize: 26 }}>Green Streets Initiative · gogreenstreets.org</div>
+          <div style={{ display: 'flex', marginTop: 'auto', color: INK_SOFT, fontSize: 26 }}>Green Streets Initiative</div>
         </div>
         <div style={{ display: 'flex', width: W, height: H, backgroundColor: '#FFFFFF', borderRadius: 28, border: '2px solid rgba(25,26,46,0.06)' }}>
           {shape ? (

@@ -1,7 +1,9 @@
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { Resend } from 'resend'
+import { escapeHtml } from '@/lib/html'
 import { passesHumanCheck } from '@/lib/server/human-check'
 import { AMBASSADOR_ROLE, ambassadorTrainingPath } from '@/lib/server/ambassador'
+import { answersSummary, cleanAnswers, followUpFor, matchSteps, rolesFor, STEP_TITLE, TABLING_ROLE } from '@/lib/volunteer/steps'
 
 const resend = new Resend(process.env.RESEND_API_KEY!)
 
@@ -13,24 +15,40 @@ interface VolunteerBody {
   referral?: string
   website?: string // honeypot
   turnstile?: string // Cloudflare Turnstile token (lib/server/human-check)
+  /** The five-question sign-up (lib/volunteer/steps). Roles are then worked out here, not taken from the page. */
+  answers?: unknown
+  /** Five-question sign-up only: the newsletter box, unticked by default. */
+  newsletter?: boolean
+  /** Worked out here for Keith's email: the steps the person saw, and what he owes them. */
+  shown?: { title: string; todo: string | null }[]
 }
 
 function buildEmailHtml(body: VolunteerBody, trainingUrl: string | null): string {
   const lines: string[] = [
-    `<p><strong>Name:</strong> ${body.name}</p>`,
-    `<p><strong>Email:</strong> ${body.email}</p>`,
-    `<p><strong>Roles:</strong> ${body.roles.join(', ')}</p>`,
+    `<p><strong>Name:</strong> ${escapeHtml(body.name)}</p>`,
+    `<p><strong>Email:</strong> ${escapeHtml(body.email)}</p>`,
+    `<p><strong>Roles:</strong> ${escapeHtml(body.roles.join(', '))}</p>`,
   ]
+
+  if (body.shown?.length) {
+    lines.push(
+      `<br/><p><strong>What they saw, and what you owe them:</strong></p>`,
+      `<ul>${body.shown.map((s) => `<li>${escapeHtml(s.title)}: ${escapeHtml(s.todo ?? 'nothing, the page does it')}</li>`).join('')}</ul>`,
+    )
+  }
+  if (body.roles.includes(TABLING_ROLE) && body.answers !== undefined) {
+    lines.push(`<p><strong>They asked to staff a table.</strong> Plan their first outing with them.</p>`)
+  }
 
   if (body.about) {
     lines.push(
       `<br/><p><strong>About:</strong></p>`,
-      `<p>${body.about.replace(/\n/g, '<br/>')}</p>`,
+      `<p>${escapeHtml(body.about).replace(/\n/g, '<br/>')}</p>`,
     )
   }
 
   if (body.referral) {
-    lines.push(`<p><strong>How they heard about volunteering:</strong> ${body.referral}</p>`)
+    lines.push(`<p><strong>How they heard about volunteering:</strong> ${escapeHtml(body.referral)}</p>`)
   }
 
   if (trainingUrl) {
@@ -73,6 +91,21 @@ export async function POST(req: Request) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   if (!emailRegex.test(body.email)) {
     return Response.json({ error: 'Invalid email address' }, { status: 400 })
+  }
+
+  // Five-question sign-up: roles come from the answers (the same rules the page shows),
+  // plus tabling when they asked for it. The old role-picker shape still works.
+  body.shown = undefined // only ever worked out below, never taken from the page
+  if (body.answers !== undefined) {
+    const answers = cleanAnswers(body.answers)
+    if (!answers) {
+      return Response.json({ error: 'Please answer where you live and how much time you have' }, { status: 400 })
+    }
+    const asked = Array.isArray(body.roles) ? body.roles : []
+    const steps = matchSteps(answers)
+    body.roles = [...rolesFor(steps), ...(asked.includes(TABLING_ROLE) ? [TABLING_ROLE] : [])]
+    body.shown = steps.map((s) => ({ title: STEP_TITLE[s.id], todo: followUpFor(s.id, answers) }))
+    body.about = [answersSummary(answers), body.about?.trim()].filter(Boolean).join('\n\n')
   }
 
   if (!Array.isArray(body.roles) || body.roles.length === 0) {
@@ -118,7 +151,8 @@ export async function POST(req: Request) {
           last_name: lastName,
           email: body.email.trim(),
           classification_status: 'unclassified',
-          loops_subscribed: true,
+          // The five-question sign-up asks (unticked box); the old form always subscribed.
+          loops_subscribed: body.answers !== undefined ? body.newsletter === true : true,
           source: 'manual',
           notes: `Volunteer inquiry. Roles: ${body.roles.join(', ')}${body.about ? '. About: ' + body.about.trim() : ''}`,
         })

@@ -1,0 +1,2 @@
+nice -n 10 npx tsc --noEmit --incremental false, run by the gate reviewer 2026-12-13 23:39 UTC at HEAD dbc7ce7e (no output above this line means no errors)
+exit=0

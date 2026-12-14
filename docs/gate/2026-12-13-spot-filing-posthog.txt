@@ -1,0 +1,11 @@
+PostHog (project 436603), queried 2026-12-13 via the PostHog connector:
+SELECT event, timestamp, properties.has_email, properties.filed, properties.kind, properties.$host
+FROM events WHERE event IN ('spot_reported','note_added') AND timestamp > now() - INTERVAL 3 DAY
+
+spot_reported | 2026-12-13T20:06:08.701Z | has_email=True | filed=filed | walk_signal     | localhost:3000
+spot_reported | 2026-12-13T19:53:22.707Z | has_email=null | filed=filed | walk_signal     | localhost:3000
+spot_reported | 2026-12-13T19:46:04.488Z | has_email=null | filed=filed | sidewalk_broken | localhost:3000
+note_added    | 2026-12-12T21:50:30.339Z | (before has_email/filed were added)
+
+The 20:06 row is the gate-2 test report (email entered, dry-run filing). has_email is only
+sent once the email field is used; earlier rows predate the property.

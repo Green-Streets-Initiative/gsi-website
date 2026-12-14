@@ -58,22 +58,50 @@ function load(): Promise<Turnstile | null> {
 export function useTurnstile() {
   const boxRef = useRef<HTMLDivElement>(null)
   const widget = useRef<string | null>(null)
+  // The element the widget was drawn in. A form that shows the box in a new
+  // place (the volunteer sign-up moves it from the email step to the results)
+  // gets a fresh widget there.
+  const drawnIn = useRef<HTMLElement | null>(null)
+  // True while Cloudflare is showing the box and waiting for a click: token()
+  // then answers at once instead of waiting out WAIT_MS.
+  const needsClick = useRef(false)
 
   /** Start the check in the background (call on focus). */
   const prime = useCallback(async () => {
-    if (!SITE_KEY || widget.current || !boxRef.current) return
+    if (!SITE_KEY || !boxRef.current) return
+    if (widget.current && drawnIn.current === boxRef.current) return
     const ts = await load()
-    if (!ts || widget.current || !boxRef.current) return
-    widget.current = ts.render(boxRef.current, {
+    if (!ts || !boxRef.current) return
+    if (widget.current && drawnIn.current === boxRef.current) return
+    if (widget.current) {
+      try { ts.remove(widget.current) } catch { /* already gone with its element */ }
+      widget.current = null
+    }
+    drawnIn.current = boxRef.current
+    needsClick.current = false
+    const el = boxRef.current
+    widget.current = ts.render(el, {
       sitekey: SITE_KEY,
       appearance: 'interaction-only',
       'refresh-expired': 'auto',
-      size: 'flexible',
+      // The full box needs 300px; in a narrower column (a card on a phone) it
+      // would push the page wider than the screen.
+      size: el.clientWidth > 0 && el.clientWidth < 300 ? 'compact' : 'flexible',
+      'before-interactive-callback': () => { needsClick.current = true },
+      callback: () => {
+        needsClick.current = false
+        el.dispatchEvent(new CustomEvent('turnstile-solved', { bubbles: true }))
+      },
     })
   }, [])
 
-  /** The token to send with the sign-up ('' when Turnstile is off or never answered). */
-  const token = useCallback(async (): Promise<string> => {
+  /**
+   * The token to send with the sign-up ('' when Turnstile is off or never answered).
+   * By default it waits up to WAIT_MS, which gives a person time to tick the box.
+   * `{ early: true }` answers '' at once when the box is waiting for a click; only
+   * for forms that then tell the person to tick it (the volunteer sign-up).
+   */
+  const token = useCallback(async (opts?: { early?: boolean }): Promise<string> => {
     if (!SITE_KEY) return ''
     await prime()
     const ts = window.turnstile
@@ -81,7 +109,7 @@ export function useTurnstile() {
     if (!ts || !id) return ''
     const start = Date.now()
     let t = ts.getResponse(id) ?? ''
-    while (!t && Date.now() - start < WAIT_MS) {
+    while (!t && !(opts?.early && needsClick.current) && Date.now() - start < WAIT_MS) {
       await new Promise((r) => setTimeout(r, 200))
       t = ts.getResponse(id) ?? ''
     }

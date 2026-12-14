@@ -7,12 +7,16 @@ import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import { toJpeg } from '@/lib/photo/to-jpeg'
 import type { SiteLocale } from '@/lib/site-i18n'
 import {
-  NOTE_KINDS, NOTE_MAX, OSM_KINDS, compassKey, nearestOnLine, noteKindLabel, notesT,
+  NOTE_KINDS, NOTE_MAX, OSM_KINDS, nearestOnLine, pointAhead, noteKindLabel, notesT,
   type LatLng, type NoteSheetKind, type NoteSurface,
 } from '@/lib/route-notes'
 import { notesStrings, type NotesKey } from '@/lib/site-strings/notes'
 import { copyText, detailsOf, forTown, kindRow, safeUrl, sheetChoices, useReportKinds } from '@/lib/street-reports'
 import { mapsLink } from '@/components/spot/spotCopy'
+import { supabase } from '@/lib/supabase'
+import { EmailField, emailProblem } from '@/components/spot/EmailField'
+import { devFileKinds, filingTest } from '@/lib/dev/filing-test'
+import { fetchTownLimit, readLimit, type TownLimit } from '@/lib/town-limit'
 import { defaultTrack, type Track } from './NoteDetail'
 import { gsiMapStyle } from '@/lib/maps/drawn/style'
 
@@ -43,12 +47,12 @@ import { gsiMapStyle } from '@/lib/maps/drawn/style'
  */
 
 type Spot = LatLng
-type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'too_many'
+type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'too_many' | 'closed'
 type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } | { status: 'ready'; blob: Blob; url: string }
 /** Where a town work order goes (01818): the town's own report page, or why the town can't fix it. */
 type NoteTown = { town: string; url: string | null }
 type NoteHeld = { owner: 'massdot' | 'dcr' | 'state'; street: string | null }
-type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; text: string }
+type SentTo = { id: string | null; town: NoteTown | null; held: NoteHeld | null; filed: { town: string; combined: boolean; url: string | null; pending?: boolean } | null; text: string; promised?: boolean; limit?: TownLimit | null }
 
 /** Whether this site has words for a key (the app's i18n.exists). */
 const hasWords = (key: string): boolean => key in notesStrings.en
@@ -143,6 +147,23 @@ function NotePinMap({ start, line, onSettle }: { start: Spot; line: Spot[]; onSe
   )
 }
 
+/** The street and nearest cross street under a point (MassDOT's road records, as streetAt). */
+async function roadAt(p: Spot): Promise<{ street: string | null; cross: string | null }> {
+  try {
+    const res = await fetch('/api/spot/report', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ road: { lat: Number(p.lat.toFixed(6)), lng: Number(p.lng.toFixed(6)) } }),
+    })
+    if (!res.ok) return { street: null, cross: null }
+    const data = (await res.json()) as { road?: { street?: unknown; cross?: unknown } | null }
+    const str = (v: unknown) => (typeof v === 'string' && v ? v : null)
+    return { street: str(data.road?.street), cross: str(data.road?.cross) }
+  } catch {
+    return { street: null, cross: null }
+  }
+}
+
 /** The street under the pin, from MassDOT's road records (through /api/spot/report, which saves nothing). */
 async function streetAt(p: Spot): Promise<string | null> {
   try {
@@ -176,6 +197,8 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const [start] = useState<Spot>(() => spot ?? (usable.length > 0 ? usable[Math.floor(usable.length / 2)] : BOSTON))
   const [center, setCenter] = useState<Spot>(start)
   const [street, setStreet] = useState<string | null>(null)
+  // The next street ahead on the route: "Main Street, toward Salem Street".
+  const [toward, setToward] = useState<string | null>(null)
   const [kind, setKindRaw] = useState<NoteSheetKind | null>(null)
   const [detail, setDetail] = useState<string | null>(null)
   const setKind = (k: NoteSheetKind | null) => {
@@ -188,6 +211,16 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const [copyFailed, setCopyFailed] = useState(false)
   const [bothWays, setBothWays] = useState(false)
   const [note, setNote] = useState('')
+  // A town work order the town takes from Green Streets (Shift 01988): filed
+  // for them, and an email is how they hear back.
+  const [email, setEmail] = useState('')
+  const [fileKinds, setFileKinds] = useState<string[] | null>(null)
+  const [fileTown, setFileTown] = useState<string | null>(null)
+  // Used up the town's daily sends: offer its page instead (gate 6).
+  const [limit, setLimit] = useState<TownLimit | null>(null)
+  // After Send, focus moves to the title that says what happened.
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const [emailChecked, setEmailChecked] = useState(false)
   const [photo, setPhoto] = useState<Photo>({ status: 'none' })
   const [osm, setOsm] = useState(false)
   const [state, setState] = useState<SendState>('idle')
@@ -227,9 +260,45 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     settleTimer.current = setTimeout(() => {
       const seq = ++askSeq.current
       const near = usable.length >= 2 ? nearestOnLine(usable, p) : null
-      void streetAt(near && near.metres <= ON_LINE_M ? near.at : p).then((name) => {
+      const spot = near && near.metres <= ON_LINE_M ? near.at : p
+      void streetAt(spot).then((name) => {
         if (seq === askSeq.current) setStreet(name)
+        // Which way: the next other street about 250 m ahead on the route.
+        const ahead = !unordered && near && near.metres <= ON_LINE_M ? pointAhead(usable, spot, 250) : null
+        if (!ahead) {
+          if (seq === askSeq.current) setToward(null)
+          return
+        }
+        void roadAt(ahead).then((r) => {
+          if (seq !== askSeq.current) return
+          const other = (s: string | null) => (s && s !== name ? s : null)
+          setToward(other(r.street) ?? other(r.cross))
+        })
       })
+      // Which choices this town takes from Green Streets right here.
+      void Promise.resolve(supabase.rpc('report_spot_destination', { p_lat: spot.lat, p_lng: spot.lng })).then(({ data }) => {
+        if (seq !== askSeq.current) return
+        const d = data as { file_kinds?: unknown; town?: unknown } | null
+        const k = d?.file_kinds
+        const kinds = Array.isArray(k) ? k.filter((x): x is string => typeof x === 'string') : []
+        const town = typeof d?.town === 'string' ? d.town : null
+        setFileTown(town)
+        setLimit(null)
+        const checkLimit = (ks: string[]) => {
+          if (town && ks.length > 0) void fetchTownLimit(spot, town).then((l) => { if (seq === askSeq.current) setLimit(l) })
+        }
+        // Dev only (?filing_test): the town's real filing choices while it is off.
+        if (kinds.length === 0 && town && filingTest()) {
+          void devFileKinds(town).then((dk) => {
+            if (seq !== askSeq.current) return
+            setFileKinds(dk)
+            checkLimit(dk)
+          })
+        } else {
+          setFileKinds(kinds)
+          checkLimit(kinds)
+        }
+      }).catch(() => {})
     }, 450)
   }
 
@@ -275,12 +344,25 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const details = detailsOf(reportKinds, kind, (k, d) => hasWords(`notes.detail_${k}_${d}`))
   const needsDetail = details.length > 0 && !detail
   const toTown = forTown(row, detail)
-  const canSend = !!kind && state !== 'sending' && !working && !needsDetail
+  const fileKey = kind ? (detail ? `${kind}:${detail}` : kind) : ''
+  const atLimit = !!limit && !!fileTown && limit.town.toLowerCase() === fileTown.toLowerCase()
+  const willFile = toTown && !atLimit && !!kind && !!fileKinds && (fileKinds.includes(fileKey) || fileKinds.includes(kind))
+  useEffect(() => { if (state === 'sent') titleRef.current?.focus() }, [state])
+  // Before a pick: say up front that street problems go to the town.
+  const townFiles = (fileKinds?.length ?? 0) > 0 && !atLimit
+  const canSend = !!kind && state !== 'sending' && state !== 'closed' && !working && !needsDetail
   const bikeChoices = sheetChoices(reportKinds, 'bike', (k) => hasWords(`notes.kind_${k}`)) as NoteSheetKind[]
   const choices: NoteSheetKind[] = bikeChoices.length > 0 ? bikeChoices : [...NOTE_KINDS]
 
   const send = async () => {
     if (!kind || state === 'sending' || working || needsDetail) return
+    if (willFile && emailProblem(email)) {
+      setEmailChecked(true)
+      const field = document.getElementById(`${titleId}-email`)
+      field?.focus()
+      field?.scrollIntoView({ block: 'center' })
+      return
+    }
     setState('sending')
     const body = {
       surface,
@@ -291,6 +373,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       both_ways: both,
       osm: canOsm && osm,
       segment: { lat: Number(at.lat.toFixed(6)), lng: Number(at.lng.toFixed(6)), ...(street ? { label: street.slice(0, 120) } : {}) },
+      ...(willFile && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
+      // Dev only: the server sends it as the test member, a dry run (api/notes/add).
+      ...(filingTest() ? { filing_test: filingTest() } : {}),
     }
     const form = new FormData()
     form.append('note', JSON.stringify(body))
@@ -298,7 +383,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     try {
       const res = await fetch('/api/notes/add', { method: 'POST', body: form })
       const data = (await res.json().catch(() => null)) as
-        { ok?: boolean; id?: unknown; destination?: { town?: unknown; url?: unknown } | null; held?: { owner?: unknown; street?: unknown } | null } | null
+        { ok?: boolean; id?: unknown; destination?: { town?: unknown; url?: unknown } | null; held?: { owner?: unknown; street?: unknown } | null; filed?: { town?: unknown; combined?: unknown; url?: unknown } | null; pending?: { town?: unknown } | null } | null
       if (res.ok && data?.ok) {
         setSentWith({ words: !!body.note, photo: photo.status === 'ready', osm: body.osm })
         // A town work order: where to send it, or why the town can't fix it.
@@ -308,10 +393,17 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
         const problem = detail
           ? `${noteKindLabel(enT, kind)}: ${enT(`notes.detail_${kind}_${detail}` as NotesKey)}`
           : noteKindLabel(enT, kind)
+        const sentFiled = data.filed && typeof data.filed.town === 'string'
+          ? { town: data.filed.town, combined: data.filed.combined === true, url: safeUrl(typeof data.filed.url === 'string' ? data.filed.url : null) }
+          : data.pending && typeof data.pending.town === 'string' ? { town: data.pending.town, combined: false, url: null, pending: true } : null
         setSentTo({
           id: typeof data.id === 'string' ? data.id : null,
           town: d && typeof d.town === 'string' ? { town: d.town, url: safeUrl(typeof d.url === 'string' ? d.url : null) } : null,
           held: owner ? { owner, street: typeof h?.street === 'string' ? h.street : null } : null,
+          filed: sentFiled,
+          // The sheet said "Send to <town>": if it didn't go, say so (gate 2026-12-13).
+          promised: willFile,
+          limit: readLimit((data as { limit?: unknown }).limit),
           text: [street ? `${problem} near ${street}.` : `${problem}.`, words, `Map: ${mapsLink(at.lat, at.lng)}`].filter(Boolean).join(' '),
         })
         setState('sent')
@@ -324,12 +416,15 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
           both_ways: both,
           has_note: !!body.note,
           has_photo: photo.status === 'ready',
+          has_email: !!body.email,
+          filed: sentFiled ? (sentFiled.pending ? 'pending' : sentFiled.combined ? 'combined' : 'filed') : 'no',
           osm: body.osm,
           seconds_on_screen: Math.round((Date.now() - openedAt.current) / 1000),
         })
         return
       }
-      setState(res.status === 429 ? 'too_many' : 'error')
+      // The route_notes switch is off for this caller: retrying can't help.
+      setState(res.status === 429 ? 'too_many' : (data as { error?: unknown } | null)?.error === 'notes_off' ? 'closed' : 'error')
       track('note_add_failed', { surface, status: res.status })
     } catch {
       setState('error')
@@ -357,12 +452,11 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     track('note_handed_off', { surface, kind, detail, town: sentTo.town?.town ?? null })
   }
 
+  // The stretch by its streets; which side is the My side / Both sides choice.
   const where = street
-    ? both
-      ? t('notes.where_both', { street })
-      : t('notes.where_heading', { street, dir: t(`notes.dir_${compassKey(heading ?? 0)}` as NotesKey) })
+    ? heading != null && toward ? t('notes.where_toward', { street, place: toward }) : heading != null ? street : t('notes.where_both', { street })
     : heading != null
-      ? t('notes.where_heading', { street: t('notes.this_stretch'), dir: t(`notes.dir_${compassKey(heading)}` as NotesKey) })
+      ? toward ? t('notes.where_toward', { street: t('notes.this_stretch'), place: toward }) : t('notes.this_stretch')
       : t('notes.where_unknown')
 
   const tile = (on: boolean) =>
@@ -392,10 +486,12 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       <div className="flex max-h-[94vh] flex-col">
         <div className="flex items-start justify-between gap-3 border-b border-[rgba(25,26,46,0.08)] px-5 pb-3 pt-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-[1.0625rem] font-extrabold leading-snug">
-              {state === 'sent' ? t('notes.thanks_title') : t('notes.sheet_title')}
+            <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-[1.0625rem] font-extrabold leading-snug outline-none">
+              {state === 'sent'
+                ? sentTo?.filed && !sentTo.filed.combined ? t(sentTo.filed.pending ? 'notes.pending_title' : 'notes.filed_title', { town: sentTo.filed.town }) : t('notes.thanks_title')
+                : t('notes.sheet_title')}
             </h2>
-            {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{t('notes.sheet_sub')}</p>}
+            {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{townFiles && fileTown && (!kind || needsDetail || willFile) ? t('notes.sheet_sub_file', { town: fileTown }) : t('notes.sheet_sub')}</p>}
           </div>
           <button
             type="button"
@@ -414,7 +510,25 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
               <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{sentWith.photo ? t('notes.thanks_photo') : t('notes.thanks_words')}</p>
             )}
             {sentWith.osm && <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{t('notes.thanks_osm_web')}</p>}
-            {sentTo?.held ? (
+            {sentTo?.filed ? (
+              <>
+                {sentTo.filed.pending && (
+                  <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t('notes.pending_body')}</p>
+                )}
+                {sentTo.filed.combined && (
+                  <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t('notes.filed_combined_body', { town: sentTo.filed.town })}</p>
+                )}
+                {email.trim() && (
+                  <p className="mt-2 text-[1rem] leading-snug text-[#191A2E]">{t('notes.filed_body_email', { town: sentTo.filed.town })}</p>
+                )}
+                {sentTo.filed.url && (
+                  <a href={sentTo.filed.url} target="_blank" rel="noopener noreferrer"
+                    className="mt-3 inline-flex min-h-[44px] items-center text-[0.9375rem] font-semibold text-[#2D6A4F] underline underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F]">
+                    {t('notes.filed_link', { town: sentTo.filed.town })}
+                  </a>
+                )}
+              </>
+            ) : sentTo?.held ? (
               <p className="mt-2 text-[0.9375rem] leading-snug text-[#4A4D68]">
                 {t('notes.held_body', {
                   street: sentTo.held.street ?? t('spot_report.this_street'),
@@ -424,7 +538,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
               </p>
             ) : sentTo?.town?.url ? (
               <>
-                <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{t('notes.thanks_town_body', { town: sentTo.town.town })}</p>
+                <p className="mt-4 text-[1rem] leading-snug text-[#191A2E]">{sentTo.limit
+                  ? t('notes.limit_body', { town: sentTo.town.town, cap: String(sentTo.limit.cap) })
+                  : t(sentTo.promised ? 'notes.not_filed' : 'notes.thanks_town_body', { town: sentTo.town.town })}</p>
                 <a
                   href={sentTo.town.url}
                   target="_blank"
@@ -435,7 +551,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                   {t('spot_report.open_town', { town: sentTo.town.town })}
                 </a>
                 <p className="mt-2 text-center text-[0.875rem] leading-snug text-[#4A4D68]">
-                  {copied ? t('spot_report.copied_done') : words ? t('spot_report.copied_note') : t('spot_report.copied_note_spot')}
+                  {copied ? t('spot_report.copied_done') : t('spot_report.copied_note', { town: sentTo.town.town })}
                 </p>
                 {copyFailed && (
                   <textarea
@@ -464,20 +580,27 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
               {/* Where: the route under the pin */}
               <NotePinMap start={start} line={usable} onSettle={settle} />
-              <div className="mt-2 flex items-center justify-between gap-2">
-                <p className="min-w-0 flex-1 text-[0.9375rem] font-semibold leading-snug text-[#191A2E]" aria-live="polite">{where}</p>
+              {/* The stretch on its own line; which side below it, wrapping on a phone (gate 6). */}
+              <div className="mt-2">
+                <p className="text-[0.9375rem] font-semibold leading-snug text-[#191A2E]" aria-live="polite">{where}</p>
                 {heading != null && (
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={bothWays}
-                    onClick={() => setBothWays((b) => !b)}
-                    className={`min-h-[44px] shrink-0 cursor-pointer rounded-full border px-3.5 text-[0.875rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
-                      bothWays ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white' : 'border-[rgba(25,26,46,0.25)] bg-white text-[#191A2E] hover:border-[#2D6A4F]'
-                    }`}
-                  >
-                    {t('notes.both_ways')}
-                  </button>
+                  <div role="radiogroup" aria-labelledby={`${titleId}-side`} className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                    <span id={`${titleId}-side`} className="w-full text-[0.875rem] font-semibold text-[#4A4D68] min-[420px]:w-auto">{t(street ? 'notes.which_side' : 'notes.which_side_path')}</span>
+                    {([false, true] as const).map((b) => (
+                      <button
+                        key={String(b)}
+                        type="button"
+                        role="radio"
+                        aria-checked={bothWays === b}
+                        onClick={() => setBothWays(b)}
+                        className={`min-h-[44px] cursor-pointer rounded-full border px-3.5 text-[0.875rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
+                          bothWays === b ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white' : 'border-[rgba(25,26,46,0.25)] bg-white text-[#191A2E] hover:border-[#2D6A4F]'
+                        }`}
+                      >
+                        {t(b ? 'notes.both_ways' : 'notes.my_side')}
+                      </button>
+                    ))}
+                  </div>
                 )}
               </div>
 
@@ -546,7 +669,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                     value={note}
                     onChange={(e) => setNote(Array.from(e.target.value).slice(0, NOTE_MAX).join(''))}
                     rows={3}
-                    placeholder={t(kind === 'map_wrong' ? 'notes.placeholder_map' : kind && `notes.placeholder_${kind}` in notesStrings.en ? (`notes.placeholder_${kind}` as NotesKey) : 'notes.placeholder')}
+                    placeholder={t(kind === 'map_wrong' ? 'notes.placeholder_map' : kind && detail && `notes.placeholder_${kind}_${detail}` in notesStrings.en ? (`notes.placeholder_${kind}_${detail}` as NotesKey) : kind && `notes.placeholder_${kind}` in notesStrings.en ? (`notes.placeholder_${kind}` as NotesKey) : 'notes.placeholder')}
                     aria-describedby={`${titleId}-count`}
                     className="mt-1.5 block w-full resize-none rounded-[10px] border-[1.5px] border-[rgba(25,26,46,0.15)] bg-white px-3 py-2.5 text-[1rem] text-[#191A2E] outline-none placeholder:text-[#6B6E85] focus:border-[#2D6A4F]"
                   />
@@ -585,13 +708,28 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                             <ImageIcon size={18} aria-hidden /> {t('spot_report.photo_choose')}
                           </button>
                         </div>
-                        <p className="mt-1.5 text-[0.875rem] leading-snug text-[#4A4D68]">{t('notes.photo_hint')}</p>
+                        <p className="mt-1.5 text-[0.875rem] leading-snug text-[#4A4D68]">{willFile && fileTown ? t('notes.photo_hint_filed', { town: fileTown }) : t('notes.photo_hint')}</p>
                         {photo.status === 'failed' && (
                           <p role="alert" className="mt-1 text-[0.9375rem] text-[#9B2C2C]">{t('spot_report.photo_failed')}</p>
                         )}
                       </div>
                     )}
                   </div>
+
+                  {/* Email (optional), last before Send: how they hear back once it's filed */}
+                  {willFile && (
+                    <EmailField
+                      id={`${titleId}-email`}
+                      value={email}
+                      onChange={setEmail}
+                      checked={emailChecked}
+                      onBlur={() => setEmailChecked(true)}
+                      label={t('notes.email_label')}
+                      optional={t('notes.optional')}
+                      hint={fileTown ? t('notes.email_hint', { town: fileTown }) : t('notes.email_hint_any')}
+                      error={t('notes.email_bad')}
+                    />
+                  )}
 
                   {/* A map fact can also go to OpenStreetMap, in their words */}
                   {osmKind && (
@@ -611,17 +749,23 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
             </div>
 
             <div className="border-t border-[rgba(25,26,46,0.08)] px-5 pt-3" style={{ paddingBottom: 'max(14px, env(safe-area-inset-bottom))' }}>
-              {state === 'error' || state === 'too_many' ? (
+              {state === 'error' || state === 'too_many' || state === 'closed' ? (
                 <p role="alert" className="mb-2 text-[0.9375rem] text-[#9B2C2C]">
-                  {state === 'too_many' ? t('route_report.too_many') : t('route_report.failed')}
+                  {state === 'too_many' ? t('route_report.too_many') : state === 'closed' ? t('notes.closed') : t('route_report.failed')}
                 </p>
               ) : (
-                <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{kind === 'map_wrong' ? t('notes.next_map') : toTown ? t('notes.next_town') : t('notes.next')}</p>
+                <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{kind === 'map_wrong' ? t('notes.next_map')
+                  // Nothing promised until the pick is complete (gate 6).
+                  : !kind || needsDetail ? t('notes.next')
+                  : willFile && fileTown ? t('notes.next_file', { town: fileTown })
+                  : toTown && atLimit && fileTown ? t('notes.next_limit', { town: fileTown, cap: String(limit?.cap ?? '') })
+                  : toTown ? t('notes.next_town', { town: fileTown ?? t('spot_report.the_town') })
+                  : t('notes.next')}</p>
               )}
               <button type="button" onClick={() => void send()} disabled={!canSend} className={primary}>
                 {state === 'sending' || working ? (
                   <span role="status" aria-label={t('notes.send')} className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-[rgba(25,26,46,0.2)] border-t-[#191A2E] align-middle" />
-                ) : !kind ? t('notes.send_pick_first') : needsDetail ? t('spot_report.send_pick_detail') : t('notes.send')}
+                ) : !kind ? t('notes.send_pick_first') : needsDetail ? t('spot_report.send_pick_detail') : willFile && fileTown ? t('notes.send_file', { town: fileTown }) : toTown && fileTown && kind !== 'map_wrong' ? t('notes.send_tell', { town: fileTown }) : t('notes.send')}
               </button>
             </div>
           </>
