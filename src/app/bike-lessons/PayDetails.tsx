@@ -73,7 +73,11 @@ export default function PayDetails({
     else setError(out === 'to' ? method : out)
   }
 
-  const w9 = !pay.w9 && <W9Upload ids={ids} onView={onView} />
+  const w9 = pay.w9 ? (
+    <p className="mt-5 border-t border-navy/10 pt-4 text-[0.9375rem] leading-relaxed text-navy">Your W-9 is on file. Thank you.</p>
+  ) : (
+    <W9Upload ids={ids} onView={onView} />
+  )
 
   if (!editing && pay.method && pay.to) {
     return (
