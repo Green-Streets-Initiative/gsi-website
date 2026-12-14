@@ -343,12 +343,12 @@ export function noteKindLabel(t: NotesT, kind: string): string {
   return t('notes.kind_note_other')
 }
 
-/** "Commonwealth Ave · heading east", "Commonwealth Ave · both ways", or the street alone on a walk. */
+/** "Commonwealth Ave, one side", "Commonwealth Ave, both sides", or the street alone on a walk. */
 export function noteWhere(t: NotesT, g: Pick<NoteGroup, 'street' | 'heading' | 'both_ways' | 'mode'>): string {
   const street = g.street ?? t('notes.this_stretch')
   if (g.mode === 'walk') return street
   if (g.both_ways || g.heading == null) return t('notes.where_both', { street })
-  return t('notes.where_heading', { street, dir: t(`notes.dir_${compassKey(g.heading)}` as NotesKey) })
+  return t('notes.where_one', { street })
 }
 
 /* ── Street pages ───────────────────────────────────────────────────── */

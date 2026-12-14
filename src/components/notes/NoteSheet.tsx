@@ -360,7 +360,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       segment: { lat: Number(at.lat.toFixed(6)), lng: Number(at.lng.toFixed(6)), ...(street ? { label: street.slice(0, 120) } : {}) },
       ...(willFile && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
       // Dev only: the server sends it as the test member, a dry run (api/notes/add).
-      ...(willFile && filingTest() ? { filing_test: filingTest() } : {}),
+      ...(filingTest() ? { filing_test: filingTest() } : {}),
     }
     const form = new FormData()
     form.append('note', JSON.stringify(body))
@@ -475,7 +475,7 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
                 ? sentTo?.filed && !sentTo.filed.combined ? t(sentTo.filed.pending ? 'notes.pending_title' : 'notes.filed_title', { town: sentTo.filed.town }) : t('notes.thanks_title')
                 : t('notes.sheet_title')}
             </h2>
-            {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{townFiles && fileTown ? t('notes.sheet_sub_file', { town: fileTown }) : t('notes.sheet_sub')}</p>}
+            {state !== 'sent' && <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{townFiles && fileTown && (!kind || needsDetail || willFile) ? t('notes.sheet_sub_file', { town: fileTown }) : t('notes.sheet_sub')}</p>}
           </div>
           <button
             type="button"

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { stripJpegMetadata } from '@/lib/photo/strip-jpeg'
+import { devTesterToken } from '@/lib/server/route-issue'
 
 /**
  * "Report a spot" (version 1): the website's server half. Takes one report
@@ -58,6 +59,14 @@ async function memberFrom(req: NextRequest): Promise<Member | null> {
   } catch {
     return null
   }
+}
+
+/** Development only: the test member keith+demo, so a ?filing_test report is a dry run. */
+async function devMember(): Promise<Member | null> {
+  const token = await devTesterToken()
+  if (!token) return null
+  const { data } = await createServerSupabaseClient().auth.getUser(token)
+  return data?.user?.id ? { token, userId: data.user.id } : null
 }
 
 async function forward(req: NextRequest, body: Record<string, unknown>, member: Member | null = null): Promise<{ status: number; data: Record<string, unknown> }> {
@@ -170,7 +179,10 @@ export async function POST(req: NextRequest) {
   }
 
   const db = createServerSupabaseClient()
-  const member = await memberFrom(req)
+  // Development only: ?filing_test sends every report as the test member, a dry run.
+  const ft = (report as { filing_test?: unknown }).filing_test
+  const devTest = process.env.NODE_ENV === 'development' && (ft === 'on' || ft === 'pending')
+  const member = (await memberFrom(req)) ?? (devTest ? await devMember() : null)
   let photoPath: string | null = null
   if (photo) {
     // A member's photo goes in their own folder, as the app's does (the function checks it).
@@ -201,7 +213,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const devPending = process.env.NODE_ENV === 'development' && (report as { filing_test?: unknown }).filing_test === 'pending'
+    const devPending = devTest && ft === 'pending'
     const { status, data } = await forward(req, body, member)
     if (status >= 200 && status < 300 && data.ok) {
       return NextResponse.json({

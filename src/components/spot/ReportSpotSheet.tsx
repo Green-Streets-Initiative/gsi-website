@@ -367,7 +367,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       ...(isMember === false && email.trim() ? { email: email.trim().slice(0, 254) } : {}),
       segment: { lat: Number(pin.lat.toFixed(6)), lng: Number(pin.lng.toFixed(6)), ...(place ? { label: place.slice(0, 120) } : {}) },
       // Dev only: show the "sending" screen a slow filing gets.
-      ...(willFile && filingTest() === 'pending' ? { filing_test: 'pending' } : {}),
+      ...(filingTest() ? { filing_test: filingTest() } : {}),
     }))
     if (photo.status === 'ready') form.append('photo', photo.blob, 'spot.jpg')
     try {
@@ -463,17 +463,23 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   // The line above Send: what happens next.
   const nextLine = choice === 'map_wrong'
     ? tr('spot.next_map')
+    // Nothing promised until the pick is complete (gate 5).
+    : !choice || needsDetail
+      ? null
     : notForTown
       ? tr('spot.next_no_town')
     : stateRoad
       ? tr('spot.next_held', { street: road?.street ?? tr('spot.this_street'), town: dest?.town ?? tr('spot.the_town') })
-    : (willFile || (!choice && townFiles)) && dest
+    : willFile && dest
       ? tr('spot.next_file', { town: dest.town })
     : dest && safeUrl(dest.url)
       ? tr('spot.next_town', { town: dest.town })
       : dest
         ? tr('spot.next_no_page', { town: dest.town })
         : tr('spot.next_no_town')
+
+  // The person sends it themselves: the button says so.
+  const handOffNext = !!choice && !needsDetail && choice !== 'map_wrong' && !notForTown && !stateRoad && !willFile && !!dest && !!safeUrl(dest.url)
 
   const chip = (on: boolean) =>
     `min-h-[44px] cursor-pointer rounded-full border px-3.5 text-left text-[0.9375rem] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
@@ -505,7 +511,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
               <h2 id={titleId} className="text-[1.0625rem] font-extrabold leading-snug">{tr('spot.title')}</h2>
               {state !== 'sent' && (
                 <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#4A4D68]">
-                  {townFiles ? tr('spot.sub_file') : tr('spot.sub')}
+                  {townFiles && (!choice || needsDetail || willFile) ? tr('spot.sub_file') : tr('spot.sub')}
                 </p>
               )}
             </div>
@@ -573,7 +579,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     {tr('spot.open_town', { town })}
                   </a>
                   <p className="mt-2 text-center text-[0.875rem] text-[#4A4D68]">
-                    {tr('spot.copied_done')}
+                    {tr('spot.copied_done', { town })}
                   </p>
                   {copyFailed && (
                     <textarea
@@ -764,7 +770,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                     {state === 'too_many' ? tr('spot.too_many') : tr('spot.failed')}
                   </p>
                 ) : (
-                  <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{nextLine}</p>
+                  nextLine && <p className="mb-2 text-[0.9375rem] leading-snug text-[#4A4D68]">{nextLine}</p>
                 )}
                 <button
                   type="button"
@@ -772,7 +778,7 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                   disabled={!choice || needsDetail || state === 'sending' || photo.status === 'working'}
                   className={primary}
                 >
-                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : willFile && dest ? tr('spot.send_file', { town: dest.town }) : tr('spot.send')}
+                  {state === 'sending' ? tr('spot.sending') : !choice ? tr('spot.send_pick_first') : needsDetail ? tr('spot.send_pick_detail') : willFile && dest ? tr('spot.send_file', { town: dest.town }) : handOffNext && dest ? tr('spot.send_town', { town: dest.town }) : tr('spot.send')}
                 </button>
               </div>
             </>
