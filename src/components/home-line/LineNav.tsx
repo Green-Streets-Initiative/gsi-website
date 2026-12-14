@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 export interface Stop { id: string; label: string; sub: string }
 
@@ -9,12 +10,45 @@ export interface Stop { id: string; label: string; sub: string }
  * It sticks under the site header, and the station for the section in view
  * fills in as you scroll (the direction contract's signature interaction).
  */
-export default function LineNav({ stops, label }: { stops: Stop[]; label: string }) {
+export default function LineNav({ stops, label, more, back }: { stops: Stop[]; label: string; more: string; back: string }) {
   const [current, setCurrent] = useState(stops[0]?.id ?? '')
   const listRef = useRef<HTMLOListElement>(null)
 
   const clicked = useRef<string | null>(null)
   const [stuck, setStuck] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
+  // On a phone the line is wider than the screen: arrows show there is more.
+  const [edges, setEdges] = useState({ left: false, right: false })
+  const measure = () => {
+    const strip = listRef.current?.parentElement
+    if (!strip) return
+    const max = strip.scrollWidth - strip.clientWidth
+    setEdges({ left: strip.scrollLeft > 8, right: max > 8 && strip.scrollLeft < max - 8 })
+  }
+  useEffect(() => {
+    const strip = listRef.current?.parentElement
+    if (!strip) return
+    measure()
+    strip.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('resize', measure)
+    return () => { strip.removeEventListener('scroll', measure); window.removeEventListener('resize', measure) }
+  }, [])
+  const nudge = (dir: 1 | -1) => listRef.current?.parentElement?.scrollBy({ left: dir * 220, behavior: 'smooth' })
+
+  // Jump so the section's heading lands just under the pinned line, whatever its height.
+  const go = (e: React.MouseEvent, id: string) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    e.preventDefault()
+    clicked.current = id
+    setCurrent(id)
+    const lineH = navRef.current?.getBoundingClientRect().height ?? 60
+    const stuckH = Math.min(lineH, window.innerWidth <= 760 ? 52 : 64)
+    const pad = parseFloat(getComputedStyle(el).paddingTop) || 0
+    const y = el.getBoundingClientRect().top + window.scrollY + pad - 60 - stuckH - 20
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+    history.replaceState(null, '', `#${id}`)
+  }
   const sentinel = useRef<HTMLDivElement>(null)
 
   // Once the line sticks under the header it drops its sub-labels to take less room.
@@ -65,19 +99,21 @@ export default function LineNav({ stops, label }: { stops: Stop[]; label: string
     const strip = list?.parentElement
     const a = list?.querySelector<HTMLElement>(`a[href="#${current}"]`)
     if (!strip || !a || strip.scrollWidth <= strip.clientWidth) return
-    const left = a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2
+    const r = a.getBoundingClientRect()
+    const sr = strip.getBoundingClientRect()
+    const left = strip.scrollLeft + (r.left - sr.left) - strip.clientWidth / 2 + r.width / 2
     strip.scrollTo({ left, behavior: 'smooth' })
   }, [current])
 
   return (
     <>
     <div ref={sentinel} className="hl-sentinel" aria-hidden="true" />
-    <nav className={`hl-line${stuck ? ' stuck' : ''}`} aria-label={label}>
+    <nav ref={navRef} className={`hl-line${stuck ? ' stuck' : ''}`} aria-label={label}>
       <div className="hl-wrap">
         <ol ref={listRef}>
           {stops.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} onClick={() => { clicked.current = s.id; setCurrent(s.id) }} aria-current={current === s.id ? 'true' : undefined}>
+              <a href={`#${s.id}`} onClick={(e) => go(e, s.id)} aria-current={current === s.id ? 'true' : undefined}>
                 <b>{s.label}</b>
                 <span>{s.sub}</span>
               </a>
@@ -85,6 +121,12 @@ export default function LineNav({ stops, label }: { stops: Stop[]; label: string
           ))}
         </ol>
       </div>
+      {edges.left && (
+        <button type="button" className="hl-line-more left" onClick={() => nudge(-1)} aria-label={back}><ChevronLeft size={22} aria-hidden="true" /></button>
+      )}
+      {edges.right && (
+        <button type="button" className="hl-line-more" onClick={() => nudge(1)} aria-label={more}><ChevronRight size={22} aria-hidden="true" /></button>
+      )}
     </nav>
     </>
   )

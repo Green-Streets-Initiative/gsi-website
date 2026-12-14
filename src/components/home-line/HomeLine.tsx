@@ -4,7 +4,7 @@ import StoreBadges from '@/components/StoreBadges'
 import { ArrowRight, Heart } from 'lucide-react'
 import type { HomeData } from '@/lib/home/load'
 import { addDays } from '@/lib/home/load'
-import { siteDate, translator, withLang, type SiteLocale } from '@/lib/site-i18n'
+import { SITE_LOCALE_TAG, siteDate, translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { homeLineStrings } from '@/lib/site-strings/home-line'
 import LineNav from './LineNav'
 import ThisWeek from './ThisWeek'
@@ -67,7 +67,7 @@ export default function HomeLine({
   ]
 
   return (
-    <main className="hl">
+    <main className="hl" lang={SITE_LOCALE_TAG[locale]}>
       <section className="hl-top">
         <div className="hl-wrap">
           <div>
@@ -79,7 +79,7 @@ export default function HomeLine({
         </div>
       </section>
 
-      <LineNav stops={stops} label={t('hl.line_label')} />
+      <LineNav stops={stops} label={t('hl.line_label')} more={t('hl.line_more')} back={t('hl.line_back')} />
 
       <section className="hl-stop" id="this-week" aria-labelledby="hl-week-h">
         <div className="hl-wrap">
@@ -147,7 +147,7 @@ export default function HomeLine({
               <small>{t('hl.lesson_note')}</small>
             </div>
           </TrackedLink>
-          <div className="hl-panel" id="plan" style={{ scrollMarginTop: 140 }}>
+          <div className="hl-panel" id="plan">
             <h2>{t('hl.plan_title')}</h2>
             <p>{t('hl.plan_sub')}</p>
             <PlanRoute
@@ -195,7 +195,7 @@ export default function HomeLine({
             </div>
           </div>
           <div className="hl-shift">
-            <div>
+            <div className="hl-shift-tx">
               <h2>{t('hl.shift_title')}</h2>
               <p>{t('hl.shift_body')}</p>
               <StoreBadges iosUrl={iosUrl} androidUrl={androidUrl} placement="home_shift" audience="individual" className="hl-store" />

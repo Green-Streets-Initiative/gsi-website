@@ -10,13 +10,14 @@ const MINX = -73.508 * K
 const S = 600 / ((-69.928 + 73.508) * K)
 const proj = (lat: number, lng: number): [number, number] => [(lng * K - MINX) * S, (42.887 - lat) * S]
 
-const TOWNS: Array<[string, number, number, 'start' | 'middle' | 'end']> = [
-  ['Pittsfield', 42.45, -73.25, 'start'],
+/** Towns that stay readable on a phone have no flag; the rest hide there. */
+const TOWNS: Array<[string, number, number, 'start' | 'middle' | 'end', boolean?]> = [
+  ['Pittsfield', 42.45, -73.25, 'start', true],
   ['Springfield', 42.1, -72.59, 'middle'],
   ['Worcester', 42.26, -71.8, 'middle'],
-  ['Lowell', 42.64, -71.32, 'middle'],
+  ['Lowell', 42.64, -71.32, 'middle', true],
   ['Boston', 42.36, -71.06, 'start'],
-  ['Hyannis', 41.65, -70.28, 'middle'],
+  ['Hyannis', 41.65, -70.28, 'middle', true],
 ]
 
 export default function WeekMap({ events, label, caption }: { events: WeekEvent[]; label: string; caption: string }) {
@@ -40,9 +41,9 @@ export default function WeekMap({ events, label, caption }: { events: WeekEvent[
           ))}
         </g>
         <g className="lab">
-          {TOWNS.map(([name, lat, lng, a]) => {
+          {TOWNS.map(([name, lat, lng, a, minor]) => {
             const [x, y] = proj(lat, lng)
-            return <text key={name} x={a === 'start' ? x + 10 : x} y={y + (a === 'start' ? 5 : 20)} textAnchor={a}>{name}</text>
+            return <text key={name} className={minor ? 'hl-minor' : undefined} x={a === 'start' ? x + 10 : x} y={y + (a === 'start' ? 5 : 20)} textAnchor={a}>{name}</text>
           })}
         </g>
       </svg>

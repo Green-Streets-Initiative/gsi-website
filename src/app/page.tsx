@@ -6,7 +6,7 @@ import HomeLine from '@/components/home-line/HomeLine'
 import { loadHome } from '@/lib/home/load'
 import { SITE_URL } from '@/lib/seo'
 import { siteLocale } from '@/lib/site-locale'
-import { translator } from '@/lib/site-i18n'
+import { translator, SITE_LOCALE_TAG } from '@/lib/site-i18n'
 import { homeStrings } from '@/lib/site-strings/home'
 
 /**
@@ -28,7 +28,15 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   if (locale === 'en') return { title: 'Green Streets Initiative: walking, biking and transit in Massachusetts', alternates }
   const t = translator(homeStrings, locale)
   // The shared strings use a long dash; the page title takes a colon.
-  return { title: t('home.meta_title').replace(' — ', ': '), description: t('home.meta_description'), alternates }
+  const title = t('home.meta_title').replace(' — ', ': ')
+  const description = t('home.meta_description')
+  // Shared links get the card and words in the page's own language.
+  const images = [{ url: `/api/og/home?lang=${encodeURIComponent(locale)}`, width: 1200, height: 630, alt: title }]
+  return {
+    title, description, alternates,
+    openGraph: { title, description, images, locale: SITE_LOCALE_TAG[locale].replace('-', '_') },
+    twitter: { card: 'summary_large_image', title, description, images },
+  }
 }
 
 const IOS_URL = process.env.NEXT_PUBLIC_IOS_URL || 'https://apps.apple.com/us/app/shift-by-gsi/id6761119037'

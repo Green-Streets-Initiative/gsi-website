@@ -71,6 +71,16 @@ export default function ThisWeek({
   const [kind, setKind] = useState<Kind>('all')
   const [here, setHere] = useState<{ lat: number; lng: number } | null>(null)
   const [nearState, setNearState] = useState<'idle' | 'wait' | 'fail'>('idle')
+  // An organizer's picture can fail (a host that blocks other sites, a moved
+  // file). That card falls back to its activity icon instead of a blank box.
+  const [badImg, setBadImg] = useState<Set<string>>(() => new Set())
+  const markBad = useCallback((id: string) => setBadImg((prev) => (prev.has(id) ? prev : new Set(prev).add(id))), [])
+  useEffect(() => {
+    // Errors that fired before hydration never reach onError: catch them here.
+    document.querySelectorAll<HTMLImageElement>('.hl-ev img[data-ev]').forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) markBad(img.dataset.ev!)
+    })
+  }, [markBad])
 
   const shown = useMemo(() => {
     let list = events
@@ -146,27 +156,27 @@ export default function ThisWeek({
             return (
               <TrackedLink key={e.id} placement="home_week" audience="individual" className="hl-ev" href={withLang(e.href, locale)}>
                 <div className={`hl-ph${e.logo ? ' logo' : ''}`}>
-                  {e.image ? (
+                  {e.image && !badImg.has(String(e.id)) ? (
                     // Organizers' pictures live on any website, so a plain <img>
                     // (next/image only serves hosts it is told about). Photos,
                     // flyers and posters alike show whole over a soft copy of
                     // themselves; a host logo shows small on the tint.
                     e.logo ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img className="hl-fill" src={e.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+                      <img className="hl-fill" src={e.image} alt="" data-ev={String(e.id)} onError={() => markBad(String(e.id))} loading={i === 0 ? 'eager' : 'lazy'} />
                     ) : (
                       <>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img className="hl-fill hl-blur" src={e.image} alt="" aria-hidden="true" loading="lazy" />
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img className="hl-fill hl-whole" src={e.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+                        <img className="hl-fill hl-whole" src={e.image} alt="" data-ev={String(e.id)} onError={() => markBad(String(e.id))} loading={i === 0 ? 'eager' : 'lazy'} />
                       </>
                     )
                   ) : (
                     <span className="hl-kind" aria-hidden="true"><Icon size={56} strokeWidth={1.6} /></span>
                   )}
                   <span className="hl-dt"><b>{dd.wd}</b><i>{dd.n}</i>{time && <em>{time}</em>}</span>
-                  {e.image && !e.logo && e.host && <span className="hl-cr">{s.photo.replace('{who}', e.host)}</span>}
+                  {e.image && !badImg.has(String(e.id)) && !e.logo && e.host && <span className="hl-cr">{s.photo.replace('{who}', e.host)}</span>}
                 </div>
                 <div>
                   <h3>{e.title}</h3>
