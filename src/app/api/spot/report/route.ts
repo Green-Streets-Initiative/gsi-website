@@ -122,9 +122,14 @@ export async function POST(req: NextRequest) {
       const r = body.road as Record<string, unknown>
       if (typeof r.lat !== 'number' || typeof r.lng !== 'number') return NextResponse.json({ error: 'bad_road' }, { status: 400 })
       try {
-        const { status, data } = await forward(req, { road: { lat: r.lat, lng: r.lng } })
+        const town = typeof r.town === 'string' ? r.town.slice(0, 80) : null
+        // The daily cap is counted for whoever sends: a member, or (dev) the test member.
+        const ft = (body as { filing_test?: unknown }).filing_test
+        const devTest = process.env.NODE_ENV === 'development' && (ft === 'on' || ft === 'pending')
+        const who = town ? (await memberFrom(req)) ?? (devTest ? await devMember() : null) : null
+        const { status, data } = await forward(req, { road: { lat: r.lat, lng: r.lng, ...(town ? { town } : {}) } }, who)
         if (status < 200 || status >= 300) return failure(status, data)
-        return NextResponse.json({ road: data.road ?? null, state_road: data.state_road === true, town_takes: Array.isArray(data.town_takes) ? data.town_takes : [] })
+        return NextResponse.json({ road: data.road ?? null, state_road: data.state_road === true, town_takes: Array.isArray(data.town_takes) ? data.town_takes : [], limit: data.limit ?? null })
       } catch {
         return NextResponse.json({ error: 'unavailable' }, { status: 502 })
       }
@@ -225,6 +230,8 @@ export async function POST(req: NextRequest) {
         ...(data.filed && !devPending ? { filed: data.filed } : {}),
         // Shift 01990: still being sent.
         ...(data.pending ? { pending: data.pending } : devPending && data.filed ? { pending: { town: (data.filed as { town?: unknown }).town } } : {}),
+        // Not sent: this person reached the town's daily cap.
+        ...(data.limit ? { limit: data.limit } : {}),
       })
     }
     // Not saved: the photo has nothing to belong to.

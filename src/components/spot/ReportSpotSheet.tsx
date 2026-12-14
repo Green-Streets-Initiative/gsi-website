@@ -10,6 +10,7 @@ import { resolvePlaceLabel } from '@/lib/nearby/neighborhood'
 import { supabase } from '@/lib/supabase'
 import { EmailField, emailProblem } from '@/components/spot/EmailField'
 import { devFileKinds, filingTest } from '@/lib/dev/filing-test'
+import { fetchTownLimit, readLimit, type TownLimit } from '@/lib/town-limit'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
 import { toJpeg } from '@/lib/photo/to-jpeg'
 import { useNearbyT } from '@/components/nearby/NearbyI18n'
@@ -55,7 +56,7 @@ export interface ReportSpotSheetProps {
 
 type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'too_many'
 type Photo = { status: 'none' } | { status: 'working' } | { status: 'failed' } | { status: 'ready'; blob: Blob; url: string }
-type Answer = { id: string | null; destination: SpotDestination | null; held: SpotHeld | null; filed: SpotFiled | null; promised?: boolean }
+type Answer = { id: string | null; destination: SpotDestination | null; held: SpotHeld | null; filed: SpotFiled | null; promised?: boolean; limit?: TownLimit | null }
 
 /** The label passed in names the starting spot; past this, the pin is somewhere else. */
 const LABEL_RADIUS_M = 75
@@ -210,6 +211,8 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   const [pin, setPin] = useState<Spot>(spot)
   const [dest, setDest] = useState<SpotDestination | null>(null)
   const [road, setRoad] = useState<Road | null>(null)
+  // Used up the town's daily sends: offer its page instead (gate 6).
+  const [limit, setLimit] = useState<TownLimit | null>(null)
   const [place, setPlace] = useState<string | null>(label ?? null)
   const [state, setState] = useState<SendState>('idle')
   const [answer, setAnswer] = useState<Answer | null>(null)
@@ -298,6 +301,10 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
     if (d && (d.file_kinds?.length ?? 0) === 0 && filingTest()) d.file_kinds = await devFileKinds(d.town)
     if (seq !== askSeq.current) return
     setDest(d)
+    setLimit(null)
+    if (d && (d.file_kinds?.length ?? 0) > 0) {
+      void fetchTownLimit(p, d.town).then((l) => { if (seq === askSeq.current) setLimit(l) })
+    }
 
     if (label && nearStart) {
       setPlace(label)
@@ -396,7 +403,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
           filed,
           // The sheet said "Send to <town>": if it didn't go, say so (gate 2026-12-13).
           promised: willFile,
+          limit: readLimit(data.limit),
         })
+        if (data.limit) setLimit(readLimit(data.limit))
         setState('sent')
         // Never the note: what was picked, and what came with it.
         posthog.capture('spot_reported', {
@@ -455,10 +464,11 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
   const placeShown = road?.street && dest && place !== label ? `${road.street}, ${dest.town}` : place
 
   // Shift files it with the town for this member (version 2, as in the app).
-  const willFile = !!choice && isSpotKind(choice) && !notForTown && !stateRoad && filesHere(dest, choice, detail)
+  const atLimit = !!limit && !!dest && limit.town.toLowerCase() === dest.town.toLowerCase()
+  const willFile = !!choice && isSpotKind(choice) && !notForTown && !stateRoad && !atLimit && filesHere(dest, choice, detail)
   // Before a pick: this town takes reports from Green Streets, so the sheet
   // promises the same thing from its first line to Send (gate 2026-12-13).
-  const townFiles = !!dest && (dest.file_kinds?.length ?? 0) > 0
+  const townFiles = !!dest && (dest.file_kinds?.length ?? 0) > 0 && !atLimit
 
   // The line above Send: what happens next.
   const nextLine = choice === 'map_wrong'
@@ -472,6 +482,8 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
       ? tr('spot.next_held', { street: road?.street ?? tr('spot.this_street'), town: dest?.town ?? tr('spot.the_town') })
     : willFile && dest
       ? tr('spot.next_file', { town: dest.town })
+    : atLimit && dest && safeUrl(dest.url)
+      ? tr('spot.next_limit', { town: dest.town, cap: String(limit?.cap ?? '') })
     : dest && safeUrl(dest.url)
       ? tr('spot.next_town', { town: dest.town })
       : dest
@@ -567,7 +579,9 @@ export default function ReportSpotSheet({ surface, open, onClose, spot, label }:
                 <>
                   <p className="text-[1.0625rem] font-bold">{tr('spot.thanks_town_title', { town })}</p>
                   <p className="mt-1 text-[0.9375rem] text-[#4A4D68]">
-                    {tr(answer?.promised ? 'spot.not_filed' : 'spot.thanks_town_body', { town })}
+                    {answer?.limit
+                      ? tr('spot.limit_body', { town, cap: String(answer.limit.cap) })
+                      : tr(answer?.promised ? 'spot.not_filed' : 'spot.thanks_town_body', { town })}
                   </p>
                   <a
                     href={townUrl}

@@ -122,6 +122,8 @@ export async function POST(req: NextRequest) {
         // 01990: still being sent; the sheet says so, never "sent".
         pending: data.pending && typeof data.pending === 'object' ? data.pending
           : devPending && data.filed && typeof data.filed === 'object' ? { town: (data.filed as { town?: unknown }).town } : null,
+        // Not sent: this person reached the town's daily cap.
+        limit: data.limit && typeof data.limit === 'object' ? data.limit : null,
       })
     }
     // Not saved: the photo has nothing to belong to.
