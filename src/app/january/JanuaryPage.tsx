@@ -138,7 +138,7 @@ export default function JanuaryPage() {
           trackProps={TRACK}
           onStepChange={setStep}
           presetMotivation={goals[0] ?? null}
-          openCosts
+          costsOpenAtStart
           step1Top={<GoalChips goals={goals} onToggle={toggle} />}
           labels={{
             title: 'Your trip',

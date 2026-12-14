@@ -120,7 +120,7 @@ export interface AdvisorFlowProps {
   /** Set by the host page (/january's first goal): wins over a restored session and follows the page. */
   presetMotivation?: Motivation | null
   /** Step 1 opens with the car, parking and days a week showing (/january: the dollars depend on them). */
-  openCosts?: boolean
+  costsOpenAtStart?: boolean
   /** Step 1's labels and button, when the host page words them its own way. */
   labels?: { title?: string; home?: string; homePlaceholder?: string; work?: string; workPlaceholder?: string; button?: string }
   /** Under the plan's next steps, given the trip on screen: the public page's "Ask about this trip" box. */
@@ -264,7 +264,7 @@ export default function AdvisorFlow({
   planTop,
   step1Top,
   presetMotivation,
-  openCosts = false,
+  costsOpenAtStart = false,
   labels,
   askAboutTrip,
   companyName = null,
@@ -343,7 +343,7 @@ export default function AdvisorFlow({
     [stageH],
   )
   /** "Add a parking cost" on the plan sends people to step 2 with the costs open. */
-  const [costsOpen, setCostsOpen] = useState(openCosts)
+  const [costsOpen, setCostsOpen] = useState(costsOpenAtStart)
   const [legsLive, setLegsLive] = useState<(LegLive | null)[]>([])
   /** Live data per transit leg of each combo row (park_ride, bike_ride), by row key. */
   const [comboLegsLive, setComboLegsLive] = useState<Record<string, (LegLive | null)[]>>({})
@@ -521,7 +521,7 @@ export default function AdvisorFlow({
 
   const seePlan = () => {
     track('advisor_step_completed', { step: 1, has_addresses: !!(homePlaceData && workPlaceData), arrive_by: arriveBy, motivation })
-    setCostsOpen(openCosts)
+    setCostsOpen(costsOpenAtStart)
     setStep(PLAN_STEP)
     setResult(null)
     run({ arriveBy, motivation })
