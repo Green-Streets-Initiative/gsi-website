@@ -26,8 +26,16 @@ const SCALE = 45
 export const JANUARY_ENDS = Date.parse('2027-02-01T05:00:00Z')
 
 /** The guide box: English T-fare guide only, until January ends. */
+/** The boxes into /january (home page, T-fare guide) show once the page has passed its review. */
+export const JANUARY_BOXES_ON = false
+
+/** The home page shows its box in English until January ends. */
+export function showJanuaryHomeBox(locale: string): boolean {
+  return JANUARY_BOXES_ON && locale === 'en' && Date.now() < JANUARY_ENDS
+}
+
 export function showJanuaryBox(locale: string, slug: string): boolean {
-  return locale === 'en' && slug === 'how-to-pay-for-the-t' && Date.now() < JANUARY_ENDS
+  return JANUARY_BOXES_ON && locale === 'en' && slug === 'how-to-pay-for-the-t' && Date.now() < JANUARY_ENDS
 }
 
 const WORDS = {

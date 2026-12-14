@@ -8,7 +8,7 @@ import ShiftProductBlock from '@/components/home/ShiftProductBlock'
 import AudienceIndex from '@/components/home/AudienceIndex'
 import MissionBlock from '@/components/home/MissionBlock'
 import ClosingCta from '@/components/home/ClosingCta'
-import JanuaryBox, { JANUARY_ENDS } from '@/components/january/JanuaryBox'
+import JanuaryBox, { showJanuaryHomeBox } from '@/components/january/JanuaryBox'
 import { LANE, RouteSegment } from '@/components/home/RouteLine'
 import { SITE_URL } from '@/lib/seo'
 import { siteLocale } from '@/lib/site-locale'
@@ -47,7 +47,7 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
       <main className="bg-cream">
         <HomeHero iosUrl={IOS_URL} androidUrl={ANDROID_URL} locale={locale} />
         {/* January only, English: the way into /january (Keith 2026-12-14). */}
-        {locale === 'en' && Date.now() < JANUARY_ENDS && (
+        {showJanuaryHomeBox(locale) && (
           <div className={`relative mx-auto grid max-w-[1120px] ${LANE} px-6 lg:px-8`}>
             <RouteSegment />
             <div className="hidden md:block" />

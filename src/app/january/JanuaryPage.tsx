@@ -250,7 +250,7 @@ export default function JanuaryPage() {
             work: 'Where you go most',
             workPlaceholder: 'Work, school or the gym',
             button: 'Try my trip',
-            pick: 'Best for your goal',
+            pick: 'Best for you',
             emissions: 'Pollution cut',
           }}
           winter
