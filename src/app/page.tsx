@@ -8,6 +8,7 @@ import ShiftProductBlock from '@/components/home/ShiftProductBlock'
 import AudienceIndex from '@/components/home/AudienceIndex'
 import MissionBlock from '@/components/home/MissionBlock'
 import ClosingCta from '@/components/home/ClosingCta'
+import JanuaryBox, { JANUARY_ENDS } from '@/components/january/JanuaryBox'
 import { SITE_URL } from '@/lib/seo'
 import { siteLocale } from '@/lib/site-locale'
 import { translator } from '@/lib/site-i18n'
@@ -44,6 +45,12 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
       <Nav variant="light" locale={locale} />
       <main className="bg-cream">
         <HomeHero iosUrl={IOS_URL} androidUrl={ANDROID_URL} locale={locale} />
+        {/* January only, English: the way into /january (Keith 2026-12-14). */}
+        {locale === 'en' && Date.now() < JANUARY_ENDS && (
+          <div className="mx-auto max-w-[1120px] px-6 pb-12 lg:px-8">
+            <JanuaryBox placement="home" />
+          </div>
+        )}
         <ImpactLedger locale={locale} />
         <ShiftProductBlock iosUrl={IOS_URL} androidUrl={ANDROID_URL} locale={locale} />
         <AudienceIndex locale={locale} />

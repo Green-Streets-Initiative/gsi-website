@@ -111,8 +111,18 @@ export interface AdvisorFlowProps {
   persistSession?: boolean
   /** Rendered under the addresses on step 1 (the employer's benefits list). */
   step1Extra?: ReactNode
-  /** Anything after the plan (the HR contact line). */
-  afterPlan?: ReactNode
+  /** Anything after the plan (the HR contact line), or a function of the plan on screen. */
+  afterPlan?: ReactNode | ((ctx: PlanContext) => ReactNode)
+  /** Above the plan's headline, given the plan on screen (/january's "Your January" numbers). */
+  planTop?: (ctx: PlanContext) => ReactNode
+  /** At the top of step 1's card, above the addresses (/january's goal chips). */
+  step1Top?: ReactNode
+  /** Set by the host page (/january's first goal): wins over a restored session and follows the page. */
+  presetMotivation?: Motivation | null
+  /** Step 1 opens with the car, parking and days a week showing (/january: the dollars depend on them). */
+  openCosts?: boolean
+  /** Step 1's labels and button, when the host page words them its own way. */
+  labels?: { title?: string; home?: string; homePlaceholder?: string; work?: string; workPlaceholder?: string; button?: string }
   /** Under the plan's next steps, given the trip on screen: the public page's "Ask about this trip" box. */
   askAboutTrip?: (trip: AskTrip) => ReactNode
   companyName?: string | null
@@ -120,6 +130,15 @@ export interface AdvisorFlowProps {
   onStepChange?: (step: number) => void
   /** The page's language (the public page, the employer pages and the demo pass it). */
   locale?: SiteLocale
+}
+
+/** What a host page's planTop and afterPlan get: the plan as shown (no car rows when there is no car) and the row picked. */
+export interface PlanContext {
+  plan: AdvisorResult
+  pick: string
+  daysPerWeek: number
+  motivation: Motivation | null
+  noCar: boolean
 }
 
 const SESSION_KEY = 'commute-advisor-state'
@@ -242,6 +261,11 @@ export default function AdvisorFlow({
   persistSession = false,
   step1Extra,
   afterPlan,
+  planTop,
+  step1Top,
+  presetMotivation,
+  openCosts = false,
+  labels,
   askAboutTrip,
   companyName = null,
   onStepChange,
@@ -319,7 +343,7 @@ export default function AdvisorFlow({
     [stageH],
   )
   /** "Add a parking cost" on the plan sends people to step 2 with the costs open. */
-  const [costsOpen, setCostsOpen] = useState(false)
+  const [costsOpen, setCostsOpen] = useState(openCosts)
   const [legsLive, setLegsLive] = useState<(LegLive | null)[]>([])
   /** Live data per transit leg of each combo row (park_ride, bike_ride), by row key. */
   const [comboLegsLive, setComboLegsLive] = useState<Record<string, (LegLive | null)[]>>({})
@@ -388,6 +412,11 @@ export default function AdvisorFlow({
     if (s.result && (s.step === 2 || s.step === 3)) setStep(PLAN_STEP)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [persistSession])
+
+  // The host page's goal wins over a restored one, and follows the page's chips.
+  useEffect(() => {
+    if (presetMotivation !== undefined) setMotivation(presetMotivation)
+  }, [presetMotivation])
 
   useEffect(() => {
     if (!persistSession || !restoredRef.current) return
@@ -492,7 +521,7 @@ export default function AdvisorFlow({
 
   const seePlan = () => {
     track('advisor_step_completed', { step: 1, has_addresses: !!(homePlaceData && workPlaceData), arrive_by: arriveBy, motivation })
-    setCostsOpen(false)
+    setCostsOpen(openCosts)
     setStep(PLAN_STEP)
     setResult(null)
     run({ arriveBy, motivation })
@@ -935,6 +964,7 @@ export default function AdvisorFlow({
 
   /* ── The picked way in: the open row, else our pick ── */
   const pickedKey = expanded ?? plan?.recommended_mode ?? null
+  const planCtx = (p: AdvisorResult): PlanContext => ({ plan: p, pick: pickedKey && p.modes[pickedKey] ? pickedKey : p.recommended_mode, daysPerWeek, motivation, noCar })
   const pickedMode = pickedKey?.startsWith('shuttle:') || pickedKey?.startsWith('employer-shuttle-') ? 'shuttle' : pickedKey
 
   // The Shift app card under the plan (public pages; an employer's page offers its invite code instead).
@@ -1009,6 +1039,7 @@ export default function AdvisorFlow({
     if (!plan || !home || !office || !office4Links) return null
     return (
       <>
+              {planTop?.(planCtx(plan))}
               {/* Headline: the winner and the tradeoff, arrive-by, the chips */}
               <div className="mb-3">
                 {/* The host page's header already names the company on the plan; this says what the block is. */}
@@ -1191,7 +1222,7 @@ export default function AdvisorFlow({
                 ways: order.filter((k) => plan.modes[k]).map((k) => ({ way: k, minutes: plan.modes[k].minutes, cost_per_day: plan.modes[k].cost_per_day, leave_by: plan.modes[k].leave_by })),
               })}
 
-              {afterPlan && <div className="mt-3">{afterPlan}</div>}
+              {afterPlan && <div className="mt-3">{typeof afterPlan === 'function' ? afterPlan(planCtx(plan)) : afterPlan}</div>}
 
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.9375rem]">
                 {nearbyUrl && (
@@ -1234,15 +1265,16 @@ export default function AdvisorFlow({
       {step === 1 && (
         <div className="mx-auto max-w-[520px] px-4 sm:px-8">
           <div className="rounded-[14px] border border-[rgba(25,26,46,0.09)] bg-white p-5 shadow-[0_1px_2px_rgba(25,26,46,0.05)] sm:p-8">
-            <div className="mb-6 text-[1.125rem] font-bold text-[#191A2E]">{t('flow.where_commute')}</div>
+            {step1Top}
+            <div className="mb-6 text-[1.125rem] font-bold text-[#191A2E]">{labels?.title ?? t('flow.where_commute')}</div>
             <div className="mb-5 space-y-4">
               <AddressAutocomplete
                 value={homeAddress}
                 onChange={(val) => { setHomeAddress(val); if (!val) setHomePlaceData(null) }}
                 onPlaceSelected={(p) => setHomePlaceData({ placeId: p.placeId, lat: p.lat, lng: p.lng })}
-                label={t('flow.home_address')}
+                label={labels?.home ?? t('flow.home_address')}
                 variant="light"
-                placeholder={t('flow.home_placeholder')}
+                placeholder={labels?.homePlaceholder ?? t('flow.home_placeholder')}
               />
 
               {variant === 'employer' && officeOptions.length > 1 && (
@@ -1278,9 +1310,9 @@ export default function AdvisorFlow({
                   value={workAddress}
                   onChange={(val) => { setWorkAddress(val); if (!val) setWorkPlaceData(null) }}
                   onPlaceSelected={(p) => setWorkPlaceData({ placeId: p.placeId, lat: p.lat, lng: p.lng })}
-                  label={t('flow.work_address')}
+                  label={labels?.work ?? t('flow.work_address')}
                   variant="light"
-                  placeholder={t('flow.work_placeholder')}
+                  placeholder={labels?.workPlaceholder ?? t('flow.work_placeholder')}
                 />
               )}
 
@@ -1314,7 +1346,7 @@ export default function AdvisorFlow({
               disabled={!homePlaceData || !workPlaceData}
               className="mt-6 w-full rounded-[10px] bg-[#2D6A4F] py-3 text-[0.9375rem] font-bold text-white transition-colors hover:bg-[#1F4D3A] disabled:opacity-30"
             >
-              {t('flow.see_plan')}
+              {labels?.button ?? t('flow.see_plan')}
             </button>
 
             {/* The employer's benefits list reads under the button, never between the fields and it. */}

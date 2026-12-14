@@ -27,7 +27,7 @@ import { useTurnstile } from '@/lib/useTurnstile'
  * EventsToneProvider. A placement outside the calendar adds its own look.
  */
 
-export type EmailTopic = 'event_alerts' | 'town_digest' | 'lesson_alerts'
+export type EmailTopic = 'event_alerts' | 'town_digest' | 'lesson_alerts' | 'january_checkins'
 
 export interface EmailSignupProps {
   topic: EmailTopic
