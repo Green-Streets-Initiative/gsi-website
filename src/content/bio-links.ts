@@ -303,9 +303,9 @@ export const BIO_LINKS: BioLink[] = [
   },
   {
     slug: 'logan',
-    label: 'Flying home for winter break? Split your ride to Logan and pay half',
-    sublabel: 'Add your flight and we match you with someone near you on a flight around the same time. Free, no app needed',
-    url: 'https://www.gogreenstreets.org/logan?from=social',
+    label: 'Flying home for winter break? Get to Logan for $3 or less',
+    sublabel: 'The Red Line to the Silver Line, the Blue Line, or the Logan Express from Back Bay, with every fare',
+    url: 'https://www.gogreenstreets.org/parking/logan-airport?from=social#transit',
     until: '2027-01-04T23:59:00-05:00',
   },
   {
