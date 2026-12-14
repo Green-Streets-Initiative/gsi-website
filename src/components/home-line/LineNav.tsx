@@ -43,9 +43,12 @@ export default function LineNav({ stops, label, more, back }: { stops: Stop[]; l
     clicked.current = id
     setCurrent(id)
     const lineH = navRef.current?.getBoundingClientRect().height ?? 60
-    const stuckH = Math.min(lineH, window.innerWidth <= 760 ? 52 : 64)
+    const stuckH = Math.min(lineH, window.innerWidth <= 760 ? 76 : 64)
     const pad = parseFloat(getComputedStyle(el).paddingTop) || 0
-    const y = el.getBoundingClientRect().top + window.scrollY + pad - 60 - stuckH - 20
+    // Before it pins, the line is taller; once pinned it shrinks and the page
+    // below moves up by the difference, so take that off the target too.
+    const shrink = stuck ? 0 : Math.max(0, lineH - stuckH)
+    const y = el.getBoundingClientRect().top + window.scrollY + pad - 60 - stuckH - 20 - shrink
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
     history.replaceState(null, '', `#${id}`)
   }

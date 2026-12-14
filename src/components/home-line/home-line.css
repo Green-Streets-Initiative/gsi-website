@@ -121,7 +121,7 @@
   .hl-map svg { display: block; width: 100%; height: auto; overflow: visible; }
   .hl-map .land path { fill: rgba(255, 255, 255, 0.09); stroke: rgba(186, 241, 77, 0.7); stroke-width: 2; stroke-linejoin: round; }
   .hl-map .dots circle { fill: var(--lime); stroke: var(--deep); stroke-width: 2.5; }
-  .hl-map .lab text { font-family: var(--b); font-size: 18px; fill: rgba(255, 255, 255, 0.85); }
+  .hl-map .lab text { font-family: var(--b); font-size: 18px; fill: rgba(255, 255, 255, 0.85); paint-order: stroke; stroke: var(--deep); stroke-width: 6px; stroke-linejoin: round; }
   .hl-map figcaption { margin-top: 10px; font-size: 15px; color: rgba(255, 255, 255, 0.85); max-width: 480px; }
   .hl-line ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
   .hl-line ol::before {
@@ -214,7 +214,7 @@
   }
   .hl-lesson::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(27, 67, 50, 0.05) 15%, rgba(27, 67, 50, 0.95) 70%);
+    background: linear-gradient(180deg, rgba(27, 67, 50, 0.3) 0%, rgba(27, 67, 50, 0.93) 52%);
   }
   .hl-lesson > img { position: absolute; inset: 0; }
   .hl-lesson .hl-cr { left: auto; right: 10px; bottom: auto; top: 10px; z-index: 2; }
@@ -282,6 +282,8 @@
     font-family: var(--h); font-weight: 800; font-size: 17px; transition: border-color 0.15s ease;
   }
   .hl-orgs a:hover { border-color: var(--g); }
+  .hl-orgs a { position: relative; padding-right: 36px; }
+  .hl-orgs a::after { content: '→'; position: absolute; right: 14px; top: 12px; color: var(--g); font-weight: 700; }
   .hl-orgs small { display: block; font-family: var(--b); font-weight: 400; font-size: 15px; line-height: 1.35; color: var(--ink3); margin-top: 3px; }
   .hl-shift { display: grid; grid-template-columns: 1fr 200px; gap: 24px; background: var(--deep); color: #fff; border-radius: 24px; padding: 32px 32px 0; overflow: hidden; }
   .hl-shift h2 { font-size: 32px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }

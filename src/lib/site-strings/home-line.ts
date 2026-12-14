@@ -9,7 +9,7 @@ import { defineStrings } from '@/lib/site-i18n'
 export const homeLineStrings = defineStrings(
   {
     'hl.h1': 'Find a group ride, walk or trail to try this week',
-    'hl.lede': 'Green Streets Initiative is a Somerville nonprofit. We list group rides and walks, map trails, offer free bike lessons and make Shift, a free app with bus and train times, bike share and quieter bike routes.',
+    'hl.lede': 'Green Streets Initiative is a Somerville nonprofit. We list group rides and walks, map trails, offer free bike lessons. Our free app, Shift, shows bus and train times, bike share and quieter bike routes.',
     'hl.line_label': 'On this page',
     'hl.line_more': 'More of this page',
     'hl.line_back': 'Back along the line',
