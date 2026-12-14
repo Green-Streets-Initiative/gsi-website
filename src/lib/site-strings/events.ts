@@ -257,6 +257,7 @@ export const eventsStrings = defineStrings(
     'email.label': 'Email',
     'email.invalid': 'Please enter a valid email address.',
     'email.error': 'Something went wrong. Please try again in a few minutes.',
+    'email.sending': 'Signing you up…',
 
     // --- Event page ---
     'detail.all_events': 'All events',
@@ -626,6 +627,7 @@ export const eventsStrings = defineStrings(
       'email.label': 'Correo electrónico',
       'email.invalid': 'Escribe un correo electrónico válido.',
       'email.error': 'Algo salió mal. Inténtalo de nuevo en unos minutos.',
+      'email.sending': 'Suscribiéndote…',
 
       'detail.all_events': 'Todos los eventos',
       'detail.cancelled': 'Cancelado por el organizador',
@@ -989,6 +991,7 @@ export const eventsStrings = defineStrings(
       'email.label': 'E-mail',
       'email.invalid': 'Digite um e-mail válido.',
       'email.error': 'Algo deu errado. Tente de novo daqui a alguns minutos.',
+      'email.sending': 'Inscrevendo você…',
 
       'detail.all_events': 'Todos os eventos',
       'detail.cancelled': 'Cancelado pelo organizador',
@@ -1352,6 +1355,7 @@ export const eventsStrings = defineStrings(
       'email.label': '邮箱',
       'email.invalid': '请输入有效的邮箱地址。',
       'email.error': '出了点问题，请过几分钟再试。',
+      'email.sending': '正在为你订阅…',
 
       'detail.all_events': '所有活动',
       'detail.cancelled': '已被组织者取消',

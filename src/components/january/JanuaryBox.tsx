@@ -58,7 +58,7 @@ export default function JanuaryBox({ placement, className = '' }: { placement: '
           </Link>
         </div>
         <figure className="m-0">
-          <figcaption className="mb-3 text-[15px] font-semibold text-[#191A2E]">Davis Square to Kendall/MIT, arriving at 9</figcaption>
+          <figcaption className="mb-3 text-[15px] font-semibold text-[#191A2E]">Davis station to Kendall/MIT station, door to door, arriving at 9 on a weekday</figcaption>
           <ul className="space-y-2.5">
             {TRIP.map((r) => (
               <li key={r.way} className="grid grid-cols-[4.75rem_1fr] items-center gap-3">

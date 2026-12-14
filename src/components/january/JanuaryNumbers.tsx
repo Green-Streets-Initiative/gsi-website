@@ -3,6 +3,7 @@
 import type { PlanContext } from '@/components/commute/AdvisorFlow'
 import { CAR_MODES, fmtMoney, headlineSubject, modePhrase } from '@/lib/employer/commute-costs'
 import type { AdvisorResult, Motivation } from '@/lib/types/commute'
+import { BIKE_LOCK_MINUTES, LINKPASS_MONTHLY } from '@/lib/commute-constants'
 
 /*
  * "Your January": the plan's own numbers over the month, for the way in the
@@ -40,10 +41,13 @@ export function januaryPick(ctx: PlanContext): string | null {
 }
 
 /** Minutes on foot or on a bike for one trip of this way in. */
-function activeMinutesPerTrip(plan: AdvisorResult, key: string): number | null {
+function activeMinutesPerTrip(plan: AdvisorResult, key: string, bikeRideMinutes: number | null): number | null {
   const m = plan.modes[key]
   if (!m || m.minutes == null) return null
-  if (key === 'walk' || key === 'bike' || key === 'ebike') return m.minutes
+  if (key === 'walk') return m.minutes
+  // Riding time, the figure the plan's bike text gives; door to door less locking up until it loads.
+  if (key === 'bike') return bikeRideMinutes ?? Math.max(1, m.minutes - BIKE_LOCK_MINUTES)
+  if (key === 'ebike') return Math.max(1, m.minutes - BIKE_LOCK_MINUTES)
   if (key === 'transit' || key === 'bus') {
     const before = plan.transit_legs.reduce((sum, l) => sum + (l.walk_before_minutes ?? 0), 0)
     const after = plan.transit_walk_after_minutes ?? 0
@@ -52,6 +56,21 @@ function activeMinutesPerTrip(plan: AdvisorResult, key: string): number | null {
   }
   if (key === 'bike_ride' && m.combo) return m.combo.walk_from_minutes ?? null
   return null
+}
+
+/**
+ * What the way in costs over January. On the T: tapping each ride or a
+ * monthly LinkPass, whichever is less (a pass is a calendar month, so it
+ * isn't spread over days the way the advisor's daily figure is).
+ */
+function januaryCost(way: AdvisorResult['modes'][string], key: string, days: number): { dollars: number; how: string } {
+  if ((key === 'transit' || key === 'bus') && way.fare_per_trip != null && way.fare_per_trip > 0) {
+    const tapping = way.fare_per_trip * 2 * days
+    if (tapping > LINKPASS_MONTHLY && way.cost_per_trip < way.fare_per_trip) return { dollars: LINKPASS_MONTHLY, how: 'for a monthly LinkPass' }
+    return { dollars: tapping, how: `tapping ${fmtMoney(way.fare_per_trip)} a ride` }
+  }
+  if (key === 'transit' || key === 'bus') return { dollars: way.cost_per_day * days, how: 'in T fares' }
+  return { dollars: way.cost_per_day * days, how: key === 'walk' ? 'on foot' : key === 'bike' || key === 'ebike' ? 'in bike upkeep' : 'in fares and upkeep' }
 }
 
 const DEFAULT_GOALS: Motivation[] = ['money', 'time', 'health']
@@ -65,18 +84,23 @@ export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals
   const drive = noCar ? null : plan.modes.drive ?? null
   const weekdays = daysPerWeek === 5
 
-  const tiles: { goal: Motivation; big: string; line: string; meter?: number }[] = []
+  const tiles: JanuaryTile[] = []
   for (const goal of goals.length > 0 ? goals : DEFAULT_GOALS) {
     if (goal === 'money') {
       const parking = plan.costs.parking_per_day ?? 0
-      const saved = drive ? (drive.cost_per_day - way.cost_per_day) * days : 0
+      const month = januaryCost(way, key, days)
+      const driveMonth = drive ? drive.cost_per_day * days : null
+      const saved = driveMonth != null ? driveMonth - month.dollars : 0
       const over = weekdays ? `Over ${days} weekdays` : `Over ${days} days of trips`
-      if (drive && saved >= 5) {
-        const fare = key === 'transit' || key === 'bus' ? ', after T fares,' : ''
-        const vs = parking > 0 ? `driving (gas, car wear and ${fmtMoney(parking)} a day parking)` : 'driving (gas and car wear)'
-        tiles.push({ goal, big: `${fmtMoney(saved)} saved`, line: `${over}${fare} compared with ${vs}.` })
-      } else if (way.cost_per_day >= 0.5) {
-        tiles.push({ goal, big: `${fmtMoney(way.cost_per_day * days)} for January`, line: `${over}, ${key === 'transit' || key === 'bus' ? 'in T fares' : 'in upkeep'}.` })
+      const driveWhat = parking > 0 ? `gas, car wear and ${fmtMoney(parking)} a day parking` : 'gas and car wear'
+      if (driveMonth != null && saved >= 5) {
+        tiles.push({ goal, big: `${fmtMoney(saved)} saved`, line: `${over}: ${fmtMoney(month.dollars)} ${month.how}, against ${fmtMoney(driveMonth)} driving (${driveWhat}).` })
+      } else if (driveMonth != null && month.dollars > 0) {
+        // Driving only looks cheaper because parking isn't in it yet.
+        const ask = parking > 0 ? '' : ' Paying to park? Tap Change something to add it.'
+        tiles.push({ goal, big: `${fmtMoney(month.dollars)} for January`, line: `${month.how[0].toUpperCase()}${month.how.slice(1)}. Driving costs ${fmtMoney(driveMonth)} in ${driveWhat}.${ask}` })
+      } else if (month.dollars > 0) {
+        tiles.push({ goal, big: `${fmtMoney(month.dollars)} for January`, line: `${over}, ${month.how}.` })
       } else {
         tiles.push({ goal, big: '$0 for January', line: `${weekdays ? `${days} weekdays` : `${days} days of trips`} with no fare to pay.` })
       }
@@ -99,7 +123,7 @@ export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals
         tiles.push({ goal, big: 'About the same time as driving', line: `${way.minutes} minutes door to door.` })
       }
     } else if (goal === 'health') {
-      const perTrip = activeMinutesPerTrip(plan, key)
+      const perTrip = activeMinutesPerTrip(plan, key, ctx.bikeRideMinutes)
       if (!perTrip) continue
       const weekly = perTrip * 2 * Math.min(7, Math.max(1, daysPerWeek))
       const onFoot = key === 'walk' || key === 'transit' || key === 'bus' || key === 'bike_ride'
@@ -117,12 +141,19 @@ export default function JanuaryNumbers({ ctx, goals }: { ctx: PlanContext; goals
   }
   if (tiles.length === 0) return null
 
+  return <JanuaryCard id="january-numbers" heading={`Your January ${modePhrase(key, plan.transit_legs, way.combo)}`} tiles={tiles} />
+}
+
+export interface JanuaryTile { goal: Motivation; big: string; line: string; meter?: number }
+
+/** The deep-green "Your January" card: the page's own numbers, and the sample on the first screen. */
+export function JanuaryCard({ id, heading, tiles, oneColumn = false, className = '' }: { id: string; heading: string; tiles: JanuaryTile[]; /** Stack the tiles (a narrow column). */ oneColumn?: boolean; className?: string }) {
   return (
-    <section aria-labelledby="january-numbers" className="mb-6 rounded-[14px] bg-[#1B4332] px-5 py-5 text-white sm:px-7 sm:py-6">
-      <h2 id="january-numbers" className="font-headline text-[1.5rem] font-extrabold leading-tight sm:text-[1.875rem]">
-        Your January {modePhrase(key, plan.transit_legs, way.combo)}
+    <section aria-labelledby={id} className={`mb-6 rounded-[14px] bg-[#1B4332] px-5 py-5 text-white sm:px-7 sm:py-6 ${className}`}>
+      <h2 id={id} className="font-headline text-[1.5rem] font-extrabold leading-tight sm:text-[1.875rem]">
+        {heading}
       </h2>
-      <dl className={`mt-4 grid gap-x-8 gap-y-5 ${tiles.length > 1 ? 'sm:grid-cols-2' : ''} ${tiles.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+      <dl className={`mt-4 grid gap-x-8 gap-y-5 ${oneColumn ? '' : `${tiles.length > 1 ? 'sm:grid-cols-2' : ''} ${tiles.length > 2 ? 'lg:grid-cols-3' : ''}`}`}>
         {tiles.map((tile) => (
           <div key={tile.goal} className="border-t border-white/20 pt-3">
             <dt className="font-headline text-[1.75rem] font-extrabold leading-[1.05] text-white sm:text-[2rem]">{tile.big}</dt>

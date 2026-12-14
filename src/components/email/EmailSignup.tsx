@@ -133,9 +133,14 @@ export default function EmailSignup({
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="mt-2 min-h-[44px] w-full rounded-[10px] border border-(--ev-accent-line) px-4 text-[14px] font-bold text-(--ev-accent) transition-colors hover:bg-(--ev-accent-tint-8) disabled:opacity-50"
+              className="mt-2 min-h-[44px] w-full rounded-[10px] border border-(--ev-accent-line) px-4 text-[14px] font-bold text-(--ev-accent) transition-colors hover:bg-(--ev-accent-tint-8) disabled:opacity-80"
             >
-              {cta}
+              {status === 'sending' ? (
+                <>
+                  <span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent align-[-1px]" aria-hidden />
+                  {t('email.sending')}
+                </>
+              ) : cta}
             </button>
             {/* Turnstile's checkbox appears here only when Cloudflare is unsure. */}
             <div ref={turnstileRef} />

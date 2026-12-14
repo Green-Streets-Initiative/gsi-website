@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     url: URL,
     siteName: 'Green Streets Initiative',
     type: 'website',
-    images: [{ url: '/images/january/davis-square-january.jpg', width: 1000, height: 750, alt: 'Davis Square in Somerville on a sunny January day' }],
   },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function Page() {

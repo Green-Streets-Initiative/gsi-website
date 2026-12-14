@@ -139,6 +139,8 @@ export interface PlanContext {
   daysPerWeek: number
   motivation: Motivation | null
   noCar: boolean
+  /** Minutes of riding on the calm bike route once it has loaded (the plan's bike text says the same). */
+  bikeRideMinutes: number | null
 }
 
 const SESSION_KEY = 'commute-advisor-state'
@@ -964,7 +966,7 @@ export default function AdvisorFlow({
 
   /* ── The picked way in: the open row, else our pick ── */
   const pickedKey = expanded ?? plan?.recommended_mode ?? null
-  const planCtx = (p: AdvisorResult): PlanContext => ({ plan: p, pick: pickedKey && p.modes[pickedKey] ? pickedKey : p.recommended_mode, daysPerWeek, motivation, noCar })
+  const planCtx = (p: AdvisorResult): PlanContext => ({ plan: p, pick: pickedKey && p.modes[pickedKey] ? pickedKey : p.recommended_mode, daysPerWeek, motivation, noCar, bikeRideMinutes: calm?.calm.durationMinutes ?? null })
   const pickedMode = pickedKey?.startsWith('shuttle:') || pickedKey?.startsWith('employer-shuttle-') ? 'shuttle' : pickedKey
 
   // The Shift app card under the plan (public pages; an employer's page offers its invite code instead).
@@ -1043,7 +1045,6 @@ export default function AdvisorFlow({
               {/* Headline: the winner and the tradeoff, arrive-by, the chips */}
               <div className="mb-3">
                 {/* The host page's header already names the company on the plan; this says what the block is. */}
-                {!inSheet && <div className="mb-1 text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-[#2D6A4F]">{t('flow.your_plan')}</div>}
                 <h2 ref={headlineRef} tabIndex={-1} className="text-[1.25rem] font-extrabold leading-snug tracking-tight text-[#191A2E] outline-none sm:text-[1.5rem]">{headline}</h2>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.875rem] text-[#191A2E]">
                   <ArriveBy value={arriveBy} onChange={(v) => { changeArriveBy(v, 'plan'); run({ arriveBy: v, motivation }) }} locale={locale} />
@@ -1170,7 +1171,7 @@ export default function AdvisorFlow({
                   stages. */}
               <div className="mt-3.5">
                 <div className="min-w-0 rounded-[12px] border border-[rgba(25,26,46,0.12)] bg-white px-3.5 py-3">
-                  <div className="mb-0.5 text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-[#4A4D68]">{t('flow.try_others')}</div>
+                  <h3 className="mb-1 text-[1.0625rem] font-extrabold leading-snug text-[#191A2E]">{t('flow.try_others')}</h3>
                   {tryItCard === 'loading' ? (
                     <p className="text-[0.9375rem] leading-snug text-[#4A4D68]" aria-live="polite">{t('flow.finding_event')}</p>
                   ) : tryItCard?.event ? (
@@ -1432,7 +1433,7 @@ export default function AdvisorFlow({
                 const repeatsHeadline = snap !== 'peek' && pick?.key === plan.recommended_mode
                 return (
                   <div className="px-4 pb-2.5">
-                    <div className="text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-[#2D6A4F]">{t('flow.your_plan')}</div>
+                    <div className="text-[0.9375rem] font-bold text-[#2D6A4F]">{t('flow.your_plan')}</div>
                     {!repeatsHeadline && (
                       <div className="truncate text-[1.0625rem] font-extrabold leading-snug text-[#191A2E]">
                         {pick ? (pick.leaveBy ? t('flow.sheet_pick_leave', { name: pick.name, time: pick.leaveBy }) : pick.name) : headline}

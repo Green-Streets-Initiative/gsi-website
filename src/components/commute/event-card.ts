@@ -117,7 +117,9 @@ export function eventWhenLine(ev: Pick<EventWithDetails, 'event_date' | 'event_t
 export function eventWhereLine(ev: Pick<EventWithDetails, 'location_name' | 'miles_from_office'>, locale: SiteLocale = 'en'): string | null {
   const t = tr(locale)
   const place = ev.location_name?.trim() || null
-  const miles = ev.miles_from_office
+  // A statewide or online event ("Wherever you are in Massachusetts") has no distance to give.
+  const placeless = place != null && /^(wherever|anywhere|online|virtual)\b/i.test(place)
+  const miles = placeless ? null : ev.miles_from_office
   const dist = miles == null ? null : miles < 0.1 ? t('event.by_office') : t('event.mi_from_office', { miles: miles < 10 ? miles.toFixed(1) : Math.round(miles) })
   if (place && dist) return t('event.where', { place, dist })
   return place ?? dist
