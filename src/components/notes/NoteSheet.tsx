@@ -7,7 +7,7 @@ import { loadMaplibre } from '@/lib/map/loadMaplibre'
 import { toJpeg } from '@/lib/photo/to-jpeg'
 import type { SiteLocale } from '@/lib/site-i18n'
 import {
-  NOTE_KINDS, NOTE_MAX, OSM_KINDS, compassKey, nearestOnLine, noteKindLabel, notesT,
+  NOTE_KINDS, NOTE_MAX, OSM_KINDS, nearestOnLine, pointAhead, noteKindLabel, notesT,
   type LatLng, type NoteSheetKind, type NoteSurface,
 } from '@/lib/route-notes'
 import { notesStrings, type NotesKey } from '@/lib/site-strings/notes'
@@ -146,6 +146,23 @@ function NotePinMap({ start, line, onSettle }: { start: Spot; line: Spot[]; onSe
   )
 }
 
+/** The street and nearest cross street under a point (MassDOT's road records, as streetAt). */
+async function roadAt(p: Spot): Promise<{ street: string | null; cross: string | null }> {
+  try {
+    const res = await fetch('/api/spot/report', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ road: { lat: Number(p.lat.toFixed(6)), lng: Number(p.lng.toFixed(6)) } }),
+    })
+    if (!res.ok) return { street: null, cross: null }
+    const data = (await res.json()) as { road?: { street?: unknown; cross?: unknown } | null }
+    const str = (v: unknown) => (typeof v === 'string' && v ? v : null)
+    return { street: str(data.road?.street), cross: str(data.road?.cross) }
+  } catch {
+    return { street: null, cross: null }
+  }
+}
+
 /** The street under the pin, from MassDOT's road records (through /api/spot/report, which saves nothing). */
 async function streetAt(p: Spot): Promise<string | null> {
   try {
@@ -179,6 +196,8 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const [start] = useState<Spot>(() => spot ?? (usable.length > 0 ? usable[Math.floor(usable.length / 2)] : BOSTON))
   const [center, setCenter] = useState<Spot>(start)
   const [street, setStreet] = useState<string | null>(null)
+  // The next street ahead on the route: "Main Street, toward Salem Street".
+  const [toward, setToward] = useState<string | null>(null)
   const [kind, setKindRaw] = useState<NoteSheetKind | null>(null)
   const [detail, setDetail] = useState<string | null>(null)
   const setKind = (k: NoteSheetKind | null) => {
@@ -241,6 +260,17 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
       const spot = near && near.metres <= ON_LINE_M ? near.at : p
       void streetAt(spot).then((name) => {
         if (seq === askSeq.current) setStreet(name)
+        // Which way: the next other street about 250 m ahead on the route.
+        const ahead = !unordered && near && near.metres <= ON_LINE_M ? pointAhead(usable, spot, 250) : null
+        if (!ahead) {
+          if (seq === askSeq.current) setToward(null)
+          return
+        }
+        void roadAt(ahead).then((r) => {
+          if (seq !== askSeq.current) return
+          const other = (s: string | null) => (s && s !== name ? s : null)
+          setToward(other(r.street) ?? other(r.cross))
+        })
       })
       // Which choices this town takes from Green Streets right here.
       void Promise.resolve(supabase.rpc('report_spot_destination', { p_lat: spot.lat, p_lng: spot.lng })).then(({ data }) => {
@@ -409,9 +439,9 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
   const where = street
     ? both
       ? t('notes.where_both', { street })
-      : t('notes.where_heading', { street, dir: t(`notes.dir_${compassKey(heading ?? 0)}` as NotesKey) })
+      : toward ? t('notes.where_toward', { street, place: toward }) : t('notes.where_route', { street })
     : heading != null
-      ? t('notes.where_heading', { street: t('notes.this_stretch'), dir: t(`notes.dir_${compassKey(heading)}` as NotesKey) })
+      ? toward ? t('notes.where_toward', { street: t('notes.this_stretch'), place: toward }) : t('notes.where_route', { street: t('notes.this_stretch') })
       : t('notes.where_unknown')
 
   const tile = (on: boolean) =>

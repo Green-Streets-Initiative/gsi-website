@@ -272,6 +272,40 @@ export function nearestOnLine(line: LatLng[], p: LatLng): { at: LatLng; heading:
   return best
 }
 
+/**
+ * The point `metres` further along the line from where `p` meets it, in the
+ * line's own order (the way the route goes), or null past its end. Names the
+ * stretch by the street ahead instead of a compass point (gate 2026-12-13).
+ */
+export function pointAhead(line: LatLng[], p: LatLng, metres: number): LatLng | null {
+  if (line.length < 2) return null
+  const kx = 111320 * Math.cos((p.lat * Math.PI) / 180)
+  const ky = 110540
+  let bestI = 0, bestT = 0, bestM = Infinity
+  for (let i = 0; i < line.length - 1; i++) {
+    const a = line[i], b = line[i + 1]
+    const dx = (b.lng - a.lng) * kx, dy = (b.lat - a.lat) * ky
+    const px = (p.lng - a.lng) * kx, py = (p.lat - a.lat) * ky
+    const len2 = dx * dx + dy * dy
+    const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, (px * dx + py * dy) / len2))
+    const m = Math.hypot(px - t * dx, py - t * dy)
+    if (m < bestM) { bestM = m; bestI = i; bestT = t }
+  }
+  let left = metres
+  let from = { lat: line[bestI].lat + (line[bestI + 1].lat - line[bestI].lat) * bestT, lng: line[bestI].lng + (line[bestI + 1].lng - line[bestI].lng) * bestT }
+  for (let i = bestI; i < line.length - 1; i++) {
+    const to = line[i + 1]
+    const seg = Math.hypot((to.lng - from.lng) * kx, (to.lat - from.lat) * ky)
+    if (seg >= left && seg > 0) {
+      const f = left / seg
+      return { lat: from.lat + (to.lat - from.lat) * f, lng: from.lng + (to.lng - from.lng) * f }
+    }
+    left -= seg
+    from = to
+  }
+  return null
+}
+
 /** "north", "northeast"... for a heading, as string-key suffixes. */
 export function compassKey(heading: number): 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw' {
   const keys = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'] as const
