@@ -41,6 +41,10 @@ const inArea = (lat: number, lng: number) => lat >= AREA.s && lat <= AREA.n && l
 const UA = { 'User-Agent': 'GreenStreetsInitiative-Website/1.0 (info@gogreenstreets.org)' }
 
 async function bicycleBenefits(): Promise<BikeFriendlyPlace[]> {
+  // The list writes some names and offers HTML-escaped ("Casa Bikes &amp;
+  // Outdoor Gear"); riders should read the plain words.
+  const plain = (s: string) =>
+    s.replace(/&(amp|quot|#39|apos|lt|gt);/g, (_, e: string) => ({ amp: '&', quot: '"', '#39': "'", apos: "'", lt: '<', gt: '>' })[e]!)
   const res = await fetch('https://bicyclebenefits.org/members', { headers: UA, signal: AbortSignal.timeout(20_000), cache: 'no-store' })
   if (!res.ok) throw new Error(`Bicycle Benefits ${res.status}`)
   const json = await res.json() as { members?: { name: string; status: number; discount: string | null; latitude: string; longitude: string; web: string | null; address?: string | null; stickers_available?: number | null; air_pump?: number | null; category?: { name?: string } | null }[] }
@@ -49,11 +53,11 @@ async function bicycleBenefits(): Promise<BikeFriendlyPlace[]> {
     const lng = parseFloat(m.longitude)
     if (m.status !== 1 || !m.discount?.trim() || !Number.isFinite(lat) || !Number.isFinite(lng) || !inArea(lat, lng)) return []
     return [{
-      source: 'bicycle_benefits' as const, name: m.name.trim(), lat, lng,
+      source: 'bicycle_benefits' as const, name: plain(m.name.trim()), lat, lng,
       category: m.category?.name ?? null,
-      perk: m.discount.replace(/\s*\(Program stickers available HERE!?\)/i, '').trim(),
+      perk: plain(m.discount).replace(/\s*\(Program stickers available HERE!?\)/i, '').trim(),
       level: null, round: null, current: true, url: m.web,
-      address: m.address?.trim() || null,
+      address: m.address ? plain(m.address.trim()) || null : null,
       stickers: m.stickers_available === 1 || /stickers available/i.test(m.discount),
       pump: m.air_pump === 1,
     }]
