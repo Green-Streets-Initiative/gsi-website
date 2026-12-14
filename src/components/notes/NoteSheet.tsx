@@ -436,12 +436,11 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
     track('note_handed_off', { surface, kind, detail, town: sentTo.town?.town ?? null })
   }
 
+  // The stretch by its streets; which side is the My side / Both sides choice.
   const where = street
-    ? both
-      ? t('notes.where_both', { street })
-      : toward ? t('notes.where_toward', { street, place: toward }) : t('notes.where_route', { street })
+    ? heading != null && toward ? t('notes.where_toward', { street, place: toward }) : heading != null ? street : t('notes.where_both', { street })
     : heading != null
-      ? toward ? t('notes.where_toward', { street: t('notes.this_stretch'), place: toward }) : t('notes.where_route', { street: t('notes.this_stretch') })
+      ? toward ? t('notes.where_toward', { street: t('notes.this_stretch'), place: toward }) : t('notes.this_stretch')
       : t('notes.where_unknown')
 
   const tile = (on: boolean) =>
@@ -566,17 +565,22 @@ export default function NoteSheet({ onClose, surface, line, unordered = false, s
               <div className="mt-2 flex items-center justify-between gap-2">
                 <p className="min-w-0 flex-1 text-[0.9375rem] font-semibold leading-snug text-[#191A2E]" aria-live="polite">{where}</p>
                 {heading != null && (
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={bothWays}
-                    onClick={() => setBothWays((b) => !b)}
-                    className={`min-h-[44px] shrink-0 cursor-pointer rounded-full border px-3.5 text-[0.875rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
-                      bothWays ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white' : 'border-[rgba(25,26,46,0.25)] bg-white text-[#191A2E] hover:border-[#2D6A4F]'
-                    }`}
-                  >
-                    {t('notes.both_ways')}
-                  </button>
+                  <div role="radiogroup" aria-label={t('notes.which_side')} className="flex shrink-0 gap-1.5">
+                    {([false, true] as const).map((b) => (
+                      <button
+                        key={String(b)}
+                        type="button"
+                        role="radio"
+                        aria-checked={bothWays === b}
+                        onClick={() => setBothWays(b)}
+                        className={`min-h-[44px] cursor-pointer rounded-full border px-3.5 text-[0.875rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] ${
+                          bothWays === b ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white' : 'border-[rgba(25,26,46,0.25)] bg-white text-[#191A2E] hover:border-[#2D6A4F]'
+                        }`}
+                      >
+                        {t(b ? 'notes.both_ways' : 'notes.my_side')}
+                      </button>
+                    ))}
+                  </div>
                 )}
               </div>
 
