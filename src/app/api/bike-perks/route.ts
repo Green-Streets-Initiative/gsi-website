@@ -6,6 +6,7 @@ import { perksAlong, perksNear } from '@/lib/bike-perks'
  * Bicycle Benefits members for the Shift app (src/lib/bike-perks.ts says what
  * "near" means):
  *  GET  ?near=lat,lng&r=meters  → members around a place (Around You's map)
+ *       &kind=bike_shop          → only that kind (the app's "why the car?" card)
  *  POST { line: [[lat,lng]…], start: [lat,lng] } → members by a ride's
  *       meeting spot or along its route (the app's ride page)
  * Public data from the program's own published list; nothing personal in or out.
@@ -17,7 +18,9 @@ export async function GET(req: NextRequest) {
   const [lat, lng] = (req.nextUrl.searchParams.get('near') ?? '').split(',').map(parseFloat)
   if (!inArea(lat, lng)) return NextResponse.json({ error: 'near=lat,lng required' }, { status: 400 })
   const r = Math.min(Math.max(parseFloat(req.nextUrl.searchParams.get('r') ?? '') || 3000, 100), 8000)
-  const perks = perksNear(await bikePerkPool(), { lat, lng }, r, 10)
+  const kind = req.nextUrl.searchParams.get('kind')
+  const pool = await bikePerkPool()
+  const perks = perksNear(kind ? pool.filter((p) => p.kind === kind) : pool, { lat, lng }, r, 10)
   return NextResponse.json({ perks }, { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } })
 }
 
