@@ -308,7 +308,7 @@ function Words({
     )
   }
 
-  const question = kind === 'share' ? 'What would you tell a friend who’s nervous about biking here?' : 'What would have made it better?'
+  const question = kind === 'share' ? 'What would you tell a friend who’s thinking about a free lesson?' : 'What would have made it better?'
   const ready = text.trim().length > 1 && share !== null
   return (
     <form
