@@ -6,6 +6,7 @@ import { getTrails } from '@/lib/trails/queries'
 import { getTourTrails } from '@/lib/trails/tours'
 import { SCHOOLS } from '@/lib/semester/schools'
 import { loganSchools } from '@/lib/server/logan-campus'
+import { PAIRS } from '@/lib/getting-around/places'
 import { loadEventsForSearch } from '@/app/events/_lib/load'
 import { listQualifiedHosts, hostPath } from '@/lib/hosts'
 import { SITE_URL } from '@/lib/seo'
@@ -207,6 +208,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
+  // Town to town by bike, T or on foot (/getting-around/<pair>, 2026-12-14).
+  const pairEntries: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/getting-around`, changeFrequency: 'monthly' as const, priority: 0.6 },
+    ...PAIRS.map((p) => ({ url: `${SITE_URL}/getting-around/${p.slug}`, changeFrequency: 'weekly' as const, priority: 0.7 })),
+  ]
+
   // Individual event pages. Only /events and /events/shift-your-summer were
   // listed here, yet Search Console shows 33 event URLs earning impressions at
   // positions 3.6-7.7 — Google found them through internal links and share
@@ -271,6 +278,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...guideEntries,
     ...schoolEntries,
     ...loganEntries,
+    ...pairEntries,
     ...eventEntries,
     ...hostEntries,
     ...streetEntries,

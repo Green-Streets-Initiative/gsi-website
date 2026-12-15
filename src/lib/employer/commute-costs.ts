@@ -465,6 +465,8 @@ function timeClause(result: HeadlineInput, subject: string, fastest: string | nu
   const f = result.modes[fastest]
   const diff = s.minutes - (f.minutes as number)
   const bench = modeNoun(fastest, result.transit_legs, f.combo, locale)
+  // Only a host page's own benchmark (compareWith) can be slower than the subject.
+  if (diff < -2) return t('cost.clause_faster', { diff: -diff, bench })
   if (diff <= 2) return t('cost.clause_same_time', { bench })
   // Driving's number is a clear morning; when the pick beats its traffic
   // time, say so. That is the sentence a regular driver is reading for.

@@ -8,6 +8,7 @@ import { loadEventsForSearch } from '@/app/events/_lib/load'
 import { SITE_URL } from '@/lib/seo'
 import { VENUES } from '@/lib/venues'
 import { loganSchools } from '@/lib/server/logan-campus'
+import { PAIRS, PLACES } from '@/lib/getting-around/places'
 
 // Served at /llms.txt. Generated (not a static file) so the guide and town
 // inventories stay in sync with the database the same way the sitemap does.
@@ -212,6 +213,16 @@ export async function GET() {
     }
     L.push('')
   }
+
+  // Town to town (2026-12-14): one page per pair of towns, the trips people
+  // make most between them, each by T, bike and on foot.
+  L.push('## Town to town by bike, T or on foot')
+  L.push(`- [All town-to-town pages](${SITE_URL}/getting-around): Pick the two towns you travel between.`)
+  for (const p of PAIRS) {
+    const trips = p.trips.map(([f, t]) => `${PLACES[f].name} to ${PLACES[t].name}`).join('; ')
+    L.push(`- [${p.from} to ${p.to} by bike, T or on foot](${SITE_URL}/getting-around/${p.slug}): Minutes, MBTA fare, the bike route and how much of it is on paths or protected bike lanes, and the walk, for ${trips}.`)
+  }
+  L.push('')
 
   // Venue parking pages (exp-2026-11-3): where to park for a game or show,
   // with each garage's walk and published price, then the train. The prices
