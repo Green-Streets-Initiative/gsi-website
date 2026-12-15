@@ -1,17 +1,23 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
-import TrackedLink from '@/components/TrackedLink'
-import { Bike, Bus, Footprints, GraduationCap, CalendarDays } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import posthog from 'posthog-js'
+import { gaEvent } from '@/lib/ga'
+import { HOME_CTA_EVENT } from '@/components/home/tracking'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import EventCard from '@/components/events/EventCard'
+import '@/components/events/events-tone.css'
+import { EventsToneProvider, toneClass } from '@/components/events/EventsTone'
 import type { WeekEvent } from '@/lib/home/load'
-import { haversine } from '@/lib/events'
-import { withLang, type SiteLocale } from '@/lib/site-i18n'
+import { haversine, DEFAULT_LOCATION } from '@/lib/events'
+import type { SiteLocale } from '@/lib/site-i18n'
 
 type Kind = 'all' | 'easy' | 'ride' | 'walk' | 'near'
 
 export interface WeekStrings {
   all: string; easy: string; rides: string; walks: string; near: string; away: string; miles: string
   nearWait: string; nearFail: string; empty: string; waits: string
+  reset: string; more: string; moreHref: string
   lvl_easy: string; lvl_moderate: string; lvl_rec: string
   k_walk: string; k_ride: string; k_transit: string; k_class: string
   photo: string
@@ -47,43 +53,33 @@ function dayParts(ymd: string, locale: SiteLocale) {
   }
 }
 
-function timeLabel(t: string | null, locale: SiteLocale): string | null {
-  if (!t) return null
-  const [h, m] = t.split(':').map(Number)
-  if (!Number.isFinite(h)) return null
-  const d = new Date(Date.UTC(2000, 0, 1, h, m || 0))
-  const tag = locale === 'zh-Hans' ? 'zh-CN' : locale
-  // English reads "10 AM"; other languages need the minutes ("10:00").
-  return d.toLocaleTimeString(tag, { hour: 'numeric', minute: m || locale !== 'en' ? '2-digit' : undefined, timeZone: 'UTC' })
-}
-
-const KIND_ICON = { ride: Bike, walk: Footprints, transit: Bus, class: GraduationCap, other: CalendarDays }
-
 /**
  * This week's rides and walks as photo cards, with filters that work in
  * place: the weekend's days, easy pace, rides, walks, and nearest first.
  */
+// Hosts sometimes type the date into the title ("Hikes-12/20/26 Yearly Hike");
+// the card already shows the date, so leave it out here.
+function plainTitle(title: string): string {
+  return title.replace(/\s*[-–—:|]?\s*\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b\s*[-–—:|]?\s*/g, ' ').replace(/\s+/g, ' ').trim() || title
+}
+
 export default function ThisWeek({
-  events, weekend, locale, s,
-}: { events: WeekEvent[]; weekend: string[]; locale: SiteLocale; s: WeekStrings }) {
+  events, weekend, locale, s, aside,
+}: { events: WeekEvent[]; weekend: string[]; locale: SiteLocale; s: WeekStrings; aside?: ReactNode }) {
   // A day and a kind combine ("Sun 13" + "Walks" = Sunday's walks).
   const [day, setDay] = useState<string | null>(null)
   const [kind, setKind] = useState<Kind>('all')
   const [here, setHere] = useState<{ lat: number; lng: number } | null>(null)
   const [nearState, setNearState] = useState<'idle' | 'wait' | 'fail'>('idle')
-  // An organizer's picture can fail (a host that blocks other sites, a moved
-  // file). That card falls back to its activity icon instead of a blank box.
-  const [badImg, setBadImg] = useState<Set<string>>(() => new Set())
-  const markBad = useCallback((id: string) => setBadImg((prev) => (prev.has(id) ? prev : new Set(prev).add(id))), [])
+  // Leave out what has already started today (the list is cached on the server).
+  const [nowKey, setNowKey] = useState<string | null>(null)
   useEffect(() => {
-    // Errors that fired before hydration never reach onError: catch them here.
-    document.querySelectorAll<HTMLImageElement>('.hl-ev img[data-ev]').forEach((img) => {
-      if (img.complete && img.naturalWidth === 0) markBad(img.dataset.ev!)
-    })
-  }, [markBad])
-
+    const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    const p = Object.fromEntries(f.formatToParts(new Date()).map((x) => [x.type, x.value]))
+    setNowKey(`${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`)
+  }, [])
   const shown = useMemo(() => {
-    let list = events
+    let list = nowKey ? events.filter((e) => !e.ev.event_time || `${e.date} ${e.ev.event_time.slice(0, 5)}` > nowKey) : events
     if (day) list = list.filter((e) => e.date === day)
     if (kind === 'easy') list = list.filter((e) => e.level === 'easy')
     else if (kind === 'ride') list = list.filter((e) => e.kind === 'ride')
@@ -94,8 +90,14 @@ export default function ThisWeek({
         .sort((a, b) => haversine(here.lat, here.lng, a.lat!, a.lng!) - haversine(here.lat, here.lng, b.lat!, b.lng!))
         .slice(0, SHOWN)
     }
+    // Before anyone shares a location, lead with the Boston area, where most
+    // visitors are, unless that leaves too few to fill the row.
+    const close = list.filter((e) => e.lat != null && e.lng != null && haversine(DEFAULT_LOCATION.lat, DEFAULT_LOCATION.lng, e.lat, e.lng) <= 25)
+    if (close.length >= SHOWN) list = close
+    // The best picks, then shown soonest first so the dates read in order.
     return varied([...list].sort((a, b) => b.score - a.score || a.date.localeCompare(b.date)))
-  }, [events, day, kind, here])
+      .sort((a, b) => a.date.localeCompare(b.date) || (a.ev.event_time ?? '').localeCompare(b.ev.event_time ?? ''))
+  }, [events, day, kind, here, nowKey])
 
   const askNear = useCallback(() => {
     if (here) { setKind('near'); return }
@@ -136,63 +138,41 @@ export default function ThisWeek({
       </div>
       {nearState === 'fail' && <p className="hl-note" role="status">{s.nearFail}</p>}
 
-      {shown.length === 0 ? (
-        <p className="hl-empty">{s.empty}</p>
-      ) : (
-        <div className="hl-evrow" style={{ '--n': shown.length } as CSSProperties}>
-          {shown.map((e, i) => {
-            const dd = dayParts(e.date, locale)
-            const Icon = KIND_ICON[e.kind]
-            const time = timeLabel(e.time, locale)
-            const tags: Array<{ t: string; waits?: boolean }> = []
-            if (kind === 'near' && here && e.lat != null && e.lng != null) {
-              const mi = haversine(here.lat, here.lng, e.lat, e.lng)
-              tags.push({ t: s.away.replace('{n}', mi < 10 ? mi.toFixed(1) : String(Math.round(mi))) })
-            }
-            if (e.waits) tags.push({ t: s.waits, waits: true })
-            if (e.level) tags.push({ t: s[`lvl_${e.level}`] })
-            if (e.length) tags.push({ t: locale === 'en' ? e.length : e.length.replace(/\b(miles?|mi)\b/gi, s.miles).replace(/\s*ride\b|\s*round trip\b/gi, '') })
-            if (!e.level && !e.waits && e.kind !== 'other') tags.push({ t: s[`k_${e.kind}`] })
-            return (
-              <TrackedLink key={e.id} placement="home_week" audience="individual" className="hl-ev" href={withLang(e.href, locale)}>
-                <div className={`hl-ph${e.logo ? ' logo' : ''}`}>
-                  {e.image && !badImg.has(String(e.id)) ? (
-                    // Organizers' pictures live on any website, so a plain <img>
-                    // (next/image only serves hosts it is told about). Photos,
-                    // flyers and posters alike show whole over a soft copy of
-                    // themselves; a host logo shows small on the tint.
-                    e.logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img className="hl-fill" src={e.image} alt="" data-ev={String(e.id)} onError={() => markBad(String(e.id))} loading={i === 0 ? 'eager' : 'lazy'} />
-                    ) : (
-                      <>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img className="hl-fill hl-blur" src={e.image} alt="" aria-hidden="true" loading="lazy" />
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img className="hl-fill hl-whole" src={e.image} alt="" data-ev={String(e.id)} onError={() => markBad(String(e.id))} loading={i === 0 ? 'eager' : 'lazy'} />
-                      </>
-                    )
-                  ) : (
-                    <span className="hl-kind" aria-hidden="true"><Icon size={56} strokeWidth={1.6} /></span>
-                  )}
-                  <span className="hl-dt"><b>{dd.wd}</b><i>{dd.n}</i>{time && <em>{time}</em>}</span>
-                  {e.image && !badImg.has(String(e.id)) && !e.logo && e.host && <span className="hl-cr">{s.photo.replace('{who}', e.host)}</span>}
-                </div>
-                <div>
-                  <h3>{e.title}</h3>
-                  {e.host && <p className="hl-meta host">{e.host}</p>}
-                  <p className="hl-meta">{e.place}</p>
-                </div>
-                {tags.length > 0 && (
-                  <div className="hl-tags">
-                    {tags.map((t) => <span key={t.t} className={`hl-tag${t.waits ? ' waits' : ''}`}>{t.t}</span>)}
-                  </div>
-                )}
-              </TrackedLink>
-            )
-          })}
-        </div>
-      )}
+      <div className={`hl-wg${aside ? ' has-aside' : ''}`}>
+        {shown.length === 0 ? (
+          <div className="hl-empty">
+            <p>{s.empty}</p>
+            <button type="button" className="hl-btn line" onClick={() => { setDay(null); setKind('all'); setNearState('idle') }}>{s.reset}</button>
+          </div>
+        ) : (
+          // The Events Calendar's own cards: its type icons and colors, ride level
+          // meter, nearest T stop and labels, with the host's flyer faded in.
+          <EventsToneProvider tone="light" locale={locale}>
+            <div className={`hl-evgrid ${toneClass('light')}`}>
+              {shown.map((e, i) => (
+                <EventCard
+                  key={`${e.id}-${e.date}-${i}`}
+                  event={{ ...e.ev, title: plainTitle(e.ev.title) }}
+                  userLat={here?.lat ?? DEFAULT_LOCATION.lat}
+                  userLng={here?.lng ?? DEFAULT_LOCATION.lng}
+                  showAway={kind === 'near' && !!here}
+                  showDate
+                  stacked
+                  fade
+                  onOpen={() => {
+                    const props = { placement: 'home_week', destination: `/events/${e.id}`, audience: 'individual' }
+                    posthog.capture(HOME_CTA_EVENT, props)
+                    gaEvent(HOME_CTA_EVENT, props)
+                  }}
+                />
+              ))}
+            </div>
+          </EventsToneProvider>
+        )}
+        {aside}
+      </div>
+      {/* The way on to the whole calendar, where the cards end. */}
+      <a className="hl-btn line hl-weekmore" href={s.moreHref}>{s.more} <ArrowRight size={18} className="hl-arrow" aria-hidden="true" /></a>
     </>
   )
 }

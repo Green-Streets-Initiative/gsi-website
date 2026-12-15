@@ -6,35 +6,20 @@ import type { HomeData } from '@/lib/home/load'
 import { addDays } from '@/lib/home/load'
 import { SITE_LOCALE_TAG, siteDate, translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { homeLineStrings } from '@/lib/site-strings/home-line'
-import LineNav from './LineNav'
 import ThisWeek from './ThisWeek'
 import PlanRoute from './PlanRoute'
 import NearMeButton from './NearMeButton'
-import WeekMap from './WeekMap'
 import './home-line.css'
 
 /**
- * The home page, "the line" (Keith picked it 2026-12-10 from three mockups in
- * docs/mockups-2026-12-home). Who we are and what's on this week first, then
- * a stop for each thing people come to us for. A transit line across the top
- * is the page's own menu.
+ * The home page (Keith picked it 2026-12-15 from the mockups in
+ * docs/mockups-2026-12-home-v2): the mission over a photo of a path people
+ * walk and bike, then this week's rides and walks on the Events Calendar's
+ * own cards, then the doors people come to us for. About three screens.
  */
 
 const Arrow = () => <ArrowRight size={18} className="hl-arrow" aria-hidden="true" />
 
-/** Four trails people near Boston know, with photos credited where they're shown. */
-const TRAILS = [
-  { id: 'somerville-community-path', name: 'Somerville Community Path', kind: 'hl.k_rail', miles: '3.2', img: '/home/community-path.jpg', credit: '4300streetcar, CC BY 4.0' },
-  { id: 'minuteman-bikeway', name: 'Minuteman Bikeway', kind: 'hl.k_rail', miles: '10', img: '/home/minuteman-bikeway.jpg', credit: 'Daderot, public domain', pd: true },
-  { id: 'charles-river-paths', name: 'Charles River paths', kind: 'hl.k_river', miles: '17', img: '/home/charles-river-path.jpg', credit: '4300streetcar, CC BY 4.0' },
-  {
-    id: 'independence-greenway', name: 'Independence Greenway', kind: 'hl.k_woods', miles: '4.6',
-    img: 'https://xyqcpgwbqrhykpgpqbdi.supabase.co/storage/v1/object/public/roam-images/trails/independence-greenway.jpg',
-    credit: 'John Phelan, CC BY-SA 4.0',
-  },
-] as const
-
-const Bars = () => <span className="hl-bars" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></span>
 
 
 export default function HomeLine({
@@ -52,34 +37,36 @@ export default function HomeLine({
   const longDay = (ymd: string) =>
     siteDate(locale, `${ymd}T12:00:00Z`, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })
   const closeDay = data.contest
-    ? siteDate(locale, data.contest.closes, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' })
+    ? siteDate(locale, data.contest.closes, { month: 'long', day: 'numeric', timeZone: 'America/New_York' })
     : ''
-  const wrdTile = data.wrd ? new Date(`${data.wrd.date}T12:00:00Z`) : null
-  const tag = locale === 'zh-Hans' ? 'zh-CN' : locale
 
-  const stops = [
-    { id: 'this-week', label: t('hl.stop_week'), sub: t('hl.stop_week_sub', { n: week.length }) },
-    { id: 'lessons', label: t('hl.stop_lessons'), sub: t('hl.stop_lessons_sub') },
-    { id: 'plan', label: t('hl.stop_plan'), sub: t('hl.stop_plan_sub') },
-    { id: 'trails', label: t('hl.stop_trails'), sub: t('hl.stop_trails_sub', { n: data.trails || TRAILS.length }) },
-    { id: 'organizations', label: t('hl.stop_orgs'), sub: t('hl.stop_orgs_sub') },
-    { id: 'about', label: t('hl.stop_about'), sub: t('hl.stop_about_sub') },
-  ]
+  const contest = data.contest && (
+    <TrackedLink placement="home_contest" audience="individual" className="hl-cbx" href={L(data.contest.href)} key="contest">
+      <span className="hl-cbx-ph">
+        <Image className="hl-fill" src="/challenges/commercial-break/hero-medford-tufts.jpg" alt={t('hl.cb_alt')} fill sizes="(max-width: 760px) 90vw, 300px" />
+      </span>
+      <h3>{t('hl.cb_name')}</h3>
+      <p>{t('hl.cb_ours')}. <b>$500</b> {t('hl.cb_prize1')}.</p>
+      <p>{t('hl.cb_close', { date: closeDay })}</p>
+      <span className="hl-cbx-go">{t('hl.cb_cta')} <Arrow /></span>
+      <small>{t('hl.cb_photo')}</small>
+    </TrackedLink>
+  )
 
   return (
     <main className="hl" lang={SITE_LOCALE_TAG[locale]}>
-      <section className="hl-top">
-        <div className="hl-wrap">
-          <div>
-            <h1>{t('hl.h1')}</h1>
-            <p className="hl-lede">{t('hl.lede')}</p>
+      <section className="hl-hero">
+        <Image className="hl-fill hl-hero-ph" src="/images/together/charles-river-path.jpg" alt={t('hl.hero_alt')} fill priority sizes="100vw" />
+        <div className="hl-wrap hl-hero-tx">
+          <h1>{t('hl.h1')}</h1>
+          <p className="hl-lede">{t('hl.lede')}</p>
+          <div className="hl-acts">
             <NearMeButton label={t('hl.top_cta')} />
+            <TrackedLink placement="home_top" audience="individual" className="hl-btn ghost" href={L('/bike-lessons')}>{t('hl.top_lesson_cta')}</TrackedLink>
           </div>
-          {week.length > 0 && <WeekMap events={week} label={t('hl.week_count', { n: week.length })} caption={t('hl.map_cap')} />}
         </div>
       </section>
-
-      <LineNav stops={stops} label={t('hl.line_label')} more={t('hl.line_more')} back={t('hl.line_back')} />
+      <p className="hl-wrap hl-hero-cr">{t('hl.photo', { who: '4300streetcar, CC BY 4.0' })}</p>
 
       <section className="hl-stop" id="this-week" aria-labelledby="hl-week-h">
         <div className="hl-wrap">
@@ -93,47 +80,17 @@ export default function HomeLine({
             events={week}
             weekend={weekend}
             locale={locale}
+            aside={contest}
             s={{
               all: t('hl.f_all'), easy: t('hl.f_easy'), rides: t('hl.f_rides'), walks: t('hl.f_walks'), near: t('hl.f_near'), away: t('hl.away'), miles: t('hl.miles'),
               nearWait: t('hl.f_near_wait'), nearFail: t('hl.f_near_fail'), empty: t('hl.empty'), waits: t('hl.waits'),
               lvl_easy: t('hl.lvl_easy'), lvl_moderate: t('hl.lvl_moderate'), lvl_rec: t('hl.lvl_rec'),
               k_walk: t('hl.k_walk'), k_ride: t('hl.k_ride'), k_transit: t('hl.k_transit'), k_class: t('hl.k_class'),
-              photo: t('hl.from'),
+              photo: t('hl.from'), reset: t('hl.f_reset'), more: t('hl.week_more', { n: week.length }), moreHref: L('/events'),
             }}
           />
-          {/* The kind pages are English only so far. */}
-          {locale === 'en' && (
-            <p className="hl-kinds">
-              <TrackedLink placement="home_week" audience="individual" className="hl-more" href="/events/group-rides">{t('hl.more_rides')} <Arrow /></TrackedLink>
-              <TrackedLink placement="home_week" audience="individual" className="hl-more" href="/events/walking-groups">{t('hl.more_walks')} <Arrow /></TrackedLink>
-            </p>
-          )}
         </div>
       </section>
-
-      {data.contest && (
-        <section className="hl-cb" aria-labelledby="hl-cb-h">
-          <div className="hl-wrap hl-cbin">
-            <div className="hl-cbpic">
-              <div className="hl-ph16">
-                <Image className="hl-fill" src="/challenges/commercial-break/hero-medford-tufts.jpg" alt={t('hl.cb_alt')} fill sizes="(max-width: 760px) 100vw, 560px" />
-                <span className="hl-cr">{t('hl.cb_photo')}</span>
-              </div>
-              <Bars />
-            </div>
-            <div>
-              <h2 id="hl-cb-h">Commercial Break</h2>
-              <p className="hl-cbnow">{t('hl.cb_ours')}<span>{t('hl.cb_close', { date: closeDay })}</span></p>
-              <p className="hl-cblede">{t('hl.cb_body')}</p>
-              <div className="hl-cbrow">
-                <p className="hl-cbprize"><b>$500</b><span>{t('hl.cb_prize1')}</span></p>
-                <p className="hl-cbprize"><b>$1,125</b><span>{t('hl.cb_prize2')}</span></p>
-              </div>
-              <TrackedLink placement="home_contest" audience="individual" className="hl-cbbtn" href={L(data.contest.href)}>{t('hl.cb_cta')} <Arrow /></TrackedLink>
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="hl-stop flush" id="lessons" aria-labelledby="hl-lesson-h">
         <div className="hl-wrap hl-two">
@@ -158,83 +115,70 @@ export default function HomeLine({
         </div>
       </section>
 
-      <section className="hl-stop flush" id="trails" aria-labelledby="hl-trails-h">
-        <div className="hl-wrap">
-          <div className="hl-sh">
-            <h2 id="hl-trails-h">{t('hl.trails_title')}</h2>
-            {data.trails > 0 && <span className="hl-ct">{t('hl.trails_sub', { n: data.trails })}</span>}
-            <span className="hl-sp" />
-            <TrackedLink placement="home_trails" audience="individual" className="hl-more" href={L('/trails')}>{t('hl.trails_all')} <Arrow /></TrackedLink>
+      <section className="hl-app" aria-labelledby="hl-app-h">
+        <div className="hl-wrap hl-app-in">
+          <div className="hl-app-tx">
+            <h2 id="hl-app-h">{t('hl.shift_title')}</h2>
+            <p>{t('hl.shift_body')}</p>
+            <StoreBadges iosUrl={iosUrl} androidUrl={androidUrl} placement="home_shift" audience="individual" className="hl-store" />
+            {data.wrd && (
+              <p className="hl-app-wrd">
+                <TrackedLink placement="home_shift" audience="individual" href={L('/programs/walk-ride-days')}>
+                  <b>{t('hl.wrd_title', { date: longDay(data.wrd.date) })}</b>
+                </TrackedLink>{' '}
+                {t('hl.wrd_body')}
+              </p>
+            )}
           </div>
-          <div className="hl-plc">
-            {TRAILS.map((tr) => (
-              <TrackedLink placement="home_trails" audience="individual" key={tr.id} className="hl-pl" href={L(`/trails/${tr.id}`)}>
-                <div className="hl-ph">
-                  <Image className="hl-fill" src={tr.img} alt="" fill sizes="(max-width: 760px) 70vw, 290px" />
-                  <span className="hl-cr">{t('hl.photo', { who: 'pd' in tr ? `Daderot, ${t('hl.public_domain')}` : tr.credit })}</span>
-                </div>
-                <h3>{tr.name}</h3>
-                <p>{t(tr.kind)}<span className="hl-tag">{tr.miles} {t('hl.miles')}</span></p>
-              </TrackedLink>
-            ))}
+          <div className="hl-phones">
+            <div className="hl-phone">
+              <Image src="/images/shift-app/roam-charles-loop.png" alt={t('hl.shift_alt')} width={560} height={1214} sizes="(max-width: 760px) 200px, 280px" />
+            </div>
+            <div className="hl-phone">
+              <Image src="/home/app-prize-won.png" alt={t('hl.shift_alt2')} width={1170} height={2232} sizes="(max-width: 760px) 200px, 280px" />
+            </div>
           </div>
         </div>
       </section>
-
 
       <section className="hl-stop" id="organizations" aria-labelledby="hl-orgs-h">
-        <div className="hl-wrap hl-two">
-          <div className="hl-panel">
-            <h2 id="hl-orgs-h">{t('hl.orgs_title')}</h2>
-            <p>{t('hl.orgs_sub')}</p>
-            <div className="hl-orgs">
-              <TrackedLink placement="home_orgs" audience="employer" href={L('/shift/employers')}>{t('hl.org_emp')}<small>{t('hl.org_emp_d')}</small></TrackedLink>
-              <TrackedLink placement="home_orgs" audience="school" href={L('/shift/schools')}>{t('hl.org_sch')}<small>{t('hl.org_sch_d')}</small></TrackedLink>
-              <TrackedLink placement="home_orgs" audience="town" href={L('/shift/towns')}>{t('hl.org_town')}<small>{t('hl.org_town_d')}</small></TrackedLink>
-              <TrackedLink placement="home_orgs" audience="partner" href={L('/events/submit')}>{t('hl.org_host')}<small>{t('hl.org_host_d')}</small></TrackedLink>
-            </div>
-          </div>
-          <div className="hl-shift">
-            <div className="hl-shift-tx">
-              <h2>{t('hl.shift_title')}</h2>
-              <p>{t('hl.shift_body')}</p>
-              <StoreBadges iosUrl={iosUrl} androidUrl={androidUrl} placement="home_shift" audience="individual" className="hl-store" />
-            </div>
-            <figure className="hl-shift-shot">
-              <Image src="/home/shift-around-you-card.jpg" alt={t('hl.shift_alt')} width={414} height={400} sizes="(max-width: 760px) 90vw, 520px" />
-              <figcaption>{t('hl.shift_cap')}</figcaption>
-            </figure>
+        <div className="hl-wrap">
+          <h2 id="hl-orgs-h" className="hl-h2">{t('hl.orgs_title')}</h2>
+          <p className="hl-sub">{t('hl.orgs_sub')}</p>
+          {/* Each door uses its own page's opening line; a picture only where we have a real one (Keith 2026-12-15). */}
+          <div className="hl-doors">
+            <TrackedLink placement="home_orgs" audience="employer" className="hl-door wide" href={L('/shift/employers')}>
+              <div className="hl-door-tx"><h3>{t('hl.org_emp')} <Arrow /></h3><p>{t('hl.org_emp_d')}</p></div>
+              <span className="hl-door-fig"><span className="hl-door-pic team"><Image className="hl-fill" src="/home/door-employers-stats.jpg" alt={t('hl.org_emp_alt')} fill sizes="(max-width: 760px) 90vw, 420px" /></span><span className="hl-door-cap">{t('hl.sample_team')}</span></span>
+            </TrackedLink>
+            <TrackedLink placement="home_orgs" audience="school" className="hl-door" href={L('/shift/schools')}>
+              <div className="hl-door-tx"><h3>{t('hl.org_sch')} <Arrow /></h3><p>{t('hl.org_sch_d')}</p></div>
+            </TrackedLink>
+            <TrackedLink placement="home_orgs" audience="partner" className="hl-door" href={L('/events/submit')}>
+              <div className="hl-door-tx"><h3>{t('hl.org_host')} <Arrow /></h3><p>{t('hl.org_host_d')}</p></div>
+            </TrackedLink>
+            <TrackedLink placement="home_orgs" audience="town" className="hl-door wide" href={L('/shift/towns')}>
+              <div className="hl-door-tx"><h3>{t('hl.org_town')} <Arrow /></h3><p>{t('hl.org_town_d')}</p></div>
+              <span className="hl-door-fig"><span className="hl-door-pic map"><Image className="hl-fill" src="/home/door-towns-map.png" alt={t('hl.org_town_alt')} fill sizes="(max-width: 760px) 90vw, 420px" /></span><span className="hl-door-cap">{t('hl.town_cap')}</span></span>
+            </TrackedLink>
           </div>
         </div>
       </section>
 
-      <section className="hl-stop hl-who-band" id="about" aria-labelledby="hl-about-h">
+      <section className="hl-who-band" id="about" aria-labelledby="hl-about-h">
         <div className="hl-wrap hl-who">
           <figure>
             <div className="hl-wp">
-              <Image className="hl-fill" src="/home/walk-ride-day-2014.jpg" alt={t('hl.about_alt')} fill sizes="(max-width: 760px) 100vw, 620px" />
+              <Image className="hl-fill" src="/home/walk-ride-day-2014.jpg" alt={t('hl.about_alt')} fill sizes="(max-width: 760px) 100vw, 560px" />
             </div>
             <figcaption>{t('hl.about_photo')}</figcaption>
           </figure>
           <div className="hl-who-tx">
             <h2 id="hl-about-h">{t('hl.about_title')}</h2>
             <p>{t('hl.about_body')}</p>
-            {data.wrd && wrdTile && (
-              <div className="hl-wrd">
-                <span className="hl-dt" aria-hidden="true">
-                  <b>{wrdTile.toLocaleDateString(tag, { weekday: 'short', timeZone: 'UTC' })}</b>
-                  <i>{wrdTile.getUTCDate()}</i>
-                </span>
-                <div>
-                  <b>{t('hl.wrd_title', { date: longDay(data.wrd.date) })}</b>
-                  <span>{t('hl.wrd_body')}</span>
-                  <TrackedLink placement="home_about" audience="individual" className="hl-more" href={L('/programs/walk-ride-days')}>{t('hl.wrd_link')} <Arrow /></TrackedLink>
-                </div>
-              </div>
-            )}
             <div className="hl-wl">
-              <TrackedLink placement="home_about" audience="individual" className="hl-more" href={L('/about')}>{t('hl.story')} <Arrow /></TrackedLink>
               <TrackedLink placement="home_about" audience="donor" className="hl-btn don" href={L('/donate')}><Heart size={17} aria-hidden="true" />{t('hl.donate')}</TrackedLink>
+              <TrackedLink placement="home_about" audience="individual" className="hl-btn line" href={L('/about')}>{t('hl.story')}</TrackedLink>
             </div>
           </div>
         </div>

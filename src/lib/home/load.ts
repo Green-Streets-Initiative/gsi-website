@@ -36,6 +36,8 @@ export interface WeekEvent {
   length: string | null
   /** Higher shows first when nothing is filtered. */
   score: number
+  /** The listing itself, for the Events Calendar's own card. */
+  ev: CommunityEvent
 }
 
 export interface HomeData {
@@ -98,6 +100,7 @@ function toWeekEvent(e: CommunityEvent, today: string): WeekEvent {
     waits,
     length: kind === 'ride' ? rideLengthLabel(e.distance_text) : formatDistanceText(e.distance_text),
     score,
+    ev: e,
   }
 }
 
@@ -133,6 +136,8 @@ async function loadWeek(today: string): Promise<WeekEvent[]> {
         const logo = logos.get(e.id) || null
         e.image = logo
         e.logo = !!logo
+        // The faded flyer on the home tile skips it too.
+        e.ev = { ...e.ev, image_url: null }
         e.score -= 3
       }),
     )
@@ -184,4 +189,4 @@ async function readHome(): Promise<HomeData> {
 }
 
 /** The page renders per request (it reads the language); the data refreshes every ten minutes. */
-export const loadHome = unstable_cache(readHome, ['home-line-v2'], { revalidate: 600 })
+export const loadHome = unstable_cache(readHome, ['home-line-v3'], { revalidate: 600 })

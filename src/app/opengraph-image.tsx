@@ -4,7 +4,7 @@ import { homeShareCard, SHARE_SIZE } from '@/lib/home/share-card'
 export const runtime = 'nodejs'
 export const size = SHARE_SIZE
 export const contentType = 'image/png'
-export const alt = 'Find a group ride, walk or trail to try this week. Green Streets Initiative, Somerville.'
+export const alt = 'Try a new way to get around this week: a group ride, a walk or a free bike lesson. Green Streets Initiative.'
 
 export default function OGImage() {
   return homeShareCard('en')

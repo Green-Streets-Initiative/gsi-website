@@ -32,6 +32,8 @@ interface EventCardProps {
   attached?: boolean
   /** Keep the stacked phone layout at every width, for a narrow column ("More near here"). */
   stacked?: boolean
+  /** The home page's tiles: the type tile on the left and the flyer faded in behind the card (Keith 2026-12-15). */
+  fade?: boolean
 }
 
 /** Easy, Moderate, Rec as a three-step meter: how hard, at a glance. */
@@ -67,7 +69,7 @@ function TransitLine({ tr, label, className }: { tr: CardTransit; label: string;
  * a denser row with a fixed time column on the left (CSS only, so there is no
  * layout flash when the desktop media query resolves after hydration).
  */
-export default function EventCard({ event, userLat, userLng, showAway, showDate, saved, onToggleSave, onOpen, ridesTo, attached, stacked }: EventCardProps) {
+export default function EventCard({ event, userLat, userLng, showAway, showDate, saved, onToggleSave, onOpen, ridesTo, attached, stacked, fade }: EventCardProps) {
   // Stacked cards drop the desktop row classes (lg:...), so they read like the phone card.
   const D = (cls: string) => (stacked ? cls.split(/\s+/).filter((c) => !c.startsWith('lg:')).join(' ') : cls)
   const { tone, hrefBase } = useEventsTone()
@@ -177,6 +179,8 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
     </div>
   )
 
+  const faded = !!fade && !!event.image_url && flyerOk
+
   const saveBtn = (cls: string) => onToggleSave && (
     <button
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); onToggleSave(event.id) }}
@@ -188,7 +192,14 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
   )
 
   return (
-    <div className={D(`group relative flex min-h-[72px] items-start gap-3 border border-(--ev-line) bg-(--ev-card) p-3.5 transition-all duration-200 hover:border-(--ev-line-mid) hover:bg-(--ev-card-hover) sm:gap-4 sm:p-4 lg:min-h-0 lg:items-center lg:px-4 lg:py-3 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}`)}>
+    <div className={D(`group relative flex min-h-[72px] items-start gap-3 border border-(--ev-line) bg-(--ev-card) p-3.5 transition-all duration-200 hover:border-(--ev-line-mid) hover:bg-(--ev-card-hover) sm:gap-4 sm:p-4 lg:min-h-0 lg:items-center lg:px-4 lg:py-3 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}${faded ? ' ev-faded overflow-hidden' : ''}`)}>
+      {faded && (
+        <>
+          {/* The flyer, faded in behind the card; the hidden copy notices a link that no longer loads. */}
+          <span className="ev-fade" aria-hidden="true" style={{ backgroundImage: `url("${event.image_url}")` }} />
+          <img ref={flyerRef} src={event.image_url!} alt="" hidden onError={() => setFlyerOk(false)} />
+        </>
+      )}
       <Link href={withLang(eventPath(event, hrefBase), locale)} onClick={onOpen} className={`absolute inset-0 z-10 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}`} aria-label={event.title} />
 
       {/* Desktop time column */}
@@ -204,7 +215,9 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
       {/* Phones: the save button sits under the square, so the title gets the width. */}
       <div className="flex shrink-0 flex-col items-center gap-2">
         {/* The flyer when there is one; else the host's square logo, a map of the start, or the type tile */}
-        {event.image_url && flyerOk ? (
+        {fade ? (
+          <div className="ev-tile">{typeTile}</div>
+        ) : event.image_url && flyerOk ? (
           <div
             className={D("h-16 w-16 shrink-0 overflow-hidden rounded-[12px] border lg:h-14 lg:w-14 lg:rounded-[10px]")}
             style={{ borderColor: ink + tint.spotLine, backgroundColor: ink + tint.thumb }}
@@ -223,7 +236,7 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
       </div>
 
       {/* Body */}
-      <div className="min-w-0 flex-1">
+      <div className="ev-body min-w-0 flex-1">
         <p className={D("text-[14px] font-semibold leading-snug lg:hidden")} style={{ color: ink }}>
           {metaLabel}
         </p>

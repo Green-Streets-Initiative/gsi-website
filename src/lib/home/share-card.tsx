@@ -7,8 +7,7 @@ import { homeLineStrings } from '@/lib/site-strings/home-line'
 
 /**
  * The home page's share card, in the visitor's language: the page's headline
- * on our deep green, four stops of the line in page order, and a credited
- * path photo. Used by /opengraph-image (English) and /api/og/home?lang=.
+ * on our deep green, the line under it, and a credited path photo. Used by /opengraph-image (English) and /api/og/home?lang=.
  */
 export const SHARE_SIZE = { width: 1200, height: 630 }
 
@@ -26,12 +25,12 @@ async function subsetFont(family: string, weight: number, text: string): Promise
 export async function homeShareCard(locale: SiteLocale) {
   const t = translator(homeLineStrings, locale)
   const head = t('hl.h1')
-  const stops = [t('hl.stop_week'), t('hl.stop_lessons'), t('hl.stop_plan'), t('hl.stop_trails')]
+  const lede = t('hl.lede')
   const credit = `${t('hl.photo', { who: '4300streetcar, CC BY 4.0' })}`
   const zh = locale === 'zh-Hans'
-  const all = ['Green Streets Initiative', head, ...stops, credit].join('')
+  const all = ['Green Streets Initiative', head, lede, credit].join('')
   const [photo, heavy, body, cjk] = await Promise.all([
-    readFile(path.join(process.cwd(), 'public/home/community-path.jpg')),
+    readFile(path.join(process.cwd(), 'public/images/together/charles-river-path.jpg')),
     loadGoogleFont('Overpass', 800).catch(() => null),
     readFile(path.join(process.cwd(), 'public/fonts/trebuchet-regular.ttf')).catch(() => null),
     zh ? subsetFont('Noto Sans SC', 700, all).catch(() => null) : Promise.resolve(null),
@@ -44,7 +43,7 @@ export async function homeShareCard(locale: SiteLocale) {
   ]
   const headFont = zh ? 'NotoSC' : 'Overpass'
   const bodyFont = zh ? 'NotoSC' : 'Trebuchet'
-  const size = head.length > 60 ? 52 : 62
+  const size = head.length > 100 ? 44 : head.length > 60 ? 48 : 62
 
   return new ImageResponse(
     (
@@ -54,15 +53,7 @@ export async function homeShareCard(locale: SiteLocale) {
           <span style={{ color: '#FFFFFF', fontFamily: headFont, fontWeight: zh ? 700 : 800, fontSize: size, lineHeight: 1.06, letterSpacing: zh ? 0 : -1.5, marginTop: 18 }}>
             {head}
           </span>
-          <div style={{ display: 'flex', position: 'relative', marginTop: 'auto', height: 84 }}>
-            <div style={{ position: 'absolute', left: 14, right: 14, top: 12, height: 8, backgroundColor: LIME, borderRadius: 4 }} />
-            {stops.map((s, i) => (
-              <div key={s} style={{ display: 'flex', flexDirection: 'column', alignItems: i === 0 ? 'flex-start' : i === stops.length - 1 ? 'flex-end' : 'center', flex: 1 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: i === 0 ? LIME : DEEP, border: `6px solid ${LIME}` }} />
-                <span style={{ color: '#FFFFFF', fontSize: 21, marginTop: 10 }}>{s}</span>
-              </div>
-            ))}
-          </div>
+          <span style={{ color: '#FFFFFF', fontSize: 25, lineHeight: 1.35, marginTop: 'auto' }}>{lede}</span>
         </div>
         <div style={{ display: 'flex', position: 'relative', width: 500, height: '100%' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
