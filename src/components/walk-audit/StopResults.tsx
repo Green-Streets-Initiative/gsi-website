@@ -141,12 +141,19 @@ export function summarizeStops(stops: AuditStop[], submissions: SubmissionLike[]
 }
 
 // Words through the copy step (build plan, Tue Dec 15).
-const COPY_METER_LINE = (people: number, total: number, unsure: number, glance: number) =>
-  [
-    `${total} of ${people} ${people === 1 ? 'walker' : 'walkers'} here answered this.`,
-    glance > 0 ? `${glance} more said it looked fine at a glance.` : null,
-    unsure > 0 ? `${unsure} ${unsure === 1 ? 'wasn’t' : 'weren’t'} sure.` : null,
-  ].filter(Boolean).join(' ')
+// Walkers who said "looked fine at a glance" count in the meter, so "4 of 4"
+// never reads as unanimous when 7 more said fine (gate review 16 Next 2).
+const COPY_METER_LINE = (people: number, t: { no: number; yes: number; glance: number; unsure: number }) => {
+  const fine = t.yes + t.glance
+  const skipped = Math.max(0, people - t.no - fine - t.unsure)
+  const parts = [
+    `${t.no} said no`,
+    fine > 0 ? `${fine} said yes${t.glance > 0 ? ' or fine at a glance' : ''}` : null,
+    t.unsure > 0 ? `${t.unsure} ${t.unsure === 1 ? 'wasn’t' : 'weren’t'} sure` : null,
+    skipped > 0 ? `${skipped} skipped it` : null,
+  ].filter(Boolean)
+  return `Of the ${people} ${people === 1 ? 'walker' : 'walkers'} here: ${parts.join(', ')}.`
+}
 
 const SHOWN_AT_FIRST = 5
 const YES_SHOWN_AT_FIRST = 5
@@ -172,24 +179,25 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
       {shown.length > 0 && (
         <ul className="mt-4 space-y-3.5">
           {shown.map((t) => {
-            const noPct = Math.round((t.no / t.total) * 100)
+            const counted = t.total + t.glance
+            const noPct = Math.round((t.no / counted) * 100)
             return (
               <li key={t.key}>
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="text-[15px] text-navy text-pretty">{stopQuestionSentence(t.key)}</p>
                   <p className="shrink-0 text-right text-[15px] font-bold text-wa-problem">
-                    {t.no} of {t.total} {t.total === 1 ? 'walker' : 'walkers'} said no
+                    {t.no} of {counted} {counted === 1 ? 'walker' : 'walkers'} said no
                   </p>
                 </div>
                 <div
                   className="mt-1.5 flex h-2.5 w-full overflow-hidden rounded-full bg-wa-good"
                   role="img"
-                  aria-label={`${t.no} no, ${t.yes} yes`}
+                  aria-label={`${t.no} no, ${t.yes + t.glance} yes or fine`}
                 >
                   <div className="h-full bg-wa-problem" style={{ width: `${noPct}%` }} />
                 </div>
                 {/* Who the meter counts, so "4 of 4" never reads as the whole group (review 13 Next 4). */}
-                <p className="mt-1 text-[14px] text-wa-body">{COPY_METER_LINE(summary.people, t.total, t.unsure, t.glance)}</p>
+                <p className="mt-1 text-[14px] text-wa-body">{COPY_METER_LINE(summary.people, t)}</p>
                 {t.notes.slice(0, 4).map((note, i) => (
                   <div key={i} className="mt-2 flex items-start gap-2.5 border-l-2 border-wa-problem/50 pl-2.5">
                     {note.photoUrl && (

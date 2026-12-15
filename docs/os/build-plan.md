@@ -190,10 +190,15 @@ From gate review 13 (docs/gate/2026-12-12-walk-audit-13.md, FAIL on the repairs 
 From gate review 16 (docs/gate/2026-12-15-walk-audit-16.md, PASS WITH NOTES):
 - DONE 2026-12-15 · /walk-audits?preview=error · pressing the button shows the error again and sends nothing (the reviewer's test press went through as a real "TEST Medford" walk alert) · Next 1
 - DONE 2026-12-15 · results on a phone · the jump links scroll away instead of staying pinned as three rows · Next 3
-- Wed Dec 16 · results · fold "said it looked fine at a glance" into each stop's count so "4 of 4 said no" never reads as unanimous; one line on why some marked problems aren't in the Save count (copy skill, then a reader test) · Next 2
-- Wed Dec 16 · repairs card (the repairs session's card, told 2026-12-15) · feet or miles instead of metres; the repeated "Blocked sidewalk, About 10 m" rows · Next 4 (line 175 is the same item)
-- Wed Dec 16 · /walk-audits · one heading that covers both Email me and Host a walk; one line for someone arriving from the volunteer sign-up (copy skill) · Next 5
-- Wed Dec 16 · wrap-up and end screen · rename "Getting across along this route"; a plainer word than "spots" (a photo or a pin?) (copy skill) · Next 6
+- DONE 2026-12-15 (was Wed) · results · fold "said it looked fine at a glance" into each stop's count so "4 of 4 said no" never reads as unanimous; one line on why some marked problems aren't in the Save count (copy skill, then a reader test) · Next 2
+- DONE 2026-12-15 (was Wed) · repairs card (the repairs session's card, told 2026-12-15) · feet or miles instead of metres; the repeated "Blocked sidewalk, About 10 m" rows · Next 4 (line 175 is the same item)
+- DONE 2026-12-15 (was Wed) · /walk-audits · one heading that covers both Email me and Host a walk; one line for someone arriving from the volunteer sign-up (copy skill) · Next 5
+- DONE 2026-12-15 (was Wed) · wrap-up and end screen · rename "Getting across along this route"; a plainer word than "spots" (a photo or a pin?) (copy skill) · Next 6
+Reader test 2026-12-15 round 3 (organizer, volunteer), on the gate 16 fixes:
+- DONE 2026-12-15 · results · each stop's line now adds up: "Of the 19 walkers here: 4 said no, 7 said yes or fine at a glance, 2 weren't sure, 6 skipped it" (the reader added the old line to 13 and couldn't place the rest)
+- DONE 2026-12-15 · /walk-audits · volunteer line says what to pick: "Signed up to volunteer? Start with Email me, and we'll invite you to the next walk near you." ("Either one helps" read as filler)
+- Thu Dec 17 · repairs card (the repairs session's card) · "Save 14 for Somerville's 311" read as a shopping button and "signed on with Green Streets" as a sales line; the reader asked: is anything sent today, can I download the list for the city now, whose name goes with it, can I undo it. Say plainly what Save does and offer the list now. Told the repairs session 2026-12-15
+- Thu Dec 17 · /walk-audits · a Medford reader couldn't tell whether "near you" covers Medford; say which towns the email covers (needs Keith: how far GSI will run a walk)
 Reader test 2026-12-15 (walker, organizer, volunteer; two rounds), on the Dec 14-15 changes:
 - Thu Dec 17 · walk link welcome · one line in plain words on what the waiver covers, beside "Read the waiver first"; Keith approves the wording (both walker readers paused on "waiver"; a "why" line that said "every group walk asks for one" read as defensive, so it was taken out)
 - Thu Dec 17 · wrap-up · the optional "people you met" field: two wordings read as odd or nosy ("Who did you meet", "Did the walk connect you with anyone?"); ask Keith whether to keep the field

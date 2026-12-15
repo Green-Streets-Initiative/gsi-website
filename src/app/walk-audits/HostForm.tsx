@@ -8,6 +8,8 @@ import { useTurnstile } from '@/lib/useTurnstile'
 // Words through the copy step (build plan, Tue Dec 15).
 const COPY_TOWNS = 'We run walks in Somerville. Live somewhere else?'
 const COPY_TOWNS_LINK = 'Host a walk there with us'
+// For someone arriving from volunteer sign-up (gate review 16 Next 5).
+const COPY_VOLUNTEER = 'Signed up to volunteer? Start with Email me, and we\u2019ll invite you to the next walk near you.'
 const CHOICES = [
   { value: 'notify', label: 'Email me', sub: 'when a walk is near you' },
   { value: 'host', label: 'Host a walk', sub: 'on a street you pick' },
@@ -84,6 +86,7 @@ export default function HostForm({ previewError = false, previewSent = false }: 
 
   return (
     <form onSubmit={submit} className="mt-5 space-y-4">
+      <p className="text-[16px] text-wa-body">{COPY_VOLUNTEER}</p>
       <p className="text-[16px] text-wa-body">
         {COPY_TOWNS}{' '}
         <button

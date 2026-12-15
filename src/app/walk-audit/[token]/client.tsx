@@ -37,7 +37,7 @@ const PURPOSE_LABELS: Record<string, string> = {
 const LENSES = [
   { key: 'safety', name: 'Safety', prompt: 'Do you feel safe? Crossings, speeds, seeing and being seen, lighting.' },
   { key: 'comfort', name: 'Comfort', prompt: 'Is it pleasant? Shade, places to rest, noise, upkeep.' },
-  { key: 'crossings', name: 'Getting across', prompt: 'Can you cross where you need to, with enough time?' },
+  { key: 'crossings', name: 'Crossing the street', prompt: 'Can you cross where you need to, with enough time?' },
   { key: 'destinations', name: 'Places to go', prompt: 'Can you walk to shops, schools, parks and the bus from here?' },
 ]
 
@@ -562,7 +562,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             and say whether it <strong>works well</strong> or it&apos;s a <strong>problem</strong>.
           </p>
           <p className="mt-2 text-[15px] text-wa-body">
-            Good spots count too.
+            Places that work well count too.
           </p>
         </>
       ),
@@ -1029,9 +1029,9 @@ export default function WalkAuditClient({ token, audit }: Props) {
             {/* Collective stats */}
             <div className="mt-3 rounded-xl bg-white p-4 shadow-sm">
               <p className="text-[15px] text-wa-body">
-                The group so far: <strong>{observations.length}</strong> spot{observations.length === 1 ? '' : 's'} added
+                The group so far: <strong>{observations.length}</strong> {observations.length === 1 ? 'place' : 'places'} marked
                 {observations.length > 0 && (
-                  <span className="text-wa-muted">: {problemCount} problem{problemCount === 1 ? '' : 's'}, {goodCount} working well</span>
+                  <span className="text-wa-muted">, {problemCount} problem{problemCount === 1 ? '' : 's'} and {goodCount} working well</span>
                 )}
               </p>
               {myCount > 0 && <p className="mt-0.5 text-[15px] text-wa-muted">You added {myCount}.</p>}
@@ -1282,8 +1282,8 @@ export default function WalkAuditClient({ token, audit }: Props) {
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
                 ...(hasStops ? [{ n: String(doneStops.size), label: doneStops.size === 1 ? 'stop you answered' : 'stops you answered' }] : []),
-                { n: String(myCount), label: myCount === 1 ? 'spot you added' : 'spots you added' },
-                { n: String(observations.length), label: 'spots the group added' },
+                { n: String(myCount), label: myCount === 1 ? 'place you marked' : 'places you marked' },
+                { n: String(observations.length), label: observations.length === 1 ? 'place the group marked' : 'places the group marked' },
               ].map((t) => (
                 <div key={t.label} className="rounded-xl bg-white p-3 shadow-sm">
                   <p className="font-(family-name:--font-headline) text-[26px] font-extrabold text-navy">{t.n}</p>

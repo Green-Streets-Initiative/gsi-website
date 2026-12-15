@@ -175,7 +175,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
             {walks.length > 0 && phonePicture}
             <div className="rounded-2xl bg-[#F4F6FA] p-6">
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
-                {walks.length > 0 ? 'No walk audit near you?' : 'Bring a walk audit to your street'}
+                {walks.length > 0 ? 'No walk audit near you?' : 'Join a walk audit, or host one'}
               </h2>
               <HostForm previewError={previewError} previewSent={previewSent} />
             </div>

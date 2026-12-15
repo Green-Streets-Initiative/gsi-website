@@ -87,7 +87,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 }
 
 // Words through the copy step (build plan, Tue Dec 15).
-const COPY_TOP_CATEGORY = (spots: number) => `most-marked kind of problem (${spots} ${spots === 1 ? 'spot' : 'spots'} on the map)`
+const COPY_TOP_CATEGORY = (places: number) => `most-marked kind of problem (${places} ${places === 1 ? 'place' : 'places'} on the map)`
 const COPY_WORST_LEAD = 'Biggest share saying no:'
 
 // Jump links that look like links: an arrow and a blue edge (review 12 Next 2).
@@ -96,7 +96,7 @@ const PILL = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-
 const LENS_LABELS: Record<string, string> = {
   safety: 'Safety',
   comfort: 'Comfort',
-  crossings: 'Getting across',
+  crossings: 'Crossing the street',
   destinations: 'Places to go',
 }
 
@@ -417,7 +417,7 @@ export default function WalkAuditResultsClient({
         <div className="rounded-xl bg-white p-5 shadow-sm">
           {observations.length === 0 && wrapUps.length === 0 && stopsWithAnswers.length === 0 ? (
             <p className="text-[15px] text-wa-body">
-              No findings yet. Share the walking link. As people photograph spots, this page becomes the
+              No findings yet. Share the walking link. As people mark places, this page becomes the
               story of what they found.
             </p>
           ) : (

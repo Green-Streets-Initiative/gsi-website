@@ -77,7 +77,15 @@ interface Row {
   photo: string | null
 }
 
-/** One row per repair: a spot of the same kind within 40 m of a stop joins that stop's row. */
+/** "About 30 feet": US readers read feet and miles, never metres (gate review 16 Next 4). */
+function distance(m: number): string {
+  const ft = m * 3.28084
+  if (ft < 1000) return `${Math.max(10, Math.round(ft / 10) * 10)} feet`
+  return `${(m / 1609.34).toFixed(1)} miles`
+}
+
+/** One row per repair: a spot of the same kind within 40 m of a stop joins that
+ *  stop's row, and spots of the same kind within 40 m of each other share one row. */
 function rowsOf(items: RepairItem[]): Row[] {
   const stops = items.filter((i) => i.source === 'stop')
   const absorbed = new Set<string>()
@@ -90,9 +98,20 @@ function rowsOf(items: RepairItem[]): Row[] {
     return { main: st, extra, place: st.place, photo: st.photo_url ?? extra.find((e) => e.photo_url)?.photo_url ?? null }
   })
   for (const sp of items.filter((i) => i.source === 'spot' && !absorbed.has(i.item))) {
+    if (absorbed.has(sp.item)) continue
+    absorbed.add(sp.item)
+    const extra = items.filter(
+      (o) => o.source === 'spot' && !absorbed.has(o.item) && o.kind === sp.kind
+        && !o.status === !sp.status && meters(o, sp) <= 40,
+    )
+    extra.forEach((e) => absorbed.add(e.item))
     const near = stops.filter((st) => st.place).sort((a, b) => meters(a, sp) - meters(b, sp))[0]
-    const gap = near ? Math.max(10, Math.round(meters(near, sp) / 10) * 10) : 0
-    rows.push({ main: sp, extra: [], place: sp.place ?? (near ? `About ${gap} m from ${near.place}` : null), photo: sp.photo_url })
+    rows.push({
+      main: sp,
+      extra,
+      place: sp.place ?? (near ? `About ${distance(meters(near, sp))} from ${near.place}` : null),
+      photo: sp.photo_url ?? extra.find((e) => e.photo_url)?.photo_url ?? null,
+    })
   }
   return rows
 }
@@ -201,7 +220,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
         )}
       </div>
       <p className="mt-1 text-[15px] text-[#4B5563]">
-        Where walkers said no to something the city fixes.
+        Only problems a city crew repairs, like a cracked sidewalk or a faded crosswalk. Everything else stays in your report.
       </p>
 
       <ul className="mt-3 divide-y divide-gray-100">
@@ -258,7 +277,11 @@ export default function RepairsCard({ token, initial }: { token: string; initial
                     </span>
                   </div>
                 )}
-                {it.source === 'spot' && <p className="mt-1 text-[14px] text-[#4B5563]">A walker marked it here</p>}
+                {it.source === 'spot' && (
+                  <p className="mt-1 text-[14px] text-[#4B5563]">
+                    {extra.length > 0 ? `${extra.length + 1} walkers marked it here` : 'A walker marked it here'}
+                  </p>
+                )}
                 {it.city_note && (it.status === 'fixed' || it.status === 'closed' || it.status === 'sent' || it.status === 'combined') && (
                   <p className="mt-1 text-[14px] italic text-[#374151]">&ldquo;{it.city_note}&rdquo;</p>
                 )}
