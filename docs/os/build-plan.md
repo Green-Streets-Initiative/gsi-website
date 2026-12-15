@@ -199,7 +199,7 @@ From gate review 18 (docs/gate/2026-12-15-walk-audit-18.md, PASS WITH NOTES):
 - DONE 2026-12-15 · results · headline "8 of the 11 who answered said no" · Next 3 (first half)
 - Thu Dec 17 · results · mark questions only 2 or 3 walkers answered as too few to rely on · Next 3 (second half)
 - Thu Dec 17 · repairs card (repairs session) · "4 of 11 walkers, and marked on the walk audit" reads broken; "Missing curb ramp" vs "Curb ramp problem" look like the same row twice · Next 2
-- Thu Dec 17 · /walk-audits · say why the email is asked again after volunteer sign-up, and which places count as near (waits on Keith's towns answer) · Next 4
+- Thu Dec 17 · /walk-audits · say why the email is asked again after volunteer sign-up · Next 4 (the "which places count as near" half is superseded by the automatic sign-ups plan; leave "near you" until it's built)
 - Thu Dec 17 · /walk-audits · the Email me / Host switch reads as two buttons: a visible lead-in above it and a check mark on the picked side · Next 5
 From gate review 17 (docs/gate/2026-12-15-walk-audit-17.md, FAIL) and Keith 2026-12-15:
 - DONE 2026-12-15 · results · must-fix 1: the summary's biggest share and the repairs card count "looked fine" walkers like the stop cards (all say 4 of 11); biggest share prefers questions 3 or more walkers answered
@@ -212,7 +212,7 @@ Reader test 2026-12-15 round 3 (organizer, volunteer), on the gate 16 fixes:
 - DONE 2026-12-15 · results · each stop's line now adds up: "Of the 19 walkers here: 4 said no, 7 said yes or fine at a glance, 2 weren't sure, 6 skipped it" (the reader added the old line to 13 and couldn't place the rest)
 - DONE 2026-12-15 · /walk-audits · volunteer line says what to pick: "Signed up to volunteer? Start with Email me, and we'll invite you to the next walk near you." ("Either one helps" read as filler)
 - Thu Dec 17 · repairs card (the repairs session's card) · "Save 14 for Somerville's 311" read as a shopping button and "signed on with Green Streets" as a sales line; the reader asked: is anything sent today, can I download the list for the city now, whose name goes with it, can I undo it. Say plainly what Save does and offer the list now. Told the repairs session 2026-12-15
-- Thu Dec 17 · /walk-audits · a Medford reader couldn't tell whether "near you" covers Medford; say which towns the email covers (needs Keith: how far GSI will run a walk)
+- Superseded 2026-12-15 · /walk-audits · which towns "near you" covers: Keith decided walk audit sign-ups become automatic (anyone hosts with the organizer tools; invites go to people who signed up near the start; plan https://claude.ai/artifact/1n2LpX8CrMPAVom9F93WSp, decisions with Keith). No town list; leave "near you" as is until that's built
 Reader test 2026-12-15 (walker, organizer, volunteer; two rounds), on the Dec 14-15 changes:
 - Thu Dec 17 · walk link welcome · one line in plain words on what the waiver covers, beside "Read the waiver first"; Keith approves the wording (both walker readers paused on "waiver"; a "why" line that said "every group walk asks for one" read as defensive, so it was taken out)
 - Thu Dec 17 · wrap-up · the optional "people you met" field: two wordings read as odd or nosy ("Who did you meet", "Did the walk connect you with anyone?"); ask Keith whether to keep the field
