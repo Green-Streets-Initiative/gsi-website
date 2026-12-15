@@ -43,6 +43,11 @@ export default function HostForm({ previewError = false, previewSent = false }: 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (state === 'busy') return
+    // Local dev only (?preview=error): pressing the button shows the error again and sends nothing (review 16 Next 1).
+    if (previewError) {
+      setState('error')
+      return
+    }
     // Local dev only (?preview=sent): no request, no email; the event fires
     // with test: true so a reviewer can see it in PostHog or the console.
     if (previewSent) {

@@ -123,7 +123,7 @@ From gate review 6 (docs/gate/2026-12-09-lesson-release-6.md, PASS WITH NOTES), 
 ## Walk audits (/walk-audit/[token], /walk-audit/results/[token], /walk-audits)
 
 From gate review 2 (docs/gate/2026-12-11-walk-audit-2.md, `## Next`):
-- Mon Dec 14 · /walk-audit/[token] "You're in" · open "Add to calendar" on a real iPhone and fix it if Safari won't add it · review 2, Next 2
+- Waits on Keith's iPhone (re-dated 2026-12-15; the simulator was in use by another session) · /walk-audit/[token] "You're in" · open "Add to calendar" on a real iPhone and fix it if Safari won't add it · review 2, Next 2
 - Mon Dec 14 · /walk-audits · a volunteer arriving from sign-up gets their email filled in, and the page names the towns we run walks in and what hosting takes (one line each, through the copy skill) · review 2, Next 7 · DONE 2026-12-12 (email and town filled in from the sign-up, towns line)
 - Tue Dec 15 · /walk-audit/[token] welcome · say where the walk ends, the rain or ice plan, and how to reach the organizer; reword "Is the crossing long enough?"; make the area line match the real route · review 2, Next 9 · DONE 2026-12-12 (ends at the last stop, the route line comes from the stops)
 - Tue Dec 15 · /walk-audit/[token] · one honest time per stop beside the question count (29 questions is not "a few") · review 2, Next 10 · DONE 2026-12-12
@@ -187,6 +187,13 @@ From gate review 13 (docs/gate/2026-12-12-walk-audit-13.md, FAIL on the repairs 
 - DONE 2026-12-15 (was Tue) · results · one line under each meter on who it counts; "city" throughout instead of mixing "town" (with the repairs session) · review 13 Next 4
 - DONE 2026-12-15 (was Tue) · /walk-audits · link "Ask us about your town"; frame the picture as "What you'll see on your phone"; one line on what hosting involves · review 13 Next 5
 - DONE 2026-12-12 · /walk-audits headings say walk audit plainly (Keith: "Walks near you" read like casual calendar walks): "Walk audits coming up", "Bring a walk audit to your street", "No walk audit near you?"
+From gate review 16 (docs/gate/2026-12-15-walk-audit-16.md, PASS WITH NOTES):
+- DONE 2026-12-15 · /walk-audits?preview=error · pressing the button shows the error again and sends nothing (the reviewer's test press went through as a real "TEST Medford" walk alert) · Next 1
+- DONE 2026-12-15 · results on a phone · the jump links scroll away instead of staying pinned as three rows · Next 3
+- Wed Dec 16 · results · fold "said it looked fine at a glance" into each stop's count so "4 of 4 said no" never reads as unanimous; one line on why some marked problems aren't in the Save count (copy skill, then a reader test) · Next 2
+- Wed Dec 16 · repairs card (the repairs session's card, told 2026-12-15) · feet or miles instead of metres; the repeated "Blocked sidewalk, About 10 m" rows · Next 4 (line 175 is the same item)
+- Wed Dec 16 · /walk-audits · one heading that covers both Email me and Host a walk; one line for someone arriving from the volunteer sign-up (copy skill) · Next 5
+- Wed Dec 16 · wrap-up and end screen · rename "Getting across along this route"; a plainer word than "spots" (a photo or a pin?) (copy skill) · Next 6
 Reader test 2026-12-15 (walker, organizer, volunteer; two rounds), on the Dec 14-15 changes:
 - Thu Dec 17 · walk link welcome · one line in plain words on what the waiver covers, beside "Read the waiver first"; Keith approves the wording (both walker readers paused on "waiver"; a "why" line that said "every group walk asks for one" read as defensive, so it was taken out)
 - Thu Dec 17 · wrap-up · the optional "people you met" field: two wordings read as odd or nosy ("Who did you meet", "Did the walk connect you with anyone?"); ask Keith whether to keep the field

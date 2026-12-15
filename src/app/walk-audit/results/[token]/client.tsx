@@ -400,7 +400,7 @@ export default function WalkAuditResultsClient({
 
       <div className="mx-auto max-w-[800px] space-y-5 px-4 py-6">
       {(stopsWithAnswers.length > 0 || ratingRows.length > 0) && (
-            <nav aria-label="Jump to" className="sticky top-0 z-10 -mx-4 flex flex-wrap gap-2 bg-cream/95 px-4 py-2 text-[15px] font-semibold backdrop-blur">
+            <nav aria-label="Jump to" className="-mx-4 flex flex-wrap gap-2 bg-cream/95 px-4 py-2 text-[15px] font-semibold backdrop-blur sm:sticky sm:top-0 sm:z-10">
               {ratingRows.length > 0 && (
                 <a href="#ratings" className={PILL}>Ratings <ArrowDown size={14} weight="bold" className="text-blue" aria-hidden /></a>
               )}
