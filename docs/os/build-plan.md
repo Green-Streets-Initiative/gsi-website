@@ -194,6 +194,13 @@ From gate review 16 (docs/gate/2026-12-15-walk-audit-16.md, PASS WITH NOTES):
 - DONE 2026-12-15 (was Wed) · repairs card (the repairs session's card, told 2026-12-15) · feet or miles instead of metres; the repeated "Blocked sidewalk, About 10 m" rows · Next 4 (line 175 is the same item)
 - DONE 2026-12-15 (was Wed) · /walk-audits · one heading that covers both Email me and Host a walk; one line for someone arriving from the volunteer sign-up (copy skill) · Next 5
 - DONE 2026-12-15 (was Wed) · wrap-up and end screen · rename "Getting across along this route"; a plainer word than "spots" (a photo or a pin?) (copy skill) · Next 6
+From gate review 18 (docs/gate/2026-12-15-walk-audit-18.md, PASS WITH NOTES):
+- DONE 2026-12-15 · /walk-audits · side padding on the long "Email me when there's a walk audit" button · Next 1
+- DONE 2026-12-15 · results · headline "8 of the 11 who answered said no" · Next 3 (first half)
+- Thu Dec 17 · results · mark questions only 2 or 3 walkers answered as too few to rely on · Next 3 (second half)
+- Thu Dec 17 · repairs card (repairs session) · "4 of 11 walkers, and marked on the walk audit" reads broken; "Missing curb ramp" vs "Curb ramp problem" look like the same row twice · Next 2
+- Thu Dec 17 · /walk-audits · say why the email is asked again after volunteer sign-up, and which places count as near (waits on Keith's towns answer) · Next 4
+- Thu Dec 17 · /walk-audits · the Email me / Host switch reads as two buttons: a visible lead-in above it and a check mark on the picked side · Next 5
 From gate review 17 (docs/gate/2026-12-15-walk-audit-17.md, FAIL) and Keith 2026-12-15:
 - DONE 2026-12-15 · results · must-fix 1: the summary's biggest share and the repairs card count "looked fine" walkers like the stop cards (all say 4 of 11); biggest share prefers questions 3 or more walkers answered
 - DONE 2026-12-15 · /walk-audits · volunteer line only when no walk audit is listed, without naming a tab · Next 1

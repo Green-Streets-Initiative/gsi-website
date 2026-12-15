@@ -189,7 +189,7 @@ function StopCard({ summary, walked, onPhoto }: { summary: StopSummary; walked?:
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="text-[15px] text-navy text-pretty">{stopQuestionSentence(t.key)}</p>
                   <p className="shrink-0 text-right text-[15px] font-bold text-wa-problem">
-                    {t.no} of {counted} {counted === 1 ? 'walker' : 'walkers'} said no
+                    {t.no} of the {counted} who answered said no
                   </p>
                 </div>
                 <div

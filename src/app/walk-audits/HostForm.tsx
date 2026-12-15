@@ -162,7 +162,7 @@ export default function HostForm({ previewError = false, previewSent = false, vo
         <button
           type="submit"
           disabled={state === 'busy'}
-          className="w-full rounded-xl bg-blue py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
+          className="w-full rounded-xl bg-blue px-5 py-3.5 text-[17px] font-bold text-white text-balance disabled:opacity-60"
         >
           {state === 'busy' ? 'Sending…' : kind === 'host' ? 'Ask to host a walk audit' : 'Email me when there\u2019s a walk audit'}
         </button>
