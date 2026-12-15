@@ -14,6 +14,7 @@ import { NearbyToneProvider } from '@/components/nearby/NearbyTone'
 import { V2Trip, protectedShare } from '@/components/nearby/ReachSection'
 import { NEARBY_COMFORT_COLORS } from '@/components/nearby/BikeComfortBlock'
 import { useIsDesktop } from '@/components/nearby/useIsDesktop'
+import { useBikePlanner } from '@/components/nearby/useBikePlanner'
 import type { ReachRow } from '@/components/nearby/types'
 import { resolveNearbyLocale, type NearbyLocale } from '@/lib/nearby/i18n'
 import { parseSnapshotParams, parseTripDest } from '@/lib/nearby/share'
@@ -60,6 +61,8 @@ type TripAnswer = ReachRow & {
 }
 
 const WALK_FIRST_MAX_MIN = 15
+/** useBikePlanner needs a start; it asks nothing until a trip is planned. */
+const NO_START = { lat: 0, lng: 0 }
 const ROUTE_BLUE = '#185FA5'
 const WALK_GRAY = '#5F5E5A'
 
@@ -118,7 +121,7 @@ function TripPlanner({ locale }: { locale: NearbyLocale }) {
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'error' | 'outside'>('idle')
   const [attempt, setAttempt] = useState(0)
-  const [row, setRow] = useState<TripAnswer | null>(null)
+  const [planned, setRow] = useState<TripAnswer | null>(null)
   const [way, setWay] = useState<Way | null>(null)
   const [bikeAlt, setBikeAlt] = useState(false)
   // Phones: once a trip is planned the form folds to one line, so the answer
@@ -145,6 +148,16 @@ function TripPlanner({ locale }: { locale: NearbyLocale }) {
     if (p.get('leave') === 'am') setLeave('am')
     setLinkedTo(!!dest)
   }, [])
+  // The ride planner's ways to bike it, as on What's near you: the trip
+  // shows its own route first, then the planner's ways to pick from. Its
+  // first pick can cross a stretch with no bike lane while a calmer way is a
+  // minute longer (Kendall to Rowes Wharf went through Downtown Crossing on
+  // Washington St, 2026-12-14); the list puts that way one tap away.
+  const planner = useBikePlanner(from ?? NO_START)
+  const { ensure: ensureWays, choose: chooseWay, stateFor: waysFor, pick: pickRide } = planner
+  const row = useMemo(() => (planned ? (chooseWay(planned) as TripAnswer) : null), [planned, chooseWay])
+  useEffect(() => { if (planned && from) ensureWays(planned) }, [planned, from, ensureWays])
+
   // The way they picked, kept when only the departure changes
   const pickedWay = useRef<{ toKey: string; way: Way } | null>(null)
   const [weekly, setWeekly] = useState(false)
@@ -424,6 +437,7 @@ function TripPlanner({ locale }: { locale: NearbyLocale }) {
                     onPickRoute={alt => { setBikeAlt(alt); posthog.capture('trip_bike_route_picked', { faster: alt }) }}
                     avoidFor={() => undefined}
                     hideSwitch
+                    plan={{ state: waysFor(row.id), onPick: i => pickRide(row.id, i) }}
                     actions={
                       <>
                         <TripActions row={row} way={way} bikeAlt={bikeAlt} from={from} tt={tt} onDirections={() => savePlan(true)} />
