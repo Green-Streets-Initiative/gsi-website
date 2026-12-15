@@ -45,6 +45,7 @@ const T = {
   stopCta: { en: 'Stop these emails', es: 'Dejar de recibirlos', 'pt-BR': 'Parar de receber', 'zh-Hans': '停止接收' },
   /** Topic names that need a word around them mid-sentence. */
   townDigest: { en: 'town digest emails', es: 'los correos del resumen de tu ciudad', 'pt-BR': 'os emails do resumo da sua cidade', 'zh-Hans': '城镇动态摘要邮件' },
+  januaryTips: { en: 'Monday tips for January', es: 'consejos de los lunes para enero', 'pt-BR': 'dicas de segunda-feira para janeiro', 'zh-Hans': '一月的周一小贴士' },
   someEmails: { en: 'these emails', es: 'estos correos', 'pt-BR': 'estes emails', 'zh-Hans': '这些邮件' },
   badLink: {
     en: 'This link looks incomplete or expired. Write to info@gogreenstreets.org and we’ll help.',
@@ -120,9 +121,12 @@ export default function ConfirmLink() {
         const lang: Lang = d.locale === 'es' || d.locale === 'pt-BR' || d.locale === 'zh-Hans' ? d.locale : 'en'
         const n = d.names?.[lang]
         // Mid-sentence: "event alerts", but "Shift updates" keeps its capital.
+        // Names and months keep their capital ("Shift updates", "January").
         const topic = d.topic === 'town_digest'
           ? T.townDigest[lang]
-          : n ? (/^Shift\b/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)) : T.someEmails[lang]
+          : d.topic === 'january_checkins'
+            ? T.januaryTips[lang]
+            : n ? (/^(Shift|January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)) : T.someEmails[lang]
         setInfo({ topic, lang, detail: d.detail ?? null, preview: d.preview ?? null })
       })
       .catch(() => setBad(true))

@@ -77,6 +77,10 @@ const NEXT: Record<string, { href: string; label: Record<Lang, string> }> = {
     href: '/events',
     label: { en: 'See upcoming events', es: 'Ver los próximos eventos', 'pt-BR': 'Ver os próximos eventos', 'zh-Hans': '查看即将举行的活动' },
   },
+  january_checkins: {
+    href: '/january',
+    label: { en: 'See your trip again', es: 'Ver tu viaje otra vez', 'pt-BR': 'Ver sua viagem de novo', 'zh-Hans': '再看一次你的行程' },
+  },
   lesson_alerts: {
     href: '/events?type=class',
     label: { en: 'See classes coming up', es: 'Ver las próximas clases', 'pt-BR': 'Ver as próximas aulas', 'zh-Hans': '查看即将开设的课程' },
@@ -85,6 +89,7 @@ const NEXT: Record<string, { href: string; label: Record<Lang, string> }> = {
 
 /** Topic names that need a word around them mid-sentence ("town digest emails"). */
 const MID_SENTENCE: Record<string, Record<Lang, string>> = {
+  january_checkins: { en: 'Monday tips for January', es: 'consejos de los lunes para enero', 'pt-BR': 'dicas de segunda-feira para janeiro', 'zh-Hans': '一月的周一小贴士' },
   town_digest: { en: 'town digest emails', es: 'los correos del resumen de tu ciudad', 'pt-BR': 'os emails do resumo da sua cidade', 'zh-Hans': '城镇动态摘要邮件' },
 }
 
@@ -99,7 +104,7 @@ async function subsMessage(kind: string, topic: string, lang: string): Promise<M
       const { data } = await createServerSupabaseClient().from('email_topics').select('names').eq('id', topic).maybeSingle()
       const n = (data?.names as Record<string, string> | undefined)?.[L]
       // Mid-sentence: "bike lesson alerts", but "Shift updates" keeps its capital.
-      if (n) name = /^Shift\b/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)
+      if (n) name = /^(Shift|January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)
     } catch {
       // The generic wording reads fine.
     }
