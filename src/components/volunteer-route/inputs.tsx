@@ -100,8 +100,7 @@ export function Scale5({ label, low, high, value, onChange }: {
   const id = useId()
   return (
     <div className="mb-4">
-      <p id={id} className={`${hint ? 'mb-0.5' : 'mb-2'} text-[15px] font-semibold text-[#191A2E]`}>{label}</p>
-      {hint && <p className="mb-2 text-[14px] text-[#374151]">{hint}</p>}
+      <p id={id} className="mb-2 text-[15px] font-semibold text-[#191A2E]">{label}</p>
       <div role="group" aria-labelledby={id} className="flex gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
