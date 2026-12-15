@@ -56,9 +56,9 @@ interface ListedWalk {
 // The walk itself on a phone: stop 1's yes-or-no questions (a screenshot of
 // /walk-audit on the test audit, retaken 2026-12-12; cropped above the second question so it ends cleanly).
 const PHONE = {
-  src: '/images/walk-audits/stop-questions-phone-v4.jpg',
+  src: '/images/walk-audits/stop-questions-phone-v5.jpg',
   w: 914,
-  h: 1182,
+  h: 1040,
   alt: 'A phone showing stop 1 of a walk audit: the first yes-or-no question about the corner, answered Yes',
 }
 
