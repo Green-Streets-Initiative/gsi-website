@@ -12,6 +12,7 @@ import GuideOffer from '@/components/guides/GuideOffer'
 import TransitDisruptions from '@/components/guides/TransitDisruptions'
 import BikeLessons from '@/components/guides/BikeLessons'
 import GuidePlanLink from '@/components/guides/GuidePlanLink'
+import JanuaryBox, { showJanuaryBox } from '@/components/january/JanuaryBox'
 import { PRICES, usd } from '@/lib/facts/prices'
 import { guideArticleSchema, breadcrumbSchema } from '@/lib/structured-data'
 import { gt, DATE_LOCALE, type GuideLocale, type GuideKey } from '@/lib/guides/i18n'
@@ -724,10 +725,16 @@ export default function GuideView({
             {sections.map((section, i) => (leadFirst && i === 0 ? null : renderSection(section, i)))}
           </div>
 
-          {/* Try it: every guide ends by pointing at the tool that does the
+          {/* The T-fare guide (our biggest Google page) hands its readers to
+              /january until the month is out (Keith 2026-12-14); the box
+              plans their own trip, so it stands in for the planner box. */}
+          {showJanuaryBox(L, guideSlug) ? (
+            <JanuaryBox placement="guide" className="mt-12" />
+          ) : (
+          /* Try it: every guide ends by pointing at the tool that does the
               thing it just explained. exp-2026-11-8 (2026-11-08): guide
               readers take tools, not the app (0 of 35 organic guide landings
-              reached the app), so the planner comes first and the app second. */}
+              reached the app), so the planner comes first and the app second. */
           <div className="mt-12 rounded-[14px] border border-navy/10 bg-white p-6">
             <h2 className="mb-2 font-serif text-[1.25rem] leading-tight text-navy">{gt(L, 'plan.heading')}</h2>
             <p className="mb-4 text-[1rem] leading-relaxed text-navy">{gt(L, 'plan.body')}</p>
@@ -744,6 +751,7 @@ export default function GuideView({
               <StoreBadges height={40} placement="guide" />
             </div>
           </div>
+          )}
 
           {/* Related guides */}
           {/* A translated page lists only related guides that exist in its language. */}

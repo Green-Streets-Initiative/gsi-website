@@ -87,8 +87,10 @@ const DRAWER_INDENT = 'min-[560px]:pl-[50px]'
 /** The site nav is fixed at 60px; the header sticks right under it. */
 const STICKY_TOP = 'top-[60px]'
 
-export default function PlanGrid({ rows, expanded, onToggle, stickyTopClass = STICKY_TOP, onGuideEvent, locale = 'en' }: {
+export default function PlanGrid({ rows, expanded, onToggle, stickyTopClass = STICKY_TOP, onGuideEvent, locale = 'en', labels }: {
   rows: PlanGridRow[]
+  /** A host page's own words for the pick badge and the emissions column. */
+  labels?: { pick?: string; emissions?: string }
   locale?: SiteLocale
   expanded: string | null
   onToggle: (key: string) => void
@@ -108,7 +110,7 @@ export default function PlanGrid({ rows, expanded, onToggle, stickyTopClass = ST
         <span>{t('grid.col_leave')}</span>
         <span>{t('grid.col_door')}</span>
         <span className="hidden min-[560px]:block">{t('grid.col_day')}</span>
-        <span className="hidden min-[560px]:block">{t('grid.col_emissions')}</span>
+        <span className="hidden min-[560px]:block">{labels?.emissions ?? t('grid.col_emissions')}</span>
       </div>
 
       {rows.map((r, i) => {
@@ -131,7 +133,7 @@ export default function PlanGrid({ rows, expanded, onToggle, stickyTopClass = ST
                 <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="text-[1.0625rem] font-extrabold leading-tight text-[#191A2E]">{r.name}</span>
                   {r.recommended && (
-                    <span className="rounded-full bg-[#BAF14D] px-2 py-0.5 text-[0.8125rem] font-extrabold uppercase tracking-[0.04em] text-[#191A2E]">{t('grid.our_pick')}</span>
+                    <span className="rounded-full bg-[#BAF14D] px-2 py-0.5 text-[0.8125rem] font-extrabold uppercase tracking-[0.04em] text-[#191A2E]">{labels?.pick ?? t('grid.our_pick')}</span>
                   )}
                   {r.today && !r.recommended && (
                     <span className="rounded-full bg-[rgba(25,26,46,0.08)] px-2 py-0.5 text-[0.8125rem] font-extrabold uppercase tracking-[0.04em] text-[#4A4D68]">{t('grid.today')}</span>
