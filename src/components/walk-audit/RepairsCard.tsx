@@ -201,7 +201,7 @@ export default function RepairsCard({ token, initial }: { token: string; initial
         )}
       </div>
       <p className="mt-1 text-[15px] text-[#4B5563]">
-        Where walkers said no to something the town fixes.
+        Where walkers said no to something the city fixes.
       </p>
 
       <ul className="mt-3 divide-y divide-gray-100">

@@ -173,30 +173,36 @@ From gate review 10 (docs/gate/2026-12-12-walk-audit-10.md, PASS WITH NOTES):
 - Tue Dec 15 · results on a phone · "Who walked" as two equal tiles side by side · review 10 Next 6 · DONE 2026-12-12
 From gate review 11 (docs/gate/2026-12-12-walk-audit-11.md, FAIL on the Start/End labels; fixed 2026-12-12 with Next 2, 3, 5, 6, 8 and the "still open" wording and quieter Host card from Next 4):
 - Mon Dec 14 · repairs card (the repairs session's card) · organizer reader: metres vs the crash line's miles; say Save does nothing until the town is on; "red dots on the map" when the map is far below on a phone; hide "Copy walking link" after the walk · review 11 Next 1
-- Tue Dec 15 · walk map on a phone · the orange photo bar pulls the thumb away from Start; one photo button per stop instead of two · review 11 Next 4
-- Tue Dec 15 · welcome · one line on why a walk has a waiver, through the copy skill (waiver text itself stays as Keith approved it) · review 11 Next 4
+- DONE 2026-12-15 (was Tue) · walk map on a phone · the orange photo bar pulls the thumb away from Start; one photo button per stop instead of two · review 11 Next 4
+- Moved to Thu Dec 17 (reader test 2026-12-15) · welcome · one line on why a walk has a waiver, through the copy skill (waiver text itself stays as Keith approved it) · review 11 Next 4
 - Wed Dec 16 · look · the board readers ranked ours the most template-made of four; a design round from references, mockups first (Keith's rule), not on production · review 11 Next 7
 From gate review 12 (docs/gate/2026-12-12-walk-audit-12.md, FAIL on a stale local server: both must-fixes were already in the code; fixed 2026-12-12 with the dots off before walk day, end tiles "answered/added", the spreadsheet button, "Ask us about your town", no repeated caption):
-- Mon Dec 14 · stop screen before walk day · drop "N people have answered so far" until the walk starts, as on the walk list · review 12 Next 1
-- Tue Dec 15 · results · the top jump pills look like buttons; "Sidewalks: 8 spots" and "8 of 11 walkers" reworded so the two 8s don't read as one count · review 12 Next 2
-- Tue Dec 15 · /walk-audits · "Email me" / "Host a walk" styled as a two-way switch, not two action buttons · review 12 Next 3
-- Tue Dec 15 · walk link · one line on who the organizer is (a neighbor, not the city), and a calmer Host row and "still time" line on the end screen, through the copy skill · review 12 Next 1
+- DONE 2026-12-15 (was Mon) · stop screen before walk day · drop "N people have answered so far" until the walk starts, as on the walk list · review 12 Next 1
+- DONE 2026-12-15 (was Tue) · results · the top jump pills look like buttons; "Sidewalks: 8 spots" and "8 of 11 walkers" reworded so the two 8s don't read as one count · review 12 Next 2
+- DONE 2026-12-15 (was Tue) · /walk-audits · "Email me" / "Host a walk" styled as a two-way switch, not two action buttons · review 12 Next 3
+- DONE 2026-12-15 (was Tue) · walk link · one line on who the organizer is (a neighbor, not the city), and a calmer Host row and "still time" line on the end screen, through the copy skill · review 12 Next 1
 From gate review 13 (docs/gate/2026-12-12-walk-audit-13.md, FAIL on the repairs meter; fixed 2026-12-12 with the one-send wrap-up, "Download a spreadsheet for the city", and the spreadsheet's how-bad column in the three words):
-- Mon Dec 14 · walk screen on desktop · bottom padding the photo bar's height so it never covers "Done walking? Wrap up" · review 13 Next 2
-- Tue Dec 15 · stop screen · a hint beside the greyed Save; "More questions, if you have time" without the count; "Your top fix for this street" on the wrap-up (copy skill) · review 13 Next 3
-- Tue Dec 15 · results · one line under each meter on who it counts; "city" throughout instead of mixing "town" (with the repairs session) · review 13 Next 4
-- Tue Dec 15 · /walk-audits · link "Ask us about your town"; frame the picture as "What you'll see on your phone"; one line on what hosting involves · review 13 Next 5
+- DONE 2026-12-15 (was Mon) · walk screen on desktop · bottom padding the photo bar's height so it never covers "Done walking? Wrap up" · review 13 Next 2
+- DONE 2026-12-15 (was Tue) · stop screen · a hint beside the greyed Save; "More questions, if you have time" without the count; "Your top fix for this street" on the wrap-up (copy skill) · review 13 Next 3
+- DONE 2026-12-15 (was Tue) · results · one line under each meter on who it counts; "city" throughout instead of mixing "town" (with the repairs session) · review 13 Next 4
+- DONE 2026-12-15 (was Tue) · /walk-audits · link "Ask us about your town"; frame the picture as "What you'll see on your phone"; one line on what hosting involves · review 13 Next 5
 - DONE 2026-12-12 · /walk-audits headings say walk audit plainly (Keith: "Walks near you" read like casual calendar walks): "Walk audits coming up", "Bring a walk audit to your street", "No walk audit near you?"
+Reader test 2026-12-15 (walker, organizer, volunteer; two rounds), on the Dec 14-15 changes:
+- Thu Dec 17 · walk link welcome · one line in plain words on what the waiver covers, beside "Read the waiver first"; Keith approves the wording (both walker readers paused on "waiver"; a "why" line that said "every group walk asks for one" read as defensive, so it was taken out)
+- Thu Dec 17 · wrap-up · the optional "people you met" field: two wordings read as odd or nosy ("Who did you meet", "Did the walk connect you with anyone?"); ask Keith whether to keep the field
+- Thu Dec 17 · results · a short ready-to-forward summary above the city download: the top three problems with place and photo, and what the city file holds (both organizer readers asked for it)
+- Thu Dec 17 · results · the top line "Send the city the no-names file" and the download button read as two different files; name the button as that file
+- Not acted on: both walker readers asked for proof a past walk got something fixed (Keith 2026-12-12: no past-walk result on these pages); the volunteer asked for a Medford date (none exists)
 From gate review 15 (docs/gate/2026-12-12-walk-audits-15.md, /walk-audits, PASS WITH NOTES):
-- Tue Dec 15 · /walk-audits · say what "Ask us" means for another town, and put what hosting asks where the choice is made (copy skill) · review 15 Next 2
-- Tue Dec 15 · /walk-audits · a visible keyboard focus ring outside the Email me / Host a walk buttons · review 15 Next 4
-- Wed Dec 16 · /walk-audits · on a local server, ?preview=sent fires the two form events with a test flag so a reviewer can check them without emailing Keith · review 15 Next 3
+- DONE 2026-12-15 (was Tue) · /walk-audits · say what "Ask us" means for another town, and put what hosting asks where the choice is made (copy skill) · review 15 Next 2
+- DONE 2026-12-15 (was Tue) · /walk-audits · a visible keyboard focus ring outside the Email me / Host a walk buttons · review 15 Next 4
+- DONE 2026-12-15 (was Wed) · /walk-audits · on a local server, ?preview=sent fires the two form events with a test flag so a reviewer can check them without emailing Keith · review 15 Next 3
 From gate review 14 (docs/gate/2026-12-12-walk-audit-14.md, PASS WITH NOTES):
-- Mon Dec 14 · results · "Who the walk connected" lists each walker once · review 14 Next 1
-- Mon Dec 14 · question count · "up to 8 questions" everywhere (/walk-audits, walk link, picture caption) · review 14 Next 3
-- Tue Dec 15 · results · group the two surface questions ("smooth, even surface" and "no cracks or raised sections") so they don't read as opposite answers · review 14 Next 2
-- Tue Dec 15 · wrap-up · quieter send button until a rating is picked; one line on what each rating row means; a softer "who did you meet" (copy skill) · review 14 Next 4
-- Tue Dec 15 · /walk-audits · one plain line on what a walk audit is; a plainer link than "Get the walk audit data"; keep the walk-alert form clearly apart from the newsletter sign-up · review 14 Next 5
+- DONE 2026-12-15 (was Mon) · results · "Who the walk connected" lists each walker once · review 14 Next 1
+- DONE 2026-12-15 (was Mon) · question count · "up to 8 questions" everywhere (/walk-audits, walk link, picture caption) · review 14 Next 3
+- DONE 2026-12-15 (was Tue) · results · group the two surface questions ("smooth, even surface" and "no cracks or raised sections") so they don't read as opposite answers · review 14 Next 2
+- DONE 2026-12-15 (was Tue) · wrap-up · quieter send button until a rating is picked; one line on what each rating row means; a softer "who did you meet" (copy skill) · review 14 Next 4
+- DONE 2026-12-15 (was Tue) · /walk-audits · one plain line on what a walk audit is; a plainer link than "Get the walk audit data"; keep the walk-alert form clearly apart from the newsletter sign-up · review 14 Next 5
 
 ## Free lessons: pick the day (gate reviews 2026-12-11, docs/gate/2026-12-11-lesson-days-2.md)
 - At the switch flip · offer page from the real email link with the switch on: "wait until spring" shows its own line, not "Email Gate to pick a time" · review 2 Next 1
@@ -240,7 +246,7 @@ From gate review round 6 (PASS WITH NOTES, docs/gate/2026-12-12-walk-audit-repai
 - Mon Dec 14 · /walk-audit/results/[token] · a stand-alone spot says which way from the stop (the street from the road lookup, or a small map pin) · r6 Next 2
 - Mon Dec 14 · /walk-audit/results/[token] · while the town is off, add that the organizer can call 311 themselves for anything urgent, through the copy skill and a reader test · r6 Next 3
 - Mon Dec 14 · /walk-audit/results/[token] · meters say "of the walkers who answered here" (reader: "four of four what?") · r6 Next 4 · DONE 2026-12-12 ("N of M walkers said no")
-- Tue Dec 15 · /walk-audit/results/[token] · round 5's other notes: meter totals vary by stop with no reason given · r5 Next
+- DONE 2026-12-15 (each meter now says how many of the stop's walkers answered it) (was Tue) · /walk-audit/results/[token] · round 5's other notes: meter totals vary by stop with no reason given · r5 Next
 - Done Dec 12 · /get-involved sign-up and tabling buttons · "Verify you are human" box right under each button, "Check the box, then press again", the server's own message on the tabling button, no box left after sign-up · review 5 Next 1; review 6 must-fix (compact box in narrow columns) and Next 1, 2
 - Done Dec 12 · /get-involved work-town hint · "Leave it blank if you work from home" · review 5 Next 3
 - Tue Dec 15 · /get-involved/tools buttons · rename "Send the link" / "See it" so they read apart, through the copy skill and a reader test · review 5 Next 2

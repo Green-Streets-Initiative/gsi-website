@@ -10,8 +10,10 @@ import { useId } from 'react'
 const FIELD =
   'rounded-lg border border-gray-500 bg-white px-3 py-2 text-[16px] text-[#191A2E] focus:border-[#2966E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2966E5]/40'
 
-export function RadioGroup({ label, value, options, onChange }: {
+export function RadioGroup({ label, hint, value, options, onChange }: {
   label: string
+  /** One line under the label on what is being asked. */
+  hint?: string
   value: string | null
   options: { value: string; label: string }[]
   onChange: (v: string) => void
@@ -19,7 +21,8 @@ export function RadioGroup({ label, value, options, onChange }: {
   const id = useId()
   return (
     <div className="mb-4">
-      <p id={id} className="mb-2 text-[15px] font-semibold text-[#191A2E]">{label}</p>
+      <p id={id} className={`${hint ? 'mb-0.5' : 'mb-2'} text-[15px] font-semibold text-[#191A2E]`}>{label}</p>
+      {hint && <p className="mb-2 text-[14px] text-[#374151]">{hint}</p>}
       <div role="group" aria-labelledby={id} className="flex flex-wrap gap-2">
         {options.map((opt) => {
           const on = value === opt.value
@@ -97,7 +100,8 @@ export function Scale5({ label, low, high, value, onChange }: {
   const id = useId()
   return (
     <div className="mb-4">
-      <p id={id} className="mb-2 text-[15px] font-semibold text-[#191A2E]">{label}</p>
+      <p id={id} className={`${hint ? 'mb-0.5' : 'mb-2'} text-[15px] font-semibold text-[#191A2E]`}>{label}</p>
+      {hint && <p className="mb-2 text-[14px] text-[#374151]">{hint}</p>}
       <div role="group" aria-labelledby={id} className="flex gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button

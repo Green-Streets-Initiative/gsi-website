@@ -46,8 +46,9 @@ export const STOP_SECTIONS: StopSection[] = [
     lead: 'The sidewalk…',
     questions: [
       { key: 'sidewalk_buffer', label: 'is set back from traffic by a curb, grass or plantings', short: 'a buffer from traffic' },
-      { key: 'sidewalk_smooth', label: 'has a smooth, even surface', short: 'a smooth surface' },
-      { key: 'sidewalk_condition', label: 'is free of cracks and raised sections', short: 'no cracks or raised sections' },
+      // One surface question: two near-twins answered by different walkers read
+      // as opposite answers on the results (review 14 Next 2).
+      { key: 'sidewalk_smooth', label: 'has a smooth, even surface, without cracks or raised sections', short: 'a smooth surface' },
       { key: 'sidewalk_clear', label: 'is clear of poles, hydrants, bins and overgrown plants', short: 'a clear path' },
       { key: 'sidewalk_driveways', label: 'is unbroken by driveways', short: 'few driveways' },
       { key: 'sidewalk_continuous', label: 'keeps going the whole way', short: 'a continuous sidewalk' },
@@ -114,6 +115,16 @@ export const STOP_SECTIONS: StopSection[] = [
     ],
   },
 ]
+
+/** Questions since merged into another: older answers count toward the new one. */
+export const MERGED_QUESTIONS: Record<string, string> = { sidewalk_condition: 'sidewalk_smooth' }
+
+/** A walker's answer to a question, including answers saved under a key since merged into it. */
+export function answerFor<T>(rec: Record<string, T>, key: string): T | undefined {
+  if (rec[key] !== undefined) return rec[key]
+  for (const [old, now] of Object.entries(MERGED_QUESTIONS)) if (now === key && rec[old] !== undefined) return rec[old]
+  return undefined
+}
 
 export const STOP_QUESTIONS: (StopQuestion & { lead: string; section: string })[] = STOP_SECTIONS.flatMap((s) =>
   s.questions.map((q) => ({ ...q, lead: s.lead, section: s.id })),

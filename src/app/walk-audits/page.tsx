@@ -22,7 +22,7 @@ import HostForm from './HostForm'
 export const metadata: Metadata = {
   title: 'Walk audits: walk a street with neighbors | Green Streets Initiative',
   description:
-    'Walk a street with neighbors for about an hour, answer 8 quick questions at each stop on your phone, and the organizer takes what you found to the city. Join a walk, or ask about one near you.',
+    'Walk a street with neighbors for about an hour, answer up to 8 quick questions at each stop on your phone, and the organizer takes what you found to the city. Join a walk, or ask about one near you.',
   alternates: { canonical: 'https://www.gogreenstreets.org/walk-audits' },
   openGraph: {
     title: 'Walk a street with neighbors and tell the city what needs fixing',
@@ -62,6 +62,13 @@ const PHONE = {
   alt: 'A phone showing stop 1 of a walk audit: the first yes-or-no question about the corner, answered Yes',
 }
 
+// Words through the copy step (build plan, Tue Dec 15).
+const COPY_WHAT_IT_IS = 'A walk audit is a group walk where neighbors check how a street works for people walking.'
+const COPY_INTRO = 'About an hour. You stop at a few places, answer up to 8 quick questions at each one on your phone and take photos. No app to download. Afterward, the walk\u2019s leader takes what the group found to the city.'
+const COPY_PICTURE_CAPTION = 'What you\u2019ll see on your phone'
+const COPY_DATA_LEAD = 'On a town committee or a walking or biking group?'
+const COPY_DATA_LINK = 'Get the results of every walk'
+
 const TEST_AUDIT_ID = 'a709603b-1edb-4d3a-becd-9168373e56a3'
 
 function tile(date: string) {
@@ -94,29 +101,38 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
     if (t?.scheduled_for) walks.push(t as ListedWalk)
   }
 
-  // Local dev only: ?preview=error shows the form's error line without sending.
-  const previewError = process.env.NODE_ENV === 'development' && (await searchParams).preview === 'error'
+  // Local dev only: ?preview=error shows the form's error line without sending;
+  // ?preview=sent sends nothing but fires the form's event with test: true.
+  const previewMode = process.env.NODE_ENV === 'development' ? (await searchParams).preview : undefined
+  const previewError = previewMode === 'error'
+  const previewSent = previewMode === 'sent'
 
-  const phonePicture = (
-    <figure className="md:hidden">
-      <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl shadow-sm">
-        <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes="340px" />
+  // Framed as a picture of the phone, with a caption and a soft bottom edge,
+  // so it never reads as a live form (reviews 13 and 15).
+  const picture = (sizes: string, max: string) => (
+    <figure className={`mx-auto w-full ${max}`}>
+      <figcaption className="mb-2 text-center text-[15px] font-semibold text-navy">{COPY_PICTURE_CAPTION}</figcaption>
+      <div className="relative overflow-hidden rounded-[28px] border-[6px] border-navy bg-white shadow-md">
+        <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes={sizes} />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-white/0 to-white" />
       </div>
     </figure>
   )
+  const phonePicture = <div className="md:hidden">{picture('340px', 'max-w-[340px]')}</div>
 
   return (
     <>
       <Nav variant="light" street />
       <main className="bg-white pt-[60px] text-navy">
-        <section className={`${CONTAINER} grid gap-8 py-8 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-14`}>
+        {/* Extra room at the foot keeps this form apart from the footer's newsletter sign-up (review 14 Next 5). */}
+        <section className={`${CONTAINER} grid gap-8 pb-16 pt-8 md:grid-cols-[1.1fr_1fr] md:gap-12 md:pb-24 md:pt-14`}>
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="font-(family-name:--font-headline) text-[2rem] font-extrabold leading-[1.1] md:text-[2.75rem]">
                 Walk a street with neighbors and tell the city what needs fixing
               </h1>
               <p className="max-w-[34rem] text-[17px] leading-relaxed text-wa-body">
-                About an hour. You stop at 3 to 5 places, answer 8 quick questions at each one on your phone and take photos. No app to download. Afterward, the walk&apos;s leader takes what the group found to the city.
+                {COPY_WHAT_IT_IS} {COPY_INTRO}
               </p>
             </div>
             {walks.length > 0 && (
@@ -161,18 +177,15 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
                 {walks.length > 0 ? 'No walk audit near you?' : 'Bring a walk audit to your street'}
               </h2>
-              <p className="mt-2 text-[16px] text-wa-body">We run walks in Somerville. Ask us about your town.</p>
-              <HostForm previewError={previewError} />
+              <HostForm previewError={previewError} previewSent={previewSent} />
             </div>
             {walks.length === 0 && phonePicture}
             <p className="text-[15px] text-wa-body">
-              On a town committee or a walking or biking group?{' '}
-              <Link href="/data" className="font-semibold text-blue underline underline-offset-2">Get the walk audit data</Link>
+              {COPY_DATA_LEAD}{' '}
+              <Link href="/data" className="font-semibold text-blue underline underline-offset-2">{COPY_DATA_LINK}</Link>
             </p>
           </div>
-          <figure className="mx-auto hidden w-full max-w-[420px] md:sticky md:top-24 md:block md:self-start">
-            <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full rounded-2xl" sizes="(min-width: 768px) 420px, 360px" />
-                </figure>
+          <div className="hidden md:sticky md:top-24 md:block md:self-start">{picture('(min-width: 768px) 400px, 360px', 'max-w-[400px]')}</div>
         </section>
       </main>
       <Footer variant="light" />

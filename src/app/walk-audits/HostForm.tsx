@@ -5,7 +5,15 @@ import posthog from 'posthog-js'
 import { useTurnstile } from '@/lib/useTurnstile'
 
 /** "Tell me about the next walk" or "I'd like to host one": the street and an email, sent to Keith. */
-export default function HostForm({ previewError = false }: { previewError?: boolean }) {
+// Words through the copy step (build plan, Tue Dec 15).
+const COPY_TOWNS = 'We run walks in Somerville. Live somewhere else?'
+const COPY_TOWNS_LINK = 'Host a walk there with us'
+const CHOICES = [
+  { value: 'notify', label: 'Email me', sub: 'when a walk is near you' },
+  { value: 'host', label: 'Host a walk', sub: 'on a street you pick' },
+] as const
+
+export default function HostForm({ previewError = false, previewSent = false }: { previewError?: boolean; previewSent?: boolean }) {
   const [place, setPlace] = useState('')
   const [email, setEmail] = useState('')
   const [kind, setKind] = useState<'notify' | 'host'>('notify')
@@ -15,6 +23,7 @@ export default function HostForm({ previewError = false }: { previewError?: bool
   const [state, setState] = useState<'idle' | 'busy' | 'sent' | 'error'>(previewError ? 'error' : 'idle')
   const { boxRef, prime, token } = useTurnstile()
   const sentRef = useRef<HTMLParagraphElement>(null)
+  const placeRef = useRef<HTMLInputElement>(null)
   // A volunteer who just signed up at /get-involved (same tab) arrives with
   // their email and town already given: fill them in (build plan, review 2 Next 7).
   useEffect(() => {
@@ -34,6 +43,14 @@ export default function HostForm({ previewError = false }: { previewError?: bool
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (state === 'busy') return
+    // Local dev only (?preview=sent): no request, no email; the event fires
+    // with test: true so a reviewer can see it in PostHog or the console.
+    if (previewSent) {
+      try { posthog.capture('walk_audit_request_sent', { kind, test: true }) } catch { /* analytics never blocks */ }
+      console.info('[analytics] walk_audit_request_sent', { kind, test: true })
+      setState('sent')
+      return
+    }
     setState('busy')
     try {
       const res = await fetch('/api/walk-audits/host', {
@@ -62,32 +79,51 @@ export default function HostForm({ previewError = false }: { previewError?: bool
 
   return (
     <form onSubmit={submit} className="mt-5 space-y-4">
-      <div role="group" aria-label="What you'd like" className="grid grid-cols-2 gap-2">
-        {([
-          ['notify', 'Email me'],
-          ['host', 'Host a walk'],
-        ] as const).map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={kind === value}
-            onClick={() => setKind(value)}
-            className={`min-h-[52px] rounded-xl border-2 px-3 text-[16px] font-bold transition ${
-              kind === value ? 'border-blue bg-blue text-white' : 'border-gray-400 bg-white text-navy'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <p className="text-[16px] text-wa-body">
+        {COPY_TOWNS}{' '}
+        <button
+          type="button"
+          onClick={() => { setKind('host'); placeRef.current?.focus() }}
+          className="font-semibold text-blue underline underline-offset-2 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+        >
+          {COPY_TOWNS_LINK}
+        </button>
+      </p>
+      {/* A two-way switch, not two action buttons (review 12 Next 3); each side
+          says what it means, and the focus ring sits outside (review 15 Next 4). */}
+      <fieldset>
+        <legend className="sr-only">What would you like?</legend>
+        <div className="grid grid-cols-2 gap-1 rounded-2xl border border-gray-300 bg-white p-1">
+          {CHOICES.map((c) => (
+            <label
+              key={c.value}
+              className={`flex min-h-[60px] cursor-pointer flex-col items-center justify-center rounded-xl px-2 py-2 text-center transition has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-[5px] has-[:focus-visible]:outline-blue ${
+                kind === c.value ? 'bg-navy text-white' : 'text-navy hover:bg-[#F4F6FA]'
+              }`}
+            >
+              <input
+                type="radio"
+                name="walk-audit-kind"
+                value={c.value}
+                checked={kind === c.value}
+                onChange={() => setKind(c.value)}
+                className="sr-only"
+              />
+              <span className="text-[16px] font-bold">{c.label}</span>
+              <span className={`text-[14px] ${kind === c.value ? 'text-white/85' : 'text-wa-body'}`}>{c.sub}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <p className="text-[15px] text-wa-body">
         {kind === 'host'
-          ? 'You pick the street and invite neighbors. We help you plan the route and go to the city with you.'
+          ? 'You pick the street and invite neighbors. We plan the route with you, and the walk takes about an hour. Then we go to the city together.'
           : 'We email you once, when a walk is set near you.'}
       </p>
       <div className="space-y-1.5">
         <label htmlFor="host-place" className="block text-[15px] font-bold">{kind === 'host' ? 'The street you\u2019d like to walk' : 'Your neighborhood or nearest corner'}</label>
         <input
+          ref={placeRef}
           id="host-place"
           required
           minLength={2}

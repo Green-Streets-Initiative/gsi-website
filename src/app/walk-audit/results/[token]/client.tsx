@@ -1,14 +1,14 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Camera, CopySimple, DownloadSimple, ThumbsUp, Warning } from '@phosphor-icons/react'
+import { ArrowDown, Camera, CopySimple, DownloadSimple, ThumbsUp, Warning } from '@phosphor-icons/react'
 import { moduleById } from '@/components/walk-audit/moduleModel'
 import VolunteerRouteMap from '@/components/volunteer-route/VolunteerRouteMap'
 import PhotoLightbox from '@/components/walk-audit/PhotoLightbox'
 import { downloadCsv } from '@/lib/csv'
 import RepairsCard, { type RepairsData } from '@/components/walk-audit/RepairsCard'
 import StopResults, { summarizeStops } from '@/components/walk-audit/StopResults'
-import { cleanStops, STOP_QUESTIONS, stopQuestionSentence, type AuditStop } from '@/components/walk-audit/stopModel'
+import { answerFor, cleanStops, STOP_QUESTIONS, stopQuestionSentence, type AuditStop } from '@/components/walk-audit/stopModel'
 
 interface BlockDef {
   i: number
@@ -85,6 +85,13 @@ const CATEGORY_LABELS: Record<string, string> = {
   feels_unsafe: 'Feels unsafe',
   other: 'Other',
 }
+
+// Words through the copy step (build plan, Tue Dec 15).
+const COPY_TOP_CATEGORY = (spots: number) => `most-marked kind of problem (${spots} ${spots === 1 ? 'spot' : 'spots'} on the map)`
+const COPY_WORST_LEAD = 'Biggest share saying no:'
+
+// Jump links that look like links: an arrow and a blue edge (review 12 Next 2).
+const PILL = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-2 border-blue/40 bg-white px-3.5 text-navy underline decoration-blue/40 underline-offset-4 hover:border-blue'
 
 const LENS_LABELS: Record<string, string> = {
   safety: 'Safety',
@@ -243,9 +250,17 @@ export default function WalkAuditResultsClient({
 
   const hasFindings = observations.length > 0 || stopCheckCount > 0 || wrapUps.length > 0
 
-  const connections = wrapUps
-    .map((s) => s.answers?.connected_with as string | undefined)
-    .filter((c): c is string => !!c && c.trim().length > 0)
+  // One line per walker: a walker who sent the wrap-up twice counts once (review 14 Next 1).
+  const connections = useMemo(() => {
+    const byWalker = new Map<string, string>()
+    for (const s of wrapUps) {
+      const c = (s.answers?.connected_with as string | undefined)?.trim()
+      if (!c) continue
+      const who = (s.observer_name?.trim().toLowerCase() || `anon:${s.id}`)
+      byWalker.set(who, c)
+    }
+    return [...new Set(byWalker.values())]
+  }, [wrapUps])
 
   // Block verdict aggregation
   const roughestBlock = useMemo(() => {
@@ -339,9 +354,9 @@ export default function WalkAuditResultsClient({
         const unsure = Array.isArray(sub.answers?.unsure) ? (sub.answers.unsure as string[]) : []
         const fine = Array.isArray(sub.answers?.fine) ? (sub.answers.fine as string[]) : []
         for (const q of STOP_QUESTIONS) {
-          const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : fine.includes(q.key) ? 'fine at a glance' : null)
+          const answer = answerFor(checks, q.key) ?? (unsure.includes(q.key) ? 'not sure' : fine.includes(q.key) ? 'fine at a glance' : null)
           if (!answer) continue
-          rows.push(['Stop question', sub.answers?.stop_name ?? '', sub.submitted_at, stopQuestionSentence(q.key), answer, '', notes[q.key] ?? '', photos[q.key]?.url ?? '', '', ''])
+          rows.push(['Stop question', sub.answers?.stop_name ?? '', sub.submitted_at, stopQuestionSentence(q.key), answer, '', answerFor(notes, q.key) ?? '', answerFor(photos, q.key)?.url ?? '', '', ''])
         }
       } else if (sub.module === 'stop_discussion' && sub.answers?.notes) {
         rows.push(['Group notes', sub.answers?.stop_name ?? '', sub.submitted_at, '', '', '', sub.answers.notes, '', '', ''])
@@ -387,14 +402,14 @@ export default function WalkAuditResultsClient({
       {(stopsWithAnswers.length > 0 || ratingRows.length > 0) && (
             <nav aria-label="Jump to" className="sticky top-0 z-10 -mx-4 flex flex-wrap gap-2 bg-cream/95 px-4 py-2 text-[15px] font-semibold backdrop-blur">
               {ratingRows.length > 0 && (
-                <a href="#ratings" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-navy hover:border-blue">Ratings</a>
+                <a href="#ratings" className={PILL}>Ratings <ArrowDown size={14} weight="bold" className="text-blue" aria-hidden /></a>
               )}
-              {stopsWithAnswers.length > 0 && <a href="#stops" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-navy hover:border-blue">Stop by stop</a>}
+              {stopsWithAnswers.length > 0 && <a href="#stops" className={PILL}>Stop by stop <ArrowDown size={14} weight="bold" className="text-blue" aria-hidden /></a>}
               {problems.length > 0 && (
-                <a href="#problems" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-navy hover:border-blue">{n(problems.length, 'problem')} flagged</a>
+                <a href="#problems" className={PILL}>{n(problems.length, 'problem')} marked <ArrowDown size={14} weight="bold" className="text-blue" aria-hidden /></a>
               )}
               {goods.length > 0 && (
-                <a href="#working" className="inline-flex min-h-[44px] items-center rounded-full border border-gray-300 bg-white px-3.5 text-navy hover:border-blue">{goods.length} working well</a>
+                <a href="#working" className={PILL}>{goods.length} working well <ArrowDown size={14} weight="bold" className="text-blue" aria-hidden /></a>
               )}
             </nav>
           )}
@@ -413,7 +428,7 @@ export default function WalkAuditResultsClient({
                   { n: String(walkerCount), label: walkerCount === 1 ? 'person walked' : 'people walked', tone: 'text-navy' },
                   { n: String(problems.length), label: problems.length === 1 ? 'problem marked' : 'problems marked', tone: 'text-wa-problem' },
                   { n: String(goods.length), label: 'working well', tone: 'text-[#2C6E49]' },
-                  ...(topCategory ? [{ n: topCategory.label, label: `most-marked problem (${n(topCategory.count, 'spot')})`, tone: 'text-navy', word: true }] : []),
+                  ...(topCategory ? [{ n: topCategory.label, label: COPY_TOP_CATEGORY(topCategory.count), tone: 'text-navy', word: true }] : []),
                 ].map((t) => (
                   <div key={t.label} className="rounded-lg bg-[#F4F6FA] px-3 py-2.5">
                     <p className={`font-(family-name:--font-headline) font-extrabold leading-tight ${t.tone} ${'word' in t ? 'text-[19px]' : 'text-[26px]'}`}>{t.n}</p>
@@ -425,7 +440,7 @@ export default function WalkAuditResultsClient({
                 <p className="mt-3 max-w-[60ch] text-[15px] text-wa-body text-pretty">
                   {worstAtStops ? (
                     <>
-                      Clearest at the stops: at <strong>{worstAtStops.stopName}</strong>,{' '}
+                      {COPY_WORST_LEAD} at <strong>{worstAtStops.stopName}</strong>,{' '}
                       {worstAtStops.no} of {worstAtStops.total} said no to &ldquo;{stopQuestionSentence(worstAtStops.key)}.&rdquo;
                     </>
                   ) : (
@@ -624,9 +639,9 @@ export default function WalkAuditResultsClient({
                   const unsure = Array.isArray(s.answers?.unsure) ? (s.answers.unsure as string[]) : []
                   const fine = Array.isArray(s.answers?.fine) ? (s.answers.fine as string[]) : []
                   for (const q of STOP_QUESTIONS) {
-                    const answer = checks[q.key] ?? (unsure.includes(q.key) ? 'not sure' : fine.includes(q.key) ? 'fine at a glance' : null)
+                    const answer = answerFor(checks, q.key) ?? (unsure.includes(q.key) ? 'not sure' : fine.includes(q.key) ? 'fine at a glance' : null)
                     if (!answer) continue
-                    rows.push([s.answers?.stop_name ?? '', s.observer_name ?? '', s.submitted_at, stopQuestionSentence(q.key), answer, notes[q.key] ?? '', photos[q.key]?.url ?? ''])
+                    rows.push([s.answers?.stop_name ?? '', s.observer_name ?? '', s.submitted_at, stopQuestionSentence(q.key), answer, answerFor(notes, q.key) ?? '', answerFor(photos, q.key)?.url ?? ''])
                   }
                 } else if (s.module === 'stop_discussion') {
                   rows.push([s.answers?.stop_name ?? '', s.observer_name ?? '', s.submitted_at, 'Group discussion', '', s.answers?.notes ?? '', ''])
@@ -641,7 +656,7 @@ export default function WalkAuditResultsClient({
         {problems.length > 0 && (
           <div id="problems" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm">
             <h2 className="mb-1 flex items-center gap-2 text-base font-bold text-navy">
-              <Warning size={18} weight="fill" className="text-wa-problem" /> {n(problems.length, 'problem')} flagged
+              <Warning size={18} weight="fill" className="text-wa-problem" /> {n(problems.length, 'problem')} marked
             </h2>
             {problems
               .slice()

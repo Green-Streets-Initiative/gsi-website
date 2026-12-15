@@ -67,6 +67,8 @@ interface Props {
   onNext: () => void
   /** Opens "Photo of this spot" (photo + note) and comes back to this stop. */
   onFlag: () => void
+  /** Before walk day: others' answers are test runs, so no "N have answered". */
+  beforeWalk?: boolean
 }
 
 // One random id per phone, so a walker who saves a stop twice counts once.
@@ -87,8 +89,13 @@ export function stopDraftKey(token: string, stopId: string) {
   return `shift-walk-audit-stop:${token}:${stopId}`
 }
 
+// Words through the copy step (build plan, Tue Dec 15).
+const COPY_SOMETHING_ELSE = 'Something else here? Add a photo'
+const COPY_SAVE_HINT = 'Answer one to save'
+const COPY_ANSWER_PHOTO = 'Photo of it'
+
 export default function StopCheck({
-  token, auditId, stop, index, total, observer, activity, nextStop, onChecked, onNotesSaved, onBack, onNext, onFlag,
+  token, auditId, stop, index, total, observer, activity, nextStop, onChecked, onNotesSaved, onBack, onNext, onFlag, beforeWalk = false,
 }: Props) {
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT)
   const [loaded, setLoaded] = useState(false)
@@ -189,7 +196,6 @@ export default function StopCheck({
 
 
   const picked = useMemo(() => pickStopQuestions(stop), [stop])
-  const morePicked = useMemo(() => STOP_QUESTIONS.filter((q) => !picked.includes(q.key)), [picked])
   const answeredPicked = picked.filter((k) => draft.checks[k]).length
   const answeredCount = STOP_QUESTIONS.filter((q) => draft.checks[q.key]).length
   const unsaved = !draft.checked && answeredCount > 0
@@ -558,7 +564,7 @@ export default function StopCheck({
                   onClick={openCamera}
                   className="flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-blue bg-white px-3 text-[15px] font-bold text-blue"
                 >
-                  <Camera size={18} weight="fill" /> Photo
+                  <Camera size={18} weight="fill" /> {COPY_ANSWER_PHOTO}
                 </button>
               ) : ph.status === 'failed' ? (
                 <button
@@ -625,18 +631,10 @@ export default function StopCheck({
       )}
       <p className="mt-3 text-[15px] text-wa-body">
         {picked.length} questions, about {minutes} minute{minutes === 1 ? '' : 's'}. Answer what you can see from here.
-        {othersChecked > 0 && (
+        {othersChecked > 0 && !beforeWalk && (
           <span> {othersChecked} {othersChecked === 1 ? 'person has' : 'people have'} answered so far.</span>
         )}
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button
-          onClick={onFlag}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-2 border-wa-problem bg-white px-4 text-[15px] font-bold text-wa-problem"
-        >
-          <Camera size={18} weight="fill" /> Photo of this spot
-        </button>
-      </div>
       <input
         ref={fileInputRef}
         type="file"
@@ -663,10 +661,16 @@ export default function StopCheck({
           <CheckCircle size={18} weight="fill" className="text-wa-good" /> I looked: the rest are fine
         </button>
       )}
+      <button
+        onClick={onFlag}
+        className="mt-3 flex min-h-[52px] w-full items-center gap-2 rounded-2xl border-2 border-dashed border-wa-problem/60 bg-white px-4 text-left text-[15px] font-semibold text-navy"
+      >
+        <Camera size={18} weight="fill" className="shrink-0 text-wa-problem" /> {COPY_SOMETHING_ELSE}
+      </button>
 
       <details className="group mt-3 overflow-hidden rounded-2xl bg-white shadow-sm">
         <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between px-4 text-[16px] font-semibold text-navy">
-          More questions, if you have time ({morePicked.length})
+          More questions, if you have time
           <ArrowRight size={16} weight="bold" className="text-wa-muted transition group-open:rotate-90" />
         </summary>
         {STOP_SECTIONS.map((section) => {
@@ -698,7 +702,7 @@ export default function StopCheck({
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
         <div className="mx-auto flex max-w-[600px] items-center gap-3">
           <div className="min-w-0 flex-1" aria-live="polite">
-            <p className="text-[15px] font-semibold text-navy">{answeredPicked} of {picked.length} answered</p>
+            <p className="text-[15px] font-semibold text-navy">{answeredCount === 0 ? COPY_SAVE_HINT : `${answeredPicked} of ${picked.length} answered`}</p>
             <div
               className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-200"
               role="progressbar"

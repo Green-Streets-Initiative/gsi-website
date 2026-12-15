@@ -3,8 +3,19 @@
 import { useState } from 'react'
 import { ChatsCircle, DownloadSimple, ThumbsUp } from '@phosphor-icons/react'
 import {
-  STOP_QUESTIONS, stopQuestionSentence, type AuditStop,
+  MERGED_QUESTIONS, STOP_QUESTIONS, stopQuestionSentence, type AuditStop,
 } from '@/components/walk-audit/stopModel'
+
+/** Folds a merged question's answers into the one it became; a "no" on either wins. */
+function mergeKeys<T>(rec: Record<string, T>, pick: (a: T, b: T) => T): Record<string, T> {
+  const out: Record<string, T> = {}
+  for (const [k, v] of Object.entries(rec)) {
+    const key = MERGED_QUESTIONS[k] ?? k
+    out[key] = key in out ? pick(out[key], v) : v
+  }
+  return out
+}
+const mergeList = (keys: string[]) => [...new Set(keys.map((k) => MERGED_QUESTIONS[k] ?? k))]
 
 interface SubmissionLike {
   id: string
@@ -83,10 +94,11 @@ export function summarizeStops(stops: AuditStop[], submissions: SubmissionLike[]
     const summary = summaryFor(s)
     if (!summary) continue
     summary.people++
-    const checks = (s.answers?.checks ?? {}) as Record<string, string>
-    const notes = (s.answers?.notes ?? {}) as Record<string, string>
-    const photos = (s.answers?.photos ?? {}) as Record<string, { url?: string }>
-    const unsure = Array.isArray(s.answers?.unsure) ? (s.answers.unsure as unknown[]).filter((k): k is string => typeof k === 'string') : []
+    const checks = mergeKeys((s.answers?.checks ?? {}) as Record<string, string>, (a, b) => (a === 'no' || b === 'no' ? 'no' : a === 'yes' || b === 'yes' ? 'yes' : a))
+    const notes = mergeKeys((s.answers?.notes ?? {}) as Record<string, string>, (a, b) => [a, b].filter(Boolean).join('; '))
+    const photos = mergeKeys((s.answers?.photos ?? {}) as Record<string, { url?: string }>, (a, b) => (a?.url ? a : b))
+    const unsure = mergeList(Array.isArray(s.answers?.unsure) ? (s.answers.unsure as unknown[]).filter((k): k is string => typeof k === 'string') : [])
+      .filter((k) => !(k in checks))
     const perStop = counts.get(summary.stop.id) ?? new Map<string, StopTally>()
     counts.set(summary.stop.id, perStop)
     for (const key of unsure) {
@@ -94,7 +106,8 @@ export function summarizeStops(stops: AuditStop[], submissions: SubmissionLike[]
       tally.unsure++
       perStop.set(key, tally)
     }
-    const fine = Array.isArray(s.answers?.fine) ? (s.answers.fine as unknown[]).filter((k): k is string => typeof k === 'string') : []
+    const fine = mergeList(Array.isArray(s.answers?.fine) ? (s.answers.fine as unknown[]).filter((k): k is string => typeof k === 'string') : [])
+      .filter((k) => !(k in checks))
     for (const key of fine) {
       const tally = perStop.get(key) ?? { key, yes: 0, no: 0, total: 0, unsure: 0, glance: 0, notes: [] }
       tally.glance++
@@ -126,6 +139,14 @@ export function summarizeStops(stops: AuditStop[], submissions: SubmissionLike[]
   }
   return [...byId.values()].sort((a, b) => a.index - b.index)
 }
+
+// Words through the copy step (build plan, Tue Dec 15).
+const COPY_METER_LINE = (people: number, total: number, unsure: number, glance: number) =>
+  [
+    `${total} of ${people} ${people === 1 ? 'walker' : 'walkers'} here answered this.`,
+    glance > 0 ? `${glance} more said it looked fine at a glance.` : null,
+    unsure > 0 ? `${unsure} ${unsure === 1 ? 'wasn’t' : 'weren’t'} sure.` : null,
+  ].filter(Boolean).join(' ')
 
 const SHOWN_AT_FIRST = 5
 const YES_SHOWN_AT_FIRST = 5
@@ -167,11 +188,8 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
                 >
                   <div className="h-full bg-wa-problem" style={{ width: `${noPct}%` }} />
                 </div>
-                {(t.unsure > 0 || t.glance > 0) && (
-                  <p className="mt-1 text-[14px] text-wa-body">
-                    Not counted: {[t.unsure > 0 ? `${t.unsure} not sure` : null, t.glance > 0 ? `${t.glance} said fine without checking` : null].filter(Boolean).join(', ')}
-                  </p>
-                )}
+                {/* Who the meter counts, so "4 of 4" never reads as the whole group (review 13 Next 4). */}
+                <p className="mt-1 text-[14px] text-wa-body">{COPY_METER_LINE(summary.people, t.total, t.unsure, t.glance)}</p>
                 {t.notes.slice(0, 4).map((note, i) => (
                   <div key={i} className="mt-2 flex items-start gap-2.5 border-l-2 border-wa-problem/50 pl-2.5">
                     {note.photoUrl && (
