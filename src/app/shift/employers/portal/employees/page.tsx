@@ -802,7 +802,7 @@ function EmployeeDrawer({
           </Card>
 
           <p className="text-[14px] leading-relaxed text-ink-tertiary">
-            Trip details are added up to protect employee privacy. Each person controls what they
+            Their routes and addresses aren&apos;t shared with you. Each person controls what they
             share inside the Shift app.
           </p>
 
