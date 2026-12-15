@@ -46,3 +46,5 @@
 {"when": "2026-12-12 16:24", "verdict": "notes", "record": "docs/gate/2026-12-12-walk-audit-14.md"}
 {"when": "2026-12-12 17:08", "verdict": "notes", "record": "docs/gate/2026-12-12-walk-audits-15.md"}
 {"when": "2026-12-15 12:16", "verdict": "notes", "record": "docs/gate/2026-12-15-walk-audit-16.md"}
+{"when": "2026-12-15 15:23", "verdict": "fail", "record": "docs/gate/2026-12-15-walk-audit-17.md"}
+{"when": "2026-12-15 16:00", "verdict": "notes", "record": "docs/gate/2026-12-15-walk-audit-18.md"}
