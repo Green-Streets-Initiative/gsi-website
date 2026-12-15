@@ -30,9 +30,12 @@ function esc(s: string): string {
 }
 
 const para = (html: string) =>
-  `<p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.75);margin:0 0 12px;">${html}</p>`
+  `<p style="font-size:15px;line-height:1.6;color:rgba(255,255,255,0.85);margin:0 0 12px;">${html}</p>`
+/** The website's own sign-ups (list=subs) end on the website's look: cream, ink, Green Streets. */
+const gsiPara = (html: string) =>
+  `<p style="font-size:17px;line-height:1.6;color:#2B2D42;margin:0 0 12px;">${html}</p>`
 
-type Message = { title: string; body: string; lang?: string }
+type Message = { title: string; body: string; lang?: string; brand?: 'gsi' }
 
 type Lang = 'en' | 'es' | 'pt-BR' | 'zh-Hans'
 const LANGS: Lang[] = ['en', 'es', 'pt-BR', 'zh-Hans']
@@ -112,9 +115,9 @@ async function subsMessage(kind: string, topic: string, lang: string): Promise<M
   const m = (SUBS[kind] ?? SUBS.error)[L]
   const next = kind === 'confirmed' ? NEXT[topic] : undefined
   const button = next
-    ? `<a href="${next.href}" style="display:inline-block;margin:8px 0 0;padding:12px 22px;border-radius:12px;background:#BAF14D;color:#191A2E;font-size:15px;font-weight:bold;text-decoration:none;">${esc(next.label[L])}</a>`
+    ? `<a href="${next.href}" style="display:inline-block;margin:8px 0 0;padding:14px 24px;border-radius:999px;background:#2D6A4F;color:#FFFFFF;font-size:17px;font-weight:bold;text-decoration:none;">${esc(next.label[L])}</a>`
     : ''
-  return { title: esc(m.title), body: para(esc(m.body.replace('{topic}', name))) + button, lang: L }
+  return { title: esc(m.title), body: gsiPara(esc(m.body.replace('{topic}', name)).replace('info@gogreenstreets.org', '<a href="mailto:info@gogreenstreets.org" style="color:#2D6A4F;">info@gogreenstreets.org</a>')) + button, lang: L, brand: 'gsi' }
 }
 
 function messageFor(list: string, kind: string, org: string): Message {
@@ -189,7 +192,25 @@ function messageFor(list: string, kind: string, org: string): Message {
   }
 }
 
-function pageHtml({ title, body, lang = 'en' }: Message): string {
+function pageHtml({ title, body, lang = 'en', brand }: Message): string {
+  if (brand === 'gsi') return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>${title} | Green Streets Initiative</title>
+</head>
+<body style="margin:0;background:#F4F8EE;font-family:'Helvetica Neue',Arial,sans-serif;min-height:100vh;color:#191A2E;">
+  <div style="border-bottom:1px solid rgba(25,26,46,0.1);padding:18px 24px;">
+    <a href="/" style="font-size:20px;font-weight:bold;text-decoration:none;color:#191A2E;"><span style="color:#2D6A4F;">Green Streets</span> Initiative</a>
+  </div>
+  <div style="max-width:560px;padding:48px 24px;">
+    <h1 style="font-size:32px;line-height:1.15;margin:0 0 16px;">${title}</h1>
+    ${body}
+    <p style="font-size:14px;line-height:1.6;color:#4A4D68;margin:40px 0 0;">Green Streets Initiative, 519 Somerville Ave, Ste 2, Box 103, Somerville, MA 02143</p>
+  </div>
+</body>
+</html>`
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -202,7 +223,7 @@ function pageHtml({ title, body, lang = 'en' }: Message): string {
     <img src="${SHIFT_WORDMARK_WHITE_URL}" alt="Shift" width="146" height="48" style="display:block;margin:0 auto 28px;border:0;">
     <h1 style="font-size:20px;color:#FFFFFF;margin:0 0 12px;">${title}</h1>
     ${body}
-    <p style="font-size:12px;line-height:1.6;color:rgba(255,255,255,0.75);margin:28px 0 0;">Green Streets Initiative, 519 Somerville Ave, Ste 2, Box 103, Somerville, MA 02143</p>
+    <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.75);margin:28px 0 0;">Green Streets Initiative, 519 Somerville Ave, Ste 2, Box 103, Somerville, MA 02143</p>
   </div>
 </body>
 </html>`

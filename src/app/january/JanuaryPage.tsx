@@ -8,10 +8,10 @@ import Footer from '@/components/Footer'
 import PhotoCredit from '@/components/PhotoCredit'
 import EmailSignup from '@/components/email/EmailSignup'
 import AdvisorFlow, { PLAN_STEP, type PlanContext } from '@/components/commute/AdvisorFlow'
-import JanuaryNumbers, { JanuaryCard, JanuaryPrint, januaryPick, type JanuaryTile } from '@/components/january/JanuaryNumbers'
+import JanuaryNumbers, { JanuaryCard, JanuaryPrint, januaryPick, januaryTiles, type JanuaryTile } from '@/components/january/JanuaryNumbers'
 import { toneClass } from '@/components/events/EventsTone'
 import '@/components/events/events-tone.css'
-import type { Motivation } from '@/lib/types/commute'
+import type { AdvisorResult, Motivation } from '@/lib/types/commute'
 
 /*
  * /january: "What's your resolution for January?" (Keith 2026-12-14, in
@@ -38,16 +38,42 @@ const GOALS_KEY = 'january-goals'
 const PARKING_KEY = 'january-parking'
 
 /*
- * The first screen's sample: a real trip, Davis Square to Kendall/MIT by
- * bike, arriving at 9 on a weekday, from /api/commute/recommend on
- * 2026-12-14 (bike 24 min door to door and $0.72 a day; driving 31 to 45
- * min and $1.84 a day before parking). The same trip as JanuaryBox's bars.
+ * The first screen's sample: Davis station to Kendall/MIT station by bike,
+ * arriving at 9 on a weekday. The tiles come from the same advisor answer
+ * and the same januaryTiles as a visitor's own result, so the sample never
+ * says something the page won't say for that trip (gate 12-15). SAMPLE is
+ * only the first paint: the advisor's answer on 2026-12-15 (bike 27 min door
+ * to door and $0.86 a day; driving 28 to 40 min and $1.90 a day).
  */
+const SAMPLE_TRIP = { from: { lat: 42.39674, lng: -71.12169 }, to: { lat: 42.36249, lng: -71.08617 } }
+const SAMPLE_GOALS: Motivation[] = ['time', 'health', 'money']
 const SAMPLE: JanuaryTile[] = [
-  { goal: 'time', big: '21 minutes faster each way', line: 'Than driving in traffic: 15 hours back over January.' },
-  { goal: 'health', big: '230 minutes a week on a bike', line: 'More than the 150 minutes a week health guidelines suggest.', meter: 1 },
-  { goal: 'money', big: '$24 saved', line: 'Over 21 weekdays, against driving (gas and car wear, before parking).' },
+  { goal: 'time', big: '13 minutes faster each way', line: 'Than driving in traffic: 9 hours back over January.' },
+  { goal: 'health', big: '260 minutes a week on a bike', line: 'More than the 150 minutes a week health guidelines suggest.', meter: 1 },
+  { goal: 'money', big: '$22 saved', line: 'Over 21 weekdays: $18 in bike upkeep, against $40 driving (gas and car wear).' },
 ]
+
+function useSampleTiles(): JanuaryTile[] {
+  const [tiles, setTiles] = useState<JanuaryTile[]>(SAMPLE)
+  useEffect(() => {
+    const ctrl = new AbortController()
+    const q = new URLSearchParams({
+      origin_lat: String(SAMPLE_TRIP.from.lat), origin_lng: String(SAMPLE_TRIP.from.lng),
+      dest_lat: String(SAMPLE_TRIP.to.lat), dest_lng: String(SAMPLE_TRIP.to.lng),
+      arrive_by: '09:00', vehicle: 'gas', days_per_week: '5', parking_daily: '0', motivation: 'health',
+    })
+    fetch(`/api/commute/recommend?${q}`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((plan: AdvisorResult | null) => {
+        if (!plan?.modes?.bike) return
+        const out = januaryTiles({ plan, pick: 'bike', daysPerWeek: 5, motivation: 'health', noCar: false, bikeRideMinutes: null }, SAMPLE_GOALS)
+        if (out) setTiles(out.tiles.map((t) => ({ ...t, line: t.line.replace(' Paying to park? Tap Change something to add it.', '') })))
+      })
+      .catch(() => { /* the first paint's numbers stay */ })
+    return () => ctrl.abort()
+  }, [])
+  return tiles
+}
 
 /** The Monday email's box, in the words of the way in they're looking at. */
 function boxFor(key: string | null, line: string | null): { title: string; lede: ReactNode } {
@@ -153,7 +179,7 @@ function KeepGoing({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
         track={{ way: key, goals: goals.join(',') }}
         // Their next step after the numbers: a heading-size title and a
         // solid button, so it reads as the thing to do (Keith 12-15).
-        className="!border-[#2D6A4F]/30 !bg-white !p-5 [&>p:first-child]:!text-[1.1875rem] [&>p:first-child]:!leading-snug [&_button[type=submit]]:!border-[#2D6A4F] [&_button[type=submit]]:!bg-[#2D6A4F] [&_button[type=submit]]:!text-[1rem] [&_button[type=submit]]:!text-white [&_button[type=submit]:hover]:!bg-[#1B4332]"
+        className="!border-[#2D6A4F]/30 !bg-white !p-5 [&_form]:max-w-[480px] [&>p:first-child]:!text-[1.1875rem] [&>p:first-child]:!leading-snug [&_button[type=submit]]:!border-[#2D6A4F] [&_button[type=submit]]:!bg-[#2D6A4F] [&_button[type=submit]]:!text-[1rem] [&_button[type=submit]]:!text-white [&_button[type=submit]:hover]:!bg-[#1B4332]"
       />
     </div>
   )
@@ -161,6 +187,7 @@ function KeepGoing({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
 
 export default function JanuaryPage() {
   const [goals, setGoals] = useState<Motivation[]>([])
+  const sampleTiles = useSampleTiles()
   const [step, setStep] = useState(1)
   const [parking, setParking] = useState<number | null>(null)
   const onPlan = step === PLAN_STEP
@@ -231,7 +258,7 @@ export default function JanuaryPage() {
               <JanuaryCard
                 id="january-sample"
                 heading="Davis to Kendall by bike, in January"
-                tiles={SAMPLE}
+                tiles={sampleTiles}
                 oneColumn
                 className="relative !mb-0 shadow-[0_18px_40px_rgba(25,26,46,0.22)] lg:-mt-28 lg:ml-auto lg:w-[72%] [&_dt]:!text-[1.5rem] [&_h2]:!text-[1.375rem]"
               />

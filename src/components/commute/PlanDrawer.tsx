@@ -5,7 +5,7 @@ import { Fragment, useEffect, useRef, type ReactNode } from 'react'
 import { ArrowSquareOut } from '@phosphor-icons/react'
 import { PanelPhoto } from '@/components/nearby/DetailPanel'
 import { SHUTTLE_COLOR } from '@/lib/nearby/shuttle-agencies'
-import { COMFORT_COLORS, COMFORT_LABELS, comfortGroup, comfortLabel, comfortPieces, concernAdvice, concernTitle, formatStretchMiles, legPhotoSpec, newLaneNotes, type CalmRoute } from './calm-route'
+import { COMFORT_COLORS, COMFORT_LABELS, comfortLabel, comfortPieces, concernAdvice, concernTitle, formatStretchMiles, legPhotoSpec, newLaneNotes, type CalmRoute } from './calm-route'
 import { streetName, streetRows } from '@/components/organizers/RouteReview'
 import {
   bikeParkingPhrase,
@@ -45,8 +45,21 @@ function rideName(leg: TransitLeg, t: AdvisorT): string {
   return legRideName(leg).replace(/^the /, '')
 }
 
-/** The three comfort words a stretch chip shows (comfortGroup). */
-const GROUP_KEY = { path: 'drawer.group_path', calm: 'drawer.group_calm', busy: 'drawer.group_busy' } as const
+
+/** "Nashua Street at Red Auerbach Way [Extension]" reads as "Nashua Street at Red Auerbach Way". */
+const dockName = (name: string) => name.replace(/\s*\[[^\]]*\]/g, '').trim()
+
+/** The street a flagged spot sits on: the stretch with the nearest point, within about 100 m. */
+function concernStreet(c: { lat?: number; lng?: number }, pieces: { label: string; coords: [number, number][] }[]): string | null {
+  if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return null
+  const kx = Math.cos((c.lat * Math.PI) / 180)
+  let best: { label: string; d: number } | null = null
+  for (const p of pieces) for (const [lng, lat] of p.coords) {
+    const d = Math.hypot((lng - c.lng) * kx, lat - c.lat) * 111_000
+    if (!best || d < best.d) best = { label: p.label, d }
+  }
+  return best && best.d < 100 ? streetName(best.label) : null
+}
 
 /** "Your employer" or the company. */
 const who = (companyName: string | null, t: AdvisorT) => companyName ?? t('drawer.your_employer')
@@ -97,7 +110,7 @@ export function LegChip({ color, label, detail, on = false, onClick, dashed = fa
         className="inline-block h-3 w-3 shrink-0 rounded-[3px]"
         style={dashed ? { border: `2px dashed ${color}` } : { backgroundColor: color }}
       />
-      <span className="min-w-0 truncate font-semibold text-[#191A2E]">{label}</span>
+      <span className="min-w-0 font-semibold text-[#191A2E] [overflow-wrap:anywhere]">{label}</span>
       {detail && <span className="shrink-0 text-[#4A4D68]">{detail}</span>}
     </>
   )
@@ -338,8 +351,12 @@ export function BikeDrawer({
         const advice = concernAdvice(concern, undefined, locale)
         // The verdict may already name it ("a stretch with no sidewalks to
         // take carefully"): then the title alone would only repeat it.
-        if (!advice && calm?.verdict.text.toLowerCase().includes(title.toLowerCase())) return null
-        return advice ? t('drawer.concern_advice', { title, advice }) : t('drawer.concern_only', { title })
+        // Which street it's on: the stretch nearest the spot (the gate's
+        // reader: "That's the part I'm scared of and it doesn't say where").
+        const street = concernStreet(concern, calm ? comfortPieces(calm.calm) : [])
+        const where = street ? ` ${t('drawer.concern_where', { street })}` : ''
+        if (!advice && calm?.verdict.text.toLowerCase().includes(title.toLowerCase())) return where.trim() || null
+        return (advice ? t('drawer.concern_advice', { title, advice }) : t('drawer.concern_only', { title })) + where
       })()
     : null
   // The employer's own bike share note as written, else a plain line.
@@ -350,10 +367,10 @@ export function BikeDrawer({
         system: benefits.bikeshare_system?.trim() || t('drawer.bikeshare_generic'),
       })
   const homePart = homeDock
-    ? t(homeDock.num_bikes_available === 1 ? 'drawer.dock_home_one' : 'drawer.dock_home', { count: homeDock.num_bikes_available, dock: homeDock.name })
+    ? t(homeDock.num_bikes_available === 1 ? 'drawer.dock_home_one' : 'drawer.dock_home', { count: homeDock.num_bikes_available, dock: dockName(homeDock.name) })
     : null
   const officePart = docks.length > 0
-    ? t(companyName ? 'drawer.docks_office' : 'drawer.docks_there', { list: docks.map((d) => t(d.num_docks_available === 1 ? 'drawer.dock_open_one' : 'drawer.dock_open', { dock: d.name, count: d.num_docks_available })).join(', ') })
+    ? t(companyName ? 'drawer.docks_office' : 'drawer.docks_there', { list: docks.map((d) => t(d.num_docks_available === 1 ? 'drawer.dock_open_one' : 'drawer.dock_open', { dock: dockName(d.name), count: d.num_docks_available })).join(', ') })
     : null
   // A stretch's comfort in words: the shared labels in English, else the reader's language.
   const comfortWord = (rating: string) => (locale === 'en' ? (COMFORT_LABELS[rating] ?? rating) : comfortLabel(rating, locale)).toLowerCase()
@@ -386,7 +403,7 @@ export function BikeDrawer({
                   color={COMFORT_COLORS[s.rating] ?? COMFORT_COLORS.shared_road}
                   dashed={s.rating === 'bike_lane'}
                   label={s.label}
-                  detail={`${formatStretchMiles(s.distanceMi, locale)} · ${t(GROUP_KEY[comfortGroup(s.rating)])}`}
+                  detail={`${formatStretchMiles(s.distanceMi, locale)} · ${comfortWord(s.rating)}`}
                   on={selectedIndex === s.index}
                   onClick={() => onLegTap(`bike:${s.index}`)}
                 />

@@ -29,6 +29,14 @@ const T = {
     'pt-BR': 'Toque no botão para começar a receber {topic} por email.',
     'zh-Hans': '点击下方按钮，开始通过邮件接收{topic}。',
   },
+  /** Why a second tap, after the email's button (the gate's reader: "I wasn't sure it did anything"). */
+  confirmWhy: {
+    en: 'One more tap to finish. We ask here because some email programs open links on their own, and that shouldn’t sign anyone up.',
+    es: 'Un toque más para terminar. Lo pedimos aquí porque algunos programas de correo abren los enlaces solos, y eso no debería inscribir a nadie.',
+    'pt-BR': 'Mais um toque para terminar. Pedimos aqui porque alguns programas de email abrem links sozinhos, e isso não deve inscrever ninguém.',
+    'zh-Hans': '再点一下即可完成。我们在这里再确认一次，因为有些邮件程序会自动打开链接，不应因此替任何人订阅。',
+  },
+  working: { en: 'Confirming…', es: 'Confirmando…', 'pt-BR': 'Confirmando…', 'zh-Hans': '正在确认…' },
   confirmCta: { en: 'Yes, email me', es: 'Sí, escríbanme', 'pt-BR': 'Sim, me avisem', 'zh-Hans': '是的，给我发邮件' },
   stopTitle: {
     en: 'Stop {topic}?',
@@ -147,7 +155,10 @@ export default function ConfirmLink() {
     }
   }
 
-  if (bad) return <p className="text-[1rem] leading-relaxed text-navy">{T.badLink.en}</p>
+  if (bad) {
+    const [before, after] = T.badLink.en.split('info@gogreenstreets.org')
+    return <p className="text-[1.0625rem] leading-relaxed text-navy">{before}<a href="mailto:info@gogreenstreets.org" className="font-semibold underline">info@gogreenstreets.org</a>{after}</p>
+  }
   if (!link || !info) return <p className="text-[1rem] text-navy/80">{T.loading.en}</p>
 
   const L = info.lang
@@ -186,6 +197,7 @@ export default function ConfirmLink() {
       ) : (
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-navy">{fill(confirm ? T.confirmBody[L] : T.stopBody[L])}</p>
       )}
+      {confirm && <p className="mt-3 text-[1rem] leading-relaxed text-navy/80">{T.confirmWhy[L]}</p>}
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
           type="button"
@@ -193,7 +205,7 @@ export default function ConfirmLink() {
           disabled={busy}
           className="min-h-[48px] rounded-xl bg-navy px-6 py-3 text-[1rem] font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         >
-          {events ? T.eventCta[L] : confirm ? T.confirmCta[L] : T.stopCta[L]}
+          {busy && confirm ? T.working[L] : events ? T.eventCta[L] : confirm ? T.confirmCta[L] : T.stopCta[L]}
         </button>
         {p?.change && (
           <a href={p.change} className="inline-flex min-h-[44px] items-center text-[1rem] font-semibold text-navy underline decoration-navy/30 underline-offset-2 hover:decoration-navy">

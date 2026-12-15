@@ -756,7 +756,8 @@ export default function AdvisorFlow({
       setWorkAddress('')
       setWorkPlaceData(null)
     }
-    setMotivation(null)
+    // A host page's own goal (its chips stay lit) stays in force.
+    setMotivation(presetMotivation ?? null)
     setStep(1)
     track('advisor_start_over')
   }
@@ -1288,7 +1289,7 @@ export default function AdvisorFlow({
             <div className="mb-5 space-y-4">
               <AddressAutocomplete
                 value={homeAddress}
-                onChange={(val) => { setHomeAddress(val); if (!val) setHomePlaceData(null) }}
+                onChange={(val) => { setHomeAddress(val); setHomePlaceData(null) /* new text: the old spot never rides along (gate 12-15) */ }}
                 onPlaceSelected={(p) => setHomePlaceData({ placeId: p.placeId, lat: p.lat, lng: p.lng })}
                 label={labels?.home ?? t('flow.home_address')}
                 variant="light"
@@ -1326,7 +1327,7 @@ export default function AdvisorFlow({
               {(variant === 'public' || officeOptions.length === 0) && (
                 <AddressAutocomplete
                   value={workAddress}
-                  onChange={(val) => { setWorkAddress(val); if (!val) setWorkPlaceData(null) }}
+                  onChange={(val) => { setWorkAddress(val); setWorkPlaceData(null) /* new text: the old spot never rides along (gate 12-15) */ }}
                   onPlaceSelected={(p) => setWorkPlaceData({ placeId: p.placeId, lat: p.lat, lng: p.lng })}
                   label={labels?.work ?? t('flow.work_address')}
                   variant="light"
