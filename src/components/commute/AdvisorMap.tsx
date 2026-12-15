@@ -12,6 +12,7 @@ import type { AdvisorResult, BikeParkingSpot, BluebikeStation } from '@/lib/type
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { advisorStrings } from '@/lib/site-strings/advisor'
 import { COMFORT_COLORS, COMFORT_LABELS, comfortLabel, comfortPieces, type CalmRoute } from './calm-route'
+import { streetRows } from '@/components/organizers/RouteReview'
 import { mergeRacks, rackDistancePhrase, routeTypesFor, transitWalkLegs, type LegLive, type ShuttleLine } from './plan-data'
 
 /**
@@ -317,14 +318,19 @@ export default function AdvisorMap({
     // Bike: the calm route, one coloured stretch per comfort segment
     if (want('bike')) {
       if (calm) {
-        for (const piece of comfortPieces(calm.calm)) {
+        const pieces = comfortPieces(calm.calm)
+        // A drawer chip is one street (streetRows); every piece of that
+        // street answers to the chip's index, so the whole street lights.
+        const rowOf = new Map<number, number>()
+        for (const r of streetRows(pieces)) for (const m of r.members) rowOf.set(m, r.index)
+        for (const piece of pieces) {
           push(piece.coords, {
             corridorId: ADVISOR_CORRIDOR('bike'),
             color: COMFORT_COLORS[piece.rating] ?? COMFORT_COLORS.shared_road,
             ...(piece.rating === 'bike_lane' ? { dash: 1 } : {}),
             leg: 'bike',
             legRating: piece.rating,
-            legOwner: `bike:${piece.index}`,
+            legOwner: `bike:${rowOf.get(piece.index) ?? piece.index}`,
           })
         }
       } else if (plan.modes.bike?.polyline) {

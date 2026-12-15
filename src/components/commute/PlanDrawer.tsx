@@ -6,6 +6,7 @@ import { ArrowSquareOut } from '@phosphor-icons/react'
 import { PanelPhoto } from '@/components/nearby/DetailPanel'
 import { SHUTTLE_COLOR } from '@/lib/nearby/shuttle-agencies'
 import { COMFORT_COLORS, COMFORT_LABELS, comfortGroup, comfortLabel, comfortPieces, concernAdvice, concernTitle, formatStretchMiles, legPhotoSpec, newLaneNotes, type CalmRoute } from './calm-route'
+import { streetName, streetRows } from '@/components/organizers/RouteReview'
 import {
   bikeParkingPhrase,
   headwayPhrase,
@@ -321,9 +322,12 @@ export function BikeDrawer({
   const rackLine = bikeParkingPhrase(mergeRacks(plan.nearby.bike_parking, bikeParking), locale)
   const docks = plan.nearby.docks.slice(0, 2)
   const homeDock = plan.nearby.docks_home[0]
-  // Every stretch in route order; the same list the map draws, so a chip
-  // and its coloured run share an index.
-  const stretches = calm ? comfortPieces(calm.calm) : []
+  // One chip per street, the way the ride pages and Go Together list a
+  // route (streetRows): back-to-back pieces of a street and slivers under
+  // 0.15 mi fold into one row, so a path the planner split ten times reads
+  // as one line. A row's index is its longest piece; the map lights every
+  // piece of the row under that index (AdvisorMap).
+  const stretches = calm ? streetRows(comfortPieces(calm.calm)).map((r) => ({ index: r.index, label: streetName(r.label), distanceMi: r.miles, rating: r.rating })) : []
   const selectedIndex = highlightedLeg?.startsWith('bike:') ? Number(highlightedLeg.slice(5)) : null
   const selectedStretch = selectedIndex != null ? stretches.find((p) => p.index === selectedIndex) : undefined
   const photo = calm && selectedStretch ? legPhotoSpec(calm.calm, selectedStretch.index) : null

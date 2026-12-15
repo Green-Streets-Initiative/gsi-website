@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import { ArrowDown, Clock, CurrencyDollar, Heartbeat } from '@phosphor-icons/react'
 import Nav from '@/components/Nav'
@@ -49,11 +49,28 @@ const SAMPLE: JanuaryTile[] = [
   { goal: 'money', big: '$24 saved', line: 'Over 21 weekdays, against driving (gas and car wear, before parking).' },
 ]
 
-/** What the Monday email's tip is about, for the way in they're looking at. */
-function tipFor(key: string | null): string {
-  if (key === 'bike' || key === 'ebike') return 'a winter tip for riding, like what to wear on a bike'
-  if (key === 'walk') return 'a winter tip for walking, like shoes that grip on ice'
-  return 'a tip for the T, like what to do when your train is late'
+/** The Monday email's box, in the words of the way in they're looking at. */
+function boxFor(key: string | null, line: string | null): { title: string; lede: ReactNode } {
+  // The first email's tip, quoted from the guide it sends (the approved
+  // guide library), so the reader sees what they get before giving an address.
+  const [title, first] = key === 'bike' || key === 'ebike'
+    ? ['Thinking of biking? Get a tip each Monday in January.', "Dress for 15°F warmer than it is. You'll warm up within five minutes of riding."]
+    : key === 'walk'
+      ? ['Thinking of walking? Get a tip each Monday in January.', 'Slip-on traction cleats, about $20 to $30 at hardware stores, stretch over any boots and make icy blocks feel ordinary.']
+      : [`Thinking of trying the ${line ?? 'T'}? Get a tip each Monday in January.`, 'When the train is late or a line is closed, your best backup is usually a bus that runs near your line, a Bluebike, or the commuter rail.']
+  return {
+    title,
+    lede: (
+      <>
+        <span className="mt-3 block border-l-[3px] border-[#2D6A4F] pl-3 text-[#191A2E]">
+          <b>The first one:</b> {first}
+        </span>
+        <span className="mt-3 block">
+          Four short emails from Green Streets Initiative, a Massachusetts nonprofit, starting January 4, each with the week&apos;s weather. One click stops them.
+        </span>
+      </>
+    ),
+  }
 }
 
 function GoalChips({ goals, onToggle }: { goals: Motivation[]; onToggle: (g: Motivation) => void }) {
@@ -122,18 +139,21 @@ function ParkingChips({ value, onPick }: { value: number | null; onPick: (v: num
 function KeepGoing({ ctx, goals }: { ctx: PlanContext; goals: Motivation[] }) {
   const key = januaryPick(ctx)
   const line = key === 'transit' || key === 'bus' ? ctx.plan.transit_legs[0]?.route_name ?? null : null
+  const box = boxFor(key, line)
   return (
-    <div className={toneClass('light')}>
+    <div className={`${toneClass('light')} mb-5`}>
       <EmailSignup
         topic="january_checkins"
         source="january"
         details={{ filters: { goals, way: key, line } }}
-        title="A Monday email for January"
-        lede={`The week's weather in Boston and ${tipFor(key)}. One click stops it.`}
-        cta="Email me on Mondays"
-        done="Check your inbox and tap Confirm. The first one comes Monday, January 4."
+        title={box.title}
+        lede={box.lede}
+        cta="Email me the tips"
+        done="Check your inbox for an email from Green Streets Initiative and tap Confirm. The first tip comes Monday, January 4."
         track={{ way: key, goals: goals.join(',') }}
-        className="!bg-white"
+        // Their next step after the numbers: a heading-size title and a
+        // solid button, so it reads as the thing to do (Keith 12-15).
+        className="!border-[#2D6A4F]/30 !bg-white !p-5 [&>p:first-child]:!text-[1.1875rem] [&>p:first-child]:!leading-snug [&_button[type=submit]]:!border-[#2D6A4F] [&_button[type=submit]]:!bg-[#2D6A4F] [&_button[type=submit]]:!text-[1rem] [&_button[type=submit]]:!text-white [&_button[type=submit]:hover]:!bg-[#1B4332]"
       />
     </div>
   )
@@ -256,8 +276,13 @@ export default function JanuaryPage() {
           winter
           compareWith="drive"
           printTop={(ctx) => <JanuaryPrint ctx={ctx} goals={goals} />}
-          planTop={(ctx) => <JanuaryNumbers ctx={ctx} goals={goals} />}
-          afterPlan={(ctx) => <KeepGoing ctx={ctx} goals={goals} />}
+          planTop={(ctx) => (
+            <>
+              <JanuaryNumbers ctx={ctx} goals={goals} />
+              {/* Right under their numbers, where a phone shows it first (Keith 12-15: lost at the bottom). */}
+              <KeepGoing ctx={ctx} goals={goals} />
+            </>
+          )}
         />
         </div>
         <div className="h-16" />
