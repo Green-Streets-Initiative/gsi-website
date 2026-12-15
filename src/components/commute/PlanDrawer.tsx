@@ -336,6 +336,9 @@ export function BikeDrawer({
     ? (() => {
         const title = concernTitle(concern, locale)
         const advice = concernAdvice(concern, undefined, locale)
+        // The verdict may already name it ("a stretch with no sidewalks to
+        // take carefully"): then the title alone would only repeat it.
+        if (!advice && calm?.verdict.text.toLowerCase().includes(title.toLowerCase())) return null
         return advice ? t('drawer.concern_advice', { title, advice }) : t('drawer.concern_only', { title })
       })()
     : null
