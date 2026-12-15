@@ -5,7 +5,7 @@ import WalkAuditResultsClient from './client'
 
 // Organizer-only: keep it out of search and give the tab a real name.
 export const metadata: Metadata = {
-  title: 'Walk results | Green Streets Initiative',
+  title: 'Walk audit results | Green Streets Initiative',
   robots: { index: false, follow: false },
 }
 

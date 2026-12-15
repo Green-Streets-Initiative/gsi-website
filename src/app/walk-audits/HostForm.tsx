@@ -6,16 +6,16 @@ import { useTurnstile } from '@/lib/useTurnstile'
 
 /** "Tell me about the next walk" or "I'd like to host one": the street and an email, sent to Keith. */
 // Words through the copy step (build plan, Tue Dec 15).
-const COPY_TOWNS = 'We run walks in Somerville. Live somewhere else?'
-const COPY_TOWNS_LINK = 'Host a walk there with us'
+const COPY_TOWNS = 'We run walk audits in Somerville. Live somewhere else?'
+const COPY_TOWNS_LINK = 'Host a walk audit there with us'
 // For someone arriving from volunteer sign-up (gate review 16 Next 5).
-const COPY_VOLUNTEER = 'Signed up to volunteer? Start with Email me, and we\u2019ll invite you to the next walk near you.'
+const COPY_VOLUNTEER = 'Signed up to volunteer? Leave your email, and we\u2019ll invite you to the next walk audit near you.'
 const CHOICES = [
-  { value: 'notify', label: 'Email me', sub: 'when a walk is near you' },
-  { value: 'host', label: 'Host a walk', sub: 'on a street you pick' },
+  { value: 'notify', label: 'Email me', sub: 'when a walk audit is near you' },
+  { value: 'host', label: 'Host a walk audit', sub: 'on a street you pick' },
 ] as const
 
-export default function HostForm({ previewError = false, previewSent = false }: { previewError?: boolean; previewSent?: boolean }) {
+export default function HostForm({ previewError = false, previewSent = false, volunteerLine = true }: { previewError?: boolean; previewSent?: boolean; volunteerLine?: boolean }) {
   const [place, setPlace] = useState('')
   const [email, setEmail] = useState('')
   const [kind, setKind] = useState<'notify' | 'host'>('notify')
@@ -79,14 +79,14 @@ export default function HostForm({ previewError = false, previewSent = false }: 
       <p ref={sentRef} role="status" className="mt-5 scroll-mt-24 text-[16px] font-semibold text-[#1F6B45]">
         {kind === 'host'
           ? 'Thanks. We\u2019ll email you within a week to plan the route.'
-          : 'Thanks. We\u2019ll email you when a walk is scheduled near you.'}
+          : 'Thanks. We\u2019ll email you when a walk audit is scheduled near you.'}
       </p>
     )
   }
 
   return (
     <form onSubmit={submit} className="mt-5 space-y-4">
-      <p className="text-[16px] text-wa-body">{COPY_VOLUNTEER}</p>
+      {volunteerLine && <p className="text-[16px] text-wa-body">{COPY_VOLUNTEER}</p>}
       <p className="text-[16px] text-wa-body">
         {COPY_TOWNS}{' '}
         <button
@@ -125,8 +125,8 @@ export default function HostForm({ previewError = false, previewSent = false }: 
       </fieldset>
       <p className="text-[15px] text-wa-body">
         {kind === 'host'
-          ? 'You pick the street and invite neighbors. We plan the route with you, and the walk takes about an hour. Then we go to the city together.'
-          : 'We email you once, when a walk is set near you.'}
+          ? 'You pick the street and invite neighbors. We plan the route with you, and the walk audit takes about an hour. Then we go to the city together.'
+          : 'We email you once, when a walk audit is set near you.'}
       </p>
       <div className="space-y-1.5">
         <label htmlFor="host-place" className="block text-[15px] font-bold">{kind === 'host' ? 'The street you\u2019d like to walk' : 'Your neighborhood or nearest corner'}</label>
@@ -164,7 +164,7 @@ export default function HostForm({ previewError = false, previewSent = false }: 
           disabled={state === 'busy'}
           className="w-full rounded-xl bg-blue py-3.5 text-[17px] font-bold text-white disabled:opacity-60"
         >
-          {state === 'busy' ? 'Sending…' : kind === 'host' ? 'Ask to host a walk' : 'Email me when there\u2019s a walk'}
+          {state === 'busy' ? 'Sending…' : kind === 'host' ? 'Ask to host a walk audit' : 'Email me when there\u2019s a walk audit'}
         </button>
         {state === 'error' && (
           <p role="alert" className="mt-2 text-[15px] text-red-700">That didn&apos;t send. Try again, or email keith@gogreenstreets.org.</p>

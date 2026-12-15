@@ -184,7 +184,7 @@ export default function ObservationCapture({
       }
       if (rpcErr) throw rpcErr
       if (!data) {
-        setError('This walk link is no longer active. Check with your organizer.')
+        setError('This walk audit link is no longer active. Check with your organizer.')
         return
       }
       try { posthog.capture('walk_audit_spot_saved', { valence, has_photo: photo.status === 'done', category }) } catch { /* analytics never blocks */ }

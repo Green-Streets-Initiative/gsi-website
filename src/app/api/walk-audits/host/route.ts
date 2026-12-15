@@ -62,11 +62,11 @@ export async function POST(req: Request) {
         from: 'Shift Website <noreply@gogreenstreets.org>',
         to: 'keith@gogreenstreets.org',
         replyTo: email,
-        subject: `${kind === 'host' ? 'Walk audit host request' : 'Walk audit: tell me about the next walk'}: ${place.slice(0, 80)}`,
+        subject: `${kind === 'host' ? 'Walk audit host request' : 'Walk audit: tell me about the next walk audit'}: ${place.slice(0, 80)}`,
         html:
           `<p style="font-family:sans-serif;font-size:16px;">${kind === 'host' ? 'Someone wants to host a walk audit.' : 'Someone wants to hear about the next walk audit near them.'}</p>` +
           `<p style="font-family:sans-serif;font-size:16px;"><b>Where:</b> ${escapeHtml(place)}<br><b>Email:</b> ${escapeHtml(email)}</p>` +
-          `<p style="font-family:sans-serif;font-size:15px;color:#4A4D68;">${kind === 'host' ? 'Reply to plan the route. They were told you\'d write within a week.' : 'They were told they\'d get one email when a walk is scheduled near them.'}</p>`,
+          `<p style="font-family:sans-serif;font-size:15px;color:#4A4D68;">${kind === 'host' ? 'Reply to plan the route. They were told you\'d write within a week.' : 'They were told they\'d get one email when a walk audit is scheduled near them.'}</p>`,
       })
     } catch (e) {
       console.error('[walk-audit-host] email failed:', (e as Error).message)

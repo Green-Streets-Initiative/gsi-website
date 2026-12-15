@@ -194,6 +194,13 @@ From gate review 16 (docs/gate/2026-12-15-walk-audit-16.md, PASS WITH NOTES):
 - DONE 2026-12-15 (was Wed) · repairs card (the repairs session's card, told 2026-12-15) · feet or miles instead of metres; the repeated "Blocked sidewalk, About 10 m" rows · Next 4 (line 175 is the same item)
 - DONE 2026-12-15 (was Wed) · /walk-audits · one heading that covers both Email me and Host a walk; one line for someone arriving from the volunteer sign-up (copy skill) · Next 5
 - DONE 2026-12-15 (was Wed) · wrap-up and end screen · rename "Getting across along this route"; a plainer word than "spots" (a photo or a pin?) (copy skill) · Next 6
+From gate review 17 (docs/gate/2026-12-15-walk-audit-17.md, FAIL) and Keith 2026-12-15:
+- DONE 2026-12-15 · results · must-fix 1: the summary's biggest share and the repairs card count "looked fine" walkers like the stop cards (all say 4 of 11); biggest share prefers questions 3 or more walkers answered
+- DONE 2026-12-15 · /walk-audits · volunteer line only when no walk audit is listed, without naming a tab · Next 1
+- DONE 2026-12-15 · results · download button says "Places" · Next 2
+- DONE 2026-12-15 · results · "19 of the 37 walkers stopped here: 4 said no, 7 said yes or it looked fine…" · Next 3
+- DONE 2026-12-15 · /walk-audits picture · the fade no longer covers the Yes / No / Not sure buttons · Next 4
+- DONE 2026-12-15 · Keith: "walk audit" wherever we mean one, never a bare "walk" (events calendar has group walks): /walk-audits form and switch, walker link (Join, calendar, host link, errors), results, Keith's request email, calendar file title; reader told a walk audit from a calendar walk
 Reader test 2026-12-15 round 3 (organizer, volunteer), on the gate 16 fixes:
 - DONE 2026-12-15 · results · each stop's line now adds up: "Of the 19 walkers here: 4 said no, 7 said yes or fine at a glance, 2 weren't sure, 6 skipped it" (the reader added the old line to 13 and couldn't place the rest)
 - DONE 2026-12-15 · /walk-audits · volunteer line says what to pick: "Signed up to volunteer? Start with Email me, and we'll invite you to the next walk near you." ("Either one helps" read as filler)

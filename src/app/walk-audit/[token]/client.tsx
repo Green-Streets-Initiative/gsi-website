@@ -44,13 +44,13 @@ const LENSES = [
 // Words through the copy step (build plan, Tue Dec 15).
 const COPY_LED_BY = (name: string) => `Led by ${name} with Green Streets Initiative, a Somerville nonprofit that takes neighbors’ findings to the city`
 const COPY_RUN_BY = 'Run by Green Streets Initiative, a Somerville nonprofit that takes neighbors’ findings to the city'
-const COPY_NEXT_LATER = 'Next: sign a one-page waiver, then add the walk to your calendar.'
+const COPY_NEXT_LATER = 'Next: sign a one-page waiver, then add the walk audit to your calendar.'
 const COPY_NEXT_NOW = 'Next: sign a one-page waiver, then start walking.'
-const COPY_HOST_LEAD = 'Want a walk on your own street?'
+const COPY_HOST_LEAD = 'Want a walk audit on your own street?'
 const COPY_HOST_LINK = 'Host one'
 const COPY_WRAP_CARD = 'Four quick ratings and your top fix for this street: about 2 minutes.'
 const COPY_TOP_FIX = 'If one thing on this street got fixed first, it should be:'
-const COPY_MET = 'Did the walk connect you with anyone?'
+const COPY_MET = 'Did the walk audit connect you with anyone?'
 const COPY_MET_PLACEHOLDER = 'A neighbor, a shop owner…'
 const COPY_CARD_PHOTO = 'Photo of this spot'
 
@@ -312,7 +312,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       })
       if (error) throw error
       if (!data) {
-        setSignError('This walk link is no longer active. Check with your organizer.')
+        setSignError('This walk audit link is no longer active. Check with your organizer.')
         return
       }
       try {
@@ -426,7 +426,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       })
       if (error) throw error
       if (!accepted) {
-        setSubmitError('This walk link is no longer active. Check with your organizer.')
+        setSubmitError('This walk audit link is no longer active. Check with your organizer.')
         return
       }
       try {
@@ -460,7 +460,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
       })
       if (error) throw error
       if (!accepted) {
-        setSubmitError('This walk link is no longer active. Check with your organizer.')
+        setSubmitError('This walk audit link is no longer active. Check with your organizer.')
         return
       }
       setDoneModules((prev) => [...prev, moduleId])
@@ -548,7 +548,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[15px] text-wa-body">At the end you rate the walk on these four, in about 2 minutes.</p>
+          <p className="mt-3 text-[15px] text-wa-body">At the end you rate the street on these four, in about 2 minutes.</p>
         </>
       ),
     },
@@ -646,7 +646,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               {routeMiles > 0 && (
                 <div className="rounded-[10px] bg-[#F4F6FA] p-2.5 text-center">
                   <p className="font-(family-name:--font-headline) text-[20px] font-extrabold text-navy">{routeMiles.toFixed(1)} mi</p>
-                  <p className="text-[14px] text-wa-body">walk</p>
+                  <p className="text-[14px] text-wa-body">route</p>
                 </div>
               )}
               {hasStops && (
@@ -674,7 +674,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               }}
               className="w-full rounded-xl bg-blue py-4 text-[17px] font-bold text-white"
             >
-              Join this walk
+              Join this walk audit
             </button>
             <div className="text-center text-[15px] text-wa-body">
               <p>{laterOnPhone ? COPY_NEXT_LATER : COPY_NEXT_NOW}</p>
@@ -863,7 +863,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
             }}
             className="w-full rounded-xl border-2 border-blue bg-white py-3.5 text-[17px] font-bold text-blue"
           >
-            See how the walk works
+            See how the walk audit works
           </button>
         </div>
       )}
@@ -1102,7 +1102,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               onClick={() => setView('walk')}
               className="mb-2 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-blue"
             >
-              <ArrowLeft size={16} weight="bold" /> Back to the walk
+              <ArrowLeft size={16} weight="bold" /> Back to the map
             </button>
             <h2 tabIndex={-1} data-view-heading className="text-lg font-bold text-navy outline-none">Your overall take</h2>
             <p className="mb-3 mt-1 text-[15px] text-wa-body">About two minutes. Your photos are already saved.</p>
@@ -1209,7 +1209,7 @@ export default function WalkAuditClient({ token, audit }: Props) {
               onClick={() => setView('walk')}
               className="mb-2 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-blue"
             >
-              <ArrowLeft size={16} weight="bold" /> Back to the walk
+              <ArrowLeft size={16} weight="bold" /> Back to the map
             </button>
             <h2 tabIndex={-1} data-view-heading className="text-lg font-bold text-navy outline-none">{activeModule.name}</h2>
             <p className="mb-4 mt-1 text-[15px] text-wa-body">Answer what you can. Skip anything that doesn&apos;t apply.</p>

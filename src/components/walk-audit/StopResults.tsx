@@ -143,22 +143,25 @@ export function summarizeStops(stops: AuditStop[], submissions: SubmissionLike[]
 // Words through the copy step (build plan, Tue Dec 15).
 // Walkers who said "looked fine at a glance" count in the meter, so "4 of 4"
 // never reads as unanimous when 7 more said fine (gate review 16 Next 2).
-const COPY_METER_LINE = (people: number, t: { no: number; yes: number; glance: number; unsure: number }) => {
+const COPY_METER_LINE = (people: number, walked: number | undefined, t: { no: number; yes: number; glance: number; unsure: number }) => {
   const fine = t.yes + t.glance
   const skipped = Math.max(0, people - t.no - fine - t.unsure)
   const parts = [
     `${t.no} said no`,
-    fine > 0 ? `${fine} said yes${t.glance > 0 ? ' or fine at a glance' : ''}` : null,
+    fine > 0 ? `${fine} said yes${t.glance > 0 ? ' or it looked fine' : ''}` : null,
     t.unsure > 0 ? `${t.unsure} ${t.unsure === 1 ? 'wasn’t' : 'weren’t'} sure` : null,
     skipped > 0 ? `${skipped} skipped it` : null,
   ].filter(Boolean)
-  return `Of the ${people} ${people === 1 ? 'walker' : 'walkers'} here: ${parts.join(', ')}.`
+  const who = walked && walked > people
+    ? `${people} of the ${walked} walkers stopped here`
+    : `${people} ${people === 1 ? 'walker' : 'walkers'} stopped here`
+  return `${who}: ${parts.join(', ')}.`
 }
 
 const SHOWN_AT_FIRST = 5
 const YES_SHOWN_AT_FIRST = 5
 
-function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: string) => void }) {
+function StopCard({ summary, walked, onPhoto }: { summary: StopSummary; walked?: number; onPhoto: (url: string) => void }) {
   const [showAll, setShowAll] = useState(false)
   const [showAllYes, setShowAllYes] = useState(false)
   const problems = summary.tallies.filter((t) => t.no > 0)
@@ -197,7 +200,7 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
                   <div className="h-full bg-wa-problem" style={{ width: `${noPct}%` }} />
                 </div>
                 {/* Who the meter counts, so "4 of 4" never reads as the whole group (review 13 Next 4). */}
-                <p className="mt-1 text-[14px] text-wa-body">{COPY_METER_LINE(summary.people, t)}</p>
+                <p className="mt-1 text-[14px] text-wa-body">{COPY_METER_LINE(summary.people, walked, t)}</p>
                 {t.notes.slice(0, 4).map((note, i) => (
                   <div key={i} className="mt-2 flex items-start gap-2.5 border-l-2 border-wa-problem/50 pl-2.5">
                     {note.photoUrl && (
@@ -261,8 +264,10 @@ function StopCard({ summary, onPhoto }: { summary: StopSummary; onPhoto: (url: s
   )
 }
 
-export default function StopResults({ summaries, onDownload, onPhoto }: {
+export default function StopResults({ summaries, walked, onDownload, onPhoto }: {
   summaries: StopSummary[]
+  /** Everyone who walked, so a stop's line reads "19 of the 37 walkers stopped here". */
+  walked?: number
   onDownload: () => void
   onPhoto: (url: string) => void
 }) {
@@ -278,7 +283,7 @@ export default function StopResults({ summaries, onDownload, onPhoto }: {
         </div>
       </div>
       <div className="space-y-5">
-        {withAnswers.map((s) => <StopCard key={s.stop.id} summary={s} onPhoto={onPhoto} />)}
+        {withAnswers.map((s) => <StopCard key={s.stop.id} summary={s} walked={walked} onPhoto={onPhoto} />)}
       </div>
       <button
         onClick={onDownload}

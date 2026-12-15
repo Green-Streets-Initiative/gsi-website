@@ -67,7 +67,7 @@ const COPY_WHAT_IT_IS = 'A walk audit is a group walk where neighbors check how 
 const COPY_INTRO = 'About an hour. You stop at a few places, answer up to 8 quick questions at each one on your phone and take photos. No app to download. Afterward, the walk\u2019s leader takes what the group found to the city.'
 const COPY_PICTURE_CAPTION = 'What you\u2019ll see on your phone'
 const COPY_DATA_LEAD = 'On a town committee or a walking or biking group?'
-const COPY_DATA_LINK = 'Get the results of every walk'
+const COPY_DATA_LINK = 'Get the results of every walk audit'
 
 const TEST_AUDIT_ID = 'a709603b-1edb-4d3a-becd-9168373e56a3'
 
@@ -114,7 +114,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
       <figcaption className="mb-2 text-center text-[15px] font-semibold text-navy">{COPY_PICTURE_CAPTION}</figcaption>
       <div className="relative overflow-hidden rounded-[28px] border-[6px] border-navy bg-white shadow-md">
         <Image src={PHONE.src} alt={PHONE.alt} width={PHONE.w} height={PHONE.h} priority className="h-auto w-full" sizes={sizes} />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-white/0 to-white" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-white/0 to-white" />
       </div>
     </figure>
   )
@@ -177,7 +177,7 @@ export default async function WalkAuditsPage({ searchParams }: { searchParams: P
               <h2 className="font-(family-name:--font-headline) text-[1.5rem] font-extrabold">
                 {walks.length > 0 ? 'No walk audit near you?' : 'Join a walk audit, or host one'}
               </h2>
-              <HostForm previewError={previewError} previewSent={previewSent} />
+              <HostForm previewError={previewError} previewSent={previewSent} volunteerLine={walks.length === 0} />
             </div>
             {walks.length === 0 && phonePicture}
             <p className="text-[15px] text-wa-body">

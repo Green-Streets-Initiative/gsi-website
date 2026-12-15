@@ -185,14 +185,34 @@ export default function WalkAuditResultsClient({
   const stopsWithAnswers = stopSummaries.filter((st) => st.people > 0 || st.discussions.length > 0)
   const worstAtStops = useMemo(() => {
     let worst: { key: string; stopName: string; no: number; total: number } | null = null
+    // Same count as the stop cards: "looked fine" walkers are in it (review 17 must-fix 1).
     for (const st of stopSummaries) {
-      const top = st.tallies.find((t) => t.no > 0)
-      if (top && (!worst || top.no / top.total > worst.no / worst.total || (top.no / top.total === worst.no / worst.total && top.no > worst.no))) {
-        worst = { key: top.key, stopName: st.stop.name, no: top.no, total: top.total }
+      for (const t of st.tallies) {
+        if (t.no === 0) continue
+        const total = t.total + t.glance
+        // A share from 3 or more walkers beats a 2-of-2 the city would wave off.
+        const solid = total >= 3, worstSolid = !!worst && worst.total >= 3
+        if (!worst || (solid && !worstSolid) || (solid === worstSolid && (t.no / total > worst.no / worst.total || (t.no / total === worst.no / worst.total && t.no > worst.no)))) {
+          worst = { key: t.key, stopName: st.stop.name, no: t.no, total }
+        }
       }
     }
     return worst
   }, [stopSummaries])
+  // Per repair row, how many more walkers said the stop looked fine, so the
+  // repairs card counts like the stop cards ("4 of 11", not "4 of 4").
+  const repairsFine = useMemo(() => {
+    const out: Record<string, number> = {}
+    for (const it of repairs?.items ?? []) {
+      if (it.source !== 'stop') continue
+      const stopId = it.item.split(':')[1]
+      const st = stopSummaries.find((s) => s.stop.id === stopId)
+      const keys = it.questions ?? []
+      const glance = Math.max(0, ...(st?.tallies.filter((t) => keys.includes(t.key)).map((t) => t.glance) ?? []))
+      if (glance > 0) out[it.item] = glance
+    }
+    return out
+  }, [repairs, stopSummaries])
 
   const walkerCount = useMemo(() => {
     const names = new Set<string>()
@@ -495,7 +515,7 @@ export default function WalkAuditResultsClient({
                     onClick={downloadObservations}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-gray-400 bg-white px-3 text-[15px] font-semibold text-navy hover:border-blue"
                   >
-                    <DownloadSimple size={16} weight="bold" /> Spots
+                    <DownloadSimple size={16} weight="bold" /> Places
                   </button>
                 )}
                 {wrapUps.length > 0 && (
@@ -511,14 +531,14 @@ export default function WalkAuditResultsClient({
           )}
         </div>
 
-        {repairs && repairs.items.length > 0 && <RepairsCard token={token} initial={repairs} />}
+        {repairs && repairs.items.length > 0 && <RepairsCard token={token} initial={repairs} fine={repairsFine} />}
 
         {/* How the group rated it, and what to fix first (Impeccable F3: bars, not sentences) */}
         {(ratingRows.length > 0 || topFixes.length > 0) && (
           <div id="ratings" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm">
             {ratingRows.length > 0 && (
               <>
-                <h2 className="text-[18px] font-bold text-navy">How the group rated the walk</h2>
+                <h2 className="text-[18px] font-bold text-navy">How the group rated the street</h2>
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] text-wa-body">
                   {VERDICT_ORDER.map((v) => (
                     <span key={v} className="inline-flex items-center gap-1.5">
@@ -627,6 +647,7 @@ export default function WalkAuditResultsClient({
         {stopsWithAnswers.length > 0 && (
           <StopResults
             summaries={stopSummaries}
+            walked={walkerCount}
             onPhoto={setLightboxSrc}
             onDownload={() => {
               const header = ['stop', 'who', 'when', 'question', 'answer', 'note', 'photo']
@@ -678,7 +699,7 @@ export default function WalkAuditResultsClient({
         {/* Who the walk connected */}
         {connections.length > 0 && (
           <div className="rounded-xl bg-white p-5 shadow-sm">
-            <h2 className="mb-2 text-base font-bold text-navy">Who the walk connected</h2>
+            <h2 className="mb-2 text-base font-bold text-navy">Who the walk audit connected</h2>
             <ul className="list-disc space-y-1 pl-5">
               {connections.map((c, i) => (
                 <li key={i} className="text-[15px] text-wa-body">{c}</li>
@@ -753,7 +774,7 @@ export default function WalkAuditResultsClient({
             )}
           </div>
           {(data.waivers ?? []).length === 0 ? (
-            <p className="mt-2 text-[15px] text-wa-body">Nobody has signed the waiver yet. Everyone signs it when they open the walk link.</p>
+            <p className="mt-2 text-[15px] text-wa-body">Nobody has signed the waiver yet. Everyone signs it when they open the walk audit link.</p>
           ) : (
             <>
               <div className="mt-3 grid grid-cols-2 gap-3">

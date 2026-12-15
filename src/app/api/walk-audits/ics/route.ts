@@ -90,7 +90,7 @@ export async function GET(req: Request) {
     `DTSTAMP:${now.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
     `DTSTART;TZID=America/New_York:${stamp(start)}`,
     `DTEND;TZID=America/New_York:${stamp(end)}`,
-    `SUMMARY:${esc(audit.title)}`,
+    `SUMMARY:${esc(/walk audit/i.test(audit.title) ? audit.title : `${audit.title} walk audit`)}`,
     `LOCATION:${esc([audit.meet_place, audit.city].filter(Boolean).join(', '))}`,
     `DESCRIPTION:${esc(`On the day, open this link on your phone: https://www.gogreenstreets.org/walk-audit/${token}`)}`,
     `URL:https://www.gogreenstreets.org/walk-audit/${token}`,

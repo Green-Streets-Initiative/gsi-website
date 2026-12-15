@@ -272,7 +272,7 @@ export default function StopCheck({
       })
       if (rpcError) throw rpcError
       if (!accepted) {
-        setError('This walk link is no longer active. Check with your organizer.')
+        setError('This walk audit link is no longer active. Check with your organizer.')
         return false
       }
       try { posthog.capture('walk_audit_stop_saved', { stop: index + 1, answered: Object.keys(checks).length, unsure: unsure.length, photos: Object.keys(photos).length }) } catch { /* analytics never blocks */ }
@@ -333,7 +333,7 @@ export default function StopCheck({
       })
       if (rpcError) throw rpcError
       if (!accepted) {
-        setError('This walk link is no longer active. Check with your organizer.')
+        setError('This walk audit link is no longer active. Check with your organizer.')
         return
       }
       try { posthog.capture('walk_audit_group_notes_saved', { stop: index + 1 }) } catch { /* analytics never blocks */ }

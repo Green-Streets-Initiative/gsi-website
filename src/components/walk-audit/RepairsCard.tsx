@@ -22,6 +22,8 @@ export interface RepairItem {
   lng: number
   nos: number
   answered: number
+  /** The stop questions this repair comes from. */
+  questions?: string[]
   photo_url: string | null
   town: string | null
   town_on: boolean
@@ -145,7 +147,9 @@ function StatusChip({ it, kept, queued }: { it: RepairItem; kept: boolean; queue
   return null
 }
 
-export default function RepairsCard({ token, initial }: { token: string; initial: RepairsData }) {
+/** fine: per stop row, walkers who said the stop looked fine at a glance, so the
+ *  count matches the stop cards ("4 of 11", not "4 of 4"; gate review 17). */
+export default function RepairsCard({ token, initial, fine = {} }: { token: string; initial: RepairsData; fine?: Record<string, number> }) {
   const [data, setData] = useState(initial)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -266,14 +270,14 @@ export default function RepairsCard({ token, initial }: { token: string; initial
               <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-bold text-[#191A2E]">{label}</p>
-                <p className="text-[14px] text-[#4B5563]">{place || 'Marked on the walk'}</p>
+                <p className="text-[14px] text-[#4B5563]">{place || 'Marked on the walk audit'}</p>
                 {it.source === 'stop' && it.answered > 1 && (
                   <div className="mt-1 flex items-center gap-2">
                     <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-gray-200" aria-hidden>
-                      <div className="h-full rounded-full bg-[#B45309]" style={{ width: `${(it.nos / it.answered) * 100}%` }} />
+                      <div className="h-full rounded-full bg-[#B45309]" style={{ width: `${(it.nos / (it.answered + (fine[it.item] ?? 0))) * 100}%` }} />
                     </div>
                     <span className="text-[14px] text-[#4B5563]">
-                      {it.nos} of {it.answered} walkers{extra.length > 0 ? ', and marked on the walk' : ''}
+                      {it.nos} of {it.answered + (fine[it.item] ?? 0)} walkers{extra.length > 0 ? ', and marked on the walk audit' : ''}
                     </span>
                   </div>
                 )}
