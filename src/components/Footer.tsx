@@ -133,6 +133,11 @@ export default function Footer({ variant = 'dark', street = false, locale, newsl
                 </Link>
               </li>
               <li>
+                <Link href={href('/getting-around')} className={`text-sm transition-colors ${t.link}`}>
+                  {tr('footer.getting_around')}
+                </Link>
+              </li>
+              <li>
                 <Link href={href('/events')} className={`text-sm transition-colors ${t.link}`}>
                   {tr('footer.events')}
                 </Link>
