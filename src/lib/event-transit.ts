@@ -17,8 +17,19 @@ export interface NearestTransit {
   bus: NearestTransitStop | null
 }
 
-/** Minutes on foot, the event page's rule (80 m a minute, at least 1). */
+/** Minutes on foot, the event page's rule (80 m a minute, at least 1). A
+ *  straight line: used to choose which stop to show, not as the walk we print. */
 export const walkMinutes = (m: number) => Math.max(1, Math.ceil(m / 80))
+
+/**
+ * The walk a person reads, "About 16 min walk to Alewife": the Shift app's
+ * street estimate (lib/event-strip travelEstimate): street miles are the
+ * straight line x 1.4 plus 0.15, at 3 mph, rounded up. The straight line said
+ * 9 min to Alewife from Danehy Park, where the host says about 15 (Shift gate
+ * 2026-12-15).
+ */
+export const streetWalkMinutes = (m: number) =>
+  Math.max(1, Math.ceil(((m / 1609.34) * 1.4 + 0.15) * 20 - 1e-9))
 
 /** Walks past these aren't "near" enough to put on a card. */
 const RAIL_MAX_MIN = 15
@@ -26,6 +37,7 @@ const BUS_MAX_MIN = 10
 /** A station this close wins over a closer bus stop: the T is the easier ride to find. */
 const RAIL_PREFERRED_MIN = 10
 
+/** `walk` is the street estimate a card prints (streetWalkMinutes). */
 export type CardTransit = { kind: 'rail' | 'bus'; stop: NearestTransitStop; walk: number }
 
 /** The one stop a card shows, or null when nothing is a short walk away. */
@@ -33,9 +45,11 @@ export function cardTransit(t: NearestTransit | null | undefined): CardTransit |
   if (!t) return null
   const rail = t.rail ? { kind: 'rail' as const, stop: t.rail, walk: walkMinutes(t.rail.meters) } : null
   const bus = t.bus ? { kind: 'bus' as const, stop: t.bus, walk: walkMinutes(t.bus.meters) } : null
-  if (rail && rail.walk <= RAIL_PREFERRED_MIN) return rail
-  if (bus && bus.walk <= BUS_MAX_MIN) return bus
-  if (rail && rail.walk <= RAIL_MAX_MIN) return rail
+  // Chosen on the straight-line minutes the limits were set in; printed as the street estimate.
+  const shown = (x: { kind: 'rail' | 'bus'; stop: NearestTransitStop }): CardTransit => ({ ...x, walk: streetWalkMinutes(x.stop.meters) })
+  if (rail && rail.walk <= RAIL_PREFERRED_MIN) return shown(rail)
+  if (bus && bus.walk <= BUS_MAX_MIN) return shown(bus)
+  if (rail && rail.walk <= RAIL_MAX_MIN) return shown(rail)
   return null
 }
 

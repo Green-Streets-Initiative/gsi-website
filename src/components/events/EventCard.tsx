@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { eventPath } from '@/lib/events-url'
 import { Calendar, Bookmark, Route, Users } from 'lucide-react'
-import { type CommunityEvent, getTypeMeta, getTagMeta, haversine, isDeadline, eventDayKeys, isMultiDay, eventRideStyle, isNoDrop, parseEventDate } from '@/lib/events'
+import { type CommunityEvent, getTypeMeta, showsEventType, displayTitle, getTagMeta, haversine, isDeadline, eventDayKeys, isMultiDay, eventRideStyle, isNoDrop, parseEventDate } from '@/lib/events'
 import { withLang } from '@/lib/site-i18n'
 import { typeLabel, tagLabel, rideLevelLabel, rideLengthL, distanceL, timeL, dateRangeShortL, ledInLineL, lineNames } from '@/lib/events-i18n'
 import { typeInk, tagInk, rideStyleInk, TINT } from '@/lib/events-tone'
@@ -89,7 +89,10 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
   }
   const { locale, t } = useEventsI18n()
   const meta = getTypeMeta(event.event_type)
-  const metaLabel = typeLabel(event.event_type, locale)
+  // No type on a run stored as a walk ("Walking Tour" on a 5K, the app's rule).
+  const metaLabel = showsEventType(event.event_type, event.title) ? typeLabel(event.event_type, locale) : null
+  // Our own titles without the long dash; another host's as written.
+  const title = displayTitle(event.title, event.organizer_name)
   const Icon = EVENT_TYPE_ICONS[meta.icon] ?? Calendar
   // The type's color for this surface: the navy-tuned one, or its ink on cream.
   const ink = typeInk(meta, tone)
@@ -208,7 +211,7 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
           <img ref={flyerRef} src={event.image_url!} alt="" hidden onError={() => setFlyerOk(false)} />
         </>
       )}
-      <Link href={withLang(eventPath(event, hrefBase), locale)} onClick={onOpen} className={`absolute inset-0 z-10 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}`} aria-label={event.title} />
+      <Link href={withLang(eventPath(event, hrefBase), locale)} onClick={onOpen} className={`absolute inset-0 z-10 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}`} aria-label={title} />
 
       {/* Desktop time column */}
       <div className={D("hidden w-[76px] shrink-0 flex-col lg:flex")}>
@@ -245,12 +248,14 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
 
       {/* Body */}
       <div className="ev-body min-w-0 flex-1">
-        <p className={D("text-[14px] font-semibold leading-snug lg:hidden")} style={{ color: ink }}>
-          {metaLabel}
-        </p>
-        <h3 className={D(`mt-0.5 line-clamp-3 font-(family-name:--font-headline) text-[17px] font-extrabold leading-snug tracking-[-0.01em] sm:text-[18px] lg:mt-0 lg:line-clamp-2 lg:text-[17px] ${off ? 'text-(--ev-ink-75)' : 'text-(--ev-ink)'}`)}>
+        {metaLabel && (
+          <p className={D("text-[14px] font-semibold leading-snug lg:hidden")} style={{ color: ink }}>
+            {metaLabel}
+          </p>
+        )}
+        <h3 className={D(`${metaLabel ? 'mt-0.5' : ''} line-clamp-3 font-(family-name:--font-headline) text-[17px] font-extrabold leading-snug tracking-[-0.01em] sm:text-[18px] lg:mt-0 lg:line-clamp-2 lg:text-[17px] ${off ? 'text-(--ev-ink-75)' : 'text-(--ev-ink)'}`)}>
           {off && <span className="mr-2 inline-block rounded-full bg-[#FBE4DF] px-2 py-0.5 align-middle font-(family-name:--font-gsi) text-[13px] font-bold leading-tight text-(--ev-danger)">{t('card.cancelled')}</span>}
-          <span className={off ? 'line-through' : undefined}>{event.title}</span>
+          <span className={off ? 'line-through' : undefined}>{title}</span>
         </h3>
         <p className={D(`mt-1 text-[14px] leading-snug text-(--ev-ink-75) lg:hidden ${off ? 'line-through' : ''}`)}>
           {metaLine(when, null)}
@@ -268,8 +273,8 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
         {/* Desktop: the type never truncates; the place does. */}
         <p className={D("mt-0.5 hidden min-w-0 text-[14px] leading-snug text-(--ev-ink-75) lg:flex")}>
           <span className="shrink-0 whitespace-pre">
-            <span className="font-medium" style={{ color: ink }}>{metaLabel}</span>
-            {(whenLg || organizer || place) && ' · '}
+            {metaLabel && <span className="font-medium" style={{ color: ink }}>{metaLabel}</span>}
+            {metaLabel && (whenLg || organizer || place) && ' · '}
           </span>
           {/* The town (or sign) has its own column; this line keeps the venue. */}
           <span className="truncate">{metaLine(whenLg, place)}</span>

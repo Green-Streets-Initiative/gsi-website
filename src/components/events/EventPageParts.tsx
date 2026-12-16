@@ -15,7 +15,7 @@ import { gaEvent } from '@/lib/ga'
 import { type CommunityEvent, directionsUrl, parseEventDate } from '@/lib/events'
 import type { SiteLocale } from '@/lib/site-i18n'
 import { lineNames, type EventsT } from '@/lib/events-i18n'
-import { stopTags } from '@/lib/event-transit'
+import { stopTags, streetWalkMinutes } from '@/lib/event-transit'
 import { capitalizeStopName, fetchBikeShareDocks, fetchMBTAStops, fetchTrainStops } from '@/lib/nearby/live-data'
 import type { BluebikeStationLive, MBTAStopLive } from '@/lib/wayfinding/types'
 import type { EventHost } from '@/lib/event-hosts'
@@ -169,7 +169,9 @@ export function GettingThere({
   const train = nearestStop(live.train)
   const bus = nearestStop(live.bus)
   const rows: Row[] = []
-  const minWalk = (m: number) => t('gt.walk', { min: walkMin(m) })
+  // "About 16 min walk": the street estimate the cards print (the Shift app's rule, gate
+  // 2026-12-15: a straight line said 9 min where the host says about 15).
+  const minWalk = (m: number) => t('gt.walk', { min: streetWalkMinutes(m) })
 
   if (train) {
     const b = lineBadge(train.routeIds[0])

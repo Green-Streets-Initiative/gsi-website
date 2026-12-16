@@ -1,6 +1,6 @@
 import type { CommunityEvent } from './events'
 import { eventUrl } from '@/lib/events-url'
-import { parseEventDate, formatTime, eventImages, eventLastDay, isMultiDay, dateRangeShort } from './events'
+import { parseEventDate, formatTime, eventImages, eventLastDay, isMultiDay, dateRangeShort, displayTitle } from './events'
 import { eventBodyPlain } from './event-body'
 import type { SiteLocale } from './site-i18n'
 import type { EventsKey } from './site-strings/events'
@@ -130,7 +130,8 @@ function trimToWord(text: string, max: number): string {
  * Workshop at BPL South Boston" does not need ", Boston").
  */
 export function buildEventTitle(event: CommunityEvent, recurring: boolean, locale: SiteLocale = 'en'): string {
-  const name = event.title.trim()
+  // Our own titles without the long dash, as the page shows them (displayTitle).
+  const name = displayTitle(event.title.trim(), event.organizer_name)
   const rawTown = townFromAddress(event.location_address)
   const town = rawTown && !name.toLowerCase().includes(rawTown.toLowerCase()) ? rawTown : null
   const when = whenLabelL(event, recurring, locale)
