@@ -9,7 +9,7 @@ import '@/components/events/events-tone.css'
 import OrganizerChannels from '@/components/rides/OrganizerChannels'
 import { loadHostPage, hostPath, hostRuns } from '@/lib/hosts'
 import { eventHref, eventPath } from '@/lib/events-url'
-import { formatTime, getTagMeta, getTypeMeta, parseEventDate } from '@/lib/events'
+import { formatTime, getTagMeta, getTypeMeta, parseEventDate, showsEventType, displayTitle } from '@/lib/events'
 import { SITE_URL } from '@/lib/seo'
 import type { CommunityEvent } from '@/lib/events'
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const live = upcoming.filter((ev) => ev.schedule_status !== 'cancelled')
   const runs = hostRuns(live.length > 0 ? live : recent)
   const next = live[0]
-  const nextLine = next ? `Next: ${monthDay(next.event_date).wk}, ${monthDay(next.event_date).md}, ${next.title}. ` : ''
+  const nextLine = next ? `Next: ${monthDay(next.event_date).wk}, ${monthDay(next.event_date).md}, ${displayTitle(next.title, next.organizer_name)}. ` : ''
   const about = host.description
     || `${live.length > 0 ? `${live.length} upcoming` : 'Recent'} ${runs} with ${host.name}. Add them to your calendar or join one.`
   const full = `${nextLine}${about}`
@@ -58,6 +58,8 @@ function EventRow({ ev }: { ev: CommunityEvent }) {
   const time = ev.event_time ? formatTime(ev.event_time) : null
   const place = ev.location_name && ev.location_name !== 'See event page for details' ? ev.location_name : null
   const off = ev.schedule_status === 'cancelled'
+  // The Shift app's rules: no "Walking Tour" on a parkrun or 5K, and our own titles without the long dash.
+  const type = showsEventType(ev.event_type, ev.title) ? getTypeMeta(ev.event_type).label : null
   return (
     <li>
       {/* A Shift ride opens its own page on that date, where people RSVP. */}
@@ -67,10 +69,10 @@ function EventRow({ ev }: { ev: CommunityEvent }) {
           <span className="text-[15px] font-bold text-(--ev-ink)">{md}</span>
         </div>
         <div className="min-w-0">
-          <p className={`text-[15px] font-semibold leading-snug ${off ? 'text-(--ev-ink-75) line-through' : 'text-(--ev-ink)'}`}>{ev.title}</p>
+          <p className={`text-[15px] font-semibold leading-snug ${off ? 'text-(--ev-ink-75) line-through' : 'text-(--ev-ink)'}`}>{displayTitle(ev.title, ev.organizer_name)}</p>
           <p className="mt-0.5 text-[14px] text-(--ev-ink-75)">
             {off && <span className="mr-1.5 rounded-full bg-[#FBE4DF] px-2 py-0.5 text-[13px] font-bold text-(--ev-danger)">Cancelled</span>}
-            {[getTypeMeta(ev.event_type).label, time, place].filter(Boolean).join(' · ')}
+            {[type, time, place].filter(Boolean).join(' · ')}
           </p>
         </div>
       </Link>

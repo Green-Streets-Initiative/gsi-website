@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import '@/components/events/events-tone.css'
 import { loadHostPage, hostPath } from '@/lib/hosts'
 import { eventHref, eventPath } from '@/lib/events-url'
-import { formatTime, parseEventDate } from '@/lib/events'
+import { formatTime, parseEventDate, displayTitle } from '@/lib/events'
 import { SITE_URL } from '@/lib/seo'
 
 /**
@@ -41,7 +41,7 @@ export default async function Embed({ params }: { params: Promise<{ slug: string
                     <span className="text-[14px] font-bold text-(--ev-ink)">{d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                   </div>
                   <div className="min-w-0">
-                    <p className={`text-[15px] font-semibold leading-snug ${off ? 'text-(--ev-ink-75) line-through' : 'text-(--ev-ink)'}`}>{ev.title}</p>
+                    <p className={`text-[15px] font-semibold leading-snug ${off ? 'text-(--ev-ink-75) line-through' : 'text-(--ev-ink)'}`}>{displayTitle(ev.title, ev.organizer_name)}</p>
                     <p className="text-[14px] text-(--ev-ink-75)">
                       {off && <span className="mr-1.5 font-bold text-(--ev-danger)">Cancelled</span>}
                       {[ev.event_time ? formatTime(ev.event_time) : null, place].filter(Boolean).join(' · ')}

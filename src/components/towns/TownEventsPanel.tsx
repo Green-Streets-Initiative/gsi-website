@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { eventPath } from '@/lib/events-url'
 import { Calendar } from 'lucide-react'
-import { formatDistance, getTagMeta, getTypeMeta, parseEventDate, TYPE_FILTER_ORDER } from '@/lib/events'
+import { formatDistance, getTagMeta, getTypeMeta, parseEventDate, TYPE_FILTER_ORDER, showsEventType, displayTitle } from '@/lib/events'
 import { EVENT_TYPE_ICONS } from '@/components/events/event-type-icons'
 import type { TownEvent } from '@/lib/towns/queries'
 import { isMultiDay } from '@/lib/event-days'
@@ -83,7 +83,9 @@ export default function TownEventsPanel({ events, townName, tone = 'dark', local
   const groupOrder = ['open_streets', ...TYPE_FILTER_ORDER.filter((t) => t !== 'open_streets')]
   const groups: Array<{ type: string; items: TownEvent[] }> = []
   for (const type of groupOrder) {
-    const items = events.filter((e) => normalizeType(e.event_type) === type)
+    // A parkrun or 5K stored as a walking tour goes under Other, not Walking Tour
+    // (showsEventType, the Shift app's rule).
+    const items = events.filter((e) => (showsEventType(e.event_type, e.title) ? normalizeType(e.event_type) : 'other') === type)
     if (items.length > 0) groups.push({ type, items })
   }
 
@@ -123,7 +125,7 @@ export default function TownEventsPanel({ events, townName, tone = 'dark', local
                     href={withLang(eventPath(e), locale)}
                     className={t.row}
                   >
-                    <p className={t.title}>{e.title}</p>
+                    <p className={t.title}>{displayTitle(e.title, e.organizer_name)}</p>
                     <p className={t.meta}>
                       {recurring(e)}
                       {when(e)}

@@ -2,7 +2,7 @@ import 'server-only'
 import { cache } from 'react'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { loadOrganizerEvents } from '@/app/events/_lib/load'
-import type { CommunityEvent } from '@/lib/events'
+import { showsEventType, type CommunityEvent } from '@/lib/events'
 
 /**
  * Host pages: one public page per group that hosts walks and rides on the
@@ -40,9 +40,10 @@ export interface HostPage {
 }
 
 /** What a host's events are, in a few words, for titles: "group rides", "walks", "rides and walks", "events". */
-export function hostRuns(events: Pick<CommunityEvent, 'event_type'>[]): string {
+export function hostRuns(events: Pick<CommunityEvent, 'event_type' | 'title'>[]): string {
   const rides = events.filter((e) => e.event_type === 'group_ride' || e.event_type === 'guided_ride').length
-  const walks = events.filter((e) => e.event_type === 'walking_tour').length
+  // A parkrun or 5K stored as a walking tour isn't a walk (showsEventType, the Shift app's rule).
+  const walks = events.filter((e) => e.event_type === 'walking_tour' && showsEventType(e.event_type, e.title)).length
   if (events.length === 0 || rides + walks < events.length / 2) return 'events'
   if (walks === 0) return 'group rides'
   if (rides === 0) return 'walks'
