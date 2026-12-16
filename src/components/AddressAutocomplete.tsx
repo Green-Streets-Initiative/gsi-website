@@ -275,7 +275,7 @@ export default function AddressAutocomplete({
   return (
     <div ref={containerRef} className="relative">
       {label !== null && (
-        <label htmlFor={inputId} className={hideLabel ? 'sr-only' : `mb-1.5 block text-sm font-medium ${isDark ? 'text-white' : 'text-[#191A2E]'}`}>
+        <label htmlFor={inputId} className={hideLabel ? 'sr-only' : `mb-1.5 block text-[0.9375rem] font-medium ${isDark ? 'text-white' : 'text-[#191A2E]'}`}>
           {label || <>Address <span aria-hidden="true" className={isDark ? 'text-lime' : 'text-[#E05252]'}>*</span></>}
         </label>
       )}
@@ -306,7 +306,7 @@ export default function AddressAutocomplete({
         placeholder={placeholder}
         className={isDark
           ? 'w-full rounded-xl border border-white/[0.12] bg-white/[0.06] px-4 py-3 text-[0.9375rem] text-white outline-none transition-colors placeholder:text-white/60 focus:border-[#BAF14D]'
-          : 'w-full rounded-xl border border-[rgba(25,26,46,0.12)] bg-white px-4 py-3 text-[0.9375rem] text-[#191A2E] outline-none transition-colors placeholder:text-[#5A5C6E] focus:border-[#2D6A4F]'
+          : 'w-full rounded-xl border border-[rgba(25,26,46,0.12)] bg-white px-4 py-3 text-[0.9375rem] text-[#191A2E] outline-none transition-colors placeholder:text-[#5A5C6E] placeholder:text-[0.875em] focus:border-[#2D6A4F] text-ellipsis'
         }
       />
       <ul

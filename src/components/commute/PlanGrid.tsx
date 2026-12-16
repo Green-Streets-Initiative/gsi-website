@@ -90,7 +90,7 @@ const STICKY_TOP = 'top-[60px]'
 export default function PlanGrid({ rows, expanded, onToggle, stickyTopClass = STICKY_TOP, onGuideEvent, locale = 'en', labels }: {
   rows: PlanGridRow[]
   /** A host page's own words for the pick badge and the emissions column. */
-  labels?: { pick?: string; emissions?: string }
+  labels?: { pick?: string; emissions?: string; way?: string }
   locale?: SiteLocale
   expanded: string | null
   onToggle: (key: string) => void
@@ -106,7 +106,7 @@ export default function PlanGrid({ rows, expanded, onToggle, stickyTopClass = ST
     <div className="min-w-0 overflow-clip rounded-[12px] border border-[rgba(25,26,46,0.12)] bg-white shadow-[0_1px_2px_rgba(25,26,46,0.05)]">
       <div className={`sticky ${stickyTopClass} z-[5] grid ${GRID_CLASS} items-center border-b border-[rgba(25,26,46,0.12)] bg-[#FAFBF8] py-2.5 text-[0.8125rem] font-bold uppercase leading-[1.3] tracking-[0.05em] text-[#4A4D68]`} role="row" aria-hidden>
         <span />
-        <span>{t('grid.col_way')}</span>
+        <span>{labels?.way ?? t('grid.col_way')}</span>
         <span>{t('grid.col_leave')}</span>
         <span>{t('grid.col_door')}</span>
         <span className="hidden min-[560px]:block">{t('grid.col_day')}</span>
@@ -140,7 +140,7 @@ export default function PlanGrid({ rows, expanded, onToggle, stickyTopClass = ST
                   )}
                   {r.weather && <WeatherChip flag={r.weather.flag} label={r.weather.label} />}
                 </span>
-                {r.sub && <span className="mt-0.5 block truncate text-[0.875rem] leading-snug text-[#4A4D68]">{r.sub}</span>}
+                {r.sub && <span className="mt-0.5 block break-words text-[0.875rem] leading-snug text-[#4A4D68]">{r.sub}</span>}
               </span>
               <span className="self-center text-[1rem] font-bold leading-tight tabular-nums text-[#191A2E]">
                 {r.leaveBy ?? '—'}

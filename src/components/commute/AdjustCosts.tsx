@@ -53,13 +53,19 @@ export default function AdjustCosts({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between px-4 py-3 text-left text-[0.875rem] font-semibold text-[#191A2E]"
+        className="grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-3 text-left text-[0.9375rem] font-semibold text-[#191A2E]"
       >
-        <span className="shrink-0 whitespace-nowrap">{t('costs.title')}</span>
-        <span className="flex min-w-0 items-center gap-2 text-right text-[0.9375rem] font-normal text-[#5A5C6E]">
-          {!open && `${vehicleLabel(vehicle, locale)}${vehicle === 'none' ? '' : ` · ${t('costs.parking_seg', { value: parkingPerDay > 0 ? t('costs.per_day', { amount: `$${parkingPerDay}` }) : parkingKnownFree ? t('costs.free') : t('costs.not_counted') })}`} · ${t(daysPerWeek === 1 ? 'costs.days_week_one' : 'costs.days_week_other', { n: daysPerWeek })}`}
+        {/* Title and one Change on top, the values on their own full line (gate 12-16: four right-aligned scraps on a phone). */}
+        <span>{t('costs.title')}</span>
+        <span className="flex items-center gap-1.5 font-semibold text-[#2D6A4F]">
+          {!open && t('costs.change')}
           <CaretDown size={16} weight="regular" className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
         </span>
+        {!open && (
+          <span className="col-span-2 min-w-0 text-[0.9375rem] font-normal text-[#4A4D68]">
+            {`${vehicleLabel(vehicle, locale)}${vehicle === 'none' ? '' : `, ${t('costs.parking_seg', { value: parkingPerDay > 0 ? t('costs.per_day', { amount: `$${parkingPerDay}` }) : parkingKnownFree ? t('costs.free') : t('costs.not_counted') })}`}, ${t(daysPerWeek === 1 ? 'costs.days_week_one' : 'costs.days_week_other', { n: daysPerWeek })}`}
+          </span>
+        )}
       </button>
       {open && (
         <div id={id} className="space-y-5 border-t border-[rgba(25,26,46,0.09)] px-4 py-4">

@@ -18,7 +18,6 @@
 import type { BluebikeStationLive, MBTAStopLive, BikeParkingSpot } from '@/lib/wayfinding/types'
 import { bikeShareDocksNear } from '@/lib/nearby/bike-share-systems'
 
-const OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
 const MBTA_CACHE_TTL = 30 * 60 * 1000
 
 export interface StopRoute {
@@ -657,25 +656,15 @@ export function shuttleVehicleLabel(routeName: string): string {
 }
 
 export async function fetchBikeParking(lat: number, lng: number, radiusMeters = 1000): Promise<BikeParkingSpot[]> {
+  // Through our own route, which tries the Overpass mirrors in turn and
+  // caches; it answers [] rather than an error when all of them are down.
   try {
-    const query = `
-      [out:json][timeout:10];
-      node["amenity"="bicycle_parking"](around:${radiusMeters},${lat},${lng});
-      out body;
-    `
-    const res = await fetch(OVERPASS_URL, {
-      method: 'POST',
-      body: `data=${encodeURIComponent(query)}`,
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    })
-    const data = await res.json()
-
-    return (data.elements || []).map((el: { lat: number; lon: number; tags?: Record<string, string> }) => ({
-      lat: el.lat,
-      lng: el.lon,
-      type: el.tags?.bicycle_parking ?? 'rack',
-      capacity: el.tags?.capacity ? parseInt(el.tags.capacity) : null,
-      distance_meters: haversineDist(lat, lng, el.lat, el.lon),
+    const res = await fetch(`/api/nearby/bike-parking?lat=${lat.toFixed(5)}&lng=${lng.toFixed(5)}&r=${Math.round(radiusMeters)}`)
+    if (!res.ok) return []
+    const data = await res.json() as { spots?: { lat: number; lng: number; type: string; capacity: number | null }[] }
+    return (data.spots || []).map((sp) => ({
+      ...sp,
+      distance_meters: haversineDist(lat, lng, sp.lat, sp.lng),
     })).sort((a: BikeParkingSpot, b: BikeParkingSpot) => a.distance_meters - b.distance_meters)
   } catch {
     return []

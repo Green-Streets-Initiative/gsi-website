@@ -105,6 +105,10 @@ export interface LegLive {
   /** The leg's stretch of the line, [lng, lat] runs for the map. */
   shapes: [number, number][][]
   color: string
+  /** Where the leg boards and gets off, placed from the line's own stop list
+   *  (the engine gives no arrival coordinates; nearby stops may not list it). */
+  boardAt: LatLng | null
+  alightAt: LatLng | null
 }
 
 interface CorridorMeta {
@@ -194,10 +198,18 @@ export async function fetchLegLive(leg: TransitLeg, stops: MBTAStop[], signal?: 
   }
 
   const direction = meta ? resolveDirection(meta, leg) : leg.direction_id ?? null
+  // A stop placed from the line's own stop list (by id, then name)
+  const lineStop = (id: string | null, name: string): LatLng | null => {
+    for (const d of meta?.directions ?? []) {
+      const s = d.stops[stopIndex(d.stops, id, name)]
+      if (s) return { lat: s.lat, lng: s.lng }
+    }
+    return null
+  }
   const from = leg.departure_stop_lat != null && leg.departure_stop_lng != null
     ? { lat: leg.departure_stop_lat, lng: leg.departure_stop_lng }
-    : stops.find((s) => norm(s.name) === norm(leg.departure_stop_name)) ?? null
-  const to = stops.find((s) => norm(s.name) === norm(leg.arrival_stop_name)) ?? null
+    : stops.find((s) => norm(s.name) === norm(leg.departure_stop_name)) ?? lineStop(leg.departure_stop_id, leg.departure_stop_name)
+  const to = stops.find((s) => norm(s.name) === norm(leg.arrival_stop_name)) ?? lineStop(leg.arrival_stop_id, leg.arrival_stop_name)
   const shapes = meta ? trimShapes(meta.polylines, from, to) : []
 
   // Live times at the boarding stop, from the app's nearby-transit (the one
@@ -225,6 +237,8 @@ export async function fetchLegLive(leg: TransitLeg, stops: MBTAStop[], signal?: 
     headwayLabel: meta?.frequency?.label ?? null,
     shapes,
     color,
+    boardAt: from ? { lat: from.lat, lng: from.lng } : null,
+    alightAt: to ? { lat: to.lat, lng: to.lng } : null,
   }
 }
 
@@ -265,14 +279,14 @@ function walkMinutes(a: LatLng, b: LatLng): number {
 }
 
 /** The walk to the first stop and from the last, when the stops can be placed. */
-export function transitWalkLegs(plan: AdvisorResult, home: LatLng, office: LatLng, officeName: string): WalkLeg[] {
+export function transitWalkLegs(plan: AdvisorResult, home: LatLng, office: LatLng, officeName: string, live?: (LegLive | null)[]): WalkLeg[] {
   const first = plan.transit_legs[0]
   const last = plan.transit_legs[plan.transit_legs.length - 1]
   if (!first || !last) return []
   const out: WalkLeg[] = []
   const board = stopPoint(plan, first.departure_stop_name, first.departure_stop_lat, first.departure_stop_lng)
   if (board) out.push({ key: 'walk:0', from: home, to: board, minutes: walkMinutes(home, board), placeName: first.departure_stop_name })
-  const alight = stopPoint(plan, last.arrival_stop_name)
+  const alight = stopPoint(plan, last.arrival_stop_name) ?? live?.[plan.transit_legs.length - 1]?.alightAt ?? null
   if (alight) out.push({ key: 'walk:1', from: alight, to: office, minutes: walkMinutes(alight, office), placeName: officeName })
   return out
 }
