@@ -36,6 +36,7 @@ type ParsedAddress = {
 type Props = {
   value: string
   onChange: (address: string) => void
+  onLookup?: (state: 'idle' | 'pending' | 'failed') => void
   onCityDetected?: (city: string) => void
   onPlaceSelected?: (place: PlaceData) => void
   onAddressParsed?: (parsed: ParsedAddress) => void
@@ -60,6 +61,7 @@ type Props = {
 export default function AddressAutocomplete({
   value,
   onChange,
+  onLookup,
   onCityDetected,
   onPlaceSelected,
   onAddressParsed,
@@ -141,6 +143,10 @@ export default function AddressAutocomplete({
   }, [includeAreas, nearLat, nearLng, parsesAddress])
 
   function handleInput(val: string) {
+    requestRef.current++
+    setPredictions([])
+    setActive(-1)
+    onLookup?.('idle')
     onChange(val)
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => fetchPredictions(val), 300)
@@ -148,7 +154,7 @@ export default function AddressAutocomplete({
 
   async function selectPrediction(prediction: Prediction) {
     if (debounceRef.current) clearTimeout(debounceRef.current)
-    requestRef.current++
+    const request = ++requestRef.current
     onChange(prediction.text)
     setOpen(false)
     setActive(-1)
@@ -158,6 +164,15 @@ export default function AddressAutocomplete({
     const needsDetails = onPlaceSelected || onCityDetected || onAddressParsed
     if (!needsDetails) return
 
+    // Keep the same suggestion available for a retry without retyping.
+    function lookupFailed() {
+      if (!onLookup || request !== requestRef.current) return
+      setPredictions([prediction])
+      setOpen(document.activeElement === inputRef.current)
+      onLookup('failed')
+    }
+
+    onLookup?.('pending')
     try {
       const fields = [
         onPlaceSelected ? 'location' : '',
@@ -165,11 +180,16 @@ export default function AddressAutocomplete({
       ].filter(Boolean).join(',')
 
       const res = await fetch(
-        `/api/places/details?placeId=${prediction.placeId}&fields=${fields}`
+        `/api/places/details?placeId=${prediction.placeId}&fields=${fields}`,
+        onLookup ? { signal: AbortSignal.timeout(10000) } : undefined,
       )
       const data = await res.json()
 
-      if (onPlaceSelected && data.location) {
+      if (request !== requestRef.current) return
+      const located = Number.isFinite(data.location?.latitude) && Number.isFinite(data.location?.longitude)
+      if (located) onLookup?.('idle')
+      else lookupFailed()
+      if (onPlaceSelected && located) {
         onPlaceSelected({
           placeId: prediction.placeId,
           address: prediction.text,
@@ -206,7 +226,7 @@ export default function AddressAutocomplete({
         }
       }
     } catch {
-      // Place details are best-effort
+      lookupFailed()
     }
   }
 

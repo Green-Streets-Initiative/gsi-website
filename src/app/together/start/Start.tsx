@@ -68,13 +68,16 @@ export default function Start({ locale }: { locale: SiteLocale }) {
   const [termsDone, setTermsDone] = useState(false)
   const [home, setHome] = useState<Place>(EMPTY)
   const [work, setWork] = useState<Place>(EMPTY)
+  type Lookup = 'idle' | 'pending' | 'failed'
+  const [homeLookup, setHomeLookup] = useState<Lookup>('idle')
+  const [workLookup, setWorkLookup] = useState<Lookup>('idle')
   const [days, setDays] = useState<PartnerDay[]>(WEEKDAYS)
   const [email, setEmail] = useState('')
   const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   /** Which field an error belongs to: it shows under that field (1Password does this; polish 2026-11-19). */
-  const [errAt, setErrAt] = useState<'home' | 'work' | 'days' | 'email' | null>(null)
+  const [errAt, setErrAt] = useState<'home' | 'work' | 'days' | 'email' | 'terms' | null>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [sentTo, setSentTo] = useState<string | null>(null)
@@ -174,16 +177,39 @@ export default function Start({ locale }: { locale: SiteLocale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once on arrival
   }, [])
 
-  async function submit(e: FormEvent) {
+  function clearError(field: typeof errAt) {
+    if (errAt === field) {
+      setErr(null)
+      setErrAt(null)
+    }
+  }
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     begin()
+    if (busy || homeLookup === 'pending' || workLookup === 'pending') return
     const addr = (signedInAs ?? email).trim().toLowerCase()
-    const fail = (at: typeof errAt, key: Parameters<typeof t>[0]) => { setErrAt(at); setErr(t(key)) }
-    if (home.lat == null) return fail('home', 'need_home')
-    if (work.lat == null) return fail('work', 'need_work')
-    if (!days.length) return fail('days', 'need_days')
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) return fail('email', 'need_email')
-    if (!termsDone && !agreed) return fail(null, 'need_terms')
+    const form = e.currentTarget
+    function fail(at: typeof errAt, key: Parameters<typeof t>[0]) {
+      setErrAt(at)
+      setErr(t(key))
+      requestAnimationFrame(() => {
+        const field = form.querySelector<HTMLElement>(`[data-field="${at}"]`)
+        field?.querySelector<HTMLElement>('input, button')?.focus({ preventScroll: true })
+        field?.scrollIntoView({ block: 'center' })
+      })
+    }
+    function blocked(reason: NonNullable<typeof errAt>, detail: 'empty' | 'unselected' | 'invalid' | 'unchecked' | 'failed') {
+      const props = { reason, detail }
+      track('together_start_blocked', props)
+      gaEvent('together_start_blocked', props)
+      fail(reason, `need_${reason}`)
+    }
+    if (home.lat == null) return blocked('home', homeLookup === 'failed' ? 'failed' : home.address.trim() ? 'unselected' : 'empty')
+    if (work.lat == null) return blocked('work', workLookup === 'failed' ? 'failed' : work.address.trim() ? 'unselected' : 'empty')
+    if (!days.length) return blocked('days', 'empty')
+    if (addr.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) return blocked('email', addr ? 'invalid' : 'empty')
+    if (!termsDone && !agreed) return blocked('terms', 'unchecked')
     setBusy(true)
     setErr(null)
     setErrAt(null)
@@ -258,52 +284,62 @@ export default function Start({ locale }: { locale: SiteLocale }) {
       <form onSubmit={submit} onChange={begin} className="grid gap-5" noValidate>
         <h2 className="font-display text-[22px] font-extrabold">{t('form_title')}</h2>
         {notice ? <Notice tone="warn">{notice}</Notice> : null}
-        <Field label={t('home')} hint={t('home_hint')} error={errAt === 'home' ? err : null}>
-          <AddressAutocomplete
-            value={home.address}
-            onChange={(a) => setHome({ ...EMPTY, address: a })}
-            onPlaceSelected={(p) => setHome({ address: p.address, lat: p.lat, lng: p.lng, placeId: p.placeId })}
-            label={null}
-            placeholder={t('home_placeholder')}
-          />
-        </Field>
-        <Field label={t('work')} error={errAt === 'work' ? err : null}>
-          <AddressAutocomplete
-            value={work.address}
-            onChange={(a) => setWork({ ...EMPTY, address: a })}
-            onPlaceSelected={(p) => setWork({ address: p.address, lat: p.lat, lng: p.lng, placeId: p.placeId })}
-            label={null}
-            placeholder={t('work_placeholder')}
-          />
-        </Field>
-        <Field label={t('days')} error={errAt === 'days' ? err : null}>
-          <div className="flex flex-wrap gap-2">
-            {WEEKDAYS.map((d) => (
-              <Chip key={d} on={days.includes(d)} onClick={() => { begin(); setDays((v) => (v.includes(d) ? v.filter((x) => x !== d) : [...v, d])) }}>
-                {tt(DAY_KEY[d])}
-              </Chip>
-            ))}
-          </div>
-        </Field>
+        <div data-field="home">
+          <Field label={t('home')} hint={t('home_hint')} error={errAt === 'home' ? err : homeLookup === 'failed' ? t('need_home') : null}>
+            <AddressAutocomplete
+              value={home.address}
+              onChange={(a) => { clearError('home'); setHome({ ...EMPTY, address: a }) }}
+              onPlaceSelected={(p) => setHome({ address: p.address, lat: p.lat, lng: p.lng, placeId: p.placeId })}
+              label={t('home')} hideLabel
+              onLookup={setHomeLookup}
+              placeholder={t('home_placeholder')}
+            />
+          </Field>
+        </div>
+        <div data-field="work">
+          <Field label={t('work')} error={errAt === 'work' ? err : workLookup === 'failed' ? t('need_work') : null}>
+            <AddressAutocomplete
+              value={work.address}
+              onChange={(a) => { clearError('work'); setWork({ ...EMPTY, address: a }) }}
+              onPlaceSelected={(p) => setWork({ address: p.address, lat: p.lat, lng: p.lng, placeId: p.placeId })}
+              label={t('work')} hideLabel
+              onLookup={setWorkLookup}
+              placeholder={t('work_placeholder')}
+            />
+          </Field>
+        </div>
+        <div data-field="days">
+          <Field label={t('days')} error={errAt === 'days' ? err : null}>
+            <div className="flex flex-wrap gap-2">
+              {WEEKDAYS.map((d) => (
+                <Chip key={d} on={days.includes(d)} onClick={() => { begin(); clearError('days'); setDays((v) => (v.includes(d) ? v.filter((x) => x !== d) : [...v, d])) }}>
+                  {tt(DAY_KEY[d])}
+                </Chip>
+              ))}
+            </div>
+          </Field>
+        </div>
         {signedInAs ? (
           <p className="text-[16px] text-(--ev-ink-85)">{t('signed_in_as', { email: signedInAs })}</p>
         ) : (
-          <Field label={t('email')} hint={t('email_hint')} htmlFor="start-email" error={errAt === 'email' ? err : null}>
-            <Input id="start-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-          </Field>
+          <div data-field="email">
+            <Field label={t('email')} hint={t('email_hint')} htmlFor="start-email" error={errAt === 'email' ? err : null}>
+              <Input id="start-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => { clearError('email'); setEmail(e.target.value) }} placeholder="you@example.com" />
+            </Field>
+          </div>
         )}
         {termsDone ? null : (
-          <label className="flex items-start gap-3 rounded-xl bg-(--ev-panel) p-4 text-[15px] leading-snug">
-            <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+          <label data-field="terms" className="flex items-start gap-3 rounded-xl bg-(--ev-panel) p-4 text-[15px] leading-snug">
+            <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={agreed} onChange={(e) => { clearError('terms'); setAgreed(e.target.checked) }} />
             <span>
               {tt('terms')}{' '}
               <a href="/terms" target="_blank" rel="noreferrer" className="font-semibold underline">{tt('terms_link')}</a>
             </span>
           </label>
         )}
-        {err && !errAt ? <Notice tone="off">{err}</Notice> : null}
+        {err && (!errAt || errAt === 'terms') ? <Notice tone="off">{err}</Notice> : null}
         <div className="grid gap-2">
-          <Button type="submit" variant="primary" busy={busy}>{t('submit')}</Button>
+          <Button type="submit" variant="primary" busy={busy || homeLookup === 'pending' || workLookup === 'pending'}>{t('submit')}</Button>
           <p className="text-[15px] leading-snug text-(--ev-ink-80)">{signedInAs ? t('after_signed_in') : t('after')}</p>
         </div>
       </form>
