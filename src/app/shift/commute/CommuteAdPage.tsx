@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { PersonSimpleWalk } from '@phosphor-icons/react'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import PhotoCredit from '@/components/PhotoCredit'
@@ -31,33 +32,44 @@ function TripStrip({ t }: { t: Town }) {
   const span = t.driveMax
   const pct = (m: number) => `${(m / span) * 100}%`
   const from = t.station.replace(/ station$/, '')
+  const head = 'flex items-baseline justify-between gap-3 text-[1.0625rem] font-bold text-[#191A2E] sm:text-[1.1875rem]'
+  const dot = 'absolute top-1/2 h-[20px] w-[20px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[4px] bg-white'
   return (
-    <div className="mt-3 flex flex-col gap-3 sm:mt-6 sm:gap-5" role="img" aria-label={`${t.walk}-minute walk to ${from}, then the ${t.line} to ${t.getOff}: ${t.tMin} minutes door to door. Driving at rush hour: ${t.driveMin} to ${t.driveMax} minutes.`}>
+    <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:gap-5" role="img" aria-label={`${t.walk}-minute walk to ${from}, then the ${t.line} to ${t.getOff}: ${t.tMin} minutes door to door. Driving at rush hour: ${t.driveMin} to ${t.driveMax} minutes.`}>
       <div>
-        <div className="flex items-baseline justify-between gap-3 text-[1.0625rem] font-bold sm:text-[1.1875rem]">
-          <span className="whitespace-nowrap">{t.line}</span>
-          <span className="tabular-nums text-[#BAF14D]">{t.tMin} min</span>
+        <div className={head}>
+          <span className="whitespace-nowrap">{t.line}, door to door</span>
+          <span className="tabular-nums text-[#2D6A4F]">{t.tMin} min</span>
         </div>
-        <div className="relative mt-2 h-[14px]" aria-hidden>
-          <div className="absolute inset-y-[5px] left-0 border-t-[3px] border-dotted border-white/75" style={{ width: pct(t.walk) }} />
+        {/* The boarding station sits over its dot, the stop you get off at under its dot. */}
+        <div className="relative mt-1.5 h-[1.3rem] text-[0.9375rem] font-semibold leading-tight text-[#191A2E]" aria-hidden>
+          <span className="absolute -translate-x-[10px] whitespace-nowrap" style={{ left: pct(t.walk) }}>{from}</span>
+        </div>
+        <div className="relative mt-1 h-[12px]" aria-hidden>
+          <PersonSimpleWalk size={20} weight="bold" className="absolute -top-[4px] left-0 text-[#191A2E]" />
+          <div className="absolute left-[22px] top-[4px] border-t-[3px] border-dotted border-[#191A2E]/55" style={{ width: `calc(${pct(t.walk)} - 26px)` }} />
           <div className="absolute inset-y-0 rounded-full" style={{ left: pct(t.walk), width: pct(t.tMin - t.walk), background: t.color }} />
-          <div className="absolute top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] bg-white" style={{ left: pct(t.walk), borderColor: t.color }} />
-          <div className="absolute top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] bg-white" style={{ left: pct(t.tMin), borderColor: t.color }} />
+          <div className={dot} style={{ left: pct(t.walk), borderColor: t.color }} />
+          <div className={dot} style={{ left: pct(t.tMin), borderColor: t.color }} />
         </div>
-        <div className="mt-1.5 text-[0.9375rem] leading-snug text-white/80" aria-hidden>
-          {t.walk} min walk, then {from} to {t.getOff}
+        <div className="relative mt-1.5 h-[1.3rem] text-[0.9375rem] leading-tight text-[#4A4D68]" aria-hidden>
+          <span className="absolute left-0 whitespace-nowrap">{t.walk} min</span>
+          <span className="absolute translate-x-[10px] whitespace-nowrap font-semibold text-[#191A2E]" style={{ right: `calc(100% - ${pct(t.tMin)})` }}>{t.getOff}</span>
         </div>
       </div>
       <div>
-        <div className="flex items-baseline justify-between gap-3 text-[1.0625rem] font-bold sm:text-[1.1875rem]">
+        <div className={head}>
           <span className="whitespace-nowrap">Driving at rush hour</span>
           <span className="tabular-nums">{t.driveMin}-{t.driveMax} min</span>
         </div>
-        <div className="relative mt-2 h-[14px]" aria-hidden>
-          <div className="absolute inset-y-0 left-0 rounded-l-full bg-white/85" style={{ width: pct(t.driveMin) }} />
-          <div className="absolute inset-y-0 rounded-r-full bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.45)_0_5px,rgba(255,255,255,0.18)_5px_10px)]" style={{ left: pct(t.driveMin), width: pct(t.driveMax - t.driveMin) }} />
+        <div className="relative mt-2.5 h-[12px]" aria-hidden>
+          <div className="absolute inset-y-0 left-0 rounded-l-full bg-[#55576B]" style={{ width: pct(t.driveMin) }} />
+          <div className="absolute inset-y-0 rounded-r-full bg-[#55576B]/35" style={{ left: pct(t.driveMin), width: pct(t.driveMax - t.driveMin) }} />
         </div>
-              </div>
+        <div className="relative mt-1.5 h-[1.3rem] text-[0.9375rem] leading-tight text-[#4A4D68]" aria-hidden>
+          <span className="absolute right-0 whitespace-nowrap">+{t.driveMax - t.driveMin} min in heavy traffic</span>
+        </div>
+      </div>
     </div>
   )
 }
@@ -66,7 +78,7 @@ function TripStrip({ t }: { t: Town }) {
 function Headline({ text }: { text: string }) {
   const m = text.match(/^(.*?)(\$\d+ a day cheaper)(.*)$/)
   if (!m) return <>{text}</>
-  return <>{m[1]}<span className="text-[#BAF14D]">{m[2]}</span>{m[3]}</>
+  return <>{m[1]}<span className="text-[#2D6A4F]">{m[2]}</span>{m[3]}</>
 }
 
 /** Where the headline's saving comes from, as the ad's receipt shows it (gate 12-16: "So is the train free?"). */
@@ -152,18 +164,23 @@ export default function CommuteAdPage({ town }: { town: TownKey }) {
         <div className={onPlan ? '' : 'mx-auto grid max-w-[1120px] grid-cols-[minmax(0,1fr)] items-start lg:grid-cols-[1.1fr_1fr] lg:gap-x-12 lg:px-8 lg:pt-10'}>
           {!onPlan && (
             <div className="lg:col-start-1 lg:row-start-1">
-              {/* The app's own card (SwitchPlanCard, a bar page): navy, a lime edge, the number in lime. */}
-              <div className="border-l-[6px] border-[#BAF14D] bg-[#191A2E] px-5 pb-5 pt-5 text-white sm:px-8 lg:rounded-[20px] lg:px-9 lg:pb-8 lg:pt-9">
+              {/* The comparison set straight on the page (gate 12-16 r7: the navy slab read as a builder card). */}
+              <div className="px-4 pb-2 pt-5 text-[#191A2E] sm:px-8 lg:px-0 lg:pt-2">
                 <h1 className="break-words font-headline text-[clamp(1.75rem,4.6vw,3.25rem)] font-extrabold leading-[1.04] tracking-[-0.01em]">
                   <Headline text={t.headline} />
                 </h1>
                 {!t.generic && <TripStrip t={t} />}
+                {/* Phone: the app itself on the first screen (gate 12-16 r8), in place of the intro line. */}
+                <div className="mt-4 flex items-center gap-3 sm:hidden">
+                  <Image src="/images/shift-commute/app-around-you.jpg" alt="The Shift app showing the next bus and train near you" width={580} height={610} priority className="h-[60px] w-[57px] shrink-0 rounded-[10px] object-cover object-top shadow-[0_4px_12px_rgba(25,26,46,0.12)]" />
+                  <StoreBadges height={34} />
+                </div>
               </div>
             </div>
           )}
           <div className={onPlan ? '' : 'lg:col-start-2 lg:row-span-2 lg:row-start-1'}>
             {!onPlan && (
-              <p className="mx-4 mt-3 max-w-[34rem] text-[1rem] leading-snug text-[#191A2E] sm:mx-8 sm:mt-4 sm:text-[1.0625rem] lg:mx-0 lg:mt-0 lg:text-[1.1875rem]">
+              <p className="mx-4 mt-3 hidden max-w-[34rem] sm:block text-[1rem] leading-snug text-[#191A2E] sm:mx-8 sm:mt-4 sm:text-[1.0625rem] lg:mx-0 lg:mt-0 lg:text-[1.1875rem]">
                 {t.generic
                   ? 'Type your home and work to see your own way to the station and the trains on your next workday, next to your drive.'
                   : `That’s one ${place} example. Type your home and work to see your own way to the station, your garage price and the trains on your next workday.`}
@@ -195,7 +212,7 @@ export default function CommuteAdPage({ town }: { town: TownKey }) {
               />
             </div>
             {!onPlan && (
-              <div className="mx-4 mt-4 flex items-center gap-3 sm:mx-8 lg:mx-0">
+              <div className="mx-4 mt-4 hidden items-center gap-3 sm:mx-8 sm:flex lg:mx-0">
                 <Image src="/images/shift-commute/app-around-you.jpg" alt="The Shift app showing the next bus and train near you" width={580} height={610} className="h-[96px] w-[92px] shrink-0 rounded-[12px] object-cover object-top shadow-[0_4px_12px_rgba(25,26,46,0.12)]" />
                 <div className="flex flex-col gap-2">
                 <p className="text-[0.9375rem] font-bold leading-snug text-[#191A2E]">Rather not type? Shift, our free app, shows your trip to work each weekday morning with that morning&rsquo;s trains.</p>
