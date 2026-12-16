@@ -21,20 +21,24 @@ export function routeIssueConfigured(): boolean {
 export async function forwardRouteIssue(
   req: NextRequest,
   body: Record<string, unknown>,
+  asUser?: string,
 ): Promise<{ status: number; data: Record<string, unknown> }> {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!
   const ip = clientIp(req)
   const res = await fetch(`${base}/functions/v1/report-route-issue`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-      'x-advisor-key': key,
-      ...(ip ? { 'x-advisor-client-ip': ip } : {}),
-    },
+    headers: asUser
+      ? { 'Content-Type': 'application/json', 'apikey': process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '', 'Authorization': `Bearer ${asUser}` }
+      : {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+          'x-advisor-key': key,
+          ...(ip ? { 'x-advisor-client-ip': ip } : {}),
+        },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10000),
+    // The function answers within about 6 s of filing (Shift 01990); room for a cold start.
+    signal: AbortSignal.timeout(15000),
   })
   const data = await res.json().catch(() => ({}))
   return { status: res.status, data: data && typeof data === 'object' ? (data as Record<string, unknown>) : {} }
@@ -49,4 +53,31 @@ export function routeIssueStatus(status: number): number {
 export function siteVersion(): string {
   const sha = process.env.VERCEL_GIT_COMMIT_SHA
   return sha ? `web-${sha.slice(0, 7)}` : 'web'
+}
+
+/**
+ * Development only (`?filing_test`): a session for the test member
+ * keith+demo, who has early access to route notes and whose town filings
+ * are dry runs (spot_filing_testers), so a reviewer on localhost can send a
+ * bike note end to end without anything reaching a town. Never in production.
+ */
+export async function devTesterToken(): Promise<string | null> {
+  if (process.env.NODE_ENV !== 'development') return null
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!base || !key || !anon) return null
+  const link = await fetch(`${base}/auth/v1/admin/generate_link`, {
+    method: 'POST',
+    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'magiclink', email: 'keith+demo@gogreenstreets.org' }),
+  }).then((r) => r.json()).catch(() => null)
+  const hash = link?.hashed_token ?? link?.properties?.hashed_token
+  if (typeof hash !== 'string') return null
+  const v = await fetch(`${base}/auth/v1/verify`, {
+    method: 'POST',
+    headers: { apikey: anon, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'magiclink', token_hash: hash }),
+  }).then((r) => r.json()).catch(() => null)
+  return typeof v?.access_token === 'string' ? v.access_token : null
 }

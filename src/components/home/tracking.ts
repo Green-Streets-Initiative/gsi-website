@@ -39,6 +39,16 @@ export type Placement =
   | 'programs_bridge'
   | 'programs_bring'
   | 'programs_join'
+  // The home page, "the line" (2026-12-10): one placement per stop
+  | 'home_top'
+  | 'home_week'
+  | 'home_lessons'
+  | 'home_plan'
+  | 'home_trails'
+  | 'home_contest'
+  | 'home_orgs'
+  | 'home_shift'
+  | 'home_about'
 
 export type Audience =
   | 'individual'

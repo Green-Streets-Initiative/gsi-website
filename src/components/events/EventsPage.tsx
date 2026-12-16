@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { eventPath } from '@/lib/events-url'
 import { ArrowRight, Calendar as CalendarIcon, List, Search, SlidersHorizontal } from 'lucide-react'
 import {
-  type CommunityEvent, getTypeMeta, parseEventDate, eventLastDay, isDeadline,
+  type CommunityEvent, getTypeMeta, parseEventDate, eventLastDay, isDeadline, displayTitle,
 } from '@/lib/events'
 import { withLang, type SiteLocale } from '@/lib/site-i18n'
 import { typeLabel, timeL, dateRangeLongL, dateRangeShortL, dayTitleL, eventCount, eventsT, plural } from '@/lib/events-i18n'
@@ -91,7 +91,8 @@ function SpotlightCard({ event, compact, only }: { event: CommunityEvent; compac
   const progress = started ? Math.min(1, (dayNum(today) - dayNum(event.event_date) + 1) / total) : 0
   const daysLeft = dayNum(last) - dayNum(today)
   const statewide = event.location_lat == null || event.location_lng == null
-  const title = event.title.replace(TRAILING_DATES, '').trim() || event.title
+  const shown = displayTitle(event.title, event.organizer_name)
+  const title = shown.replace(TRAILING_DATES, '').trim() || shown
   const detailHref = withLang(eventPath(event, hrefBase), locale)
   const rawJoin = joinHref(event)
   const join = rawJoin && rawJoin.startsWith('/') ? withLang(rawJoin, locale) : rawJoin

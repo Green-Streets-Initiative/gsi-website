@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { stripJpegMetadata } from '@/lib/photo/strip-jpeg'
-import { forwardRouteIssue, routeIssueConfigured, routeIssueStatus, siteVersion } from '@/lib/server/route-issue'
+import { devTesterToken, forwardRouteIssue, routeIssueConfigured, routeIssueStatus, siteVersion } from '@/lib/server/route-issue'
 
 /**
  * "Add a note" (route notes, Shift 01763): the website's server half. Takes
@@ -95,12 +95,19 @@ export async function POST(req: NextRequest) {
     both_ways: n.both_ways === true,
     osm: n.osm === true,
     segment: n.segment,
+    // How a visitor hears back once it's filed with the town (Shift 01988).
+    ...(typeof n.email === 'string' && n.email.trim() ? { email: n.email.trim().slice(0, 254) } : {}),
     photo_path: photoPath,
     app_version: siteVersion(),
   }
 
   try {
-    const { status, data } = await forwardRouteIssue(req, body)
+    // Development only: ?filing_test sends as the test member, a dry run.
+    const dev = process.env.NODE_ENV === 'development'
+    const tester = dev && (n.filing_test === 'on' || n.filing_test === 'pending') ? await devTesterToken() : null
+    // ?filing_test=pending: the "sending" answer a slow filing gets.
+    const devPending = dev && n.filing_test === 'pending'
+    const { status, data } = await forwardRouteIssue(req, body, tester ?? undefined)
     if (status >= 200 && status < 300 && data.ok) {
       return NextResponse.json({
         ok: true,
@@ -110,6 +117,13 @@ export async function POST(req: NextRequest) {
         // 01818: only for a town work order.
         destination: data.destination && typeof data.destination === 'object' ? data.destination : null,
         held: data.held && typeof data.held === 'object' ? data.held : null,
+        // 01988: Shift filed it with the town.
+        filed: data.filed && typeof data.filed === 'object' && !devPending ? data.filed : null,
+        // 01990: still being sent; the sheet says so, never "sent".
+        pending: data.pending && typeof data.pending === 'object' ? data.pending
+          : devPending && data.filed && typeof data.filed === 'object' ? { town: (data.filed as { town?: unknown }).town } : null,
+        // Not sent: this person reached the town's daily cap.
+        limit: data.limit && typeof data.limit === 'object' ? data.limit : null,
       })
     }
     // Not saved: the photo has nothing to belong to.

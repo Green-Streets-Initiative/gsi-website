@@ -644,6 +644,11 @@ function PayReport({
         ? await call({ action: 'offer_no_show', token, day: missedDay })
         : await call({ action: 'offer_report', token, day, next, ...(hourly ? { minutes } : {}) })
       setSettled(!!v.settled)
+      // "from" is weekly when they came from the Sunday email (02008), so we can see whether it gets lessons reported.
+      posthog.capture('lesson_pay_reported', {
+        no_show: mode === 'no_show',
+        from: new URLSearchParams(window.location.search).get('from') ?? null,
+      })
       onSaved(v)
       setEditing(false)
       setMode('lesson')
@@ -761,7 +766,7 @@ function PayReport({
       <div id="after" className={CARD}>
         <Title className={`${HEAD} ${size}`}>{first} didn’t show up</Title>
         <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
-          If {first} didn’t come, or cancelled on the day, you still get{' '}
+          If {first} didn’t come, or cancelled at the last minute, you still get{' '}
           {hourly ? 'one hour’s pay, ' : ''}
           <b className="tabular-nums">{money(owed)}</b>. We take your word for it, and we pay every Monday.
         </p>
@@ -820,7 +825,9 @@ function PayReport({
   return (
     <div id="after" className={CARD}>
       <Title className={`${HEAD} ${size}`}>Get paid for {first}’s lesson</Title>
-      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">Tell us the day and how long it ran. We pay every Monday, for lessons you’ve told us about by 9 AM that day.</p>
+      <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
+        {hourly ? 'Tell us the day and how long it ran.' : 'Tell us the day.'} We pay every Monday, for lessons you’ve told us about by 9 AM that day.
+      </p>
       {lastMiss && (
         <p className="mt-3 rounded-2xl bg-cream px-4 py-3 text-[0.9375rem] leading-relaxed text-navy">
           {first} didn’t show up on {dayLabel(lastMiss.day)}: <b className="tabular-nums">{money(lastMiss.amount)}</b>,{' '}
@@ -1086,6 +1093,12 @@ export default function OfferAnswer({
       <PayDetails
         pay={pay}
         email={view.email ?? null}
+        ids={{ token }}
+        onView={(d) => {
+          if (!(d as { state?: string } | null)?.state) return false
+          setView(d as typeof view)
+          return true
+        }}
         save={async (d) => {
           const res = await fetch('/api/free-lesson', {
             method: 'POST',

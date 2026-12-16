@@ -22,7 +22,7 @@ import {
   getTagMeta, isDeadline, parseEventDate,
   buildIcs, gcalUrl, directionsUrl,
   eventRideStyle, isNoDrop, isRideEvent,
-  eventImages,
+  eventImages, showsEventType, displayTitle,
 } from '@/lib/events'
 import { withLang, type SiteLocale } from '@/lib/site-i18n'
 import {
@@ -317,7 +317,13 @@ export default function EventDetail({ event, nextUp = null, isPast = false, tone
   const typeText = locale === 'en'
     ? typeLabel(event.event_type, locale).replace(/ ([A-Z])(?=[a-z])/g, (_m, c: string) => ` ${c.toLowerCase()}`)
     : typeLabel(event.event_type, locale)
-  const hostLine = event.organizer_name ? t('detail.host_line', { type: typeText, host: event.organizer_name }) : typeText
+  // No type on a run stored as a walk ("Walking tour" on a 5K, the Shift app's rule).
+  const showType = showsEventType(event.event_type, event.title)
+  const hostLine = event.organizer_name
+    ? (showType ? t('detail.host_line', { type: typeText, host: event.organizer_name }) : t('detail.host_only', { host: event.organizer_name }))
+    : showType ? typeText : null
+  // Our own titles without the long dash; another host's as written.
+  const title = displayTitle(event.title, event.organizer_name)
   // Pages that don't load hosts still show the listed one.
   const hosts: EventHost[] = hostsIn && hostsIn.length > 0
     ? hostsIn
@@ -461,17 +467,17 @@ export default function EventDetail({ event, nextUp = null, isPast = false, tone
                 <div className="lg:hidden"><PlaceThumb lat={Number(event.location_lat)} lng={Number(event.location_lng)} label={t('detail.where_meet')} /></div>
               )}
               {thumb === 'flyer' && (
-                <a href="#flyer" className="block aspect-[3/4] overflow-hidden rounded-[12px] border border-(--ev-line) bg-(--ev-panel)" aria-label={t('img.alt', { title: event.title, n: 1 })}>
+                <a href="#flyer" className="block aspect-[3/4] overflow-hidden rounded-[12px] border border-(--ev-line) bg-(--ev-panel)" aria-label={t('img.alt', { title, n: 1 })}>
                   <img src={images[0]} alt="" className="h-full w-full object-cover" />
                 </a>
               )}
               <div className="min-w-0">
                 <h1 className="font-(family-name:--font-headline) text-[26px] font-extrabold leading-[1.1] tracking-[-0.01em] text-(--ev-ink) sm:text-[34px] lg:text-[40px]">
-                  {event.title}
+                  {title}
                 </h1>
                 {hosts.length > 0 ? (
                   <>
-                    <p className="mt-1.5 text-[15px] text-(--ev-ink-75)">{t('detail.hosted_by', { type: typeText })}</p>
+                    <p className="mt-1.5 text-[15px] text-(--ev-ink-75)">{showType ? t('detail.hosted_by', { type: typeText }) : t('detail.hosted_by_plain')}</p>
                     <ul className="mt-2 flex flex-wrap gap-2">
                       {hosts.map((h) => (
                         <li key={h.id ?? h.name}>
@@ -486,9 +492,9 @@ export default function EventDetail({ event, nextUp = null, isPast = false, tone
                       ))}
                     </ul>
                   </>
-                ) : (
+                ) : hostLine ? (
                   <p className="mt-1.5 text-[15px] text-(--ev-ink-75)">{hostLine}</p>
-                )}
+                ) : null}
 
                 {(level || noDrop || rideFacts.length > 0 || chipTags.length > 0) && (
                   <div className="mt-3 flex flex-wrap gap-1.5">

@@ -193,7 +193,7 @@ export default function TeamChallengePage() {
             <p className={`mt-3 max-w-[680px] ${BODY}`}>The challenge is the start. Your invite code also opens these, at no cost. Add your office address in your portal and the office tools are set up for you.</p>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               <Tool icon={ChartLineUp} title="Your team’s numbers">
-                {c.label.afterEnd}: how many took part, the trips they made, how they got there and the emissions they saved. Each person&rsquo;s trips stay private.
+                {c.label.afterEnd}: how many took part, the trips they made, how they got there and the emissions they saved. You won&rsquo;t see where anyone went. You&rsquo;ll see each person who joins with your code, by first name and last initial, with their trip count and miles.
               </Tool>
               <Tool icon={Signpost} title="Commute Advisor for your office" href="/commute-advisor/demo" linkLabel="See an example">
                 Each person compares ways to get to work, with the time and cost of each.

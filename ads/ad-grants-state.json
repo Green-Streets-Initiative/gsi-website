@@ -140,6 +140,10 @@
     {
       "date": "2026-12-11",
       "what": "Claude, on Keith's 'Do ad grants item 1' (the 12-09 weekly item 1: build the winter Local Events ad groups approved 11-03; interactive chat, Claude in Chrome). Keyword Planner (Massachusetts, Dec 2025-Nov 2026) on 44 event terms: most 10-50 searches/month; 'free events boston this weekend' 480; 'events this weekend boston' 6,600 left out (the broad 'things to do' term the plan rules out). Copy: marketing:draft-content, three blind reader-test rounds (4 readers each: Somerville commuter, Quincy retiree, Dorchester budget rider, Brookline couple); round-1 fixes cut every Thursday-email line (read as newsletter bait), added who we are, explained no-drop, named real places (Bikes Not Bombs Thursday open shop in JP, Jamaica Pond Saturday 9 AM walk, Blue Hills/Milton); after round 3 quick fixes per Keith's three-rounds rule. Bulk upload ads/drafts/ad-grants-dec11-local-events.csv, 51/51 'Finished successfully' (Undo on the Uploads page): new campaign 'Local Events' (24617657448), Search, Google search only, Massachusetts, en, Maximize conversions, $50/day; 4 ad groups, 38 phrase keywords, 2 RSAs each, final URLs /events/group-rides (13 kw), /events/walking-groups (10), /events/bike-repair (12), /events/this-weekend (3), paths events/<page>. Verified after upload: campaign Eligible (Learning); 4 ad groups Eligible; 8 ads Eligible (strength Pending); keywords Under review, several already 'Low search volume' (no drop rides boston, winter bike rides boston, social bike rides boston, group walks this weekend). Conversions: the pages' Thursday sign-up (EventAlertSignup -> EmailSignup) fires GA4 email_signup, already imported in Ads. Kill rule: pause any ad group under 5% CTR after 300 impressions. Copy as applied: ads/drafts/local-events-copy-2026-12-11.py."
+    },
+    {
+      "date": "2026-12-16",
+      "what": "Claude, on Keith's 'take a look at the action required and warning items in this week's ad grant email and take care of what's necessary' (the Dec 16 script email; interactive chat, Claude in Chrome). (1) Venue Parking 'Action required' (script 30d 82/1,718, 4.8%): no change. December MTD 48/815 (5.89%); Logan Express 47/748 (6.28%, 4 conv) is the only group serving at volume; Getting to Logan 0/13 and Logan: share a ride 0/21 are too small to judge; TD Garden, Gillette, Fenway paused (the 30-day figure is their history). Not a grant breach (account Dec MTD ~8%). (2) Shift Together - Start Biking 0 impressions (the 12-16 read in together-start-first-read): still 0 impr Dec 1-16, keywords Eligible but lost IS (rank) > 90%. Per the 12-09 weekly item 3 ('towns prioritize, never gate'), added Massachusetts (state) as a location; the 7 towns stay listed so their rows still report; location option already 'Presence'. Saved ('Your change has been saved'). Judge 2026-12-30: if still under ~50 impr, fold the ads into How-to Guides. (3) QS < 3: paused 'fresh pond loop' (Town Walking & Biking / Trails, phrase, 0/18 Dec, 'Rarely shown (low Quality Score)'); the Quality Score < 3 filter now shows only paused keywords."
     }
   ],
   "open_items": [
@@ -245,7 +249,7 @@
       "added": "2026-11-03",
       "from": "Keith (calendar growth plan, 'Approve through March')",
       "what": "Calendar growth plan (Shift docs/programs/product/calendar-growth-plan-2026-11/plan.html): winter Local Events ad groups from the week of Nov 9 on year-round 'find an event' searches (bike repair workshop, walking group boston, winter bike ride); event-alert sign-up imported as a conversion once it fires a GA4 event; ride-season terms from Mar 1, 2027. 5% CTR rule: pause any ad group under 5% after 300 impressions; no broad 'things to do' terms. Supersedes the 10-15 note to wait for spring. Shift handoff h-calendar-20261103-ads.",
-      "status": "APPROVED 2026-11-03, not started. 11-11 weekly: still not started (due week of Nov 9); recommended as weekly item 2. 11-18 weekly: still not started; carried (not in the top 3 this week, two compliance fixes come first). 12-02 weekly: still not started; recommended as weekly item 1 (grant on pace for ~$7,000 of $10,000 in December, so there is room). 12-09 weekly: still not started; weekly item 1 again (pace ~$7,500). BUILT 2026-12-11: campaign 'Local Events' (24617657448), 4 ad groups (Group rides, Walking groups, Bike repair, This weekend), $50/day; see changes 2026-12-11. Read at the 12-16 weekly: impressions per group, search terms (watch 'free events boston this weekend' for concert/museum searches; add negatives), ads' review status. Judge each group at 300 impressions (5% rule). Ride-season terms from 2027-03-01."
+      "status": "APPROVED 2026-11-03, not started. 11-11 weekly: still not started (due week of Nov 9); recommended as weekly item 2. 11-18 weekly: still not started; carried (not in the top 3 this week, two compliance fixes come first). 12-02 weekly: still not started; recommended as weekly item 1 (grant on pace for ~$7,000 of $10,000 in December, so there is room). 12-09 weekly: still not started; weekly item 1 again (pace ~$7,500). BUILT 2026-12-11: campaign 'Local Events' (24617657448), 4 ad groups (Group rides, Walking groups, Bike repair, This weekend), $50/day; see changes 2026-12-11. Read at the 12-16 weekly: impressions per group, search terms (watch 'free events boston this weekend' for concert/museum searches; add negatives), ads' review status. Judge each group at 300 impressions (5% rule). Ride-season terms from 2027-03-01. 12-16 weekly: 18 impr / 1 click Dec 11-16 (Group rides 1/10, Walking groups 0/2, This weekend 0/2); all 8 ads Eligible; no off-target search terms yet. Too early to judge."
     },
     {
       "id": "venue-parking",
@@ -279,7 +283,7 @@
     {
       "id": "together-start-first-read",
       "what": "Shift Together - Start Biking had 0 impressions Nov 13-18. Read it on 2026-12-03 (14 days after the 11-19 rewrite): impressions, clicks, and together_start_sent / together_signup_saved events with utm_source=grant. If still 0 impressions, add broader phrase keywords (learn to bike to work, bike commute help).",
-      "status": "2026-12-02: still 0 impressions; broader keywords added a day early (see changes 2026-12-02). Next read 2026-12-16: if still under ~50 impressions, widen locations (Massachusetts, presence only) or fold the ads into How-to Guides. Watch CTR on the new generic terms; pause any under 5% after 300 impr. 12-09: still 0 impressions Dec 1-9; the 12-02 keywords are Eligible but lose > 90% of auctions on rank (impr share < 10%). The 12-16 read decides: fold the ads into How-to Guides or widen locations needs Keith, because the town limit is his (instructor/volunteer towns). 12-09 weekly: recommended (item 3) widening to Massachusetts on 12-16 if still ~0, per the 'towns prioritize, never gate' rule."
+      "status": "2026-12-02: still 0 impressions; broader keywords added a day early (see changes 2026-12-02). Next read 2026-12-16: if still under ~50 impressions, widen locations (Massachusetts, presence only) or fold the ads into How-to Guides. Watch CTR on the new generic terms; pause any under 5% after 300 impr. 12-09: still 0 impressions Dec 1-9; the 12-02 keywords are Eligible but lose > 90% of auctions on rank (impr share < 10%). The 12-16 read decides: fold the ads into How-to Guides or widen locations needs Keith, because the town limit is his (instructor/volunteer towns). 12-09 weekly: recommended (item 3) widening to Massachusetts on 12-16 if still ~0, per the 'towns prioritize, never gate' rule. 2026-12-16: still 0 impr Dec 1-16; Massachusetts added as a location (towns kept, Presence). Next read 2026-12-30: under ~50 impr -> fold ads into How-to Guides."
     },
     {
       "id": "expansion-2026-11-25",
@@ -290,125 +294,24 @@
       "id": "qs-dec2",
       "what": "4 keywords QS<3 on the 12-02 script email (Chestnut Hill Reservoir, Beaver Brook Belmont, Greenway Boston, how to get to logan airport).",
       "status": "DONE 2026-12-02: paused by Claude, confirmed Paused in the keywords table."
+    },
+    {
+      "id": "fresh-pond-qs1",
+      "what": "Keyword \"fresh pond loop\" (phrase, Town Walking & Biking / Trails, -> /trails/fresh-pond-reservation) is QS 1 per the 12-16 script email; live row reads 'Eligible (Limited) Rarely shown (low Quality Score)'; 0 clicks / 18 impr Dec 1-16. Grant forbids QS 1-2.",
+      "status": "DONE 2026-12-16: paused in Keith's interactive session the same afternoon (see changes 2026-12-16). The weekly run read it as still enabled minutes earlier and emailed it as item 1 before seeing that change entry. Sibling 'fresh pond reservation' stays enabled."
+    },
+    {
+      "id": "breakheart-third-rsa",
+      "what": "Parks and Paths / Breakheart under 5%: add a third RSA with H1 'Breakheart Reservation Trails' and text on loops, time, bus access; pause the group at 300 impr if still under 5%.",
+      "status": "OPEN since the 12-09 weekly (item 2), not done by 12-16 (no change entry). 12-16: 4/151 (2.65%) Dec MTD; recommended again as weekly item 1."
+    },
+    {
+      "id": "mbta-exact-negative",
+      "what": "Exact negative [mbta] on How-to Guides: bare navigational lookup via broad match in Paying for the T.",
+      "status": "SUGGESTED by the 12-11 pulse (emailed); not applied by 12-16 (1/29 Dec). Paying for the T slid to 5.54% (6.43% on 12-09). Recommended as 12-16 weekly item 2 (after Keith's session cleared the QS and Shift Together items)."
     }
   ],
   "pulse_log": [
-    {
-      "date": "2026-10-22",
-      "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-22 (authuser=9 redirected to 5)",
-      "mtd": {
-        "window": "2026-10-01..2026-10-22",
-        "impressions": 2565,
-        "clicks": 193,
-        "ctr_pct": 7.52,
-        "cost": 1134.92,
-        "conversions": 12
-      },
-      "by_campaign": {
-        "How-to Guides": {
-          "impressions": 2347,
-          "clicks": 185,
-          "conversions": 12
-        },
-        "Town Walking & Biking": {
-          "impressions": 179,
-          "clicks": 7
-        },
-        "GSI — Brand": {
-          "impressions": 8,
-          "clicks": 1
-        },
-        "New Routes — Movers": {
-          "impressions": 27,
-          "clicks": 0
-        },
-        "Shift App — Massachusetts": {
-          "impressions": 8,
-          "clicks": 0
-        },
-        "Shift Your Semester — Students": {
-          "impressions": 1,
-          "clicks": 0
-        }
-      },
-      "campaign_status": "How-to Guides and Brand Eligible (Limited) Limited by search volume; others Eligible. Budgets unchanged ($449.50/day).",
-      "banners": [
-        "Apply for financial products & services certification (since 10-12; do not apply)",
-        "Protect your account from unauthorized activity",
-        "Recommendation card: Add broad match keywords (not applied)",
-        "Card: How-to Guides maintained 6 conversions this week while reducing cost per conversion from $91.82 to $37.20"
-      ],
-      "ads": {
-        "read": 33,
-        "all_eligible": true,
-        "disapproved_seen": 0,
-        "limited_by_policy": 0,
-        "strength": "29 Average, 3 Good, 1 Poor (Walking School Bus Ideas, already known) among 33 rows rendered"
-      },
-      "search_terms": "Top 25 by impressions all How-to Guides / Paying for the T transit lookups (boston public transportation 5/59, how to pay for the t in boston 2/23, how to take the t in boston 1/20, what is the t in boston 0/19, charlie card 4/18, boston t 2/18). www paybyplatema com 0/7 (negative added 10-20, no further action). New: bare \"bluebikes\" 0/4 (phrase close variant, How-to Guides / Bluebikes; ad group last edited 10-06, 16 days) -> proposed exact negative [bluebikes] on How-to Guides. Watch: bicycle trails in massachusetts 0/4 (Town), boston bike paths 0/4 (paused), boston öffentliche verkehrsmittel 0/4.",
-      "alerts": [
-        "SUGGEST (emailed as item 1): exact-match negative [bluebikes] on How-to Guides (bare navigational lookup, 4 impr 0 clicks)"
-      ],
-      "emailed": true,
-      "alerts_outcome": "item 1 DONE the same day by Claude on Keith's 'Do ad grants item 1' (see the 2026-10-22 change entry)"
-    },
-    {
-      "date": "2026-10-23",
-      "source": "scheduled quick check (ad-grants-pulse), live account, This month = Oct 1-23 (authuser=9 redirected to 5)",
-      "mtd": {
-        "window": "2026-10-01..2026-10-23",
-        "impressions": 2643,
-        "clicks": 200,
-        "ctr_pct": 7.57,
-        "cost": 1150.8,
-        "conversions": 13
-      },
-      "by_campaign": {
-        "How-to Guides": {
-          "impressions": 2428,
-          "clicks": 192,
-          "conversions": 13
-        },
-        "Town Walking & Biking": {
-          "impressions": 182,
-          "clicks": 7
-        },
-        "GSI — Brand": {
-          "impressions": 8,
-          "clicks": 1
-        },
-        "New Routes — Movers": {
-          "impressions": 27,
-          "clicks": 0
-        },
-        "Shift App — Massachusetts": {
-          "impressions": 8,
-          "clicks": 0
-        },
-        "Shift Your Semester — Students": {
-          "impressions": 1,
-          "clicks": 0
-        }
-      },
-      "campaign_status": "How-to Guides and Brand Eligible (Limited) Limited by search volume; others Eligible. Budgets unchanged ($449.50/day).",
-      "banners": [
-        "Apply for financial products & services certification (since 10-12; do not apply)",
-        "Protect your account from unauthorized activity",
-        "Recommendation card: Add broad match keywords (not applied)",
-        "Card: How-to Guides generated 7 conversions this week, +16.67% vs last week"
-      ],
-      "ads": {
-        "total": 37,
-        "all_eligible": true,
-        "disapproved_seen": 0,
-        "limited_by_policy": 0,
-        "strength": "29 Average, 6 Good, 1 Excellent, 1 Poor (Walking School Bus Ideas, already known)"
-      },
-      "search_terms": "Named rows 118 clicks / 1,321 impr, 9 conv. Top 25 by impressions all How-to Guides / Paying for the T transit lookups (boston public transportation 5/64, how to pay for the t in boston 2/24, how to take the t in boston 1/21, boston t 2/20, what is the t in boston 0/20, charlie card 4/19). Non-T terms at 2+ impr unchanged from 10-22 (bluebikes 0/4 now has exact negative 10-22; boston bike paths 0/4 paused keyword; bicycle trails in massachusetts 0/4). Watch only, not proposed: 'the ride' 0/3 (likely MBTA paratransit lookup) and 'how to get to foxboro stadium from boston' 0/4 (trip planning, arguably on-topic); too small, and How-to Guides took a negative 1 day ago.",
-      "month_end_math": "pace ~115 impr/day -> ~3,560 impr in October -> ~178 clicks needed for 5%; already at 200, so October's 5% is effectively secured",
-      "alerts": [],
-      "emailed": false
-    },
     {
       "date": "2026-10-26",
       "source": "scheduled quick check (ad-grants-pulse): SKIPPED, Claude in Chrome not connected (two tries, ~13:18 ET); account not read",
@@ -1590,6 +1493,42 @@
         "SUGGEST (emailed as item 1): exact-match negative [mbta] on How-to Guides (bare navigational lookup, 16 impr 0 clicks)"
       ],
       "emailed": true
+    },
+    {
+      "date": "2026-12-14",
+      "source": "scheduled quick check (ad-grants-pulse), ~10:10 ET, live account via authuser=walkrideday%40gmail.com (resolved to 5). This month = Dec 1-14.",
+      "mtd": {
+        "window": "2026-12-01..2026-12-14",
+        "impressions": 9169,
+        "clicks": 750,
+        "ctr_pct": 8.18,
+        "cost": 3460.28,
+        "conversions": 64
+      },
+      "by_campaign_note": "How-to Guides 5,801/484 (8.37%, 59 conv); Town 1,895/175 (9.18%, 1 conv); Parks and Paths 860/55 (6.41%); Venue Parking 622/34 (5.48%, 3 conv); Brand 15/5 (1 conv); Semester 9/0; Local Events 6/0 (Eligible (Learning), launched 12-11, 3 days); Shift App, Shift Together 0 (Shift Together read 12-16, already known); New Routes paused. Account budget now $700.00/day (Local Events $50 added 12-11). Banners: known 'Protect your account' and passkeys notices; 'Add broad match keywords' card (not applied).",
+      "ads_note": "102 ads, all 3 pages read. 0 disapproved, 0 limited by policy, 0 under review (the 8 Local Events ads cleared review); 12 Not eligible (paused Movers campaign and paused ad groups), unchanged. Eligible Poor: the known 8 (Logan share-a-ride x2, Getting to Logan, Horn Pond x2, Belle Isle Marsh, Walk More Win More, Walking School Bus Ideas).",
+      "search_terms_note": "1,638 terms; Total 490 clicks / 5,064 impr (9.68%, 42 conv). Top 50 on target (rose kennedy greenway 5/80, middlesex fells reservation 6/77, breakheart reservation 3/76, mbta monthly pass 21/75, bruce freeman rail trail 7/66, mass central rail trail 8/60, Logan Express, named trails). Zero-click 15+ impr terms are own keywords or on-target lookups already on the watch list (middlesex fells reservation photos 0/23, mbta senior pass 0/22, framingham logan express 0/22, rose fitzgerald kennedy greenway 0/20, horn pond 0/17, Logan Express Framingham parking 0/15-17, southwest corridor park 0/16, boston harbor walk 0/16). Bare 'mbta' now 1/22 (was 0/16 on 12-11, emailed then; no change entry shows the [mbta] negative applied); not worse, so not re-sent. No new negatives proposed.",
+      "month_end_math": "8.18% on 9,169 impr after 14 days; well above 5%.",
+      "alerts": [],
+      "emailed": false
+    },
+    {
+      "date": "2026-12-15",
+      "source": "scheduled quick check (ad-grants-pulse), ~10:10 ET, live account via authuser=walkrideday%40gmail.com (resolved to 5). This month = Dec 1-15.",
+      "mtd": {
+        "window": "2026-12-01..2026-12-15",
+        "impressions": 9947,
+        "clicks": 803,
+        "ctr_pct": 8.07,
+        "cost": 3756.08,
+        "conversions": 65
+      },
+      "by_campaign_note": "How-to Guides 6,291/517 (8.23%, 60 conv); Town 2,058/187 (9.14%, 1 conv); Parks and Paths 914/57 (6.26%); Venue Parking 686/37 (5.43%, 3 conv); Brand 15/5 (1 conv); Local Events 16/1 (6.25%, Eligible (Learning), launched 12-11); Semester 9/0; Shift App, Shift Together 0 (Shift Together read 12-16, already known); New Routes paused. Statuses and $700.00/day budget unchanged. Banners: known 'Protect your account' and passkeys notices; 'Add broad match keywords' card (not applied).",
+      "ads_note": "102 ads, all 3 pages read. 0 disapproved, 0 limited by policy, 0 under review; 12 Not eligible (paused Movers campaign and paused ad groups), unchanged. Poor: the known 11 (3 paused venue ads, Walk More Win More, Walking School Bus Ideas, Logan share-a-ride x2, Getting to Logan, Horn Pond x2, Belle Isle Marsh).",
+      "search_terms_note": "1,746 terms; Total 524 clicks / 5,516 impr (9.50%, 42 conv). Top 30 on target (rose kennedy greenway 6/89, middlesex fells reservation 6/82, mbta monthly pass 22/79, breakheart reservation 3/76, bruce freeman rail trail 7/70, mass central rail trail 8/66, charlie card 3/64, Logan Express, named trails). Zero-click 15+ impr terms are own keywords or on-target lookups already on the watch list (horn pond 0/24, framingham logan express 0/24, middlesex fells reservation photos 0/23, rose fitzgerald kennedy greenway 0/20, Logan Express parking variants 0/15-19, southwest corridor park 0/18, middlesex fells 0/18, boston harbor walk 0/16). Bare 'mbta' 1/27 (emailed 12-11; not worse). No new negatives proposed.",
+      "month_end_math": "8.07% on 9,947 impr after 15 days; well above 5%.",
+      "alerts": [],
+      "emailed": false
     }
   ],
   "snapshots": [
@@ -4420,6 +4359,112 @@
       "emailed": false,
       "email_note": "Quiet week: no compliance risk, no disapprovals, no campaign stopped by Google; the script-email items were already fixed in Keith's session today. The Marketing Lead's Wednesday email carries the page. ads/reports/2026-12-09-email.txt written.",
       "verdict": "On track: December 8.58% (501/5,841) with 40 conversions in nine days; today's script-email issues already fixed."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "scheduled weekly run (~2 PM ET): live account via Claude in Chrome (authuser=walkrideday%40gmail.com resolved to 5; campaigns and all 45 ad groups for This month = Dec 1-16; keywords table (488, enabled+paused) searched for 'fresh pond'; ads list 102 (status counts); conversions/all; search terms at /aw/keywords/searchterms (the /aw/searchterms URL now 404s), This month sorted by impressions, 1,901 rows, top 25 read) + 12-16 script email (rolling 30d: 17,299 impr, 1,367 clicks, 7.9%, $6,600.85, 114 conv; action: Venue Parking 4.8%; warnings: Shift Together 0 impr, 1 keyword QS < 3 'fresh pond loop') + GSC weekly-2026-12-11. View-only: a table search filter was added and removed; nothing in the account changed.",
+      "window": "2026-12-01..2026-12-16",
+      "impressions": 11083,
+      "clicks": 872,
+      "ctr_pct": 7.87,
+      "cost": 4137.26,
+      "conversions": 67,
+      "avg_cpc": 4.74,
+      "rolling_30d_script": {
+        "impressions": 17299,
+        "clicks": 1367,
+        "ctr_pct": 7.9,
+        "cost": 6600.85,
+        "conversions": 114
+      },
+      "by_campaign": {
+        "How-to Guides": {"impressions": 6980, "clicks": 559, "ctr_pct": 8.02, "cost": 2270.26, "conversions": 61, "rolling_30d": "11,153 / 845 / 7.6% / $3,434.70"},
+        "Town Walking & Biking": {"impressions": 2269, "clicks": 200, "ctr_pct": 8.83, "cost": 1106.03, "conversions": 1, "rolling_30d": "3,129 / 348 / 11.1% / $2,106.93"},
+        "Parks and Paths": {"impressions": 974, "clicks": 58, "ctr_pct": 5.89, "cost": 438.82, "conversions": 0, "rolling_30d": "1,243 / 83 / 6.7% / $581.01"},
+        "Venue Parking": {"impressions": 813, "clicks": 48, "ctr_pct": 5.98, "cost": 301.83, "conversions": 4, "rolling_30d": "1,718 / 82 / 4.8% / $450.12", "note": "Script's 4.8% is stadium-group history (all paused). December is Logan Express 47/748."},
+        "GSI — Brand": {"impressions": 17, "clicks": 6, "ctr_pct": 35.29, "cost": 14.61, "conversions": 1, "rolling_30d": "23 / 7 / 30.4% / $15.00"},
+        "Local Events": {"impressions": 18, "clicks": 1, "ctr_pct": 5.56, "cost": 5.71, "conversions": 0, "rolling_30d": "18 / 1 / 5.6% / $5.71", "note": "Launched 12-11; Group rides 1/10, Walking groups 0/2, This weekend 0/2, Bike repair ~0/4 (derived)."},
+        "Shift Your Semester — Students": {"impressions": 9, "clicks": 0, "rolling_30d": "12 / 1 / $7.39"},
+        "Shift App — Massachusetts": {"impressions": 0, "clicks": 0, "rolling_30d": "3 / 0"},
+        "Shift Together - Start Biking": {"impressions": 0, "clicks": 0, "note": "Still 0 impr (12-16 read). Massachusetts added as a location in Keith's session today; judge 12-30."},
+        "New Routes — Movers": {"impressions": 0, "clicks": 0, "note": "Paused 11-04"}
+      },
+      "ad_groups_dec": {
+        "Fares and passes": "361 / 3,422 / 10.55% / 40 conv",
+        "Paying for the T": "197 / 3,555 / 5.54% / 21 conv (was 6.43% on 12-09; broad match picks up bare 'mbta' 1/29, 'boston t' 1/53, 'boston metro' 2/34, 'boston subway' 1/34)",
+        "Trails": "198 / 2,213 / 8.95% / 1 conv",
+        "Town routes": "2 / 56",
+        "Logan Express": "47 / 748 / 6.28% / 4 conv",
+        "Logan: share a ride": "0 / 21",
+        "Getting to Logan": "0 / 13",
+        "Rose Kennedy Greenway": "16 / 266 / 6.02%",
+        "Breakheart": "4 / 151 / 2.65% (weekly item 3)",
+        "Horn Pond": "4 / 106 / 3.77%",
+        "Beaver Brook": "5 / 58",
+        "Spy Pond": "4 / 33",
+        "Chestnut Hill Reservoir": "1 / 29",
+        "Mystic Lakes": "0 / 10",
+        "Middlesex Fells": "~24 / ~317 (derived from the campaign total; row not captured)",
+        "Green Streets Initiative (Brand)": "6 / 15 / 1 conv",
+        "note": "No group past 300 impr is under 5%. Breakheart and Horn Pond are the two under 5% below 300."
+      },
+      "keywords": {
+        "total": 488,
+        "low_quality_score": [],
+        "low_qs_paused_new": ["fresh pond loop (12-16, Keith's session; read as enabled at QS 1 minutes before)"],
+        "single_word": ["\"gogreenstreets\" (brand, allowed)"],
+        "note": "Only 'fresh pond loop' flagged (script email + live row). Sibling 'fresh pond reservation' Eligible, 0/6."
+      },
+      "ads": {
+        "total": 102,
+        "disapproved_seen": 0,
+        "under_review_seen": 0,
+        "limited_by_policy": 0,
+        "not_eligible": "12 (paused Movers campaign and paused ad groups), unchanged"
+      },
+      "sitelinks": 156,
+      "sitelinks_source": "script email",
+      "campaign_status": "How-to Guides, Town, Parks and Paths, Venue Parking, Brand, Local Events Eligible (Limited) by search volume; New Routes Paused. Banners: 'Protect your account' and passkeys notices; 'Add broad match keywords' card (not applied).",
+      "conversion_tracking_status": "Dec MTD: cheat_sheet_download 53 (Active), shift_store_click 9 (Active), venue_trip_planned 4 (Active), newsletter_signup 1 (now Active, first ad conversion). Awaiting: email_signup, event_calendar_save, event_register_click. Not imported yet: together_signup_saved, free_lesson_code_requested, employer_inquiry.",
+      "brand_search_gsc_week": {"range": "2026-12-05..2026-12-11", "impressions": 11, "clicks": 9, "note": "green streets initiative 11/9; no other brand query in the stored lists; lower bound"},
+      "month_end_math": "7.87% on 11,083 impr after 16 days. Pace ~690 impr/day -> ~21,500 for December; 5% needs ~1,075 clicks, have 872 (~54/day). With zero further clicks the account stays >= 5% until 17,440 impressions. October and November passed, so no two-month risk.",
+      "grant_utilization": "$4,137.26 Dec 1-16 (~$259/day, pace ~$8,000 for December); main campaigns limited by search volume",
+      "search_terms": [
+        {"term": "rose kennedy greenway", "impressions": 93, "clicks": 7, "conversions": 0},
+        {"term": "middlesex fells reservation", "impressions": 86, "clicks": 6, "conversions": 0},
+        {"term": "mbta monthly pass", "impressions": 81, "clicks": 23, "conversions": 2},
+        {"term": "logan express framingham", "impressions": 79, "clicks": 3, "conversions": 0},
+        {"term": "breakheart reservation", "impressions": 78, "clicks": 3, "conversions": 0},
+        {"term": "boston public transportation", "impressions": 75, "clicks": 7, "conversions": 1},
+        {"term": "bruce freeman rail trail", "impressions": 72, "clicks": 8, "conversions": 0},
+        {"term": "mass central rail trail", "impressions": 70, "clicks": 10, "conversions": 0},
+        {"term": "charlie card", "impressions": 67, "clicks": 3, "conversions": 1},
+        {"term": "cape cod rail trail", "impressions": 63, "clicks": 8, "conversions": 0},
+        {"term": "boston harborwalk", "impressions": 58, "clicks": 1, "conversions": 0},
+        {"term": "boston t", "impressions": 53, "clicks": 1, "conversions": 0},
+        {"term": "mbta passes", "impressions": 47, "clicks": 4, "conversions": 1},
+        {"term": "charlie card boston", "impressions": 42, "clicks": 3, "conversions": 0},
+        {"term": "somerville community path", "impressions": 42, "clicks": 2, "conversions": 0},
+        {"term": "charliecard", "impressions": 41, "clicks": 4, "conversions": 1},
+        {"term": "boston transportation", "impressions": 35, "clicks": 2, "conversions": 1},
+        {"term": "braintree logan express parking", "impressions": 35, "clicks": 2, "conversions": 0},
+        {"term": "boston metro", "impressions": 34, "clicks": 2, "conversions": 0},
+        {"term": "boston subway", "impressions": 34, "clicks": 1, "conversions": 0},
+        {"term": "framingham logan express", "impressions": 34, "clicks": 2, "conversions": 0},
+        {"term": "mbta senior pass", "impressions": 31, "clicks": 1, "conversions": 0},
+        {"term": "braintree logan express", "impressions": 31, "clicks": 4, "conversions": 0},
+        {"term": "minuteman bikeway", "impressions": 30, "clicks": 1, "conversions": 0},
+        {"term": "logan express braintree", "impressions": 30, "clicks": 1, "conversions": 0}
+      ],
+      "search_terms_note": "1,901 rows Dec 1-16; named rows 585 clicks (7.35%), other terms 287 clicks (8.36%). All top 25 on target. Navigational broad-match lookups in Paying for the T: mbta 1/29 (exact negative [mbta] suggested 12-11, not applied), boston t 1/53, boston metro 2/34, boston subway 1/34. Zero-click watch: middlesex fells reservation photos 0/25.",
+      "recommended": [
+        "1 add a third Breakheart RSA naming the place; pause at 300 impr if under 5%",
+        "2 exact negative [mbta] on How-to Guides (Paying for the T slid to 5.54%)"
+      ],
+      "not_recommended": "Venue Parking script flag (history from paused stadium groups; Dec 5.98%). 'fresh pond loop' and Shift Together locations: already done in Keith's session today (changes 2026-12-16). Local Events 5 days old, 18 impr. Conversion imports for together_signup_saved / free_lesson_code_requested still wait on GA4.",
+      "emailed": true,
+      "email_note": "Sent '[GSI] Ad Grants weekly — Act this week' (200) because the live read showed 'fresh pond loop' enabled at QS 1. Keith's own session paused it and widened Shift Together the same afternoon (its change entry landed in this file during the run); the run found it only after sending. No second email sent; the page, this snapshot and ads/reports/2026-12-16-email.txt were corrected to On track.",
+      "verdict": "On track: December 7.87% (872/11,083) with 67 conversions; today's script-email items already fixed in Keith's session."
     }
   ]
 }

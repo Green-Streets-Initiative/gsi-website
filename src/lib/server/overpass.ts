@@ -136,3 +136,34 @@ export async function fetchOverpassBikeWays(
   }
   return null
 }
+
+/**
+ * Any small Overpass JSON query, through the same endpoint order and
+ * cooldowns. Returns null when every endpoint failed. Used by the bike
+ * parking route: the browser used to call overpass-api.de directly, and a
+ * blocked or overloaded main instance put a 502 in every visitor's console
+ * (gate 12-16 r3).
+ */
+export async function fetchOverpassJson<T = unknown>(query: string, abortMs = 8000): Promise<T | null> {
+  for (const endpoint of orderedEndpoints()) {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: `data=${encodeURIComponent(query)}`,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': OVERPASS_UA },
+        signal: AbortSignal.timeout(abortMs),
+      })
+      const text = await res.text()
+      if (!res.ok || !text.trimStart().startsWith('{')) {
+        if (res.status === 429 || res.status >= 500) cooldownUntil.set(endpoint, Date.now() + BLOCKED_COOLDOWN_MS)
+        continue
+      }
+      cooldownUntil.delete(endpoint)
+      return JSON.parse(text) as T
+    } catch (err) {
+      const timedOut = err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError')
+      cooldownUntil.set(endpoint, Date.now() + (timedOut ? TIMEOUT_COOLDOWN_MS : BLOCKED_COOLDOWN_MS))
+    }
+  }
+  return null
+}

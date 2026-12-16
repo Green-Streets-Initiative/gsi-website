@@ -130,6 +130,35 @@ export function getTypeMeta(eventType: string): TypeMeta {
   return EVENT_TYPES[eventType] ?? EVENT_TYPES.other
 }
 
+/** A run, jog or race: "Danehy Park parkrun: free 5K walk, jog or run". */
+const RUN_WORDS = /\b(parkrun|5k|10k|run|runs|running|jog|jogging|race|fun run)\b/i
+
+/**
+ * Whether a card or page names the event's type. Parkrun listings are stored
+ * as walking tours (Shift 01900, 01901), and "Walking Tour" on a 5K walk, jog
+ * or run misleads: there is no run type, so a walk type on an event that says
+ * it's a run shows no type at all. Same rule as the Shift app's
+ * showsEventType (constants/event-types.ts, gate 2026-12-15).
+ */
+export function showsEventType(type: string | null | undefined, title: string | null | undefined): boolean {
+  if (type !== 'walking_tour' && type !== 'group_walk') return true
+  return !RUN_WORDS.test(title ?? '')
+}
+
+/** Our own listings (Walk/Ride Day): the host name the events carry. */
+const OUR_HOST = /^green streets( initiative)?$/i
+
+/**
+ * An event title as cards and pages show it. Our own titles lose their long
+ * dash ("Walk/Ride Day — December 2026" reads "Walk/Ride Day: December 2026");
+ * another host's title is theirs and stays as written. Same rule as the Shift
+ * app's displayTitle (lib/event-card.ts, gate 2026-12-15).
+ */
+export function displayTitle(title: string, organizer?: string | null): string {
+  if (!OUR_HOST.test(organizer?.trim() ?? '')) return title
+  return title.replace(/\s+[—–]\s+/g, ': ')
+}
+
 // ---------------------------------------------------------------------------
 // Ride level (easy / moderate / rec), shared with the Shift app
 // ---------------------------------------------------------------------------

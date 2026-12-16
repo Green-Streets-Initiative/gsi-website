@@ -14,7 +14,8 @@ import { Bike, Bus, ChevronRight, MapPin, TrainFront } from 'lucide-react'
 import { gaEvent } from '@/lib/ga'
 import { type CommunityEvent, directionsUrl, parseEventDate } from '@/lib/events'
 import type { SiteLocale } from '@/lib/site-i18n'
-import type { EventsT } from '@/lib/events-i18n'
+import { lineNames, type EventsT } from '@/lib/events-i18n'
+import { stopTags } from '@/lib/event-transit'
 import { capitalizeStopName, fetchBikeShareDocks, fetchMBTAStops, fetchTrainStops } from '@/lib/nearby/live-data'
 import type { BluebikeStationLive, MBTAStopLive } from '@/lib/wayfinding/types'
 import type { EventHost } from '@/lib/event-hosts'
@@ -87,8 +88,9 @@ function nearestStop(stops: MBTAStopLive[] | null) {
   const same = sorted.filter((s) => s.name === first.name)
   const routes = Array.from(new Set(same.map((s) => s.route_name)))
   const routeIds = Array.from(new Set(same.map((s) => s.route_id)))
+  const lines = routeIds.map((id) => ({ id, name: same.find((s) => s.route_id === id)?.route_name ?? id }))
   const nexts = same.map((s) => s.next_arrival_minutes).filter((n): n is number => typeof n === 'number' && n >= 0)
-  return { name: capitalizeStopName(first.name), meters: first.distance_meters, routes, routeIds, next: nexts.length ? Math.min(...nexts) : null }
+  return { name: capitalizeStopName(first.name), meters: first.distance_meters, routes, routeIds, lines, next: nexts.length ? Math.min(...nexts) : null }
 }
 
 /** The T line's own color and letters, so the row reads like the map at the station. */
@@ -167,7 +169,9 @@ export function GettingThere({
   const train = nearestStop(live.train)
   const bus = nearestStop(live.bus)
   const rows: Row[] = []
-  const minWalk = (m: number) => t('gt.walk', { min: walkMin(m) })
+  // Each row names the stop and its lines, with no walking minutes: an estimate
+  // said "About 11 min walk" to a bus stop the host calls a 6-minute walk (the
+  // Shift app's rule, gate 2026-12-15). Directions has the real walk.
 
   if (train) {
     const b = lineBadge(train.routeIds[0])
@@ -175,8 +179,8 @@ export function GettingThere({
       key: 'train',
       href: mapsDir(event, 'transit'),
       name: /station/i.test(train.name) ? train.name : t('gt.station', { name: train.name }),
-      sub: `${train.routes.join(', ')}${isToday && train.next != null ? ` · ${t('gt.next', { min: train.next })}` : ''}`,
-      value: minWalk(train.meters),
+      // "Green Line B, C, D", not "Green Line B, Green Line C, Green Line D" (the cards' and the app's rule).
+      sub: `${stopTags({ name: train.name, meters: train.meters, routes: train.lines }, 3, lineNames(t)).map((x) => x.text).join(', ')}${isToday && train.next != null ? ` · ${t('gt.next', { min: train.next })}` : ''}`,
       surface: 'getting_there_train',
       badge: { ...b, Icon: TrainFront },
     })
@@ -197,7 +201,6 @@ export function GettingThere({
       href: mapsDir(event, 'transit'),
       name: bus.name,
       sub: `${t(bus.routes.length === 1 ? 'gt.bus_one' : 'gt.bus_other', { routes: bus.routes.slice(0, 5).join(', ') })}${isToday && bus.next != null ? ` · ${t('gt.next', { min: bus.next })}` : ''}`,
-      value: minWalk(bus.meters),
       surface: 'getting_there_bus',
       badge: { bg: '#FFC72C', fg: '#191A2E', text: first.length <= 3 ? first : null, Icon: Bus },
     })
@@ -211,7 +214,6 @@ export function GettingThere({
         ? t('gt.dock_now', { bikes: live.dock.num_bikes_available, docks: live.dock.num_docks_available })
         : t(walkMin(live.dock.distance_meters) <= 1 ? 'gt.dock_at' : 'gt.dock_near', { system: /bluebikes/i.test(live.dock.system_name ?? '') ? MARK : live.dock.system_name ?? 'Bike share' }),
       mark: /bluebikes/i.test(live.dock.system_name ?? ''),
-      value: minWalk(live.dock.distance_meters),
       surface: 'getting_there_bikeshare',
       badge: { bg: '#1D5FA8', fg: '#fff', text: null, Icon: Bike },
     })

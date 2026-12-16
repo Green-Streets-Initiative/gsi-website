@@ -14,8 +14,9 @@
  *   terms_get      the release and instructor terms in force (Shift 01954); draft: the newest wording
  *   release_get / release_agree  the learner's release page (/bike-lessons/release/[token])
  *   teacher_cert   the instructor's League number, membership date and agreed terms (Shift 01954)
- *   pay_save       how the instructor is paid: Zelle or a mailed check (Shift 01940)
+ *   pay_save       how the instructor is paid: PayPal or a mailed check (Shift 01940)
  *   payout_get / payout_paid / payout_w9   Green Streets' page for one payment (/bike-lessons/pay/[token])
+ *   w9_start / w9_done   the instructor uploads their W-9 (Shift 01993)
  *   offer_suggest  the instructor's suggested times, for the learner to pick one (Shift 01969)
  *   time_get / time_pick / time_days / time_wait   the learner's lesson page (/bike-lessons/time/[token], Shift 01969)
  */
@@ -48,8 +49,12 @@ const FIELDS: Record<string, string[]> = {
   offer_league: ['token', 'url'],
   pay_save: ['token', 'manage', 'method', 'to', 'name'],
   payout_get: ['token'],
-  payout_paid: ['token'],
+  // sent: what Keith really sent, when a PayPal fee was covered (Shift 01993).
+  payout_paid: ['token', 'sent'],
   payout_w9: ['token'],
+  // The instructor's W-9 upload: a one-time link into private storage, then the check that it arrived (Shift 01993).
+  w9_start: ['token', 'manage', 'type'],
+  w9_done: ['token', 'manage', 'path'],
   after_get: ['token'],
   after_answer: ['token', 'had', 'feeling', 'rode', 'words', 'share'],
 }

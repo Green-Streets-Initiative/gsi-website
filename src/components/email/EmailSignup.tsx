@@ -27,7 +27,7 @@ import { useTurnstile } from '@/lib/useTurnstile'
  * EventsToneProvider. A placement outside the calendar adds its own look.
  */
 
-export type EmailTopic = 'event_alerts' | 'town_digest' | 'lesson_alerts'
+export type EmailTopic = 'event_alerts' | 'town_digest' | 'lesson_alerts' | 'january_checkins'
 
 export interface EmailSignupProps {
   topic: EmailTopic
@@ -111,7 +111,7 @@ export default function EmailSignup({
         </p>
       ) : (
         <>
-          {lede && <p className="mt-1 text-[14px] leading-relaxed text-(--ev-ink-75)">{lede}</p>}
+          {lede && <p className="mt-1 text-[15px] leading-relaxed text-(--ev-ink-75)">{lede}</p>}
           {summary && <p className="mt-1 text-[15px] font-semibold leading-snug text-(--ev-ink)">{summary}</p>}
           <form onSubmit={submit} noValidate className="mt-3">
             <label className="sr-only" htmlFor={inputId}>{t('email.label')}</label>
@@ -133,17 +133,22 @@ export default function EmailSignup({
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="mt-2 min-h-[44px] w-full rounded-[10px] border border-(--ev-accent-line) px-4 text-[14px] font-bold text-(--ev-accent) transition-colors hover:bg-(--ev-accent-tint-8) disabled:opacity-50"
+              className="mt-2 min-h-[44px] w-full rounded-[10px] border border-(--ev-accent-line) px-4 text-[15px] font-bold text-(--ev-accent) transition-colors hover:bg-(--ev-accent-tint-8) disabled:opacity-80"
             >
-              {cta}
+              {status === 'sending' ? (
+                <>
+                  <span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent align-[-1px]" aria-hidden />
+                  {t('email.sending')}
+                </>
+              ) : cta}
             </button>
             {/* Turnstile's checkbox appears here only when Cloudflare is unsure. */}
             <div ref={turnstileRef} />
             {status === 'error' && (
-              <p className="mt-2 text-[14px] font-semibold text-(--ev-accent)" role="alert">{error}</p>
+              <p className="mt-2 text-[15px] font-semibold text-(--ev-accent)" role="alert">{error}</p>
             )}
           </form>
-          {fine && <p className="mt-2 text-[13px] leading-relaxed text-(--ev-ink-75)">{fine}</p>}
+          {fine && <p className="mt-2 text-[14px] leading-relaxed text-(--ev-ink-75)">{fine}</p>}
         </>
       )}
     </div>

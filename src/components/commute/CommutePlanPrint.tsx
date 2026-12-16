@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import type { EmployerGroup, EmployerBenefits, AdvisorResult, Motivation } from '@/lib/types/commute'
 import { PRICES } from '@/lib/facts/prices'
 import { bikeShareBenefitLine } from '@/lib/employer/bike-share'
@@ -48,6 +49,10 @@ interface Props {
   motivation?: Motivation | null
   /** The page's language; the employer's own words (benefit labels, HR contact) stay as written. */
   locale?: SiteLocale
+  /** A host page's own block under the recommendation (/january: the January numbers). */
+  printTop?: ReactNode
+  /** The way in the headline measures against (/january: 'drive'). */
+  compareWith?: string | null
 }
 
 /** A pre-tax transit benefit is worth the tax it saves, about 30%. Same rule as the on-screen savings. */
@@ -93,6 +98,8 @@ export default function CommutePlanPrint({
   joinLink,
   motivation = null,
   locale = 'en',
+  printTop = null,
+  compareWith = null,
 }: Props) {
   const t = translator(advisorStrings, locale)
   const en = locale === 'en'
@@ -137,10 +144,12 @@ export default function CommutePlanPrint({
   })
   const primaryRow = rows.find((r) => r.mode === primaryMode)
   // The route's headline is written in English; other languages build it here.
-  const headline = (en ? recommendation.headline : '') || headlineFor(recommendation, motivation, locale)
+  const headline = (en && !compareWith ? recommendation.headline : '') || headlineFor(recommendation, motivation, locale, compareWith)
   const arriveBy = recommendation.arrive_by ? formatClock(recommendation.arrive_by, locale) : null
 
   // The employer's perks, the same list the results page shows.
+  /** The public advisor's sheet: no employer, so no benefits, HR or team lines (gate 2026-12-14). */
+  const isPublic = group.id === 'public'
   const perks: string[] = []
   if (benefits.transit_subsidy_monthly && benefits.transit_subsidy_monthly > 0) {
     perks.push(benefits.transit_subsidy_label || t('print.subsidy_line', { amount: benefits.transit_subsidy_monthly }))
@@ -170,7 +179,9 @@ export default function CommutePlanPrint({
   } else if (primaryMode === 'bike' || primaryMode === 'ebike') {
     const dock = recommendation.nearby.docks_home[0]
     if (dock) {
-      steps.push(t('print.step_dock', { dock: dock.name, miles: dock.distance_miles.toFixed(1) }))
+      steps.push(dock.distance_miles < 0.1
+        ? t('print.step_dock_home', { dock: dock.name })
+        : t('print.step_dock', { dock: dock.name, miles: dock.distance_miles.toFixed(1) }))
     } else {
       steps.push(t('print.step_check_bike'))
     }
@@ -244,7 +255,7 @@ export default function CommutePlanPrint({
             <p className="mt-0.5 text-[14px] font-semibold">{start || t('print.home')}</p>
           </div>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#4A4D68]">{t('print.office')}</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#4A4D68]">{t(isPublic ? 'print.destination' : 'print.office')}</p>
             <p className="mt-0.5 text-[14px] font-semibold">{office || group.name}</p>
           </div>
           {arriveBy && (
@@ -266,10 +277,12 @@ export default function CommutePlanPrint({
             {primaryRow?.minutes != null && (primaryRow.minutesMax != null && primaryRow.minutesMax > primaryRow.minutes
               ? t('print.about_minutes_range', { minutes: primaryRow.minutes, max: primaryRow.minutesMax })
               : t('print.about_minutes', { minutes: primaryRow.minutes }))}
-            {primaryRow ? t('print.day_with_benefits', { day: day(primaryRow.day), company: group.name }) : ''}
-            {t('print.miles_days', { miles: recommendation.distance_miles.toFixed(1), days: driveDays })}
+            {primaryRow ? (isPublic ? t('print.day_plain', { day: day(primaryRow.day) }) : t('print.day_with_benefits', { day: day(primaryRow.day), company: group.name })) : ''}
+            {t('print.miles_days', { miles: (modes[primaryMode]?.miles ?? recommendation.distance_miles).toFixed(1), days: driveDays })}
           </p>
         </section>
+
+        {printTop}
 
         {/* Options table */}
         <section className="plan-section mb-3 rounded-[14px] border border-[rgba(25,26,46,0.12)] bg-white px-5 py-4">
@@ -280,7 +293,7 @@ export default function CommutePlanPrint({
                 <th className="pb-1.5 font-semibold">{t('print.col_how')}</th>
                 <th className="pb-1.5 text-right font-semibold">{t('print.col_leave_by')}</th>
                 <th className="pb-1.5 text-right font-semibold">{t('print.col_each_way')}</th>
-                <th className="pb-1.5 text-right font-semibold">{t('print.col_day')}</th>
+                <th className="pb-1.5 text-right font-semibold">{t(isPublic ? 'print.col_day_plain' : 'print.col_day')}</th>
                 {anyShare && <th className="pb-1.5 text-right font-semibold">{t('print.col_share')}</th>}
               </tr>
             </thead>
@@ -308,8 +321,9 @@ export default function CommutePlanPrint({
           )}
         </section>
 
-        <div className="mb-3 grid grid-cols-2 gap-3">
+        <div className={`mb-3 grid gap-3 ${isPublic ? 'grid-cols-1' : 'grid-cols-2'}`}>
           {/* Perks */}
+          {!isPublic && (
           <section className="plan-section rounded-[14px] border border-[rgba(25,26,46,0.12)] bg-white px-5 py-4">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#4A4D68]">{t('print.offers', { company: group.name })}</p>
             {perks.length > 0 ? (
@@ -326,6 +340,8 @@ export default function CommutePlanPrint({
             )}
           </section>
 
+          )}
+
           {/* First week */}
           <section className="plan-section rounded-[14px] border border-[rgba(45,106,79,0.25)] bg-[#E7F0EA] px-5 py-4">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#2D6A4F]">{t('print.first_week')}</p>
@@ -340,7 +356,10 @@ export default function CommutePlanPrint({
           </section>
         </div>
 
-        {/* Team and HR */}
+        {/* Team and HR (an employer's sheet only) */}
+        {isPublic ? (
+          <p className="plan-section mb-3 text-[13px] text-[#4A4D68]">{t('print.download')}</p>
+        ) : (
         <section className="plan-section mb-3 grid grid-cols-2 gap-4 rounded-[14px] border border-[rgba(25,26,46,0.12)] bg-white px-5 py-3.5 text-[13px]">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#4A4D68]">{t('print.join', { company: group.name })}</p>
@@ -368,6 +387,7 @@ export default function CommutePlanPrint({
             )}
           </div>
         </section>
+        )}
 
         <footer className="text-[11.5px] text-[#4A4D68]">
           {costs.gas_price

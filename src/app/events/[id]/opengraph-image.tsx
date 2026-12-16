@@ -20,7 +20,7 @@ import { CREAM, NAVY, FOREST, INK_SOFT } from '@/lib/semester/og-card'
 import { townFromAddress } from '@/lib/events-seo'
 import {
   dateMedium, dateRangeShort, formatTime, isDeadline, getTypeMeta,
-  eventRideStyle, formatDistanceText, getTagMeta, RIDE_STYLE_LABEL,
+  eventRideStyle, formatDistanceText, getTagMeta, RIDE_STYLE_LABEL, showsEventType, displayTitle,
   type CommunityEvent,
 } from '@/lib/events'
 import { loadEvent } from '../_lib/load'
@@ -83,8 +83,10 @@ function eyebrowLine(event: CommunityEvent): string {
   const meta = getTypeMeta(event.event_type)
   const type = meta === getTypeMeta('other') ? 'Community event' : meta.label
   const level = eventRideStyle(event)
-  const parts = [level ? `${RIDE_STYLE_LABEL[level]} ${type.toLowerCase()}` : type]
   const distance = formatDistanceText(event.distance_text)
+  // No type on a run stored as a walk ("Walking tour" on a 5K, the Shift app's rule).
+  if (!showsEventType(event.event_type, event.title)) return distance ?? ''
+  const parts = [level ? `${RIDE_STYLE_LABEL[level]} ${type.toLowerCase()}` : type]
   if (distance) parts.push(distance)
   return parts.join(' · ')
 }
@@ -209,7 +211,7 @@ export default async function OGImage({ params }: { params: Promise<{ id: string
   const textWidth = photo ? size.width - panelWidth : size.width
 
   const typeInk = getTypeMeta(event.event_type).ink
-  const title = trimToWord(event.title.trim(), photo ? 86 : 110)
+  const title = trimToWord(displayTitle(event.title.trim(), event.organizer_name), photo ? 86 : 110)
   const where = whereLine(event)
   // Tags earn their space only on a card with no photo to fill the right side.
   const chips = photo

@@ -303,7 +303,7 @@ export function shiftClock(hhmm: string | null | undefined, deltaMinutes: number
 
 /* ── Ordering and words ── */
 
-const HEALTH_ORDER = ['walk', 'bike', 'ebike', 'bike_ride', 'transit', 'bus', 'park_ride', 'carpool', 'drive']
+export const HEALTH_ORDER = ['walk', 'bike', 'ebike', 'bike_ride', 'transit', 'bus', 'park_ride', 'carpool', 'drive']
 
 /**
  * The order the plan's rows take for a motivation. Never hides a row: every
@@ -465,6 +465,8 @@ function timeClause(result: HeadlineInput, subject: string, fastest: string | nu
   const f = result.modes[fastest]
   const diff = s.minutes - (f.minutes as number)
   const bench = modeNoun(fastest, result.transit_legs, f.combo, locale)
+  // Only a host page's own benchmark (compareWith) can be slower than the subject.
+  if (diff < -2) return t('cost.clause_faster', { diff: -diff, bench })
   if (diff <= 2) return t('cost.clause_same_time', { bench })
   // Driving's number is a clear morning; when the pick beats its traffic
   // time, say so. That is the sentence a regular driver is reading for.
@@ -517,14 +519,16 @@ function healthClause(result: HeadlineInput, subject: string, locale: SiteLocale
  * alternative leads. Mode-neutral: never "vs driving alone" or "instead of driving".
  * Each language has its own sentence templates (cost.headline_*, cost.clause_*).
  */
-export function headlineFor(result: HeadlineInput, motivation: Motivation | null | undefined, locale: SiteLocale = 'en'): string {
+export function headlineFor(result: HeadlineInput, motivation: Motivation | null | undefined, locale: SiteLocale = 'en', compareWith: string | null = null): string {
   const t = tr(locale)
   const subject = headlineSubject(result)
   if (!subject) return ''
   const s = result.modes[subject]
   const keys = Object.keys(result.modes)
-  const fastest = fastestOf(result.modes, keys)
-  const benchmark = fastest && fastest !== subject ? fastest
+  // A host page that measures everything against one way in (/january: driving) names it in the headline too.
+  const against = compareWith && compareWith !== subject && result.modes[compareWith] ? compareWith : null
+  const fastest = against ?? fastestOf(result.modes, keys)
+  const benchmark = against ? against : fastest && fastest !== subject ? fastest
     : subject !== 'drive' && result.modes.drive ? 'drive'
     : fastestOf(result.modes, keys.filter((k) => k !== subject))
 

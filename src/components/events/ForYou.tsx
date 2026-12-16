@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Calendar as CalendarIcon, LocateFixed } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { eventPath } from '@/lib/events-url'
-import { type CommunityEvent, getTypeMeta } from '@/lib/events'
+import { type CommunityEvent, getTypeMeta, displayTitle } from '@/lib/events'
 import { withLang } from '@/lib/site-i18n'
 import { dateRangeLongL, timeL } from '@/lib/events-i18n'
 import { typeInk, TINT } from '@/lib/events-tone'
@@ -158,7 +158,7 @@ export default function ForYou({ events }: { events: CommunityEvent[] }) {
                       {t(`foryou.why_${reason}`)}
                     </p>
                   )}
-                  <h3 className="mt-0.5 line-clamp-2 font-(family-name:--font-headline) text-[17px] font-extrabold leading-snug text-(--ev-ink)">{event.title}</h3>
+                  <h3 className="mt-0.5 line-clamp-2 font-(family-name:--font-headline) text-[17px] font-extrabold leading-snug text-(--ev-ink)">{displayTitle(event.title, event.organizer_name)}</h3>
                   <p className="mt-1 text-[14px] font-medium text-(--ev-ink-75)">
                     {dateRangeLongL(event, locale) + (timeStr ? ` · ${timeStr}` : '')}
                   </p>

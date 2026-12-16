@@ -12,6 +12,7 @@ import GuideOffer from '@/components/guides/GuideOffer'
 import TransitDisruptions from '@/components/guides/TransitDisruptions'
 import BikeLessons from '@/components/guides/BikeLessons'
 import GuidePlanLink from '@/components/guides/GuidePlanLink'
+import JanuaryBox, { showJanuaryBox } from '@/components/january/JanuaryBox'
 import { PRICES, usd } from '@/lib/facts/prices'
 import { guideArticleSchema, breadcrumbSchema } from '@/lib/structured-data'
 import { gt, DATE_LOCALE, type GuideLocale, type GuideKey } from '@/lib/guides/i18n'
@@ -69,10 +70,20 @@ export const searchMeta: Record<string, { title?: string; description: string; h
   // siblings; the organic page had 0 impressions with no "Boston" or "MBTA".
   // 2026-10-14: the heading says the same thing the search title does, so an ad
   // visitor sees the words they typed.
+  // 2026-12-13: indexed since 11-29 and now the site's biggest page (1,914
+  // impressions a week) at 0.49% CTR; its searches name passes ("day pass",
+  // "link pass", "monthly charlie card"). Title and description name them with
+  // prices from prices.json. Experiment exp-2026-12-3. The transfer line
+  // follows the MBTA's 2-hour transfer pilot and drops it when the pilot ends.
   'how-to-pay-for-the-t': {
-    title: 'How to pay for the T in Boston: tap, CharlieCard or a pass',
-    description:
-      'Tap your phone or a contactless card, or load a CharlieCard pass if you ride most workdays. MBTA transfers, Commuter Rail and reduced fares in plain language.',
+    title: 'How to pay for the T in Boston: tap, CharlieCard, day and monthly passes',
+    get description() {
+      const transfer =
+        bostonToday() < PRICES.mbta.transferPilotEnds
+          ? 'and how the free 2-hour transfer works'
+          : 'and how transfers work'
+      return `A subway ride is ${usd(PRICES.mbta.subwaySingle)}. Day pass ${usd(PRICES.mbta.dayPass)}, 7-day ${usd(PRICES.mbta.weekPass)}, monthly LinkPass ${usd(PRICES.mbta.linkPassMonthly)}: which one saves you money, ${transfer}.`
+    },
     heading: 'How to pay for the T in Boston',
   },
   // 2026-11-01: 732 impressions a week at position 6.6 and 0.27% CTR, because
@@ -714,10 +725,16 @@ export default function GuideView({
             {sections.map((section, i) => (leadFirst && i === 0 ? null : renderSection(section, i)))}
           </div>
 
-          {/* Try it: every guide ends by pointing at the tool that does the
+          {/* The T-fare guide (our biggest Google page) hands its readers to
+              /january until the month is out (Keith 2026-12-14); the box
+              plans their own trip, so it stands in for the planner box. */}
+          {showJanuaryBox(L, guideSlug) ? (
+            <JanuaryBox placement="guide" className="mt-12" />
+          ) : (
+          /* Try it: every guide ends by pointing at the tool that does the
               thing it just explained. exp-2026-11-8 (2026-11-08): guide
               readers take tools, not the app (0 of 35 organic guide landings
-              reached the app), so the planner comes first and the app second. */}
+              reached the app), so the planner comes first and the app second. */
           <div className="mt-12 rounded-[14px] border border-navy/10 bg-white p-6">
             <h2 className="mb-2 font-serif text-[1.25rem] leading-tight text-navy">{gt(L, 'plan.heading')}</h2>
             <p className="mb-4 text-[1rem] leading-relaxed text-navy">{gt(L, 'plan.body')}</p>
@@ -734,6 +751,7 @@ export default function GuideView({
               <StoreBadges height={40} placement="guide" />
             </div>
           </div>
+          )}
 
           {/* Related guides */}
           {/* A translated page lists only related guides that exist in its language. */}

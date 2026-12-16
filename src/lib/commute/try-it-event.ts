@@ -133,7 +133,8 @@ export async function pickTryItEvent(
     no_drop: row.no_drop ?? null,
     tags: Array.isArray(row.tags) ? row.tags : [],
     distance_text: row.distance_text ?? null,
-    excerpt: excerptOf(row.content_items?.body) ?? excerptOf(row.content_items?.summary),
+    // The listing's one-line summary first: it is written for a card, where a body's opening line can be an internal description ("Massachusetts's monthly active-commuting day").
+    excerpt: excerptOf(row.content_items?.summary) ?? excerptOf(row.content_items?.body),
     miles_from_office: round2(haversineMiles(office.lat, office.lng, Number(row.location_lat), Number(row.location_lng))),
   }
 }

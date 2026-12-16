@@ -12,6 +12,7 @@ import type { AdvisorResult, BikeParkingSpot, BluebikeStation } from '@/lib/type
 import { translator, type SiteLocale } from '@/lib/site-i18n'
 import { advisorStrings } from '@/lib/site-strings/advisor'
 import { COMFORT_COLORS, COMFORT_LABELS, comfortLabel, comfortPieces, type CalmRoute } from './calm-route'
+import { streetRows } from '@/components/organizers/RouteReview'
 import { mergeRacks, rackDistancePhrase, routeTypesFor, transitWalkLegs, type LegLive, type ShuttleLine } from './plan-data'
 
 /**
@@ -269,7 +270,7 @@ export default function AdvisorMap({
         const from = leg.departure_stop_lat != null && leg.departure_stop_lng != null
           ? { lat: leg.departure_stop_lat, lng: leg.departure_stop_lng }
           : plan.nearby.stops.find((s) => s.name === leg.departure_stop_name)
-        const to = plan.nearby.stops.find((s) => s.name === leg.arrival_stop_name)
+        const to = plan.nearby.stops.find((s) => s.name === leg.arrival_stop_name) ?? live?.alightAt
         if (from) out.push({ id: `leg-${i}-from`, lat: from.lat, lng: from.lng, html: isBus ? busStopHtml(leg.departure_stop_name, true, leg.departure_stop_name) : trainStopHtml(color, leg.departure_stop_name), zIndex: 6 })
         if (to) out.push({ id: `leg-${i}-to`, lat: to.lat, lng: to.lng, html: isBus ? busStopHtml(leg.arrival_stop_name, true, leg.arrival_stop_name) : trainStopHtml(color, leg.arrival_stop_name), zIndex: 6 })
       })
@@ -282,8 +283,7 @@ export default function AdvisorMap({
         out.push({ id: `${focus}-station`, lat: c.station.lat, lng: c.station.lng, html: trainStopHtml(live[0]?.color ?? '#191A2E', c.station.name, true), zIndex: 7 })
         c.transit_legs.forEach((leg, i) => {
           const l = live[i]
-          const end = l?.shapes?.[l.shapes.length - 1]?.slice(-1)[0]
-          const to = plan.nearby.stops.find((s) => s.name === leg.arrival_stop_name) ?? (end ? { lat: end[1], lng: end[0] } : null)
+          const to = plan.nearby.stops.find((s) => s.name === leg.arrival_stop_name) ?? l?.alightAt ?? null
           if (to) out.push({ id: `${focus}-leg-${i}-to`, lat: to.lat, lng: to.lng, html: trainStopHtml(l?.color ?? '#191A2E', leg.arrival_stop_name), zIndex: 6 })
         })
       }
@@ -304,7 +304,7 @@ export default function AdvisorMap({
     const want = (f: MapFocus) => focus == null || (typeof focus === 'string' && typeof f === 'string' ? focus === f : typeof focus === 'object' && typeof f === 'object' && focus.shuttle === f.shuttle)
     // Transit: the walks on either end as dashed green, each leg on its line's shape
     if (want('transit')) {
-      for (const w of transitWalkLegs(plan, home, office, office.label)) {
+      for (const w of transitWalkLegs(plan, home, office, office.label, legs)) {
         push([[w.from.lng, w.from.lat], [w.to.lng, w.to.lat]], { corridorId: ADVISOR_CORRIDOR('transit'), color: WALK_COLOR, dash: 1, leg: 'walk', legOwner: w.key })
       }
       legs.forEach((live, i) => {
@@ -317,14 +317,19 @@ export default function AdvisorMap({
     // Bike: the calm route, one coloured stretch per comfort segment
     if (want('bike')) {
       if (calm) {
-        for (const piece of comfortPieces(calm.calm)) {
+        const pieces = comfortPieces(calm.calm)
+        // A drawer chip is one street (streetRows); every piece of that
+        // street answers to the chip's index, so the whole street lights.
+        const rowOf = new Map<number, number>()
+        for (const r of streetRows(pieces)) for (const m of r.members) rowOf.set(m, r.index)
+        for (const piece of pieces) {
           push(piece.coords, {
             corridorId: ADVISOR_CORRIDOR('bike'),
             color: COMFORT_COLORS[piece.rating] ?? COMFORT_COLORS.shared_road,
             ...(piece.rating === 'bike_lane' ? { dash: 1 } : {}),
             leg: 'bike',
             legRating: piece.rating,
-            legOwner: `bike:${piece.index}`,
+            legOwner: `bike:${rowOf.get(piece.index) ?? piece.index}`,
           })
         }
       } else if (plan.modes.bike?.polyline) {
@@ -453,19 +458,21 @@ export default function AdvisorMap({
 
   if (layout === 'stage') {
     // The phone shell: the map fills the stage, the legend rides over it in
-    // one scrolling pill, and the sheet (the parent) holds everything else.
+    // one box that wraps, and the sheet (the parent) holds everything else.
     return (
       <div className="nearby-tone nearby-tone-light absolute inset-0">
         <NearbyToneProvider tone="light">
           <div className="absolute inset-0 [&_.maplibregl-ctrl-bottom-right]:!bottom-[88px]">{map}</div>
-          <div className="absolute left-3 right-3 top-3 z-10 flex items-center gap-2 rounded-full border border-[rgba(25,26,46,0.12)] bg-white/90 py-1.5 pl-3.5 pr-1.5 backdrop-blur">
-            <div className="flex min-w-0 flex-1 items-center gap-x-3 overflow-x-auto whitespace-nowrap text-[0.9375rem] font-semibold text-[#4A4D68] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* The key wraps to a second line on a phone: scrolled sideways,
+              "Protected" sat hidden under the Traffic button (gate 12-15). */}
+          <div className="absolute left-3 right-3 top-3 z-10 flex items-center gap-2 rounded-[18px] border border-[rgba(25,26,46,0.12)] bg-white/90 py-1.5 pl-3.5 pr-1.5 backdrop-blur">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 text-[0.9375rem] font-semibold text-[#4A4D68]">
               {legend}
             </div>
             <TrafficToggle on={trafficOn} onToggle={toggleTraffic} />
           </div>
           {trafficOn && trafficAvailable === false && (
-            <p className="absolute left-3 top-14 z-10 rounded-full bg-white/90 px-3 py-1 text-[0.9375rem] font-semibold text-[#8A5A00]">{t('map.traffic_unavailable')}</p>
+            <p className="absolute left-3 top-[84px] z-10 rounded-full bg-white/90 px-3 py-1 text-[0.9375rem] font-semibold text-[#8A5A00]">{t('map.traffic_unavailable')}</p>
           )}
         </NearbyToneProvider>
       </div>

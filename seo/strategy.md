@@ -129,6 +129,22 @@ bed.
 One line per verdict or hard-won observation, newest first. Next hypotheses
 come from here.
 
+- 2026-12-13 (verdict, request indexing for the T guide and trails, won):
+  7 of 8 pages showed up; the T guide went from 0 to 3,477 impressions in
+  28 days and the trail class doubled (2,168 → 4,744 a week). The Logan
+  pages repeated it: the 10 requested took 363 impressions in a week, the 3
+  left unrequested took 0. Request indexing on the day any page launches.
+- 2026-12-13 (verdict, Boston winter biking guide, won): 296 impressions and
+  12 clicks in 28 days at position 5 (target 50 a week, base 2 in 28 days).
+  Its top searches are "r/bikeboston": naming the places riders actually
+  talk is what Google matched. One local page beat three generic ones.
+- 2026-12-13 (verdict, drive-time description, lost): impressions grew 7×
+  (5,246 in 28 days) and CTR fell to 0.10%. A bare conversion question is
+  answered on the results page whatever the snippet says. Don't spend
+  tests on wording for questions Google answers itself.
+- 2026-12-13 (verdict, event page → town link, lost): 1 app intent in 726
+  organic event landings, while 10% took an event step. Event pages are
+  judged on getting people to the event, not on the app.
 - 2026-12-06 (verdict, Brandeis Thanksgiving answer, lost): 3 clicks in 28
   days on 1,002 impressions. People searching a campus shuttle by name want
   the school's own schedule and app (TripShot), not a guide about it. Pick

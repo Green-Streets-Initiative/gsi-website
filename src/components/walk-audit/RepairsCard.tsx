@@ -38,6 +38,8 @@ export interface RepairsData {
   items: RepairItem[]
   /** Items the organizer unticked when confirming (Shift 01982): never sent. */
   skipped?: string[]
+  /** A test walk (Shift 01988): filed as a dry run, never sent to the town. */
+  dry_run?: boolean
 }
 
 const LABELS: Record<string, string> = {
@@ -226,6 +228,11 @@ export default function RepairsCard({ token, initial, fine = {} }: { token: stri
       <p className="mt-1 text-[15px] text-[#4B5563]">
         Only problems a city crew repairs, like a cracked sidewalk or a faded crosswalk. Everything else stays in your report.
       </p>
+      {data.dry_run && (
+        <p className="mt-2 rounded-lg bg-[#FEF3C7] px-3 py-2 text-[14px] text-[#78350F]">
+          Test walk: repairs are checked and saved here, never sent to the town.
+        </p>
+      )}
 
       <ul className="mt-3 divide-y divide-gray-100">
         {rows.map(({ main: it, extra, place, photo }) => {

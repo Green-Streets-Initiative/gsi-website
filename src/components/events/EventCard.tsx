@@ -1,12 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { eventPath } from '@/lib/events-url'
 import { Calendar, Bookmark, Route, Users } from 'lucide-react'
-import { type CommunityEvent, getTypeMeta, getTagMeta, haversine, isDeadline, eventDayKeys, isMultiDay, eventRideStyle, isNoDrop, parseEventDate } from '@/lib/events'
+import { type CommunityEvent, getTypeMeta, showsEventType, displayTitle, getTagMeta, haversine, isDeadline, eventDayKeys, isMultiDay, eventRideStyle, isNoDrop, parseEventDate } from '@/lib/events'
 import { withLang } from '@/lib/site-i18n'
-import { typeLabel, tagLabel, rideLevelLabel, rideLengthL, distanceL, timeL, dateRangeShortL, ledInLineL } from '@/lib/events-i18n'
+import { typeLabel, tagLabel, rideLevelLabel, rideLengthL, distanceL, timeL, dateRangeShortL, ledInLineL, lineNames, plural } from '@/lib/events-i18n'
 import { typeInk, tagInk, rideStyleInk, TINT } from '@/lib/events-tone'
 import { townFromAddress } from '@/lib/events-seo'
 import { EVENT_TYPE_ICONS } from './event-type-icons'
@@ -32,6 +32,8 @@ interface EventCardProps {
   attached?: boolean
   /** Keep the stacked phone layout at every width, for a narrow column ("More near here"). */
   stacked?: boolean
+  /** The home page's tiles: the type tile on the left and the flyer faded in behind the card (Keith 2026-12-15). */
+  fade?: boolean
 }
 
 /** Easy, Moderate, Rec as a three-step meter: how hard, at a glance. */
@@ -46,11 +48,25 @@ function LevelMeter({ level, color }: { level: RideStyle; color: string }) {
   )
 }
 
-/** "[GL D] 5 min walk to Union Square": the line's own tags, then the walk, then the stop (two lines at most). */
-function TransitLine({ tr, label, className }: { tr: CardTransit; label: string; className?: string }) {
+/**
+ * "[Green Line B, C, D] at Kenmore", "[74] [78] buses at Concord Ave @ New St":
+ * the line's own tags with the rail lines spelled out and the Green Line's
+ * branches in one tag, then the stop (the Shift app's rule). No walking
+ * minutes: an estimate said "About 11 min walk" to a stop the host calls a
+ * 6-minute walk (Shift gate 2026-12-15); Directions has the real walk. Three
+ * lines at most, so a station with three spelled-out lines (North Station)
+ * still shows its name.
+ */
+function TransitLine({ tr, className }: { tr: CardTransit; className?: string }) {
+  const { t } = useEventsI18n()
+  const names = useMemo(() => lineNames(t), [t])
+  const tags = stopTags(tr.stop, 3, names)
+  const label = tr.kind === 'rail'
+    ? t('card.stop_rail', { stop: tr.stop.name })
+    : plural(t, tags.length, 'card.stop_bus_one', 'card.stop_bus_other', { stop: tr.stop.name })
   return (
-    <p className={`line-clamp-2 text-[14px] leading-[24px] text-(--ev-ink-85) ${className ?? ''}`}>
-      {stopTags(tr.stop).map((tag) => (
+    <p className={`line-clamp-3 text-[14px] leading-[24px] text-(--ev-ink-85) ${className ?? ''}`}>
+      {tags.map((tag) => (
         <span key={tag.text}
           className={`mr-1 inline-flex h-[22px] min-w-[22px] items-center justify-center whitespace-nowrap px-1.5 align-[1px] font-(family-name:--font-headline) text-[13px] font-extrabold leading-none ${tag.bg === '#FFC72C' ? 'rounded-[4px]' : 'rounded-full'}`}
           style={{ backgroundColor: tag.bg, color: tag.fg }}>
@@ -67,7 +83,7 @@ function TransitLine({ tr, label, className }: { tr: CardTransit; label: string;
  * a denser row with a fixed time column on the left (CSS only, so there is no
  * layout flash when the desktop media query resolves after hydration).
  */
-export default function EventCard({ event, userLat, userLng, showAway, showDate, saved, onToggleSave, onOpen, ridesTo, attached, stacked }: EventCardProps) {
+export default function EventCard({ event, userLat, userLng, showAway, showDate, saved, onToggleSave, onOpen, ridesTo, attached, stacked, fade }: EventCardProps) {
   // Stacked cards drop the desktop row classes (lg:...), so they read like the phone card.
   const D = (cls: string) => (stacked ? cls.split(/\s+/).filter((c) => !c.startsWith('lg:')).join(' ') : cls)
   const { tone, hrefBase } = useEventsTone()
@@ -79,7 +95,10 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
   }
   const { locale, t } = useEventsI18n()
   const meta = getTypeMeta(event.event_type)
-  const metaLabel = typeLabel(event.event_type, locale)
+  // No type on a run stored as a walk ("Walking Tour" on a 5K, the app's rule).
+  const metaLabel = showsEventType(event.event_type, event.title) ? typeLabel(event.event_type, locale) : null
+  // Our own titles without the long dash; another host's as written.
+  const title = displayTitle(event.title, event.organizer_name)
   const Icon = EVENT_TYPE_ICONS[meta.icon] ?? Calendar
   // The type's color for this surface: the navy-tuned one, or its ink on cream.
   const ink = typeInk(meta, tone)
@@ -166,7 +185,6 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
       {noDrop && <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Users size={16} className="text-(--ev-accent)" aria-hidden />{t('card.no_drop')}</span>}
     </span>
   ) : null
-  const walkTo = transit ? t('card.walk_to', { min: transit.walk, stop: transit.stop.name }) : ''
   const typeTile = (
     <div
       className={D("flex h-16 w-16 shrink-0 items-center justify-center rounded-[12px] lg:h-14 lg:w-14 lg:rounded-[10px]")}
@@ -176,6 +194,8 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
       <Icon size={20} className={D("hidden lg:block")} style={{ color: ink }} />
     </div>
   )
+
+  const faded = !!fade && !!event.image_url && flyerOk
 
   const saveBtn = (cls: string) => onToggleSave && (
     <button
@@ -188,8 +208,15 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
   )
 
   return (
-    <div className={D(`group relative flex min-h-[72px] items-start gap-3 border border-(--ev-line) bg-(--ev-card) p-3.5 transition-all duration-200 hover:border-(--ev-line-mid) hover:bg-(--ev-card-hover) sm:gap-4 sm:p-4 lg:min-h-0 lg:items-center lg:px-4 lg:py-3 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}`)}>
-      <Link href={withLang(eventPath(event, hrefBase), locale)} onClick={onOpen} className={`absolute inset-0 z-10 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}`} aria-label={event.title} />
+    <div className={D(`group relative flex min-h-[72px] items-start gap-3 border border-(--ev-line) bg-(--ev-card) p-3.5 transition-all duration-200 hover:border-(--ev-line-mid) hover:bg-(--ev-card-hover) sm:gap-4 sm:p-4 lg:min-h-0 lg:items-center lg:px-4 lg:py-3 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}${faded ? ' ev-faded overflow-hidden' : ''}`)}>
+      {faded && (
+        <>
+          {/* The flyer, faded in behind the card; the hidden copy notices a link that no longer loads. */}
+          <span className="ev-fade" aria-hidden="true" style={{ backgroundImage: `url("${event.image_url}")` }} />
+          <img ref={flyerRef} src={event.image_url!} alt="" hidden onError={() => setFlyerOk(false)} />
+        </>
+      )}
+      <Link href={withLang(eventPath(event, hrefBase), locale)} onClick={onOpen} className={`absolute inset-0 z-10 ${attached ? 'rounded-t-[14px]' : 'rounded-[14px]'}`} aria-label={title} />
 
       {/* Desktop time column */}
       <div className={D("hidden w-[76px] shrink-0 flex-col lg:flex")}>
@@ -204,7 +231,9 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
       {/* Phones: the save button sits under the square, so the title gets the width. */}
       <div className="flex shrink-0 flex-col items-center gap-2">
         {/* The flyer when there is one; else the host's square logo, a map of the start, or the type tile */}
-        {event.image_url && flyerOk ? (
+        {fade ? (
+          <div className="ev-tile">{typeTile}</div>
+        ) : event.image_url && flyerOk ? (
           <div
             className={D("h-16 w-16 shrink-0 overflow-hidden rounded-[12px] border lg:h-14 lg:w-14 lg:rounded-[10px]")}
             style={{ borderColor: ink + tint.spotLine, backgroundColor: ink + tint.thumb }}
@@ -223,13 +252,15 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
       </div>
 
       {/* Body */}
-      <div className="min-w-0 flex-1">
-        <p className={D("text-[14px] font-semibold leading-snug lg:hidden")} style={{ color: ink }}>
-          {metaLabel}
-        </p>
-        <h3 className={D(`mt-0.5 line-clamp-3 font-(family-name:--font-headline) text-[17px] font-extrabold leading-snug tracking-[-0.01em] sm:text-[18px] lg:mt-0 lg:line-clamp-2 lg:text-[17px] ${off ? 'text-(--ev-ink-75)' : 'text-(--ev-ink)'}`)}>
+      <div className="ev-body min-w-0 flex-1">
+        {metaLabel && (
+          <p className={D("text-[14px] font-semibold leading-snug lg:hidden")} style={{ color: ink }}>
+            {metaLabel}
+          </p>
+        )}
+        <h3 className={D(`${metaLabel ? 'mt-0.5' : ''} line-clamp-3 font-(family-name:--font-headline) text-[17px] font-extrabold leading-snug tracking-[-0.01em] sm:text-[18px] lg:mt-0 lg:line-clamp-2 lg:text-[17px] ${off ? 'text-(--ev-ink-75)' : 'text-(--ev-ink)'}`)}>
           {off && <span className="mr-2 inline-block rounded-full bg-[#FBE4DF] px-2 py-0.5 align-middle font-(family-name:--font-gsi) text-[13px] font-bold leading-tight text-(--ev-danger)">{t('card.cancelled')}</span>}
-          <span className={off ? 'line-through' : undefined}>{event.title}</span>
+          <span className={off ? 'line-through' : undefined}>{title}</span>
         </h3>
         <p className={D(`mt-1 text-[14px] leading-snug text-(--ev-ink-75) lg:hidden ${off ? 'line-through' : ''}`)}>
           {metaLine(when, null)}
@@ -243,12 +274,12 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
           </p>
         )}
         {facts && <div className={D("mt-1.5 lg:hidden")}>{facts}</div>}
-        {transit && <TransitLine tr={transit} label={walkTo} className={D("mt-1 lg:hidden")} />}
+        {transit && <TransitLine tr={transit} className={D("mt-1 lg:hidden")} />}
         {/* Desktop: the type never truncates; the place does. */}
         <p className={D("mt-0.5 hidden min-w-0 text-[14px] leading-snug text-(--ev-ink-75) lg:flex")}>
           <span className="shrink-0 whitespace-pre">
-            <span className="font-medium" style={{ color: ink }}>{metaLabel}</span>
-            {(whenLg || organizer || place) && ' · '}
+            {metaLabel && <span className="font-medium" style={{ color: ink }}>{metaLabel}</span>}
+            {metaLabel && (whenLg || organizer || place) && ' · '}
           </span>
           {/* The town (or sign) has its own column; this line keeps the venue. */}
           <span className="truncate">{metaLine(whenLg, place)}</span>
@@ -295,7 +326,7 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
         {town && <span className="max-w-full truncate text-[14px] font-semibold text-(--ev-ink-85)">{town}</span>}
         {away && <span className="text-[14px] font-semibold text-(--ev-ink-85)">{away}</span>}
         {facts && <div className="flex justify-end">{facts}</div>}
-        {transit && <TransitLine tr={transit} label={walkTo} className="max-w-full" />}
+        {transit && <TransitLine tr={transit} className="max-w-full" />}
       </div>
 
       {/* Bookmark (desktop; on phones it sits under the square) */}
