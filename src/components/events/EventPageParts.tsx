@@ -14,7 +14,8 @@ import { Bike, Bus, ChevronRight, MapPin, TrainFront } from 'lucide-react'
 import { gaEvent } from '@/lib/ga'
 import { type CommunityEvent, directionsUrl, parseEventDate } from '@/lib/events'
 import type { SiteLocale } from '@/lib/site-i18n'
-import type { EventsT } from '@/lib/events-i18n'
+import { lineNames, type EventsT } from '@/lib/events-i18n'
+import { stopTags } from '@/lib/event-transit'
 import { capitalizeStopName, fetchBikeShareDocks, fetchMBTAStops, fetchTrainStops } from '@/lib/nearby/live-data'
 import type { BluebikeStationLive, MBTAStopLive } from '@/lib/wayfinding/types'
 import type { EventHost } from '@/lib/event-hosts'
@@ -87,8 +88,9 @@ function nearestStop(stops: MBTAStopLive[] | null) {
   const same = sorted.filter((s) => s.name === first.name)
   const routes = Array.from(new Set(same.map((s) => s.route_name)))
   const routeIds = Array.from(new Set(same.map((s) => s.route_id)))
+  const lines = routeIds.map((id) => ({ id, name: same.find((s) => s.route_id === id)?.route_name ?? id }))
   const nexts = same.map((s) => s.next_arrival_minutes).filter((n): n is number => typeof n === 'number' && n >= 0)
-  return { name: capitalizeStopName(first.name), meters: first.distance_meters, routes, routeIds, next: nexts.length ? Math.min(...nexts) : null }
+  return { name: capitalizeStopName(first.name), meters: first.distance_meters, routes, routeIds, lines, next: nexts.length ? Math.min(...nexts) : null }
 }
 
 /** The T line's own color and letters, so the row reads like the map at the station. */
@@ -175,7 +177,8 @@ export function GettingThere({
       key: 'train',
       href: mapsDir(event, 'transit'),
       name: /station/i.test(train.name) ? train.name : t('gt.station', { name: train.name }),
-      sub: `${train.routes.join(', ')}${isToday && train.next != null ? ` · ${t('gt.next', { min: train.next })}` : ''}`,
+      // "Green Line B, C, D", not "Green Line B, Green Line C, Green Line D" (the cards' and the app's rule).
+      sub: `${stopTags({ name: train.name, meters: train.meters, routes: train.lines }, 3, lineNames(t)).map((x) => x.text).join(', ')}${isToday && train.next != null ? ` · ${t('gt.next', { min: train.next })}` : ''}`,
       value: minWalk(train.meters),
       surface: 'getting_there_train',
       badge: { ...b, Icon: TrainFront },

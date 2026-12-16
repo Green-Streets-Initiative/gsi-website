@@ -20,8 +20,24 @@ import {
 import {
   eventLanguages, languageEnglish, languageLabel, languageList, ledInLine, type PartnerLanguage,
 } from '@/lib/languages'
+import type { LineNames } from '@/lib/event-transit'
 
 export type EventsT = T<EventsKey>
+
+/**
+ * Rail line names for stopTags in the page's language: "Green Line B, C, D",
+ * "Red Line", "Commuter Rail" (the Shift app's useLineNames, gate 2026-12-15).
+ */
+export function lineNames(t: EventsT): LineNames {
+  return {
+    green: (branches) => (branches ? t('line.green_branches', { branches }) : t('line.green')),
+    red: t('line.red'),
+    orange: t('line.orange'),
+    blue: t('line.blue'),
+    mattapan: t('line.mattapan'),
+    commuterRail: t('line.commuter_rail'),
+  }
+}
 
 export function eventsT(locale: SiteLocale): EventsT {
   return translator(eventsStrings, locale)

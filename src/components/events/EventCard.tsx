@@ -1,12 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { eventPath } from '@/lib/events-url'
 import { Calendar, Bookmark, Route, Users } from 'lucide-react'
 import { type CommunityEvent, getTypeMeta, getTagMeta, haversine, isDeadline, eventDayKeys, isMultiDay, eventRideStyle, isNoDrop, parseEventDate } from '@/lib/events'
 import { withLang } from '@/lib/site-i18n'
-import { typeLabel, tagLabel, rideLevelLabel, rideLengthL, distanceL, timeL, dateRangeShortL, ledInLineL } from '@/lib/events-i18n'
+import { typeLabel, tagLabel, rideLevelLabel, rideLengthL, distanceL, timeL, dateRangeShortL, ledInLineL, lineNames } from '@/lib/events-i18n'
 import { typeInk, tagInk, rideStyleInk, TINT } from '@/lib/events-tone'
 import { townFromAddress } from '@/lib/events-seo'
 import { EVENT_TYPE_ICONS } from './event-type-icons'
@@ -48,11 +48,19 @@ function LevelMeter({ level, color }: { level: RideStyle; color: string }) {
   )
 }
 
-/** "[GL D] 5 min walk to Union Square": the line's own tags, then the walk, then the stop (two lines at most). */
+/**
+ * "[Green Line B, C, D] 4 min walk to Kenmore": the line's own tags with the
+ * rail lines spelled out and the Green Line's branches in one tag (the Shift
+ * app's rule, gate 2026-12-15), then the walk, then the stop. Three lines at
+ * most, so a station with three spelled-out lines (North Station) still shows
+ * the walk.
+ */
 function TransitLine({ tr, label, className }: { tr: CardTransit; label: string; className?: string }) {
+  const { t } = useEventsI18n()
+  const names = useMemo(() => lineNames(t), [t])
   return (
-    <p className={`line-clamp-2 text-[14px] leading-[24px] text-(--ev-ink-85) ${className ?? ''}`}>
-      {stopTags(tr.stop).map((tag) => (
+    <p className={`line-clamp-3 text-[14px] leading-[24px] text-(--ev-ink-85) ${className ?? ''}`}>
+      {stopTags(tr.stop, 3, names).map((tag) => (
         <span key={tag.text}
           className={`mr-1 inline-flex h-[22px] min-w-[22px] items-center justify-center whitespace-nowrap px-1.5 align-[1px] font-(family-name:--font-headline) text-[13px] font-extrabold leading-none ${tag.bg === '#FFC72C' ? 'rounded-[4px]' : 'rounded-full'}`}
           style={{ backgroundColor: tag.bg, color: tag.fg }}>

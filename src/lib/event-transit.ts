@@ -53,12 +53,46 @@ export function lineTag(routeId: string, routeName: string): { bg: string; fg: s
   return { bg: '#FFC72C', fg: '#191A2E', text: routeName.length <= 4 ? routeName : routeId }
 }
 
-/** Tags for a stop, one per line (Green Line branches stay apart; commuter rail lines fold into one CR). */
-export function stopTags(stop: NearestTransitStop, max = 3) {
+/**
+ * The words a card puts on rail tags, in the page's language: "Green Line
+ * B, C, D" where "GL B", "GL C", "GL D" stood alone (Shift gate 2026-12-15:
+ * a reader couldn't tell what "GL D" meant). Same rule as the Shift app's
+ * lib/event-transit.ts.
+ */
+export interface LineNames {
+  /** "Green Line B, C, D" from "B, C, D"; plain "Green Line" from "". */
+  green: (branches: string) => string
+  red: string
+  orange: string
+  blue: string
+  mattapan: string
+  commuterRail: string
+}
+
+function namedTag(routeId: string, routeName: string, names: LineNames, greenBranches: string[]): ReturnType<typeof lineTag> {
+  const tag = lineTag(routeId, routeName)
+  if (routeId === 'Green' || routeId.startsWith('Green-')) return { ...tag, text: names.green(greenBranches.join(', ')) }
+  if (routeId === 'Red') return { ...tag, text: names.red }
+  if (routeId === 'Mattapan') return { ...tag, text: names.mattapan }
+  if (routeId === 'Orange') return { ...tag, text: names.orange }
+  if (routeId === 'Blue') return { ...tag, text: names.blue }
+  if (routeId.startsWith('CR-')) return { ...tag, text: names.commuterRail }
+  return tag
+}
+
+/**
+ * Tags for a stop, one per line (commuter rail lines fold into one CR). With
+ * `names`, rail lines are spelled out and Green Line branches share one tag
+ * ("Green Line B, C, D"); without, the letters the station map uses.
+ */
+export function stopTags(stop: NearestTransitStop, max = 3, names?: LineNames) {
   const seen = new Set<string>()
   const tags: ReturnType<typeof lineTag>[] = []
+  const greenBranches = names
+    ? [...new Set(stop.routes.filter((r) => r.id.startsWith('Green-')).map((r) => r.id.slice(6)))]
+    : []
   for (const r of stop.routes) {
-    const tag = lineTag(r.id, r.name)
+    const tag = names ? namedTag(r.id, r.name, names, greenBranches) : lineTag(r.id, r.name)
     if (seen.has(tag.text)) continue
     seen.add(tag.text)
     tags.push(tag)

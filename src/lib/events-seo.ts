@@ -54,6 +54,10 @@ const MONTH_SHORT = [
  * before the state, and a minority are looser ("Esplanade, Boston, MA"), so
  * anchor on the state token rather than counting from the end.
  */
+/** Words that end a street name, so never the first word of a town (the Shift app's lib/event-card.ts). */
+const STREET_ENDINGS =
+  /^(St|Street|Ave|Avenue|Rd|Road|Way|Blvd|Boulevard|Dr|Drive|Ln|Lane|Ct|Court|Pl|Place|Sq|Square|Ter|Terrace|Pkwy|Parkway|Hwy|Highway|Cir|Circle|Row|Wharf|Plaza|Pike|Turnpike|Path|Walk|Park|Trl|Trail)$/
+
 export function townFromAddress(address: string | null): string | null {
   if (!address) return null
   const parts = address.split(',').map(p => p.trim()).filter(Boolean)
@@ -64,7 +68,12 @@ export function townFromAddress(address: string | null): string | null {
   // comma before the town), and against a bare zip.
   if (/^\d/.test(town)) {
     const trailing = town.match(/\b([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)$/)
-    return trailing ? trailing[1] : null
+    if (!trailing) return null
+    // Two words keep "Jamaica Plain", but the first can be the street's own
+    // ending: "1 Bow Market Way Somerville" read "Way Somerville" (Shift gate
+    // 2026-12-15). Then the town is the last word.
+    const [first, second] = trailing[1].split(' ')
+    return second && STREET_ENDINGS.test(first) ? second : trailing[1]
   }
   return town.length > 40 ? null : town
 }
