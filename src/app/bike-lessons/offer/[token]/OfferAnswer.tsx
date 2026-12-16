@@ -766,7 +766,7 @@ function PayReport({
       <div id="after" className={CARD}>
         <Title className={`${HEAD} ${size}`}>{first} didn’t show up</Title>
         <p className="mt-2 text-[1.0625rem] leading-relaxed text-navy">
-          If {first} didn’t come, or cancelled on the day, you still get{' '}
+          If {first} didn’t come, or cancelled at the last minute, you still get{' '}
           {hourly ? 'one hour’s pay, ' : ''}
           <b className="tabular-nums">{money(owed)}</b>. We take your word for it, and we pay every Monday.
         </p>
