@@ -317,6 +317,10 @@ async function queryTransit(
   origin: { lat: number; lng: number },
   dest: { lat: number; lng: number },
   departureTime: string,
+  /** Plan to arrive by this time (ISO) instead of leaving at departureTime:
+   *  an event's start (Shift gate run 8, 2026-12-15). Google gets
+   *  arrivalTime and never both; departureTime is then unused. */
+  arriveBy?: string,
 ): Promise<{
   minutes: number
   steps: ReachStep[]
@@ -360,7 +364,7 @@ async function queryTransit(
         origin: { location: { latLng: { latitude: origin.lat, longitude: origin.lng } } },
         destination: { location: { latLng: { latitude: dest.lat, longitude: dest.lng } } },
         travelMode: 'TRANSIT',
-        departureTime,
+        ...(arriveBy ? { arrivalTime: arriveBy } : { departureTime }),
         // Alternatives are the same request and SKU (Google's SKU list names no
         // price change for them); transit-choice picks among them.
         computeAlternativeRoutes: true,
@@ -371,6 +375,12 @@ async function queryTransit(
     const data = await resp.json()
     const routes: GoogleRoute[] = data.routes ?? []
     if (routes.length === 0) return null
+
+    // The time a route is ridden at, for the fare pilot's end date and the
+    // headway lookup: the asked departure, or with arriveBy the route's own
+    // first bus or train (else the arrival less the trip).
+    const rideTime = (departsAt: string | null, minutes: number): string =>
+      !arriveBy ? departureTime : departsAt ?? new Date(new Date(arriveBy).getTime() - minutes * 60_000).toISOString()
 
     const parseRoute = (route: GoogleRoute) => {
       const minutes = Math.round(parseInt(route.duration?.replace('s', '') ?? '0') / 60)
@@ -451,7 +461,7 @@ async function queryTransit(
       const f = route.travelAdvisory?.transitFare
       // Google adds MBTA legs up; during the transfer pilot a card or phone pays
       // only the highest single fare. Google also sometimes returns no fare.
-      const pilotFare = mbtaPilotFare(fareLines, new Date(departureTime), {
+      const pilotFare = mbtaPilotFare(fareLines, new Date(rideTime(departsAt, minutes)), {
         subwaySingle: PRICES.mbta.subwaySingle,
         busSingle: PRICES.mbta.busSingle,
         pilotEnds: PRICES.mbta.transferPilotEnds,
@@ -485,7 +495,8 @@ async function queryTransit(
       await Promise.all(shortlist.map(async (i) => {
         const ids = parsed[i].fareLines.map(mbtaRouteId)
         if (ids.length === 0 || ids.some((id) => id === null)) { worstHeadway[i] = null; return }
-        const hs = await Promise.all((ids as string[]).map((id) => getPeakHeadway(id, departureTime)))
+        const at = rideTime(parsed[i].departsAt, parsed[i].minutes)
+        const hs = await Promise.all((ids as string[]).map((id) => getPeakHeadway(id, at)))
         worstHeadway[i] = hs.some((h) => h === null) ? null : Math.max(...(hs as number[]))
       }))
     }
@@ -1439,9 +1450,11 @@ export async function buildReachRow(
   /** Spend up to two extra Google calls manufacturing a calmer alternate.
    *  Trips someone typed, never the curated list. */
   injectCorridors = false,
+  /** Transit planned to arrive by this time (ISO); departureTime is then unused. */
+  arriveBy?: string,
 ): Promise<ReachRow> {
   const [transit, googleRoutes] = await Promise.all([
-    queryTransit(origin, dest, departureTime),
+    queryTransit(origin, dest, departureTime, arriveBy),
     queryBikeRoutes(origin, dest),
   ])
   const bikeRoutes = injectCorridors

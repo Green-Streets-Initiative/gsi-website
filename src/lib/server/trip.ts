@@ -60,6 +60,10 @@ export async function getTrip(
    *  morning (next Monday 8:30), the comparison the web map has always shown;
    *  the Shift assistant passes the time someone asked about. */
   departAt?: string,
+  /** Arrive by this time (ISO) instead: an event's start (Shift gate run 8).
+   *  Rounded DOWN to the quarter hour, so the plan never arrives later than
+   *  asked; departAt is then ignored. */
+  arriveBy?: string,
 ): Promise<TripRow> {
   // Round to ~110 m so a neighborhood's first visitor pays for everyone,
   // matching the reach cache's convention.
@@ -68,13 +72,18 @@ export async function getTrip(
   // Versioned with the row shape — see REACH_ROW_VERSION. Unversioned,
   // this cache kept serving pre-fix rows after the classifier changed.
   // A departure is kept to the quarter hour so nearby asks share a plan.
-  const depart = departAt ? quarterHour(departAt) : undefined
-  const key = `${REACH_ROW_VERSION}:${f.lat},${f.lng}|${t.lat},${t.lng}${depart ? `@${depart}` : ''}`
+  const arrive = arriveBy ? arrivingBy(arriveBy) : undefined
+  const depart = !arrive && departAt ? quarterHour(departAt) : undefined
+  const key = arrive
+    ? `${REACH_ROW_VERSION}:${f.lat},${f.lng}|${t.lat},${t.lng}@arrive:${arrive}`
+    : `${REACH_ROW_VERSION}:${f.lat},${f.lng}|${t.lat},${t.lng}${depart ? `@${depart}` : ''}`
 
   const cached = cache.get(key)
   if (cached && cached.expires > Date.now()) return { ...cached.row, name, bike_perks: await perksOnTheWay(cached.row) }
 
-  const row = await durableTrip(f, t, depart)
+  // Without an arrival the call is exactly as before, so the durable cache's
+  // existing entries (keyed on the arguments) still hit.
+  const row = arrive ? await durableTrip(f, t, undefined, arrive) : await durableTrip(f, t, depart)
 
   if (cache.size >= CACHE_MAX_ENTRIES) {
     const oldest = cache.keys().next().value
@@ -109,6 +118,7 @@ async function computeTrip(
   from: { lat: number; lng: number },
   to: { lat: number; lng: number },
   departAt?: string,
+  arriveBy?: string,
 ): Promise<ReachRow> {
   const [laneIndex, crashes] = await Promise.all([
     laneIndexAlong(from, [to]),
@@ -131,6 +141,7 @@ async function computeTrip(
     // Someone typed this destination — worth the extra calls to see whether a
     // calmer line exists that Google's own alternates all missed.
     true,
+    arriveBy,
   )
 }
 
@@ -212,6 +223,13 @@ export async function getDrive(from: { lat: number; lng: number }, to: { lat: nu
     { lat: round3(to.lat), lng: round3(to.lng) },
     quarterHour(departAt ?? new Date().toISOString()),
   ).catch(() => null)
+}
+
+/** An arrival kept to the quarter hour AT OR BEFORE it (quarterHour rounds
+ *  forward, and a plan must never arrive later than asked). */
+export function arrivingBy(iso: string): string {
+  const q = 15 * 60_000
+  return new Date(Math.floor(new Date(iso).getTime() / q) * q).toISOString()
 }
 
 /** "Leave now" as the departure the trip is planned for: this quarter hour. */
