@@ -249,7 +249,7 @@
       "added": "2026-11-03",
       "from": "Keith (calendar growth plan, 'Approve through March')",
       "what": "Calendar growth plan (Shift docs/programs/product/calendar-growth-plan-2026-11/plan.html): winter Local Events ad groups from the week of Nov 9 on year-round 'find an event' searches (bike repair workshop, walking group boston, winter bike ride); event-alert sign-up imported as a conversion once it fires a GA4 event; ride-season terms from Mar 1, 2027. 5% CTR rule: pause any ad group under 5% after 300 impressions; no broad 'things to do' terms. Supersedes the 10-15 note to wait for spring. Shift handoff h-calendar-20261103-ads.",
-      "status": "APPROVED 2026-11-03, not started. 11-11 weekly: still not started (due week of Nov 9); recommended as weekly item 2. 11-18 weekly: still not started; carried (not in the top 3 this week, two compliance fixes come first). 12-02 weekly: still not started; recommended as weekly item 1 (grant on pace for ~$7,000 of $10,000 in December, so there is room). 12-09 weekly: still not started; weekly item 1 again (pace ~$7,500). BUILT 2026-12-11: campaign 'Local Events' (24617657448), 4 ad groups (Group rides, Walking groups, Bike repair, This weekend), $50/day; see changes 2026-12-11. Read at the 12-16 weekly: impressions per group, search terms (watch 'free events boston this weekend' for concert/museum searches; add negatives), ads' review status. Judge each group at 300 impressions (5% rule). Ride-season terms from 2027-03-01."
+      "status": "APPROVED 2026-11-03, not started. 11-11 weekly: still not started (due week of Nov 9); recommended as weekly item 2. 11-18 weekly: still not started; carried (not in the top 3 this week, two compliance fixes come first). 12-02 weekly: still not started; recommended as weekly item 1 (grant on pace for ~$7,000 of $10,000 in December, so there is room). 12-09 weekly: still not started; weekly item 1 again (pace ~$7,500). BUILT 2026-12-11: campaign 'Local Events' (24617657448), 4 ad groups (Group rides, Walking groups, Bike repair, This weekend), $50/day; see changes 2026-12-11. Read at the 12-16 weekly: impressions per group, search terms (watch 'free events boston this weekend' for concert/museum searches; add negatives), ads' review status. Judge each group at 300 impressions (5% rule). Ride-season terms from 2027-03-01. 12-16 weekly: 18 impr / 1 click Dec 11-16 (Group rides 1/10, Walking groups 0/2, This weekend 0/2); all 8 ads Eligible; no off-target search terms yet. Too early to judge."
     },
     {
       "id": "venue-parking",
@@ -294,6 +294,21 @@
       "id": "qs-dec2",
       "what": "4 keywords QS<3 on the 12-02 script email (Chestnut Hill Reservoir, Beaver Brook Belmont, Greenway Boston, how to get to logan airport).",
       "status": "DONE 2026-12-02: paused by Claude, confirmed Paused in the keywords table."
+    },
+    {
+      "id": "fresh-pond-qs1",
+      "what": "Keyword \"fresh pond loop\" (phrase, Town Walking & Biking / Trails, -> /trails/fresh-pond-reservation) is QS 1 per the 12-16 script email; live row reads 'Eligible (Limited) Rarely shown (low Quality Score)'; 0 clicks / 18 impr Dec 1-16. Grant forbids QS 1-2.",
+      "status": "DONE 2026-12-16: paused in Keith's interactive session the same afternoon (see changes 2026-12-16). The weekly run read it as still enabled minutes earlier and emailed it as item 1 before seeing that change entry. Sibling 'fresh pond reservation' stays enabled."
+    },
+    {
+      "id": "breakheart-third-rsa",
+      "what": "Parks and Paths / Breakheart under 5%: add a third RSA with H1 'Breakheart Reservation Trails' and text on loops, time, bus access; pause the group at 300 impr if still under 5%.",
+      "status": "OPEN since the 12-09 weekly (item 2), not done by 12-16 (no change entry). 12-16: 4/151 (2.65%) Dec MTD; recommended again as weekly item 1."
+    },
+    {
+      "id": "mbta-exact-negative",
+      "what": "Exact negative [mbta] on How-to Guides: bare navigational lookup via broad match in Paying for the T.",
+      "status": "SUGGESTED by the 12-11 pulse (emailed); not applied by 12-16 (1/29 Dec). Paying for the T slid to 5.54% (6.43% on 12-09). Recommended as 12-16 weekly item 2 (after Keith's session cleared the QS and Shift Together items)."
     }
   ],
   "pulse_log": [
@@ -4371,7 +4386,7 @@
         "Local Events": {"impressions": 18, "clicks": 1, "ctr_pct": 5.56, "cost": 5.71, "conversions": 0, "rolling_30d": "18 / 1 / 5.6% / $5.71", "note": "Launched 12-11; Group rides 1/10, Walking groups 0/2, This weekend 0/2, Bike repair ~0/4 (derived)."},
         "Shift Your Semester — Students": {"impressions": 9, "clicks": 0, "rolling_30d": "12 / 1 / $7.39"},
         "Shift App — Massachusetts": {"impressions": 0, "clicks": 0, "rolling_30d": "3 / 0"},
-        "Shift Together - Start Biking": {"impressions": 0, "clicks": 0, "note": "Still 0 impr (12-16 read). Weekly item 2: widen to Massachusetts."},
+        "Shift Together - Start Biking": {"impressions": 0, "clicks": 0, "note": "Still 0 impr (12-16 read). Massachusetts added as a location in Keith's session today; judge 12-30."},
         "New Routes — Movers": {"impressions": 0, "clicks": 0, "note": "Paused 11-04"}
       },
       "ad_groups_dec": {
@@ -4395,7 +4410,8 @@
       },
       "keywords": {
         "total": 488,
-        "low_quality_score": ["\"fresh pond loop\" (phrase, Town Walking & Biking / Trails, -> /trails/fresh-pond-reservation; 'Eligible (Limited) Rarely shown (low Quality Score)'; QS 1 per script; 0/18 Dec) ENABLED"],
+        "low_quality_score": [],
+        "low_qs_paused_new": ["fresh pond loop (12-16, Keith's session; read as enabled at QS 1 minutes before)"],
         "single_word": ["\"gogreenstreets\" (brand, allowed)"],
         "note": "Only 'fresh pond loop' flagged (script email + live row). Sibling 'fresh pond reservation' Eligible, 0/6."
       },
@@ -4442,14 +4458,13 @@
       ],
       "search_terms_note": "1,901 rows Dec 1-16; named rows 585 clicks (7.35%), other terms 287 clicks (8.36%). All top 25 on target. Navigational broad-match lookups in Paying for the T: mbta 1/29 (exact negative [mbta] suggested 12-11, not applied), boston t 1/53, boston metro 2/34, boston subway 1/34. Zero-click watch: middlesex fells reservation photos 0/25.",
       "recommended": [
-        "1 pause 'fresh pond loop' (QS 1, grant rule)",
-        "2 widen Shift Together - Start Biking to Massachusetts (still 0 impr at the 12-16 read)",
-        "3 add a third Breakheart RSA naming the place; pause at 300 impr if under 5%"
+        "1 add a third Breakheart RSA naming the place; pause at 300 impr if under 5%",
+        "2 exact negative [mbta] on How-to Guides (Paying for the T slid to 5.54%)"
       ],
-      "not_recommended": "Venue Parking script flag (history from paused stadium groups; Dec 5.98%). [mbta] negative mentioned on the page, not numbered (account 7.87%). Local Events 5 days old, 18 impr. Conversion imports for together_signup_saved / free_lesson_code_requested still wait on GA4.",
+      "not_recommended": "Venue Parking script flag (history from paused stadium groups; Dec 5.98%). 'fresh pond loop' and Shift Together locations: already done in Keith's session today (changes 2026-12-16). Local Events 5 days old, 18 impr. Conversion imports for together_signup_saved / free_lesson_code_requested still wait on GA4.",
       "emailed": true,
-      "email_note": "Compliance risk: an enabled keyword at QS 1 ('fresh pond loop'). Sent '[GSI] Ad Grants weekly — Act this week' via scripts/seo/send-report-email.mjs (200). ads/reports/2026-12-16-email.txt.",
-      "verdict": "Act this week: 'fresh pond loop' is live at QS 1 (pause it). December 7.87% (872/11,083) with 67 conversions."
+      "email_note": "Sent '[GSI] Ad Grants weekly — Act this week' (200) because the live read showed 'fresh pond loop' enabled at QS 1. Keith's own session paused it and widened Shift Together the same afternoon (its change entry landed in this file during the run); the run found it only after sending. No second email sent; the page, this snapshot and ads/reports/2026-12-16-email.txt were corrected to On track.",
+      "verdict": "On track: December 7.87% (872/11,083) with 67 conversions; today's script-email items already fixed in Keith's session."
     }
   ]
 }

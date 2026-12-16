@@ -1,0 +1,8 @@
+On track: December is at 7.87% CTR (872 clicks / 11,083 views) with 67 conversions. Today's script-email items are already fixed in your session this afternoon ("fresh pond loop" paused; Shift Together now shows across Massachusetts).
+
+1. Give Breakheart a third ad naming the place (2.65% on 151 views); pause it at 300 views if still under 5%. Say "do ad grants item 1".
+2. Add an exact negative [mbta] on How-to Guides so the T guide stops showing for the bare word "mbta" (Paying for the T slipped to 5.54%). Say "do ad grants item 2".
+
+Full report: https://claude.ai/artifact/UuoYJsktAySt3HY5KinrbF
+
+Note: this run's first email (sent ~2:15 PM, "Act this week") was written before it saw that your session had already made both fixes; no action is needed on its items 1 and 2.
