@@ -6,7 +6,7 @@ import { eventPath } from '@/lib/events-url'
 import { Calendar, Bookmark, Route, Users } from 'lucide-react'
 import { type CommunityEvent, getTypeMeta, showsEventType, displayTitle, getTagMeta, haversine, isDeadline, eventDayKeys, isMultiDay, eventRideStyle, isNoDrop, parseEventDate } from '@/lib/events'
 import { withLang } from '@/lib/site-i18n'
-import { typeLabel, tagLabel, rideLevelLabel, rideLengthL, distanceL, timeL, dateRangeShortL, ledInLineL, lineNames } from '@/lib/events-i18n'
+import { typeLabel, tagLabel, rideLevelLabel, rideLengthL, distanceL, timeL, dateRangeShortL, ledInLineL, lineNames, plural } from '@/lib/events-i18n'
 import { typeInk, tagInk, rideStyleInk, TINT } from '@/lib/events-tone'
 import { townFromAddress } from '@/lib/events-seo'
 import { EVENT_TYPE_ICONS } from './event-type-icons'
@@ -49,18 +49,24 @@ function LevelMeter({ level, color }: { level: RideStyle; color: string }) {
 }
 
 /**
- * "[Green Line B, C, D] 4 min walk to Kenmore": the line's own tags with the
- * rail lines spelled out and the Green Line's branches in one tag (the Shift
- * app's rule, gate 2026-12-15), then the walk, then the stop. Three lines at
- * most, so a station with three spelled-out lines (North Station) still shows
- * the walk.
+ * "[Green Line B, C, D] at Kenmore", "[74] [78] buses at Concord Ave @ New St":
+ * the line's own tags with the rail lines spelled out and the Green Line's
+ * branches in one tag, then the stop (the Shift app's rule). No walking
+ * minutes: an estimate said "About 11 min walk" to a stop the host calls a
+ * 6-minute walk (Shift gate 2026-12-15); Directions has the real walk. Three
+ * lines at most, so a station with three spelled-out lines (North Station)
+ * still shows its name.
  */
-function TransitLine({ tr, label, className }: { tr: CardTransit; label: string; className?: string }) {
+function TransitLine({ tr, className }: { tr: CardTransit; className?: string }) {
   const { t } = useEventsI18n()
   const names = useMemo(() => lineNames(t), [t])
+  const tags = stopTags(tr.stop, 3, names)
+  const label = tr.kind === 'rail'
+    ? t('card.stop_rail', { stop: tr.stop.name })
+    : plural(t, tags.length, 'card.stop_bus_one', 'card.stop_bus_other', { stop: tr.stop.name })
   return (
     <p className={`line-clamp-3 text-[14px] leading-[24px] text-(--ev-ink-85) ${className ?? ''}`}>
-      {stopTags(tr.stop, 3, names).map((tag) => (
+      {tags.map((tag) => (
         <span key={tag.text}
           className={`mr-1 inline-flex h-[22px] min-w-[22px] items-center justify-center whitespace-nowrap px-1.5 align-[1px] font-(family-name:--font-headline) text-[13px] font-extrabold leading-none ${tag.bg === '#FFC72C' ? 'rounded-[4px]' : 'rounded-full'}`}
           style={{ backgroundColor: tag.bg, color: tag.fg }}>
@@ -179,7 +185,6 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
       {noDrop && <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Users size={16} className="text-(--ev-accent)" aria-hidden />{t('card.no_drop')}</span>}
     </span>
   ) : null
-  const walkTo = transit ? t('card.walk_to', { min: transit.walk, stop: transit.stop.name }) : ''
   const typeTile = (
     <div
       className={D("flex h-16 w-16 shrink-0 items-center justify-center rounded-[12px] lg:h-14 lg:w-14 lg:rounded-[10px]")}
@@ -269,7 +274,7 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
           </p>
         )}
         {facts && <div className={D("mt-1.5 lg:hidden")}>{facts}</div>}
-        {transit && <TransitLine tr={transit} label={walkTo} className={D("mt-1 lg:hidden")} />}
+        {transit && <TransitLine tr={transit} className={D("mt-1 lg:hidden")} />}
         {/* Desktop: the type never truncates; the place does. */}
         <p className={D("mt-0.5 hidden min-w-0 text-[14px] leading-snug text-(--ev-ink-75) lg:flex")}>
           <span className="shrink-0 whitespace-pre">
@@ -321,7 +326,7 @@ export default function EventCard({ event, userLat, userLng, showAway, showDate,
         {town && <span className="max-w-full truncate text-[14px] font-semibold text-(--ev-ink-85)">{town}</span>}
         {away && <span className="text-[14px] font-semibold text-(--ev-ink-85)">{away}</span>}
         {facts && <div className="flex justify-end">{facts}</div>}
-        {transit && <TransitLine tr={transit} label={walkTo} className="max-w-full" />}
+        {transit && <TransitLine tr={transit} className="max-w-full" />}
       </div>
 
       {/* Bookmark (desktop; on phones it sits under the square) */}
