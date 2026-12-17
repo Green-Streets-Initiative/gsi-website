@@ -81,15 +81,14 @@ export default async function Page({ searchParams }: Props) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={a.photo.src} alt={a.photo.alt} width={a.photo.width} height={a.photo.height} loading="eager"
                     className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: a.photo.position }} />
-                  <figcaption className="absolute bottom-2 right-2 rounded-md bg-[rgba(25,26,46,.6)] px-2 py-0.5 text-[13px] leading-snug text-white">
-                    {/* Text only: the card is already a link. */}
-                    {a.photo.credit.endsWith('/ Unsplash') ? `Photo: ${a.photo.credit.replace(' / Unsplash', '')} on Unsplash` : a.photo.credit}
-                  </figcaption>
                 </figure>
                 <span className="flex items-center gap-3 px-4 py-3 sm:px-5 sm:py-4">
                   <span className="flex-1">
                     <span className="block text-[17px] font-bold leading-snug sm:text-[20px]">{a.answer}</span>
                     <span className="block text-[15px] leading-snug text-navy/80 sm:text-[16px]">{a.what}</span>
+                    <span className="mt-1 block text-[13px] leading-snug text-navy/70">
+                      {a.photo.credit.endsWith('/ Unsplash') ? `Photo: ${a.photo.credit.replace(' / Unsplash', '')} on Unsplash` : `Photo: ${a.photo.credit}`}
+                    </span>
                   </span>
                   <ChevronRight className="h-6 w-6 shrink-0 text-forest transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>
