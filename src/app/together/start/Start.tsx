@@ -13,28 +13,43 @@ import { PHOTOS, PhotoBand } from '@/components/together/photos'
 import { trackAdConversion } from '@/lib/ad-pixels'
 import { gaEvent } from '@/lib/ga'
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
-import { DAY_KEY, togetherStrings } from '@/lib/site-strings/together'
+import { togetherStrings } from '@/lib/site-strings/together'
 import { togetherStartStrings } from '@/lib/site-strings/together-start'
 import { supabase } from '@/lib/supabase'
 import {
-  acceptTerms, hasAcceptedTerms, myMatches, mySignUps, savePlace, saveSignUp, track,
-  type PartnerDay, type PartnerTime,
+  acceptTerms, hasAcceptedTerms, myMatches, mySignUps, savePlace, saveExtras, saveSignUp, track,
+  type PartnerTime, type PracticeSlot,
 } from '@/lib/together'
-import { finishAsk, startAsk, takeAsk, utmFromUrl, type AskPlace } from '@/lib/together-start'
+import { finishAsk, startAsk, takeAsk, utmFromUrl, type AskPlace, type AskWhen } from '@/lib/together-start'
 import '@/components/events/events-tone.css'
 
 /**
  * gogreenstreets.org/together/start (Keith 2026-11-19, the beginners bet,
- * docs/programs/marketing/bets/together-learners.md). Four questions before
- * any sign-in: home, work, which mornings, email. The answers are saved
- * (start_together_ask, Shift 01854), then the sign-in link goes out; it
- * comes back here with ?ask=, and the sign-up is saved through the same
- * calls as /together, so matching works exactly as in the app.
+ * docs/programs/marketing/bets/together-learners.md). Since 2026-12-17
+ * (Keith: "Collect less info upfront", Shift 02011) three questions and no
+ * sign-in to send: your street or nearest corner, when you're free, email.
+ * The answers wait in together_start_asks; when a guide lives within 3
+ * miles, notify-partner-matches emails a sign-in link that comes back here
+ * with ?ask=, and the sign-up is saved through the same calls as /together,
+ * so matching works exactly as in the app.
  */
-type Phase = 'checking' | 'form' | 'sent' | 'finishing' | 'done'
+type Phase = 'checking' | 'form' | 'asked' | 'sent' | 'finishing' | 'done'
 type Place = { address: string; lat: number | null; lng: number | null; placeId: string | null }
 const EMPTY: Place = { address: '', lat: null, lng: null, placeId: null }
-const WEEKDAYS: PartnerDay[] = ['mon', 'tue', 'wed', 'thu', 'fri']
+const WHEN: { id: AskWhen; key: 'when_weekday_morning' | 'when_weekday_evening' | 'when_weekend' }[] = [
+  { id: 'weekday_morning', key: 'when_weekday_morning' },
+  { id: 'weekday_evening', key: 'when_weekday_evening' },
+  { id: 'weekend', key: 'when_weekend' },
+]
+/** The sign-up's times and other times for what they picked (02011): weekends and evenings are other times too. */
+function whenTimes(when: AskWhen[]): { times: PartnerTime[]; slots: PracticeSlot[] } {
+  const times = new Set<PartnerTime>()
+  const slots = new Set<PracticeSlot>()
+  if (when.includes('weekday_morning')) times.add('morning')
+  if (when.includes('weekday_evening')) { times.add('evening'); slots.add('weekday_evening') }
+  if (when.includes('weekend')) { times.add('morning'); slots.add('weekend_morning'); slots.add('weekend_afternoon') }
+  return { times: Array.from(times), slots: Array.from(slots) }
+}
 const STEPS: { key: 'how_1' | 'how_2' | 'how_3'; Icon: LucideIcon }[] = [
   { key: 'how_1', Icon: MapPin },
   { key: 'how_2', Icon: UsersRound },
@@ -84,17 +99,17 @@ export default function Start({ locale }: { locale: SiteLocale }) {
   const [signedInAs, setSignedInAs] = useState<string | null>(null)
   const [termsDone, setTermsDone] = useState(false)
   const [home, setHome] = useState<Place>(EMPTY)
-  const [work, setWork] = useState<Place>(EMPTY)
   type Lookup = 'idle' | 'pending' | 'failed'
   const [homeLookup, setHomeLookup] = useState<Lookup>('idle')
-  const [workLookup, setWorkLookup] = useState<Lookup>('idle')
-  const [days, setDays] = useState<PartnerDay[]>(WEEKDAYS)
+  const [when, setWhen] = useState<AskWhen[]>([])
+  /** People near them who offered to go with someone (a count, from start_together_ask). */
+  const [near, setNear] = useState(0)
   const [email, setEmail] = useState('')
   const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   /** Which field an error belongs to: it shows under that field (1Password does this; polish 2026-11-19). */
-  const [errAt, setErrAt] = useState<'home' | 'work' | 'days' | 'email' | 'terms' | null>(null)
+  const [errAt, setErrAt] = useState<'home' | 'when' | 'email' | 'terms' | null>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [sentTo, setSentTo] = useState<string | null>(null)
@@ -131,20 +146,23 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         return
       }
       if (!(await hasAcceptedTerms(uid))) await acceptTerms()
+      const work = got.ask.work
       const [homeId, workId, mine] = await Promise.all([
         savePlace(uid, { label: 'Home', ...got.ask.home }),
-        savePlace(uid, { label: 'Work', ...got.ask.work }),
+        work ? savePlace(uid, { label: 'Work', ...work }) : Promise.resolve(null),
         mySignUps().catch(() => null),
       ])
-      // Someone who already asked in the app keeps what they said there; this adds bike, these mornings.
+      // Someone who already asked in the app keeps what they said there; this adds the way and times they picked here.
       const before = mine?.trips.find((r) => r.kind === 'newcomer')
+      // The old ask (before 02011) had weekday mornings only.
+      const { times, slots } = got.ask.when.length ? whenTimes(got.ask.when) : { times: ['morning' as PartnerTime], slots: [] as PracticeSlot[] }
       const r = await saveSignUp({
         kind: 'newcomer',
-        modes: Array.from(new Set(['bike', ...(before?.modes ?? [])])) as ('bike' | 'transit' | 'micro' | 'walk')[],
+        modes: Array.from(new Set([...got.ask.modes, ...(before?.modes ?? [])])),
         homeId,
-        workId,
+        workId: workId ?? before?.destination_location_id ?? null,
         days: Array.from(new Set([...(before?.days ?? []), ...got.ask.days])),
-        times: Array.from(new Set<PartnerTime>([...(before?.time_of_day ?? []), 'morning'])),
+        times: Array.from(new Set<PartnerTime>([...(before?.time_of_day ?? []), ...times])),
         carpoolRole: null,
         arriveBy: null,
         leaveAt: null,
@@ -157,10 +175,16 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         setPhase('form')
         return
       }
+      // Weekends and evenings are other times; saving them runs matching again.
+      let found = r.matches
+      if (slots.length) {
+        const x = await saveExtras('newcomer', Array.from(new Set([...(before?.practice_slots ?? []), ...slots])), null)
+        if (x.ok) found = Math.max(found, x.matches)
+      }
       await finishAsk(id)
       forgetAsk()
-      setMatches(r.matches)
-      track('together_signup_saved', { kind: 'newcomer', from: 'start', matches: r.matches })
+      setMatches(found)
+      track('together_signup_saved', { kind: 'newcomer', from: 'start', matches: found, no_work: !workId })
       // The Ad Grant's Shift Together result (Keith 2026-11-13), the same event /together sends.
       gaEvent('together_signup_saved', { kind: 'newcomer', from: 'start' })
       setPhase('done')
@@ -218,7 +242,7 @@ export default function Start({ locale }: { locale: SiteLocale }) {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     begin()
-    if (busy || homeLookup === 'pending' || workLookup === 'pending') return
+    if (busy || homeLookup === 'pending') return
     const addr = (signedInAs ?? email).trim().toLowerCase()
     const form = e.currentTarget
     function fail(at: typeof errAt, key: Parameters<typeof t>[0]) {
@@ -237,8 +261,7 @@ export default function Start({ locale }: { locale: SiteLocale }) {
       fail(reason, `need_${reason}`)
     }
     if (home.lat == null) return blocked('home', homeLookup === 'failed' ? 'failed' : home.address.trim() ? 'unselected' : 'empty')
-    if (work.lat == null) return blocked('work', workLookup === 'failed' ? 'failed' : work.address.trim() ? 'unselected' : 'empty')
-    if (!days.length) return blocked('days', 'empty')
+    if (!when.length) return blocked('when', 'empty')
     if (addr.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) return blocked('email', addr ? 'invalid' : 'empty')
     if (!termsDone && !agreed) return blocked('terms', 'unchecked')
     setBusy(true)
@@ -246,31 +269,28 @@ export default function Start({ locale }: { locale: SiteLocale }) {
     setErrAt(null)
     setNotice(null)
     const utm = utmFromUrl()
-    const saved = await startAsk({ email: addr, home: asPlace(home), work: asPlace(work), days, utm, locale })
+    const saved = await startAsk({ email: addr, home: asPlace(home), modes: ['bike'], when, utm, locale })
     if (!saved.ok) {
       setBusy(false)
       track('together_start_failed', { reason: saved.reason })
-      const at = saved.reason === 'home' || saved.reason === 'work' || saved.reason === 'email' ? saved.reason : null
+      const at = saved.reason === 'home' || saved.reason === 'when' || saved.reason === 'email' ? saved.reason : null
       return fail(at, at ? (`need_${at}` as const) : 'failed')
     }
     // The ask the ads pay for: answers saved, before the email link (Meta custom conversion "TogetherAsk").
     trackAdConversion('TogetherAsk', { utm_source: utm.utm_source, utm_content: utm.utm_content })
     gaEvent('together_start_sent', utm)
-    track('together_start_sent', { ...utm, signed_in: !!userId })
+    track('together_start_sent', { ...utm, signed_in: !!userId, near: saved.near, when })
     if (userId) {
       setBusy(false)
       return finish(saved.id, userId)
     }
-    const { error } = await sendLink(addr, saved.id)
+    // No sign-in now (02011): the email with the sign-in link comes when
+    // someone near them can go, within minutes when someone already lives near.
     setBusy(false)
-    if (error) {
-      return setErr(/seconds/i.test(error.message) ? t('rate') : t('failed'))
-    }
     rememberAsk({ id: saved.id, email: addr, locale, at: Date.now() })
     setSentTo(addr)
-    setSentAsk(saved.id)
-    setResent('idle')
-    setPhase('sent')
+    setNear(saved.near)
+    setPhase('asked')
     // The "Check your email" card, not the top of the page: on a phone the card sits under the photo.
     requestAnimationFrame(() => cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
@@ -308,6 +328,20 @@ export default function Start({ locale }: { locale: SiteLocale }) {
   let card
   if (phase === 'checking' || phase === 'finishing') {
     card = <Spinner label={phase === 'finishing' ? t('finishing') : tt('shell.opening')} />
+  } else if (phase === 'asked') {
+    card = (
+      <div>
+        {near > 0 ? <MailCheck className="h-8 w-8 text-(--ev-accent)" aria-hidden /> : <CheckCircle2 className="h-8 w-8 text-(--ev-accent)" aria-hidden />}
+        <h2 className="mt-3 font-display text-[24px] font-extrabold">
+          {near > 1 ? t('asked_near_other', { count: near }) : near === 1 ? t('asked_near_one') : t('asked_none_title')}
+        </h2>
+        <p className="mt-2 text-[17px] leading-relaxed text-(--ev-ink-85)">{near > 0 ? t('asked_near_body') : t('asked_none_body')}</p>
+        <p className="mt-2 text-[16px] text-(--ev-ink-85)"><strong>{sentTo}</strong></p>
+        <button type="button" onClick={() => { forgetAsk(); setPhase('form'); setSentTo(null) }} className="mt-1 min-h-[44px] text-[16px] font-semibold text-(--ev-accent) underline">
+          {t('other_email')}
+        </button>
+      </div>
+    )
   } else if (phase === 'sent') {
     card = (
       <div>
@@ -380,24 +414,12 @@ export default function Start({ locale }: { locale: SiteLocale }) {
             />
           </Field>
         </div>
-        <div data-field="work">
-          <Field label={t('work')} error={errAt === 'work' ? err : workLookup === 'failed' ? t('need_work') : null}>
-            <AddressAutocomplete
-              value={work.address}
-              onChange={(a) => { clearError('work'); setWork({ ...EMPTY, address: a }) }}
-              onPlaceSelected={(p) => setWork({ address: p.address, lat: p.lat, lng: p.lng, placeId: p.placeId })}
-              label={t('work')} hideLabel
-              onLookup={setWorkLookup}
-              placeholder={t('work_placeholder')}
-            />
-          </Field>
-        </div>
-        <div data-field="days">
-          <Field label={t('days')} error={errAt === 'days' ? err : null}>
+        <div data-field="when">
+          <Field label={t('when')} error={errAt === 'when' ? err : null}>
             <div className="flex flex-wrap gap-2">
-              {WEEKDAYS.map((d) => (
-                <Chip key={d} on={days.includes(d)} onClick={() => { begin(); clearError('days'); setDays((v) => (v.includes(d) ? v.filter((x) => x !== d) : [...v, d])) }}>
-                  {tt(DAY_KEY[d])}
+              {WHEN.map((w) => (
+                <Chip key={w.id} on={when.includes(w.id)} onClick={() => { begin(); clearError('when'); setWhen((v) => (v.includes(w.id) ? v.filter((x) => x !== w.id) : [...v, w.id])) }}>
+                  {t(w.key)}
                 </Chip>
               ))}
             </div>
@@ -423,7 +445,7 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         )}
         {err && (!errAt || errAt === 'terms') ? <Notice tone="off">{err}</Notice> : null}
         <div className="grid gap-2">
-          <Button type="submit" variant="primary" busy={busy || homeLookup === 'pending' || workLookup === 'pending'}>{t('submit')}</Button>
+          <Button type="submit" variant="primary" busy={busy || homeLookup === 'pending'}>{t('submit')}</Button>
           <p className="text-[15px] leading-snug text-(--ev-ink-80)">{signedInAs ? t('after_signed_in') : t('after')}</p>
         </div>
       </form>
@@ -442,8 +464,8 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         </div>
         <div ref={cardRef} className="grid scroll-mt-20 content-start gap-6 md:col-start-2 md:row-span-2 md:row-start-1">
           <Card className="shadow-(--ev-shadow)">{card}</Card>
-          {/* Nobody within 2 miles yet: what to do meanwhile, the same block as /together (never just "we'll email you"). */}
-          {phase === 'done' && matches === 0 ? <NextSteps kind="newcomer" ways={['bike']} source="saved" locale={locale} /> : null}
+          {/* Nobody within 3 miles yet: what to do meanwhile, the same block as /together (never just "we'll email you"). */}
+          {(phase === 'done' && matches === 0) || (phase === 'asked' && near === 0) ? <NextSteps kind="newcomer" ways={['bike']} source="saved" locale={locale} /> : null}
         </div>
         <section aria-labelledby="start-how" className="md:col-start-1 md:row-start-2">
           <h2 id="start-how" className="mb-4 font-display text-[22px] font-extrabold">{t('how')}</h2>
