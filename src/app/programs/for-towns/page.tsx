@@ -211,7 +211,7 @@ export default function ForTownsPage() {
               {STORIES.map((s) => (
                 <li key={s.name} className="overflow-hidden rounded-[18px] border border-navy/10 bg-white">
                   <div className="relative w-full pb-[100%]">
-                    <video controls preload="metadata" className="absolute inset-0 h-full w-full bg-black object-contain" src={s.src} />
+                    <video controls preload="metadata" className="absolute inset-0 h-full w-full bg-black object-contain" src={`${s.src}#t=2`} />
                   </div>
                   <div className="px-4 py-3">
                     {s.quote && <p className="text-[15px] leading-[1.5] text-navy">&ldquo;{s.quote}&rdquo;</p>}
