@@ -44,6 +44,9 @@ const TOP_ITEMS: NavItem[] = [
   // Plan a trip (Keith 2026-11-12): its own page, From/To and every way
   // there. The neighborhood snapshot stays under the Shift app menu.
   ['/trip', 'nav.plan'],
+  // Start biking (Keith 2026-12-17): one way in to a free lesson or a
+  // neighbor who rides your first trip with you.
+  ['/start-biking', 'nav.start_biking'],
   // Trail seekers are one of the strongest search audiences (personas.md);
   // /trails had no way in from the menu (site review 2026-11-04).
   // Top bar from xl up only: at lg it crowds the wordmark. Always in the menu.
