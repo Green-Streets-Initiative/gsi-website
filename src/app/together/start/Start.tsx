@@ -18,7 +18,7 @@ import { togetherStartStrings } from '@/lib/site-strings/together-start'
 import { supabase } from '@/lib/supabase'
 import {
   acceptTerms, hasAcceptedTerms, myMatches, mySignUps, savePlace, saveExtras, saveSignUp, track,
-  type PartnerTime, type PracticeSlot,
+  type PartnerTime, type PartnerWay, type PracticeSlot,
 } from '@/lib/together'
 import { finishAsk, startAsk, takeAsk, utmFromUrl, type AskPlace, type AskWhen } from '@/lib/together-start'
 import '@/components/events/events-tone.css'
@@ -158,7 +158,7 @@ export default function Start({ locale }: { locale: SiteLocale }) {
       const { times, slots } = got.ask.when.length ? whenTimes(got.ask.when) : { times: ['morning' as PartnerTime], slots: [] as PracticeSlot[] }
       const r = await saveSignUp({
         kind: 'newcomer',
-        modes: Array.from(new Set([...got.ask.modes, ...(before?.modes ?? [])])),
+        modes: Array.from(new Set([...got.ask.modes, ...(before?.modes ?? [])])) as PartnerWay[],
         homeId,
         workId: workId ?? before?.destination_location_id ?? null,
         days: Array.from(new Set([...(before?.days ?? []), ...got.ask.days])),
