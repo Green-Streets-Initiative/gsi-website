@@ -199,7 +199,7 @@ export default function AfterLesson({ token, tapped, rides }: { token: string; t
             A first ride with company can make it easier.{rides.length > 0 ? ' Here are two ways.' : ''}
           </p>
         </div>
-        <NextStep next="company" rides={rides} />
+        <NextStep next="company" rides={rides} token={token} />
         {!view.on_shift && <GetShift />}
       </>,
     )
@@ -267,7 +267,7 @@ export default function AfterLesson({ token, tapped, rides }: { token: string; t
         {retry}
       </div>
       <Words kind={great ? 'share' : 'private'} busy={busy} onSend={answer} saved={view.words ? view.words_share ?? 'private' : null} />
-      <NextStep next={next} rides={rides} teacher={view.next ? view.teacher ?? 'Your instructor' : null} />
+      <NextStep next={next} rides={rides} token={token} teacher={view.next ? view.teacher ?? 'Your instructor' : null} />
       {!view.on_shift && <GetShift />}
       {/* Once their words are in, the one more thing: a friend who'd like a lesson. */}
       {great && view.words && <ShareLessons />}
@@ -370,7 +370,7 @@ function Words({
 }
 
 /** One next step: plan the ride, or go with company the first time. */
-function NextStep({ next, rides, teacher }: { next: 'alone' | 'company'; rides: Ride[]; teacher?: string | null }) {
+function NextStep({ next, rides, teacher, token }: { next: 'alone' | 'company'; rides: Ride[]; teacher?: string | null; token: string }) {
   const said = teacher ? `${teacher} said you’re ready to ride on your own.` : null
   if (next === 'alone') {
     return (
@@ -384,7 +384,7 @@ function NextStep({ next, rides, teacher }: { next: 'alone' | 'company'; rides: 
         </Link>
         <p className="mt-4 text-[0.9375rem] text-navy">
           Rather have company the first time?{' '}
-          <Link href="/together" className={LINK}>
+          <Link href="/together/start?utm_source=lesson" className={LINK}>
             Ride with someone nearby
           </Link>
         </p>
@@ -393,16 +393,7 @@ function NextStep({ next, rides, teacher }: { next: 'alone' | 'company'; rides: 
   }
   return (
     <>
-      <div className={CARD}>
-        <h2 className={`${HEAD} text-[1.5rem]`}>Ride with someone nearby</h2>
-        <p className={`${BODY} mt-2`}>
-          {teacher ? `${teacher} suggested company for your first ride. ` : ''}We introduce you to someone near you who already
-          bikes, and you go together the first time.
-        </p>
-        <Link href="/together" className={`${BTN} mt-5 bg-forest text-white`}>
-          Find someone to ride with
-        </Link>
-      </div>
+      <RealTrip token={token} teacher={teacher ?? null} />
       {rides.length > 0 && (
         <div className={CARD}>
           <h2 className={`${HEAD} text-[1.5rem]`}>Or join an easy group ride</h2>
@@ -491,6 +482,153 @@ function ShareLessons() {
       >
         {copied ? 'Link copied' : 'Copy the link'}
       </button>
+    </div>
+  )
+}
+
+type Neighbor = { ok: boolean; place?: string; when?: string[]; asked?: boolean; near?: number; reason?: string }
+const WHEN_WORDS: Record<string, string> = { weekday_morning: 'Weekday mornings', weekday_evening: 'Weekday evenings', weekend: 'Weekends' }
+
+async function neighbor(token: string, agree: boolean): Promise<Neighbor> {
+  const res = await fetch('/api/free-lesson', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'after_neighbor', token, agree }),
+  })
+  const data = await res.json().catch(() => null)
+  if (!data || typeof data.ok !== 'boolean') throw new Error('failed')
+  return data
+}
+
+/**
+ * "Ready for a real trip?" (mockup B screen 4, Keith 2026-12-17): the lesson,
+ * then a first real trip with a neighbor, then group rides. One tap asks
+ * Shift Together for a neighbor from the ZIP and free times the learner gave
+ * for the lesson (Shift 02012); the "someone near you" email follows when a
+ * guide lives within 3 miles.
+ */
+function RealTrip({ token, teacher }: { token: string; teacher: string | null }) {
+  const [n, setN] = useState<Neighbor | null>(null)
+  const [agreed, setAgreed] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const [done, setDone] = useState<Neighbor | null>(null)
+  const box = useRef<HTMLDivElement>(null)
+  // The sent card is shorter than the form: keep it in view.
+  useEffect(() => {
+    if (done) box.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [done])
+  useEffect(() => {
+    neighbor(token, false).then(setN, () => setN({ ok: false }))
+  }, [token])
+
+  async function ask() {
+    if (!agreed) return setErr('Check the box to agree to the basics.')
+    setBusy(true)
+    setErr(null)
+    try {
+      const r = await neighbor(token, true)
+      if (!r.ok) throw new Error('failed')
+      setDone(r)
+    } catch {
+      setErr('That didn’t go through. Try again in a minute.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const meter = (
+    <div className="mb-5">
+      <div className="flex gap-1.5" role="img" aria-label="Step 2 of 3: lesson done, first trip next, group rides after">
+        <span className="h-2 flex-1 rounded-full bg-forest" />
+        <span className="h-2 flex-1 rounded-full bg-forest/45" />
+        <span className="h-2 flex-1 rounded-full bg-navy/10" />
+      </div>
+      <div className="mt-2 flex justify-between text-[0.875rem] font-bold text-navy/80" aria-hidden>
+        <span>Lesson</span>
+        <span>First trip</span>
+        <span>Group rides</span>
+      </div>
+    </div>
+  )
+
+  // No ZIP on the lesson ask, or the page can't reach us: the short form instead.
+  if (n && !n.ok) {
+    return (
+      <div className={CARD}>
+        {meter}
+        <h2 className={`${HEAD} text-[1.5rem]`}>Ready for a real trip?</h2>
+        <p className={`${BODY} mt-2`}>A neighbor who bikes can ride it with you the first time.</p>
+        <Link href="/together/start?utm_source=lesson" className={`${BTN} mt-5 bg-forest text-white`}>
+          Find a neighbor
+        </Link>
+      </div>
+    )
+  }
+
+  if (done || n?.asked) {
+    const near = done?.near ?? 0
+    const title = !done
+      ? 'You’ve asked for a neighbor'
+      : near > 1
+        ? `${near} people near you have offered to go with someone`
+        : near === 1
+          ? 'Someone near you has offered to go with someone'
+          : 'You’re on the list'
+    return (
+      <div ref={box} className={CARD}>
+        {meter}
+        <h2 className={`${HEAD} text-[1.5rem]`}>{title}</h2>
+        <p className={`${BODY} mt-2`}>
+          {done && near > 0 ? 'Check your email in a few minutes for a link to meet them.' : 'We’ll email you as soon as someone near you can go with you.'}
+        </p>
+      </div>
+    )
+  }
+
+  const when = (n?.when ?? []).map((w) => WHEN_WORDS[w] ?? w).join(', ')
+  return (
+    <div className={CARD}>
+      {meter}
+      <h2 className={`${HEAD} text-[1.5rem]`}>Ready for a real trip?</h2>
+      <p className={`${BODY} mt-2`}>
+        {teacher ? `${teacher} suggested company for your first ride. ` : ''}A neighbor who bikes can ride it with you, to work, school or the store.
+      </p>
+      {n && (
+        <div className="mt-4 rounded-2xl border border-navy/10 bg-cream px-4 py-3">
+          <p className="text-[0.875rem] font-bold text-navy/80">What you told us</p>
+          <p className="text-[1rem] text-navy">
+            ZIP {n.place}
+            {when ? ` · ${when}` : ''}
+          </p>
+          {n.near ? (
+            <p className="mt-1 text-[0.9375rem] font-bold text-forest">
+              {n.near === 1 ? '1 person near you has offered to go with someone' : `${n.near} people near you have offered to go with someone`}
+            </p>
+          ) : null}
+        </div>
+      )}
+      <label className="mt-4 flex items-start gap-3 text-[0.9375rem] leading-snug text-navy">
+        <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); setErr(null) }} />
+        <span>
+          I’m 18 or older. I understand that Green Streets introduces people but doesn’t check or supervise them. Any trip we take, we arrange
+          and take on our own, at our own risk.{' '}
+          <a href="/terms" target="_blank" rel="noreferrer" className="font-bold underline">
+            Terms
+          </a>
+        </span>
+      </label>
+      {err && (
+        <p className="mt-3 text-[0.9375rem] font-bold text-[#9B2C2C]" role="alert">
+          {err}
+        </p>
+      )}
+      <button type="button" disabled={busy || !n} onClick={() => void ask()} className={`${BTN} mt-5 bg-forest text-white`}>
+        Yes, find me a neighbor
+      </button>
+      <p className="mt-3 text-[0.9375rem] text-navy/80">
+        Neighbors are people near you who bike and offered to go with someone new. They never see your address. You meet at a public spot.
+      </p>
     </div>
   )
 }

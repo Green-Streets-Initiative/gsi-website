@@ -1,3 +1,4 @@
+import { createServerSupabaseClient } from '@/lib/supabase-server'
 /*
  * Free road lessons (Shift 01465, matching 01750). Forwards to Shift's
  * free-lessons function, one action at a time and only the fields each one
@@ -11,6 +12,8 @@
  *   offer_time     the instructor's "When's the lesson?", for the evening-before reminder (Shift 01940)
  *   offer_league   the lesson's League sign-up link, emailed to the learner (Shift 01960)
  *   after_get / after_answer   the learner's page after the lesson (/bike-lessons/after/[token])
+ *   after_neighbor  on that page, "Ready for a real trip?": a Shift Together ask from
+ *                   the lesson's ZIP and free times (Shift 02012); agree: true makes it
  *   terms_get      the release and instructor terms in force (Shift 01954); draft: the newest wording
  *   release_get / release_agree  the learner's release page (/bike-lessons/release/[token])
  *   teacher_cert   the instructor's League number, membership date and agreed terms (Shift 01954)
@@ -68,6 +71,12 @@ export async function POST(req: Request) {
   }
   // The form from before matching sends no action: it was a claim.
   const action = typeof body.action === 'string' ? body.action : 'claim'
+  if (action === 'after_neighbor') {
+    if (typeof body.token !== 'string' || !/^[0-9a-f]{32,64}$/.test(body.token)) return Response.json({ ok: false, reason: 'not_found' }, { status: 400 })
+    const { data, error } = await createServerSupabaseClient().rpc('lesson_after_neighbor', { p_token: body.token, p_agree: body.agree === true })
+    if (error) return Response.json({ ok: false, reason: 'error' }, { status: 502 })
+    return Response.json(data)
+  }
   const fields = FIELDS[action]
   if (!fields) return Response.json({ error: 'invalid' }, { status: 400 })
   const out: Record<string, unknown> = { action }
