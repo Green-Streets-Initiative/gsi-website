@@ -55,6 +55,23 @@ const AREAS: Pin[] = [
   { lat: 42.3001, lng: -71.0617, kind: 'match', label: 'Dorchester' },
 ]
 
+/** The last ask sent from this browser, so an expired link can be re-sent in one tap (Keith 2026-12-17: the Dec 8 ask was lost at the email). */
+const ASK_STORE = 'together_start_ask'
+type StoredAsk = { id: string; email: string; locale: string; at: number }
+function rememberAsk(a: StoredAsk) {
+  try { localStorage.setItem(ASK_STORE, JSON.stringify(a)) } catch { /* private window */ }
+}
+/** The kept ask while the server still has it (30 days), else null. */
+function keptAsk(): StoredAsk | null {
+  try {
+    const a = JSON.parse(localStorage.getItem(ASK_STORE) ?? 'null') as StoredAsk | null
+    return a?.id && a.email && Date.now() - a.at < 29 * 864e5 ? a : null
+  } catch { return null }
+}
+function forgetAsk() {
+  try { localStorage.removeItem(ASK_STORE) } catch { /* storage blocked */ }
+}
+
 function asPlace(p: Place): AskPlace {
   return { address: p.address, lat: p.lat!, lng: p.lng!, placeId: p.placeId }
 }
@@ -81,6 +98,10 @@ export default function Start({ locale }: { locale: SiteLocale }) {
   const cardRef = useRef<HTMLDivElement>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [sentTo, setSentTo] = useState<string | null>(null)
+  const [sentAsk, setSentAsk] = useState<string | null>(null)
+  /** An expired link whose answers are still saved: offer a new link instead of the form again. */
+  const [retry, setRetry] = useState<StoredAsk | null>(null)
+  const [resent, setResent] = useState<'idle' | 'busy' | 'done' | 'rate'>('idle')
   const [matches, setMatches] = useState(0)
   const ran = useRef(false)
   const begun = useRef(false)
@@ -104,6 +125,7 @@ export default function Start({ locale }: { locale: SiteLocale }) {
     try {
       if (got.ask.claimed) {
         // Opened the link again: the sign-up is already saved.
+        forgetAsk()
         setMatches((await myMatches()).length)
         setPhase('done')
         return
@@ -136,6 +158,7 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         return
       }
       await finishAsk(id)
+      forgetAsk()
       setMatches(r.matches)
       track('together_signup_saved', { kind: 'newcomer', from: 'start', matches: r.matches })
       // The Ad Grant's Shift Together result (Keith 2026-11-13), the same event /together sends.
@@ -170,7 +193,15 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         hasAcceptedTerms(session.user.id).then(setTermsDone).catch(() => {})
         if (ask) return finish(ask, session.user.id)
       } else if (ask || linkFailed) {
-        setNotice(t('expired'))
+        // Answers still saved from this browser: one tap sends a new link to the same email.
+        const kept = keptAsk()
+        if (kept && (!ask || kept.id === ask)) {
+          setRetry(kept)
+          track('together_start_expired', { kept: true })
+        } else {
+          setNotice(t('expired'))
+          track('together_start_expired', { kept: false })
+        }
       }
       setPhase('form')
     })()
@@ -230,16 +261,46 @@ export default function Start({ locale }: { locale: SiteLocale }) {
       setBusy(false)
       return finish(saved.id, userId)
     }
-    const back = new URL(withLang(`/together/start?ask=${saved.id}`, locale), window.location.origin)
-    const { error } = await supabase.auth.signInWithOtp({ email: addr, options: { emailRedirectTo: back.toString() } })
+    const { error } = await sendLink(addr, saved.id)
     setBusy(false)
     if (error) {
       return setErr(/seconds/i.test(error.message) ? t('rate') : t('failed'))
     }
+    rememberAsk({ id: saved.id, email: addr, locale, at: Date.now() })
     setSentTo(addr)
+    setSentAsk(saved.id)
+    setResent('idle')
     setPhase('sent')
     // The "Check your email" card, not the top of the page: on a phone the card sits under the photo.
     requestAnimationFrame(() => cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
+  /** The sign-in link that comes back here with the saved answers. */
+  function sendLink(addr: string, askId: string) {
+    const back = new URL(withLang(`/together/start?ask=${askId}`, locale), window.location.origin)
+    return supabase.auth.signInWithOtp({ email: addr, options: { emailRedirectTo: back.toString() } })
+  }
+
+  /** "Send the link again" on the sent card, and "Send me a new link" after an expired one. */
+  async function resend(addr: string, askId: string, from: 'sent' | 'expired') {
+    if (resent === 'busy') return
+    setResent('busy')
+    const { error } = await sendLink(addr, askId)
+    const rate = !!error && /seconds|rate limit/i.test(error.message)
+    track('together_start_resent', { from, ok: !error })
+    if (error && !rate) {
+      setResent('idle')
+      setNotice(t('failed'))
+      return
+    }
+    setResent(rate ? 'rate' : 'done')
+    if (from === 'expired') {
+      setRetry(null)
+      setSentTo(addr)
+      setSentAsk(askId)
+      setPhase('sent')
+      requestAnimationFrame(() => cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    }
   }
 
   const [sentBefore, sentAfter = ''] = t('sent_body').split('{email}')
@@ -254,9 +315,32 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         <h2 className="mt-3 font-display text-[24px] font-extrabold">{t('sent_title')}</h2>
         <p className="mt-2 text-[17px] leading-relaxed text-(--ev-ink-85)">{sentBefore}<strong>{sentTo}</strong>{sentAfter}</p>
         <p className="mt-2 text-[16px] leading-relaxed text-(--ev-ink-85)">{tt('signin.look_for')}</p>
-        <button type="button" onClick={() => { setPhase('form'); setSentTo(null) }} className="mt-3 min-h-[44px] text-[16px] font-semibold text-(--ev-accent) underline">
-          {t('other_email')}
-        </button>
+        {resent === 'done' || resent === 'rate' ? (
+          <p className="mt-3 text-[16px] font-semibold" role="status">{resent === 'done' ? tt('signin.resent') : t('rate')}</p>
+        ) : null}
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+          {sentTo && sentAsk ? (
+            <Button variant="secondary" busy={resent === 'busy'} onClick={() => void resend(sentTo, sentAsk, 'sent')}>{tt('signin.resend')}</Button>
+          ) : null}
+          <button type="button" onClick={() => { setPhase('form'); setSentTo(null); setSentAsk(null) }} className="min-h-[44px] text-[16px] font-semibold text-(--ev-accent) underline">
+            {t('other_email')}
+          </button>
+        </div>
+      </div>
+    )
+  } else if (phase === 'form' && retry) {
+    const [before, after = ''] = t('expired_saved').split('{email}')
+    card = (
+      <div>
+        <MailCheck className="h-8 w-8 text-(--ev-accent)" aria-hidden />
+        <p className="mt-3 text-[17px] leading-relaxed text-(--ev-ink-85)">{before}<strong>{retry.email}</strong>{after}</p>
+        {notice ? <div className="mt-3"><Notice tone="warn">{notice}</Notice></div> : null}
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Button variant="primary" busy={resent === 'busy'} onClick={() => void resend(retry.email, retry.id, 'expired')}>{t('new_link')}</Button>
+          <button type="button" onClick={() => { forgetAsk(); setRetry(null) }} className="min-h-[44px] text-[16px] font-semibold text-(--ev-accent) underline">
+            {t('other_email')}
+          </button>
+        </div>
       </div>
     )
   } else if (phase === 'done') {

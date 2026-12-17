@@ -352,6 +352,8 @@ function SignIn() {
   // "We sent a sign-in link to {email}. …" with the address in bold, in any word order.
   const [sentBefore, sentAfter = ''] = t('signin.sent').split('{email}')
 
+  const [resent, setResent] = useState<'idle' | 'busy' | 'done' | 'rate'>('idle')
+
   async function send(e?: FormEvent) {
     e?.preventDefault()
     const addr = email.trim().toLowerCase()
@@ -374,7 +376,20 @@ function SignIn() {
       return
     }
     setSent(addr)
+    setResent('idle')
     track('together_signin_link_sent')
+  }
+
+  /** The email didn't come (Keith 2026-12-17: newcomers left at this step): one tap sends it again to the same address. */
+  async function resend() {
+    if (!sent || resent === 'busy') return
+    setResent('busy')
+    const { error } = await supabase.auth.signInWithOtp({
+      email: sent,
+      options: { emailRedirectTo: `${window.location.origin}${window.location.pathname}${window.location.search}` },
+    })
+    setResent(error ? (/seconds|rate limit/i.test(error.message) ? 'rate' : 'idle') : 'done')
+    track('together_signin_link_resent', { ok: !error })
   }
 
   const card = (
@@ -387,9 +402,15 @@ function SignIn() {
             {sentBefore}<strong>{sent}</strong>{sentAfter}
           </p>
           <p className="mt-2 text-[16px] leading-relaxed text-(--ev-ink-85)">{t('signin.look_for')}</p>
-          <button type="button" onClick={() => setSent(null)} className="mt-3 min-h-[44px] text-[15px] font-semibold text-(--ev-accent) underline">
-            {t('signin.other_email')}
-          </button>
+          {resent === 'done' || resent === 'rate' ? (
+            <p className="mt-3 text-[16px] font-semibold" role="status">{t(resent === 'done' ? 'signin.resent' : 'signin.rate')}</p>
+          ) : null}
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Button variant="secondary" busy={resent === 'busy'} onClick={() => void resend()}>{t('signin.resend')}</Button>
+            <button type="button" onClick={() => setSent(null)} className="min-h-[44px] text-[15px] font-semibold text-(--ev-accent) underline">
+              {t('signin.other_email')}
+            </button>
+          </div>
         </div>
       ) : (
         <form onSubmit={send} className="grid gap-4">
