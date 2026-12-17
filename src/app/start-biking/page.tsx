@@ -45,13 +45,13 @@ export default async function Page({ searchParams }: Props) {
   const answers = [
     {
       href: withLang('/bike-lessons?utm_source=start-biking#street-lesson', locale),
-      photo: { ...LESSON_PHOTO, alt: t('lesson_alt') },
+      photo: { ...PHOTOS.gilman, position: '50% 50%', alt: t('neighbor_alt') },
       answer: t('lesson_answer'),
       what: t('lesson_what'),
     },
     {
       href: withLang('/together/start?utm_source=start-biking', locale),
-      photo: { ...PHOTOS.gilman, position: '50% 50%', alt: t('neighbor_alt') },
+      photo: { ...LESSON_PHOTO, alt: t('lesson_alt') },
       answer: t('neighbor_answer'),
       what: t('neighbor_what'),
     },

@@ -337,12 +337,12 @@ export default function Start({ locale }: { locale: SiteLocale }) {
         </h2>
         <p className="mt-2 text-[17px] leading-relaxed text-(--ev-ink-85)">{near > 0 ? t('asked_near_body') : t('asked_none_body')}</p>
         {/* How far we look: a circle around their corner (mockup B screen 3). */}
-        <svg viewBox="0 0 230 170" className="mx-auto mt-4 w-full max-w-[260px]" role="img" aria-label={`${t('circle_miles')} · ${t('circle_you')}`}>
+        <svg viewBox="0 -16 230 186" className="mx-auto mt-4 w-full max-w-[260px]" role="img" aria-label={`${t('circle_miles')} · ${t('circle_you')}`}>
           <circle cx="115" cy="85" r="78" fill="var(--ev-panel)" stroke="var(--ev-accent)" strokeWidth="2" strokeDasharray="6 6" />
           <circle cx="115" cy="85" r="40" fill="var(--ev-panel)" stroke="var(--ev-line)" />
           <circle cx="115" cy="85" r="9" fill="var(--ev-ink)" />
           <text x="115" y="114" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--ev-ink)">{t('circle_you')}</text>
-          <text x="115" y="22" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--ev-accent)">{t('circle_miles')}</text>
+          <text x="115" y="-2" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--ev-accent)">{t('circle_miles')}</text>
         </svg>
         <p className="mt-2 text-[16px] text-(--ev-ink-85)"><strong>{sentTo}</strong></p>
         <button type="button" onClick={() => { forgetAsk(); setPhase('form'); setSentTo(null) }} className="mt-1 min-h-[44px] text-[16px] font-semibold text-(--ev-accent) underline">
