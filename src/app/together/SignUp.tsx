@@ -213,7 +213,7 @@ export default function SignUp({ locale }: { locale: SiteLocale }) {
     setSlots((r.practice_slots ?? []).filter(isSlot))
     setMaxMiles(r.guide_max_miles != null ? Number(r.guide_max_miles) : GUIDE_MILES_DEFAULT)
     // A guide who signed up without a trip keeps it that way; any other sign-up starts from their saved Work.
-    if (r.kind === 'guide' && !r.destination_location_id) setWork(emptyPlace)
+    if (r.kind !== 'carpool' && !r.destination_location_id) setWork(emptyPlace)
     else if (savedWork && work.lat == null) setWork(savedWork)
     if (r.days?.length) setDays(r.days)
     if (r.time_of_day?.length) setTimes(r.time_of_day)
@@ -237,10 +237,11 @@ export default function SignUp({ locale }: { locale: SiteLocale }) {
     e.preventDefault()
     if (!userId || !kind) return
     if (kind !== 'carpool' && ways.length === 0) return setErr(kind === 'guide' ? t('signup.need_way_guide') : t('signup.need_way'))
-    // A guide needs only Home (Shift 01504); a Work they typed must still be picked from the list.
-    const workOptional = kind === 'guide' && !work.address.trim()
+    // A guide needs only Home (Shift 01504), and so does a newcomer whose first trip is near home
+    // (Shift 02010, Keith 2026-12-17); a Work they typed must still be picked from the list.
+    const workOptional = kind !== 'carpool' && !work.address.trim()
     if (home.lat == null || (work.lat == null && !workOptional)) {
-      return setErr(kind === 'guide' ? t('signup.need_places_guide') : t('signup.need_places'))
+      return setErr(kind !== 'carpool' ? t('signup.need_places_guide') : t('signup.need_places'))
     }
     if (days.length === 0 || times.length === 0) return setErr(t('signup.need_days'))
     if (kind === 'carpool' && !arriveBy) return setErr(t('signup.need_arrive'))
@@ -527,10 +528,10 @@ export default function SignUp({ locale }: { locale: SiteLocale }) {
                     />
                   </Field>
                   <Field
-                    label={kind === 'guide' ? t('signup.where_you_go') : t('signup.to_work')}
-                    optional={kind === 'guide'}
+                    label={kind === 'guide' ? t('signup.where_you_go') : kind === 'newcomer' ? t('signup.newcomer_where') : t('signup.to_work')}
+                    optional={kind !== 'carpool'}
                     optionalLabel={t('optional')}
-                    hint={kind === 'guide' ? t('signup.where_you_go_hint') : t('signup.to_work_hint')}
+                    hint={kind === 'guide' ? t('signup.where_you_go_hint') : kind === 'newcomer' ? t('signup.newcomer_where_hint') : t('signup.to_work_hint')}
                   >
                     <AddressAutocomplete
                       value={work.address}
