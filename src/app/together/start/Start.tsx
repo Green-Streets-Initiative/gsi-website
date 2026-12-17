@@ -336,6 +336,14 @@ export default function Start({ locale }: { locale: SiteLocale }) {
           {near > 1 ? t('asked_near_other', { count: near }) : near === 1 ? t('asked_near_one') : t('asked_none_title')}
         </h2>
         <p className="mt-2 text-[17px] leading-relaxed text-(--ev-ink-85)">{near > 0 ? t('asked_near_body') : t('asked_none_body')}</p>
+        {/* How far we look: a circle around their corner (mockup B screen 3). */}
+        <svg viewBox="0 0 230 170" className="mx-auto mt-4 w-full max-w-[260px]" role="img" aria-label={`${t('circle_miles')} · ${t('circle_you')}`}>
+          <circle cx="115" cy="85" r="78" fill="var(--ev-panel)" stroke="var(--ev-accent)" strokeWidth="2" strokeDasharray="6 6" />
+          <circle cx="115" cy="85" r="40" fill="var(--ev-panel)" stroke="var(--ev-line)" />
+          <circle cx="115" cy="85" r="9" fill="var(--ev-ink)" />
+          <text x="115" y="114" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--ev-ink)">{t('circle_you')}</text>
+          <text x="115" y="22" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--ev-accent)">{t('circle_miles')}</text>
+        </svg>
         <p className="mt-2 text-[16px] text-(--ev-ink-85)"><strong>{sentTo}</strong></p>
         <button type="button" onClick={() => { forgetAsk(); setPhase('form'); setSentTo(null) }} className="mt-1 min-h-[44px] text-[16px] font-semibold text-(--ev-accent) underline">
           {t('other_email')}
@@ -402,6 +410,22 @@ export default function Start({ locale }: { locale: SiteLocale }) {
       <form onSubmit={submit} onChange={begin} className="grid gap-5" noValidate>
         <h2 className="font-display text-[22px] font-extrabold">{t('form_title')}</h2>
         {notice ? <Notice tone="warn">{notice}</Notice> : null}
+        {/* Who sees what, before anyone types a street (mockup B, Keith 2026-12-17). */}
+        <div className="rounded-2xl border border-(--ev-line) bg-(--ev-panel) p-4" aria-label={t('ex_title')}>
+          <p className="text-[15px] font-bold">{t('ex_title')}</p>
+          <div className="mt-3 flex items-center gap-3">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-(--ev-accent) font-display text-[20px] font-extrabold text-white" aria-hidden>D</span>
+            <span className="flex-1">
+              <span className="block text-[18px] font-bold leading-tight">Dana</span>
+              <span className="block text-[15px] text-(--ev-ink-80)">{t('ex_town')}</span>
+            </span>
+            <span className="text-right">
+              <span className="block font-display text-[24px] font-extrabold leading-none text-(--ev-accent)">0.8</span>
+              <span className="block text-[14px] text-(--ev-ink-80)">{t('ex_miles')}</span>
+            </span>
+          </div>
+          <p className="mt-2 text-[14px] text-(--ev-ink-80)">{t('ex_note')}</p>
+        </div>
         <div data-field="home">
           <Field label={t('home')} hint={t('home_hint')} error={errAt === 'home' ? err : homeLookup === 'failed' ? t('need_home') : null}>
             <AddressAutocomplete
