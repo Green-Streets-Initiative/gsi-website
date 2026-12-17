@@ -26,6 +26,14 @@ export const metadata: Metadata = {
   title: 'Town Challenge for Massachusetts cities and towns | Green Streets Initiative',
   description:
     'A three-month spring challenge that gets residents walking, biking and taking the bus and train, with gift cards from local shops and a summary of residents’ trips for your state report.',
+  openGraph: {
+    title: 'Town Challenge for Massachusetts cities and towns',
+    description:
+      'A three-month spring challenge that gets residents walking, biking and taking the bus and train, with gift cards from local shops and a summary of residents’ trips for your state report.',
+    url: 'https://www.gogreenstreets.org/programs/town-challenge',
+    images: [{ url: '/images/shift-app/employer-prizes-2026-10.png', alt: 'A challenge in the Shift app with its gift card' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/images/shift-app/employer-prizes-2026-10.png'] },
   robots: { index: false, follow: false },
 }
 
@@ -164,7 +172,7 @@ export default async function TownChallengePage({ searchParams }: { searchParams
     `Set up the challenge with ${T}’s name and goals`,
     'Print about 500 posters and flyers with a QR code to join',
     'Promote it by email, app notices, social posts and free Google ads',
-    `Bring a table to one ${T} event`,
+    `Bring a table to one of ${T}’s events`,
     `Buy the gift cards from ${town ? T : 'local'} shops and send them`,
     'Write the results summary',
     `Set up a scavenger hunt of ${T}’s paths, bike lanes and buses, if you want one`,

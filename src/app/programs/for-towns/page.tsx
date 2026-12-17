@@ -27,6 +27,14 @@ export const metadata: Metadata = {
   title: 'For Massachusetts cities and towns | Green Streets Initiative',
   description:
     'A three-month resident challenge you can pay for with your Uber and Lyft fee money, resident stories on video, and a free town page and digest.',
+  openGraph: {
+    title: 'A resident challenge you can pay for with your Uber and Lyft fee money',
+    description:
+      'A three-month resident challenge you can pay for with your Uber and Lyft fee money, resident stories on video, and a free town page and digest.',
+    url: 'https://www.gogreenstreets.org/programs/for-towns',
+    images: [{ url: '/images/shift-app/employer-prizes-2026-10.png', alt: 'A challenge in the Shift app with its gift card' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/images/shift-app/employer-prizes-2026-10.png'] },
   robots: { index: false, follow: false },
 }
 
@@ -86,7 +94,7 @@ export default function ForTownsPage() {
               </h1>
               <p className="mt-5 max-w-[620px] text-[1.125rem] leading-[1.55] text-white/90">
                 Green Streets, a Massachusetts nonprofit, runs a three-month challenge that gets residents walking, biking and
-                taking the bus and train, then hands you a one-page summary of their trips for your December 31 fee report or a
+                taking the bus and train, then hands you a one-page summary of their trips for your December 31 Uber and Lyft fee report or a
                 grant.
               </p>
               <div className="mt-7">
