@@ -16,6 +16,7 @@ import {
 } from './reach'
 import { bikePerkPool } from './bike-perks'
 import { decodePolyline } from '@/lib/geo/polyline'
+import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { perksAlong, type PerkStop } from '@/lib/bike-perks'
 
 /**
@@ -110,9 +111,64 @@ async function perksOnTheWay(row: ReachRow): Promise<PerkStop[]> {
   }
 }
 
-const durableTrip = unstable_cache(computeTrip, [`nearby-trip-${REACH_ROW_VERSION}`], {
-  revalidate: CACHE_TTL_MS / 1000,
-})
+/**
+ * Durable layer: Supabase (nearby_reach_cache, keys prefixed `trip:` and
+ * `walk:`), not Next's unstable_cache. Every trip here is 5-8 paid Google
+ * Routes calls, and the Next data cache does not survive a deploy: on
+ * 2026-12-15 nine publishes re-bought every town-to-town page and every
+ * planned trip each time (~7,000 Routes calls that day). getReach moved to
+ * this table for the same reason in Oct 2026. A degraded answer (Google
+ * failing) is returned but never stored.
+ */
+const inflight = new Map<string, Promise<unknown>>()
+
+async function stored<T>(
+  key: string,
+  at: { lat: number; lng: number },
+  compute: () => Promise<T | null>,
+  keep: (v: T) => boolean = () => true,
+): Promise<T | null> {
+  const running = inflight.get(key)
+  if (running) return running as Promise<T | null>
+  const p = (async () => {
+    try {
+      const { data: row } = await createServerSupabaseClient()
+        .from('nearby_reach_cache')
+        .select('payload, computed_at')
+        .eq('key', key)
+        .maybeSingle()
+      if (row && Date.now() - new Date(row.computed_at).getTime() <= CACHE_TTL_MS) return row.payload as T
+    } catch {
+      // a database hiccup costs a recompute, not the page
+    }
+    const value = await compute()
+    if (value != null && keep(value)) {
+      try {
+        await createServerSupabaseClient()
+          .from('nearby_reach_cache')
+          .upsert({ key, version: REACH_ROW_VERSION, lat: at.lat, lng: at.lng, payload: value, computed_at: new Date().toISOString() })
+      } catch {
+        // unstored: the next request recomputes
+      }
+    }
+    return value
+  })().finally(() => inflight.delete(key))
+  inflight.set(key, p)
+  return p
+}
+
+async function durableTrip(
+  from: { lat: number; lng: number },
+  to: { lat: number; lng: number },
+  departAt?: string,
+  arriveBy?: string,
+): Promise<ReachRow> {
+  const key = `trip:${REACH_ROW_VERSION}:${from.lat},${from.lng}|${to.lat},${to.lng}${departAt ? `@${departAt}` : ''}${arriveBy ? `@arrive:${arriveBy}` : ''}`
+  const row = await stored(key, from, () => computeTrip(from, to, departAt, arriveBy),
+    (r) => r.transit_minutes != null || !r.bike_is_estimate)
+  if (!row) throw new Error('no trip')
+  return row
+}
 
 async function computeTrip(
   from: { lat: number; lng: number },
@@ -190,15 +246,11 @@ function fnv(s: string): string {
 
 /** The walking route between two points, cached a day like the trip itself.
  *  A failed lookup throws inside the cache so it isn't kept, and reads as null. */
-const durableWalk = unstable_cache(
-  async (from: { lat: number; lng: number }, to: { lat: number; lng: number }) => {
-    const r = await queryWalkRoute(from, to)
-    if (!r) throw new Error('no walking route')
-    return r
-  },
-  ['trip-walk-v1'],
-  { revalidate: CACHE_TTL_MS / 1000 },
-)
+async function durableWalk(from: { lat: number; lng: number }, to: { lat: number; lng: number }) {
+  const r = await stored(`walk:v1:${from.lat},${from.lng}|${to.lat},${to.lng}`, from, () => queryWalkRoute(from, to))
+  if (!r) throw new Error('no walking route')
+  return r
+}
 
 export async function getWalk(from: { lat: number; lng: number }, to: { lat: number; lng: number }) {
   return durableWalk({ lat: round3(from.lat), lng: round3(from.lng) }, { lat: round3(to.lat), lng: round3(to.lng) }).catch(() => null)
