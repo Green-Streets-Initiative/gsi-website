@@ -58,3 +58,4 @@
 {"when": "2026-12-10 16:58", "verdict": "fail", "record": "docs/gate/2026-12-10-home.md"}
 {"when": "2026-12-10 17:32", "verdict": "fail", "record": "docs/gate/2026-12-10-home-2.md"}
 {"when": "2026-12-14 11:14", "verdict": "fail", "record": "docs/gate/2026-12-14-home-3.md"}
+{"when": "2026-12-17 15:12", "verdict": "pass", "record": "docs/gate/2026-12-17-together-email-step.md"}
