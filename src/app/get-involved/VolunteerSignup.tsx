@@ -464,7 +464,7 @@ function cardFor(step: Step, a: VolunteerAnswers): Card {
     case 'moments':
       return { time: '5 minutes', title: 'Help a friend who’s moving or starting a new job', line: 'Show them every way to get there: walking, biking, the T. We have free maps and planners to send.', href: '/get-involved/tools', action: 'See what to send' }
     case 'together':
-      return { time: '1–2 hours, once', title: 'Go along on someone’s first trip', line: 'Walk, bike or ride the T with a neighbor trying it for the first time. We introduce you through Shift Together, our free buddy program.', href: '/together', action: 'See how it works' }
+      return { time: '1–2 hours, once', title: 'Go along on someone’s first trip', line: 'Walk, bike or ride the T with a neighbor trying it for the first time. We introduce you through Shift Together, our free buddy program.', href: '/together?kind=guide', action: 'See how it works' }
     case 'team-challenge':
       return { time: '15 minutes', title: 'Start a team challenge at work', line: 'Set up a walking, biking and transit challenge for your team.', href: '/shift/employers/challenge', action: 'Set it up' }
     case 'safe-route':

@@ -477,8 +477,9 @@ function SignIn() {
             className="text-[16px] font-semibold text-(--ev-accent) underline underline-offset-2">
             {t('walk_signin.group_link')}
           </a>
-        ) : newcomer ? (
-          // A reader who already rides: the guide version of this page.
+        ) : newcomer || !logan ? (
+          // A reader who already rides: the guide version of this page. Shown on plain /together too
+          // (Keith 2026-12-17: a volunteer only ever found the newcomer sign-up there).
           <a href={withLang('/together?kind=guide', locale)} className="text-[16px] font-semibold text-(--ev-accent) underline underline-offset-2">
             {t('newcomer.guide_link')}
           </a>
