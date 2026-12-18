@@ -342,7 +342,7 @@ export default function AdvisorFlow({
   const noCar = vehicle === 'none'
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const parkingDefault = useMemo(() => parkingFromBenefits(benefits, t), [benefits, locale])
-  const [parkingPerDay, setParkingPerDay] = useState(parkingDefault.perDay)
+  const [parkingPerDay, setParkingPerDay] = useState(presetParking ?? parkingDefault.perDay)
   const [daysPerWeek, setDaysPerWeek] = useState(5)
 
   /* ── The plan ── */

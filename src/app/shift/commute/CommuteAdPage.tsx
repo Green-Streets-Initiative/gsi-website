@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { PersonSimpleWalk } from '@phosphor-icons/react'
+import { Bicycle, PersonSimpleWalk } from '@phosphor-icons/react'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import PhotoCredit from '@/components/PhotoCredit'
@@ -28,7 +28,26 @@ import { townOf, type Town, type TownKey } from './towns'
  * station to station, over the drive at rush hour. One minute is the same
  * width on both rows.
  */
+/** The bike town's ride, one bar from home to work, over the same drive bar. */
+function BikeRow({ t }: { t: Town }) {
+  const pct = (m: number) => `${(m / t.driveMax) * 100}%`
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3 text-[1.0625rem] font-bold text-[#191A2E] sm:text-[1.1875rem]">
+        <span className="whitespace-nowrap">By bike, door to door</span>
+        <span className="tabular-nums text-[#2D6A4F]">{t.tMin} min</span>
+      </div>
+      <div className="relative mt-2.5 h-[12px]" aria-hidden>
+        <Bicycle size={22} weight="bold" className="absolute -top-[5px] left-0 text-[#191A2E]" />
+        <div className="absolute inset-y-0 left-[28px] rounded-full bg-[#2D6A4F]" style={{ width: `calc(${pct(t.tMin)} - 28px)` }} />
+      </div>
+      <p className="mt-1.5 text-[0.9375rem] leading-snug text-[#4A4D68]">{t.bike!.miles} miles: {t.bike!.via}</p>
+    </div>
+  )
+}
+
 function TripStrip({ t }: { t: Town }) {
+  if (t.bike) return <BikeStrip t={t} />
   const span = t.driveMax
   const pct = (m: number) => `${(m / span) * 100}%`
   const from = t.station.replace(/ station$/, '')
@@ -74,6 +93,29 @@ function TripStrip({ t }: { t: Town }) {
   )
 }
 
+function BikeStrip({ t }: { t: Town }) {
+  const pct = (m: number) => `${(m / t.driveMax) * 100}%`
+  const head = 'flex items-baseline justify-between gap-3 text-[1.0625rem] font-bold text-[#191A2E] sm:text-[1.1875rem]'
+  return (
+    <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:gap-5" role="img" aria-label={`By bike, ${t.tMin} minutes door to door, ${t.bike!.miles} miles on the ${t.bike!.via}. Driving at rush hour: ${t.driveMin} to ${t.driveMax} minutes.`}>
+      <BikeRow t={t} />
+      <div>
+        <div className={head}>
+          <span className="whitespace-nowrap">Driving at rush hour</span>
+          <span className="tabular-nums">{t.driveMin}-{t.driveMax} min</span>
+        </div>
+        <div className="relative mt-2.5 h-[12px]" aria-hidden>
+          <div className="absolute inset-y-0 left-0 rounded-l-full bg-[#55576B]" style={{ width: pct(t.driveMin) }} />
+          <div className="absolute inset-y-0 rounded-r-full bg-[#55576B]/35" style={{ left: pct(t.driveMin), width: pct(t.driveMax - t.driveMin) }} />
+        </div>
+        <div className="relative mt-1.5 h-[1.3rem] text-[0.9375rem] leading-tight text-[#4A4D68]" aria-hidden>
+          <span className="absolute right-0 whitespace-nowrap">+{t.driveMax - t.driveMin} min in heavy traffic</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /** The headline with its saving picked out in the app's lime. */
 function Headline({ text }: { text: string }) {
   const m = text.match(/^(.*?)(\$\d+ a day cheaper)(.*)$/)
@@ -91,8 +133,10 @@ function Sum({ t }: { t: Town }) {
         <div className={row}><span>Parking near work</span><span className="tabular-nums">${t.parking}.00</span></div>
         <div className={row}><span>Gas, both ways</span><span className="tabular-nums">${t.gas}</span></div>
         <div className={`${row} border-t border-[rgba(25,26,46,0.12)] pt-1.5 font-bold`}><span>Driving, a day</span><span className="tabular-nums">${t.car}</span></div>
-        <div className={`${row} mt-2`}><span>{t.line}: a $90 monthly pass, per workday</span><span className="tabular-nums">$4.16</span></div>
-        <div className={`${row} border-t border-[rgba(25,26,46,0.12)] pt-1.5 font-bold text-[#2D6A4F]`}><span>You save, a day</span><span className="tabular-nums">${(Number(t.car) - 4.16).toFixed(2)}</span></div>
+        {t.bike
+          ? <div className={`${row} mt-2`}><span>Bike: tires and tune-ups, per workday</span><span className="tabular-nums">${t.bike.upkeep}</span></div>
+          : <div className={`${row} mt-2`}><span>{t.line}: a $90 monthly pass, per workday</span><span className="tabular-nums">$4.16</span></div>}
+        <div className={`${row} border-t border-[rgba(25,26,46,0.12)] pt-1.5 font-bold text-[#2D6A4F]`}><span>You save, a day</span><span className="tabular-nums">${(Number(t.car) - Number(t.bike ? t.bike.upkeep : 4.16)).toFixed(2)}</span></div>
       </div>
     </div>
   )
@@ -105,11 +149,11 @@ function ResultNotes({ ctx, t }: { ctx: PlanContext; t: Town }) {
     <div className="flex flex-col gap-2.5">
       <p className="text-[0.9375rem] leading-snug text-[#191A2E]">
         {p > 0
-          ? `This counts $${p} a day to park, the price in Adjust costs. Pay a different price? Change it below.`
+          ? `This counts $${p} a day to park. Pay a different price? Change it below.`
           : 'This counts free parking at your work. If you pay to park, tap Change something.'}
       </p>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p className="text-[0.9375rem] font-bold leading-snug text-[#191A2E]">Get Shift free: each weekday morning it shows your trip to work with that morning&rsquo;s bus and train delays and times.</p>
+        <p className="text-[0.9375rem] font-bold leading-snug text-[#191A2E]">{t.bike ? 'Get Shift free: it plans your ride to work and counts every trip you bike.' : <>Get Shift free: each weekday morning it shows your trip to work with that morning&rsquo;s bus and train delays and times.</>}</p>
         <StoreBadges height={36} />
       </div>
     </div>
@@ -117,12 +161,12 @@ function ResultNotes({ ctx, t }: { ctx: PlanContext; t: Town }) {
 }
 
 const SHOTS = [
-  { src: '/images/shift-commute/app-around-you.jpg', w: 580, h: 610, alt: 'The Shift app: the next bus in 2 minutes and the next train in 6, with the walk to each stop', cap: 'Next buses and trains near you, live, with the walk to each stop.' },
-  { src: '/images/shift-app/reward-catalog-local-shops.png', w: 640, h: 810, alt: "The Shift app's rewards: Gracie's Ice Cream in Somerville, Cleenland in Cambridge, Flour Bakery in Boston", cap: 'Bus and train trips unlock rewards at local shops.' },
+  { src: '/images/shift-commute/app-around-you.jpg', w: 580, h: 610, alt: 'The Shift app: the next bus in 2 minutes and the next train in 6, with the walk to each stop', cap: 'Next buses and trains near you, live, with the walk to each stop.', capBike: undefined as string | undefined },
+  { src: '/images/shift-app/reward-catalog-local-shops.png', w: 640, h: 810, alt: "The Shift app's rewards: Gracie's Ice Cream in Somerville, Cleenland in Cambridge, Flour Bakery in Boston", cap: 'Bus and train trips unlock rewards at local shops.', capBike: 'Bike, bus and train trips unlock rewards at local shops.' },
 ]
 
 /** Under the result: what the app adds, in two real app screens. */
-function AppOffer() {
+function AppOffer({ bike }: { bike?: boolean }) {
   return (
     <div className="rounded-[14px] border border-[rgba(45,106,79,0.25)] bg-[#F4F8EE] p-3.5 sm:p-4">
       <h3 className="text-[1.0625rem] font-extrabold leading-snug text-[#191A2E] sm:text-[1.1875rem]">Shift is free, from a Massachusetts nonprofit</h3>
@@ -130,7 +174,7 @@ function AppOffer() {
         {SHOTS.map((x) => (
           <figure key={x.src} className="m-0">
             <Image src={x.src} alt={x.alt} width={x.w} height={x.h} className="aspect-[4/5] w-full rounded-[12px] object-cover object-top" />
-            <figcaption className="mt-1.5 text-[0.9375rem] leading-snug text-[#191A2E]">{x.cap}</figcaption>
+            <figcaption className="mt-1.5 text-[0.9375rem] leading-snug text-[#191A2E]">{bike && x.capBike ? x.capBike : x.cap}</figcaption>
           </figure>
         ))}
       </div>
@@ -183,7 +227,9 @@ export default function CommuteAdPage({ town }: { town: TownKey }) {
               <p className="mx-4 mt-3 hidden max-w-[34rem] sm:block text-[1rem] leading-snug text-[#191A2E] sm:mx-8 sm:mt-4 sm:text-[1.0625rem] lg:mx-0 lg:mt-0 lg:text-[1.1875rem]">
                 {t.generic
                   ? 'Type your home and work to see your own way to the station and the trains on your next workday, next to your drive.'
-                  : `That’s one ${place} example. Type your home and work to see your own way to the station, your garage price and the trains on your next workday.`}
+                  : t.bike
+                    ? 'That’s one Jamaica Plain example. Type your home and work to see your own ride, your garage price and your drive on your next workday.'
+                    : `That’s one ${place} example. Type your home and work to see your own way to the station, your garage price and the trains on your next workday.`}
               </p>
             )}
             <div id="your-trip" className={onPlan ? 'min-h-[100svh] scroll-mt-20' : 'mt-3 scroll-mt-20 lg:-mx-8'}>
@@ -195,7 +241,7 @@ export default function CommuteAdPage({ town }: { town: TownKey }) {
                 presetParking={t.generic ? null : t.parking}
                 beforeActions={(ctx) => <ResultNotes ctx={ctx} t={t} />}
                 compareWith="drive"
-                underHeadline={() => <AppOffer />}
+                underHeadline={() => <AppOffer bike={!!t.bike} />}
                 hideAppCard
                 hideTryIt
                 compactStep1
@@ -240,7 +286,7 @@ export default function CommuteAdPage({ town }: { town: TownKey }) {
                 </figcaption>
               </figure>
               <Sum t={t} />
-              <p className="text-[0.9375rem] leading-snug text-[#4A4D68]">This example walks {t.walk} minutes from home to {t.station}. If you would drive and park at the station, put in your own trip above.</p>
+              {!t.bike && <p className="text-[0.9375rem] leading-snug text-[#4A4D68]">This example walks {t.walk} minutes from home to {t.station}. If you would drive and park at the station, put in your own trip above.</p>}
               <p className="text-[0.9375rem] leading-snug text-[#4A4D68]">{t.basis}</p>
             </div>
           )}
