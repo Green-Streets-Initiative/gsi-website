@@ -41,7 +41,7 @@ function TripSketch({ t, guide = false }: { t: T<TogetherKey>; guide?: boolean }
       <div inert aria-hidden className="pointer-events-none grid select-none grid-cols-1 gap-4 rounded-2xl border border-(--ev-line) bg-white p-5 pt-6">
         <div className={cx('grid grid-cols-1 gap-3', !guide && 'sm:grid-cols-2')}>
           {[
-            { label: t('signup.from_home'), value: 'Highland Ave, Somerville', Icon: House },
+            { label: t('signup.home_area'), value: 'Davis Square, Somerville', Icon: House },
             ...(guide ? [] : [{ label: t('signup.to_work'), value: 'Kendall Square, Cambridge', Icon: Briefcase }]),
           ].map(({ label, value, Icon }) => (
             <div key={label} className="grid grid-cols-1 gap-1">

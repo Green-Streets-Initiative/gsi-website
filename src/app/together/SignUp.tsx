@@ -518,13 +518,15 @@ export default function SignUp({ locale }: { locale: SiteLocale }) {
               <fieldset className="grid grid-cols-1 gap-3">
                 <legend className="mb-1 text-[16px] font-bold">{copy.trip}</legend>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Field label={t('signup.from_home')} hint={t('home.hint')}>
+                  {/* Newcomers and guides give a neighborhood; a street still works. Carpools need a real pickup (Keith 2026-12-18). */}
+                  <Field label={kind === 'carpool' ? t('signup.from_home') : t('signup.home_area')} hint={kind === 'carpool' ? t('home.hint') : t('signup.home_area_hint')}>
                     <AddressAutocomplete
                       value={home.address}
                       onChange={(a) => setHome({ address: a, lat: null, lng: null, placeId: null })}
                       onPlaceSelected={(p) => setHome({ address: p.address, lat: p.lat, lng: p.lng, placeId: p.placeId })}
                       label={null}
-                      placeholder={t('home.placeholder')}
+                      includeAreas={kind !== 'carpool'}
+                      placeholder={kind === 'carpool' ? t('home.placeholder') : t('signup.home_area_placeholder')}
                     />
                   </Field>
                   <Field
