@@ -433,6 +433,7 @@ export default function Start({ locale }: { locale: SiteLocale }) {
               onChange={(a) => { clearError('home'); setHome({ ...EMPTY, address: a }) }}
               onPlaceSelected={(p) => setHome({ address: p.address, lat: p.lat, lng: p.lng, placeId: p.placeId })}
               label={t('home')} hideLabel
+              includeAreas
               onLookup={setHomeLookup}
               placeholder={t('home_placeholder')}
             />
