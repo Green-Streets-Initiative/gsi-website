@@ -1,11 +1,11 @@
 /*
- * The three towns of the December 2026 Meta ads. Numbers: the live commute
+ * The towns of the December 2026 Meta ads (JP added 12-18, by bike). Numbers: the live commute
  * tool (/api/commute/recommend) on 2026-12-15 for Wed 12-16, arriving 9 AM,
  * from a named street near each station (see the Shift repo's copy-r8.md), parking at the median
  * weekday garage price booked for that day (SpotHero and posted rates, seen
  * 12-15): Downtown Crossing $34 (15 garages), Back Bay $40 (11 garages).
  */
-export type TownKey = 'quincy' | 'malden' | 'davis' | 'any'
+export type TownKey = 'quincy' | 'malden' | 'davis' | 'jp' | 'any'
 
 export interface Town {
   headline: string
@@ -39,6 +39,8 @@ export interface Town {
   dest: { lat: number; lng: number }
   /** The page with no town: no example numbers. */
   generic?: boolean
+  /** Shift's answer is the bike, not the train (Keith 12-18: Shift isn't only transit). */
+  bike?: { upkeep: string; miles: number; via: string }
 }
 
 export const TOWNS: Record<Exclude<TownKey, 'any'>, Town> = {
@@ -115,6 +117,31 @@ export const TOWNS: Record<Exclude<TownKey, 'any'>, Town> = {
     credit: 'Photo: IliketrainsR211T / Wikimedia Commons, CC BY 4.0, cropped',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Davis_MBTA_Red_Line_Station,_November_2025.jpg',
   },
+  jp: {
+    headline: 'From JP, biking to Back Bay is $41 a day cheaper',
+    line: 'Bike',
+    color: '#2D6A4F',
+    tMin: 28,
+    driveMin: 29,
+    driveMax: 42,
+    parking: 40,
+    garageArea: 'Back Bay',
+    gas: '2.36',
+    car: '42.36',
+    save: 41,
+    walk: 0,
+    dest: { lat: 42.3503, lng: -71.0790 },
+    bike: { upkeep: '0.92', miles: 4.6, via: 'Jamaica Pond and Riverway paths, then the Comm Ave bike lane' },
+    basis: 'Our estimate for a weekday 9 AM arrival in Back Bay, from a home near Centre Street in Jamaica Plain: 4.6 miles by bike at a moderate pace, parking $40 (a typical Back Bay garage), gas both ways, and about 92 cents a day for tires and tune-ups.',
+    photo: '/images/shift-commute/jp-pond.jpg',
+    photoH: 933,
+    objectPosition: '55% 60%',
+    alt: 'People on bikes on the path by the Jamaica Pond boathouse',
+    station: 'The Jamaica Pond path',
+    getOff: 'Back Bay',
+    credit: 'Photo: NewtonCourt / Wikimedia Commons, CC BY-SA 4.0, cropped',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Jamaica_Pond_P1030840a.jpg',
+  },
 }
 
 /** /shift/commute with no town (gate 12-16: it showed Davis to everyone). */
@@ -139,5 +166,5 @@ export function townOf(key: TownKey): Town {
 
 export function townFrom(v: string | string[] | undefined): TownKey {
   const s = Array.isArray(v) ? v[0] : v
-  return s === 'quincy' || s === 'malden' || s === 'davis' ? s : 'any'
+  return s === 'quincy' || s === 'malden' || s === 'davis' || s === 'jp' ? s : 'any'
 }
