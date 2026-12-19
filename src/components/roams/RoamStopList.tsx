@@ -1,7 +1,21 @@
-import { Bike, Bus, Footprints, Shuffle, ArrowRight, ExternalLink, Mountain, ParkingSquare, Lightbulb } from 'lucide-react'
+import Link from 'next/link'
+import { Bike, Bus, Camera, Footprints, Shuffle, ArrowRight, ExternalLink, Mountain, ParkingSquare, Lightbulb } from 'lucide-react'
 import { roamDuration } from '@/components/roams/RoamCard'
 import type { RoamCheckpoint, RoamLeg, RoamComfortSegment } from '@/lib/roams/queries'
-import { translator, type SiteLocale, type T } from '@/lib/site-i18n'
+import { translator, withLang, type SiteLocale, type T } from '@/lib/site-i18n'
+import { photoAskHref, photoAskStrings } from '@/lib/site-strings/photo-asks'
+
+/** "Send a photo of this stop": no stop has a photo of its own yet (Shift 02014, Keith 2026-12-19). */
+function StopPhotoLink({ id, locale }: { id: string; locale: SiteLocale }) {
+  return (
+    <Link
+      href={withLang(photoAskHref(`stop:${id}`), locale)}
+      className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[0.875rem] font-semibold text-forest underline-offset-4 hover:underline"
+    >
+      <Camera size={14} aria-hidden /> {translator(photoAskStrings, locale)('stop.link')}
+    </Link>
+  )
+}
 import { roamStrings, type RoamKey } from '@/lib/site-strings/roams'
 
 type TT = T<RoamKey>
@@ -240,6 +254,7 @@ function StopCard({
               {t('stop.about')} <ExternalLink size={12} aria-hidden />
             </a>
           )}
+          <div><StopPhotoLink id={stop.id} locale={locale} /></div>
         </div>
       </div>
       {leg && <LegDetail leg={leg} toLabel={nextLabel} t={t} locale={locale} />}
@@ -305,6 +320,7 @@ export default function RoamStopList({
                     {t('stop.about')} <ExternalLink size={12} aria-hidden />
                   </a>
                 )}
+                <div><StopPhotoLink id={c.id} locale={locale} /></div>
               </li>
             ))}
           </ul>

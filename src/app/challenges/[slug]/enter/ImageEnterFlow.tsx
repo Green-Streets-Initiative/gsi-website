@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
   ApiError, byKind, callKind, categoryLabel, errorText, LICENSE, joinNewsletter, longDay, monthLabel, post, readPerson, teenOpen, withPreview, writePerson,
-  type CallKind, type ChallengeView, type EntryView, type Person,
+  type AskedPlace, type CallKind, type ChallengeView, type EntryView, type Person,
 } from '../_lib/api'
 import EmailGate, { INPUT, LABEL, PRIMARY } from '../_components/EmailGate'
 import ShareButton from '../_components/ShareButton'
@@ -15,6 +15,7 @@ import { IMAGE_ACCEPT, IMAGE_MAX_MB, imageTypeOf, readImage, type ImageRead } fr
 import { translator, withLang, type SiteLocale } from '@/lib/site-i18n'
 import { creativeStrings, rich } from '@/lib/site-strings/challenges'
 import { callStrings } from '@/lib/site-strings/creative-calls'
+import { photoAskStrings } from '@/lib/site-strings/photo-asks'
 
 /**
  * Sending a photo, meme or artwork to a monthly call: confirm an email (first time
@@ -26,7 +27,7 @@ import { callStrings } from '@/lib/site-strings/creative-calls'
  * 18+ box; a teen adds a parent's email, is credited by first name and last
  * initial, and their entry waits for the parent's OK (Keith 2026-11-30).
  */
-export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: ChallengeView; preview: string; locale?: SiteLocale }) {
+export default function ImageEnterFlow({ c, preview, locale = 'en', place = null }: { c: ChallengeView; preview: string; locale?: SiteLocale; place?: AskedPlace | null }) {
   const t = translator(callStrings, locale)
   const kind = callKind(c.slug)
   const [person, setPerson] = useState<Person | null>(null)
@@ -42,7 +43,16 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
   const back = link(`/challenges/${c.slug}`)
   const title = t(byKind(kind, { photo: 'enter.title_photo', meme: 'enter.title_meme', art: 'enter.title_art' }))
   // This month's ask, above the email step and the form, so nobody has to go back to the contest page to remember it.
-  const ask = (
+  // From a trail or Roam page's photo ask: that place, and where the photo goes (Shift 02014).
+  const pa = translator(photoAskStrings, locale)
+  const ask = place ? (
+    <div className="mb-6 rounded-[16px] bg-forest px-5 py-4 text-white">
+      <p className="text-[17px] font-bold leading-snug">
+        {place.kind === 'stop' ? pa('form.stop', { stop: place.name, roam: place.roam_name ?? '' }) : pa('form.place', { name: place.name })}
+      </p>
+      <p className="mt-1 text-[16px] leading-snug text-white/90">{pa('form.where')}</p>
+    </div>
+  ) : (
     <div className="mb-6 rounded-[16px] bg-forest px-5 py-4 text-white">
       <p className="text-[17px] font-bold leading-snug">{c.prompt ?? t(byKind(kind, { photo: 'ask.default_photo', meme: 'ask.default_meme', art: 'ask.default_art' }))}</p>
       <Link href={withLang(withPreview(`/challenges/${c.slug}#send`, preview), locale)} className="mt-1 inline-flex min-h-[44px] items-center font-bold text-white underline underline-offset-4">
@@ -132,7 +142,7 @@ export default function ImageEnterFlow({ c, preview, locale = 'en' }: { c: Chall
   return (
     <Panel title={title}>
       {ask}
-      <ImageForm c={c} kind={kind} preview={preview} person={person} onDone={setDone} locale={locale}
+      <ImageForm c={c} kind={kind} preview={preview} person={person} onDone={setDone} locale={locale} place={place}
         onSignOut={() => { writePerson(null); setPerson(null) }} />
     </Panel>
   )
@@ -161,8 +171,9 @@ function callError(err: unknown, locale: SiteLocale, c: ChallengeView, fallback:
   }
 }
 
-function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
+function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale, place }: {
   c: ChallengeView
+  place: AskedPlace | null
   kind: CallKind
   preview: string
   person: Person
@@ -179,7 +190,9 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
   const [progress, setProgress] = useState<number | null>(null)
   const [title, setTitle] = useState('')
   const [says, setSays] = useState('')
-  const [category, setCategory] = useState('')
+  // A trail or Roam ask picks its own kind of photo; the person can still change it.
+  const asked = place ? (place.kind === 'trail' ? 'trail' : 'roam') : ''
+  const [category, setCategory] = useState(c.categories.some((k) => k.key === asked) ? asked : '')
   // Someone who signed in to vote gave only an email: the entry asks for the first name.
   const needFirst = !person.first_name
   const [firstName, setFirstName] = useState('')
@@ -249,6 +262,7 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
         action: 'enter', slug: c.slug, preview, title, says, category,
         image: { path: start.path, width: read.width, height: read.height, display: read.display },
         ...(needFirst ? { first_name: firstName.trim() } : {}),
+        ...(place ? { place: place.ref } : {}),
         last_name: lastName, credit_name: teen ? defaultCredit : credit.trim() || defaultCredit,
         confirm: teenTrack ? { age, rights: made, people, license, rules } : { adult, rights: made, people, license, rules },
         ...(teen ? { parent_email: parentEmail.trim() } : {}),
@@ -256,7 +270,7 @@ function ImageForm({ c, kind, preview, person, onDone, onSignOut, locale }: {
       }, person.token)
       writePerson({ ...person, first_name: first, last_name: lastName.trim() })
       if (newsletter) joinNewsletter(person.email, first)
-      track('creative_entry_submitted', { slug: c.slug, category, platform: 'image', newsletter })
+      track('creative_entry_submitted', { slug: c.slug, category, platform: 'image', newsletter, place_kind: place?.kind ?? null })
       onDone(r)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {

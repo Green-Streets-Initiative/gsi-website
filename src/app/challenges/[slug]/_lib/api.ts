@@ -236,6 +236,14 @@ export async function fetchChallenge(slug: string, preview: string, token?: stri
   return getJson<ChallengeResponse>({ slug, ...(preview ? { preview } : {}) }, token)
 }
 
+/** The place a page's photo ask named (trail:<id>, roam:<id>, stop:<id>), or null. */
+export type AskedPlace = { ref: string; kind: 'trail' | 'roam' | 'stop'; name: string; roam_name: string | null }
+export async function fetchPlace(ref: string): Promise<AskedPlace | null> {
+  if (!/^(trail|roam|stop):[A-Za-z0-9_-]{1,80}$/.test(ref)) return null
+  const r = await getJson<{ place: AskedPlace | null }>({ place: ref }).catch(() => null)
+  return r?.place ?? null
+}
+
 /** The open library of CC BY photos and memes. */
 export function fetchLibrary(preview: string) {
   return getJson<LibraryResponse>({ library: '1', ...(preview ? { preview } : {}) })

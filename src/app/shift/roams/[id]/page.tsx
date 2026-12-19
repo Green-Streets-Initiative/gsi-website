@@ -24,6 +24,7 @@ import RoamGroupEventCard from '@/components/roams/RoamGroupEventCard'
 import RoamLede from '@/components/roams/RoamLede'
 import RoamHills from '@/components/roams/RoamHills'
 import HtmlLang from '@/components/HtmlLang'
+import PhotoAskCard from '@/components/PhotoAskCard'
 import { siteLocale } from '@/lib/site-locale'
 import { resolveSiteLocale, siteDate, siteTime, translator, withLang, type SiteLocale, type T } from '@/lib/site-i18n'
 import { roamStrings, type RoamKey } from '@/lib/site-strings/roams'
@@ -259,6 +260,8 @@ export default async function RoamDetailPage({ params, searchParams }: PageProps
     ? `https://www.google.com/maps/dir/?api=1&destination=${first.lat},${first.lng}&travelmode=${roam.mode === 'bike' ? 'bicycling' : roam.mode === 'walk' ? 'walking' : 'transit'}`
     : null
   const video = parseVideoEmbed(roam.hero_video_url)
+  // A stock (Unsplash) photo isn't of the place: the page asks for a real one.
+  const stockHero = !!roam.hero_image_url && /unsplash/i.test(`${roam.hero_image_attribution ?? ''} ${roam.hero_image_url}`)
   const appTitle = tr(roam.mode === 'walk' ? 'app.title_walk' : roam.mode === 'bike' ? 'app.title_ride' : 'app.title_follow')
   const groupWhen = groupEvent ? shortWhen(groupEvent.event_date, groupEvent.event_time, locale) : null
 
@@ -361,7 +364,9 @@ export default async function RoamDetailPage({ params, searchParams }: PageProps
         {/* ── Overview: everything a visitor needs to decide, on the first screen,
             at phone and desktop width (Keith 2026-10-20: the app's shape). ── */}
         <section className="px-6 pt-5 lg:px-8 lg:pt-10">
-          <div className={`mx-auto grid max-w-[1120px] gap-5 ${roam.hero_image_url || video ? 'lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-12' : ''}`}>
+          <div className="mx-auto grid max-w-[1120px] gap-5 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-12">
+            {/* No photo yet: ask for one where it would go (Shift 02014). */}
+            {!roam.hero_image_url && !video && <PhotoAskCard kind="roam" id={roam.id} name={roam.name} locale={locale} className="order-last" />}
             {(roam.hero_image_url || video) && (
               <div className="lg:order-last">
                 <RoamHeroMedia
@@ -524,6 +529,8 @@ export default async function RoamDetailPage({ params, searchParams }: PageProps
                   {appBox}
                 </div>
                 <RoamStopList stops={requiredStops} bonus={bonusStops} legs={roam.legs} startDockLine={startDockLine} locale={locale} />
+                {/* A stock photo up top: ask for a real one under the stops (Shift 02014). */}
+                {stockHero && <PhotoAskCard kind="roam" id={roam.id} name={roam.name} locale={locale} className="mt-6" />}
               </div>
             </div>
           </section>

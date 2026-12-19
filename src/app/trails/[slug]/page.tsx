@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import StoreButtons from '@/components/StoreButtons'
 import TrackedLink from '@/components/TrackedLink'
 import PhotoCredit from '@/components/PhotoCredit'
+import PhotoAskCard from '@/components/PhotoAskCard'
 import TrailMap from '@/components/trails/TrailMap'
 import GpxLink from '@/components/trails/GpxLink'
 import SendToPhone from '@/components/trails/SendToPhone'
@@ -384,7 +385,9 @@ export default async function TrailPage({ params, searchParams }: PageProps) {
       <main style={{ paddingTop: '60px' }} className="bg-cream">
         {/* ── Overview: how long, what it's like, where to get on, is it open ── */}
         <section className="px-6 pt-5 lg:px-8 lg:pt-10">
-          <div className={`mx-auto grid max-w-[1120px] gap-5 ${photoUrl ? 'lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-12' : ''}`}>
+          <div className="mx-auto grid max-w-[1120px] gap-5 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-12">
+            {/* No real photo yet: ask for one where it would go (Shift 02014). */}
+            {!photoUrl && <PhotoAskCard kind="trail" id={t.id} name={t.name} locale={locale} className="order-last" />}
             {photoUrl && (
               // After the facts on phones so the first screen answers the question; beside them on desktop.
               <figure className="order-last">

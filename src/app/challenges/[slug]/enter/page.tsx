@@ -5,7 +5,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import EnterFlow from './EnterFlow'
 import ImageEnterFlow from './ImageEnterFlow'
-import { byKind, callKind, fetchChallenge, isMonthly, withPreview } from '../_lib/api'
+import { byKind, callKind, fetchChallenge, fetchPlace, isMonthly, withPreview } from '../_lib/api'
 import HtmlLang from '@/components/HtmlLang'
 import { SITE_LOCALE_TAG, translator, withLang } from '@/lib/site-i18n'
 import { siteLocale } from '@/lib/site-locale'
@@ -16,7 +16,7 @@ import { isBreak } from '../_lib/break'
 export const dynamic = 'force-dynamic'
 
 type Params = Promise<{ slug: string }>
-type Search = Promise<{ preview?: string | string[]; lang?: string | string[] }>
+type Search = Promise<{ preview?: string | string[]; lang?: string | string[]; place?: string | string[] }>
 
 export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
   const locale = await siteLocale((await searchParams).lang)
@@ -36,7 +36,12 @@ export default async function Page({ params, searchParams }: { params: Params; s
   const raw = sp.preview
   const preview = typeof raw === 'string' ? raw.slice(0, 64) : ''
   const locale = await siteLocale(sp.lang)
-  const data = await fetchChallenge(slug, preview).catch(() => null)
+  // A trail or Roam page's photo ask names the place the photo is of (Shift 02014).
+  const placeRef = slug === 'photo-of-the-month' && typeof sp.place === 'string' ? sp.place.slice(0, 90) : ''
+  const [data, place] = await Promise.all([
+    fetchChallenge(slug, preview).catch(() => null),
+    placeRef ? fetchPlace(placeRef) : Promise.resolve(null),
+  ])
   if (!data) notFound()
   return (
     <div className="street" lang={SITE_LOCALE_TAG[locale]}>
@@ -49,7 +54,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
           </Link>
         </div>
         {isMonthly(data.challenge)
-          ? <ImageEnterFlow c={data.challenge} preview={preview} locale={locale} />
+          ? <ImageEnterFlow c={data.challenge} preview={preview} locale={locale} place={place} />
           : <EnterFlow c={data.challenge} preview={preview} locale={locale} />}
       </main>
       {/* The form has its own newsletter tick, so the footer's sign-up block is left off here: two asks crowded the entry (gate review 2026-12-08). */}
