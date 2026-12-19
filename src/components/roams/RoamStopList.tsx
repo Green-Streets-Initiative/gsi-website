@@ -10,7 +10,7 @@ function StopPhotoLink({ id, locale }: { id: string; locale: SiteLocale }) {
   return (
     <Link
       href={withLang(photoAskHref(`stop:${id}`), locale)}
-      className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[0.875rem] font-semibold text-forest underline-offset-4 hover:underline"
+      className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[0.9375rem] font-semibold text-forest underline-offset-4 hover:underline"
     >
       <Camera size={14} aria-hidden /> {translator(photoAskStrings, locale)('stop.link')}
     </Link>

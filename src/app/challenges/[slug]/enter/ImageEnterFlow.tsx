@@ -48,7 +48,7 @@ export default function ImageEnterFlow({ c, preview, locale = 'en', place = null
   const ask = place ? (
     <div className="mb-6 rounded-[16px] bg-forest px-5 py-4 text-white">
       <p className="text-[17px] font-bold leading-snug">
-        {place.kind === 'stop' ? pa('form.stop', { stop: place.name, roam: place.roam_name ?? '' }) : pa('form.place', { name: place.name })}
+        {place.kind === 'stop' ? pa('form.stop', { stop: place.name, roam: place.roam_name ?? '' }) : pa(place.kind === 'roam' ? 'form.roam' : 'form.place', { name: place.name })}
       </p>
       <p className="mt-1 text-[16px] leading-snug text-white/90">{pa('form.where')}</p>
     </div>
